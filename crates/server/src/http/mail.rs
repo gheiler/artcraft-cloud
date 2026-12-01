@@ -6,6 +6,11 @@
 //! `POST /api/mail/token` for a short-lived token. `/jmap/*` checks that token and forwards the
 //! request to Stalwart with the mailbox's own app password, which never reaches the browser.
 //!
+//! Every person gets a mailbox without anyone asking (`ensure_mailbox`, `ARTCRAFT_MAIL_AUTO`):
+//! `<username>@<domain>` when they are made, and people made before mail was connected at their
+//! next sign-in or the first time they open MailCraft. MailCraft never shows its sample mailbox
+//! unless asked (`?sample`): without a mailbox its page says why instead (`no_mailbox_page`).
+//!
 //! The mailbox's sign-in password is the user's artcraftCloud password, so other mail apps
 //! (IMAP, SMTP) work with the email address and that password. It is set when the mailbox is
 //! made with the password at hand, and otherwise at the user's next sign-in; every password
@@ -41,6 +46,8 @@ const RETRY_EVERY: std::time::Duration = std::time::Duration::from_secs(5 * 60);
 const RETRY_LIMIT: i64 = 24 * 12;
 /// One password update at a time, so a retry never overtakes a newer change.
 static SYNC: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+/// One automatic mailbox at a time, so a sign-in and a MailCraft open never make two.
+static AUTO: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 pub(super) fn mailbox_context(user_id: i64) -> String {
     format!("mailbox:{user_id}")
@@ -454,17 +461,142 @@ async fn push_access(state: &AppState, mailbox: &MailboxRow, disabled: bool) -> 
     state.db.mailbox_access(mailbox.user_id, disabled, &keep).map_err(|err| err.to_string())
 }
 
-/// Mailboxes whose password is not the user's yet: after a sign-in, bring them in line in the
-/// background (the sign-in does not wait for the mail server).
-pub fn sync_after_login(state: &AppState, user_id: i64, password: &str) {
+/// After a sign-in, in the background (the sign-in does not wait for the mail server): a person
+/// without a mailbox gets one with the password just typed, and a mailbox whose password is not
+/// the user's yet is brought in line.
+pub fn sync_after_login(state: &AppState, account: &Account, password: &str) {
+    let user_id = account.id;
+    let missing = state.config.mail_auto && matches!(state.db.mailbox(user_id), Ok(None)) && matches!(state.db.mail_config(), Ok(Some(_)));
     let due = matches!(state.db.mailbox(user_id), Ok(Some(m)) if m.password_sync != "synced" || m.proxy_kind != "app");
-    if due {
+    if missing || due {
         let state = state.clone();
+        let account = account.clone();
         let password = password.to_string();
         tokio::spawn(async move {
-            sync_password(&state, user_id, &password).await;
+            if missing {
+                let _ = ensure_mailbox(&state, &account, Some(&password)).await;
+            }
+            if matches!(state.db.mailbox(user_id), Ok(Some(m)) if m.password_sync != "synced" || m.proxy_kind != "app") {
+                sync_password(&state, user_id, &password).await;
+            }
         });
     }
+}
+
+/// Why a person has no mailbox (yet).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum NoMailbox {
+    /// No mail server is connected.
+    NotConfigured,
+    /// `ARTCRAFT_MAIL_AUTO=0`: an admin hands out mailboxes in People.
+    Off,
+    /// The person's email is on a domain the mail server does not serve.
+    OtherDomain(String),
+    /// The mail server serves several domains and none is named for new mailboxes.
+    NoDomain,
+    Disabled,
+    /// The mail server could not be asked, or refused.
+    Failed(String),
+}
+
+/// The domain automatic mailboxes go on: `ARTCRAFT_MAIL_DOMAIN`, else the only one the server
+/// serves, else the one of the public URL (or a parent of it) when the server serves it.
+async fn auto_domain(state: &AppState, server: &Stalwart) -> Result<String, NoMailbox> {
+    let served = server.domains().await.map_err(NoMailbox::Failed)?;
+    let names: Vec<String> = served.iter().map(|d| d.name.to_ascii_lowercase()).collect();
+    if let Some(domain) = &state.config.mail_domain {
+        return if names.contains(domain) { Ok(domain.clone()) } else { Err(NoMailbox::Failed(format!("ARTCRAFT_MAIL_DOMAIN is {domain}, which the mail server does not serve"))) };
+    }
+    if let [only] = names.as_slice() {
+        return Ok(only.clone());
+    }
+    let host = state.config.public_url.as_deref().and_then(|u| url::Url::parse(u).ok()).and_then(|u| u.host_str().map(str::to_ascii_lowercase)).unwrap_or_default();
+    let mut candidate = host.as_str();
+    while candidate.contains('.') {
+        if names.iter().any(|n| n == candidate) {
+            return Ok(candidate.to_string());
+        }
+        candidate = candidate.split_once('.').map(|(_, rest)| rest).unwrap_or("");
+    }
+    Err(NoMailbox::NoDomain)
+}
+
+/// The person's mailbox address, making it first when they have none: on their email when its
+/// domain is served, else `<username>@<auto domain>`. `password`: the artcraftCloud password
+/// when it is at hand (sign-in, new user), so other mail apps work at once; without it the
+/// mailbox gets it at the next sign-in, and MailCraft works already.
+pub async fn ensure_mailbox(state: &AppState, user: &Account, password: Option<&str>) -> Result<String, NoMailbox> {
+    let failed = |err: ApiError| NoMailbox::Failed(err.message);
+    if let Some(mailbox) = state.db.mailbox(user.id).map_err(|e| failed(e.into()))? {
+        return Ok(mailbox.address);
+    }
+    let server = server(state).map_err(failed)?.ok_or(NoMailbox::NotConfigured)?;
+    if !state.config.mail_auto {
+        return Err(NoMailbox::Off);
+    }
+    if user.disabled {
+        return Err(NoMailbox::Disabled);
+    }
+    let _turn = AUTO.lock().await;
+    if let Some(mailbox) = state.db.mailbox(user.id).map_err(|e| failed(e.into()))? {
+        return Ok(mailbox.address);
+    }
+    let address = match state.db.user_email(user.id).map_err(|e| failed(e.into()))? {
+        Some(email) => {
+            let (address, _, domain) = normalize_email(&email).map_err(failed)?;
+            if server.domain_id(&domain).await.map_err(NoMailbox::Failed)?.is_none() {
+                return Err(NoMailbox::OtherDomain(address));
+            }
+            address
+        }
+        None => {
+            let domain = auto_domain(state, &server).await?;
+            normalize_email(&format!("{}@{domain}", user.username)).map_err(failed)?.0
+        }
+    };
+    let body = SetUserEmail { email: Some(address.clone()), create_mailbox: true };
+    match set_email(state, user, &body, password).await {
+        Ok(mail) => mail.mailbox.ok_or_else(|| NoMailbox::Failed("the mailbox was not linked".into())),
+        Err(err) => {
+            tracing::warn!(user = %user.username, %address, error = %err.message, "automatic mailbox not created");
+            Err(failed(err))
+        }
+    }
+}
+
+fn html_escape(text: &str) -> String {
+    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+}
+
+/// MailCraft's page when the person has no mailbox: why, and what to do. Never the sample
+/// mailbox by itself; it is one click away (`?sample`, which saves nothing).
+pub fn no_mailbox_page(why: Option<&NoMailbox>, admin: bool) -> String {
+    let (title, text) = match why {
+        None => ("Sign in first", "Sign in to artcraftCloud, then open MailCraft again.".to_string()),
+        Some(NoMailbox::NotConfigured) if admin => ("Mail is not connected yet", "This artcraftCloud has no mail server connected. The cloud-init recipe connects its own (Drive + Mail) during the install; otherwise connect one under Mail in the sidebar. Everyone then gets a mailbox by themselves.".to_string()),
+        Some(NoMailbox::NotConfigured) => ("Mail is not connected yet", "This artcraftCloud has no mail server connected yet. Ask your administrator; once it is, you get a mailbox by yourself.".to_string()),
+        Some(NoMailbox::Off) => ("No mailbox yet", "Mailboxes are handed out by an administrator here (People › your account › Mailbox).".to_string()),
+        Some(NoMailbox::OtherDomain(email)) => ("No mailbox yet", format!("Your email, {email}, is on a domain this mail server does not serve, so no mailbox was made for it. An administrator can change your email in People to one on this server's domain.")),
+        Some(NoMailbox::NoDomain) => ("No mailbox yet", "The mail server serves several domains and none is set for new mailboxes (ARTCRAFT_MAIL_DOMAIN). An administrator can give you one in People.".to_string()),
+        Some(NoMailbox::Disabled) => ("No mailbox", "This account is disabled.".to_string()),
+        Some(NoMailbox::Failed(err)) => ("Your mailbox could not be made yet", format!("The mail server said: {err}. Opening MailCraft again tries once more.")),
+    };
+    format!(
+        "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>MailCraft</title>\
+<style>:root{{color-scheme:light dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}body{{margin:0;min-height:100vh;display:grid;place-items:center;background:Canvas;color:CanvasText}}\
+main{{max-width:34rem;padding:2rem;line-height:1.5}}h1{{font-size:1.25rem;margin:0 0 .5rem}}p{{margin:.5rem 0}}a{{color:#6b4fd8}}@media (prefers-color-scheme:dark){{a{{color:#a995ff}}}}.muted{{opacity:.7;font-size:.9rem}}</style></head>\
+<body><main><h1>{}</h1><p>{}</p><p class=\"muted\"><a href=\"?sample\">Look around MailCraft with sample mail</a> (nothing is saved).</p></main></body></html>",
+        html_escape(title),
+        html_escape(&text)
+    )
+}
+
+/// Whether MailCraft was asked for its sample or an empty look around (`?sample`, `?empty`).
+pub fn look_around(query: Option<&str>) -> bool {
+    query.unwrap_or("").split('&').any(|kv| {
+        let key = kv.split('=').next().unwrap_or("");
+        key == "sample" || key == "empty"
+    })
 }
 
 async fn push_password(state: &AppState, mailbox: &MailboxRow, password: &str) -> Result<(), String> {
@@ -593,12 +725,20 @@ pub async fn token(State(state): State<AppState>, AuthUser(user): AuthUser) -> R
 /// `GET /api/mail/mailcraft.js`: `window.mailcraftJmap` for the signed-in user, loaded by
 /// MailCraft's page before the app starts.
 pub async fn mailcraft_hook(State(state): State<AppState>, AuthUser(user): AuthUser) -> Result<Response, ApiError> {
+    // First open by someone made before mail was connected: make their mailbox now.
+    let _ = ensure_mailbox(&state, &user, None).await;
     let script = match state.db.mailbox(user.id).map_err(ApiError::from)? {
         Some(mailbox) => {
             let address = serde_json::to_string(&mailbox.address).unwrap_or_default();
             let name = serde_json::to_string(&format!("{} (artcraftCloud)", user.display_name)).unwrap_or_default();
             format!(
                 "// artcraftCloud: the signed-in user's mailbox, through this server's JMAP proxy.\n\
+                 // A copy kept in this browser that is not this mailbox's (MailCraft's sample from\n\
+                 // before the mailbox existed) goes, so MailCraft starts with the mailbox alone.\n\
+                 try {{\n  var kept = localStorage.getItem(\"mailcraft.mailbox.v1\");\n  \
+                 if (localStorage.getItem(\"artcraft-cloud:mailcraft-account\") !== {address}) {{\n    \
+                 if (kept && kept.indexOf({address}) < 0) localStorage.removeItem(\"mailcraft.mailbox.v1\");\n    \
+                 localStorage.setItem(\"artcraft-cloud:mailcraft-account\", {address});\n  }}\n}} catch (e) {{}}\n\
                  window.mailcraftJmap = {{\n  accounts: [{{ email: {address}, session: location.origin + \"/jmap/session\", bearer: true, name: {name} }}],\n  \
                  secret: function () {{\n    return fetch(\"/api/mail/token\", {{ method: \"POST\", credentials: \"same-origin\", headers: {{ \"x-requested-with\": \"artcraft\" }} }})\n      \
                  .then(function (r) {{ return r.ok ? r.json() : {{}}; }})\n      .then(function (j) {{ return j.token || \"\"; }});\n  }}\n}};\n"

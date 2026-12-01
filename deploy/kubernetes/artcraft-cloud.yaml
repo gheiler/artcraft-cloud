@@ -78,7 +78,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: artcraft-cloud
-          image: "ghcr.io/gheiler/artcraft-cloud:0.1.0"
+          image: "ghcr.io/gheiler/artcraft-cloud:0.2.0"
           imagePullPolicy: IfNotPresent
           args: ["serve"]
           ports:

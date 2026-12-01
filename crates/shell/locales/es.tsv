@@ -484,3 +484,4 @@ serial {serial}	serie {serial}
 {count} optional records (autoconfig, SRV, MTA-STS…)	{count} registros opcionales (autoconfig, SRV, MTA-STS…)
 {domain} added. Publish its DNS records below.	{domain} añadido. Publica sus registros DNS de abajo.
 {name} was added with the mailbox {address}.	Se añadió a {name} con el buzón {address}.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Cada persona recibe su buzón sola: las nuevas al crearlas (su nombre de usuario en el dominio de correo) y las demás en su próximo inicio de sesión o la primera vez que abren MailCraft. Para excluir a alguien, ponle en Personas un correo de otro dominio.
