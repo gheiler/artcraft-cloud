@@ -193,7 +193,7 @@ pub fn MailPage() -> impl IntoView {
                     </div>
                 </Show>
                 <div class="setting">
-                    <div class="setting-text"><strong>{t("Sign in with")}</strong><span class="muted">{t("An API key from Stalwart (Account › Credentials › API Keys) is recommended. An admin login also works, and can make the key for you.")}</span></div>
+                    <div class="setting-text"><strong>{t("Sign in with")}</strong><span class="muted">{t("An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.")}</span></div>
                     <select class="field narrow" aria-label=t("Sign in with") on:change=move |ev| auth.set(event_target_value(&ev))>
                         <option value="bearer" prop:selected=move || auth.get() == "bearer">{t("API key (recommended)")}</option>
                         <option value="basic" prop:selected=move || auth.get() == "basic">{t("Admin account (fallback)")}</option>
@@ -201,8 +201,8 @@ pub fn MailPage() -> impl IntoView {
                 </div>
                 <Show when=move || auth.get() == "basic">
                     <div class="setting">
-                        <div class="setting-text"><strong>{t("Admin account")}</strong><span class="muted">{t("The account name, e.g. admin or admin@example.com.")}</span></div>
-                        <input class="field" autocomplete="off" required prop:value=move || username.get() on:input=move |ev| username.set(event_target_value(&ev)) />
+                        <div class="setting-text"><strong>{t("Admin account")}</strong><span class="muted">{t("Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.")}</span></div>
+                        <input class="field" autocomplete="off" required placeholder="admin@example.com" prop:value=move || username.get() on:input=move |ev| username.set(event_target_value(&ev)) />
                     </div>
                     <label class="check key-check">
                         <input type="checkbox" prop:checked=move || create_key.get() on:change=move |ev| create_key.set(event_target_checked(&ev)) />

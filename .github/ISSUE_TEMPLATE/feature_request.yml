@@ -1,0 +1,16 @@
+name: Suggest an improvement
+description: An idea that would make artcraftCloud, an app or the deploy wizard better.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the change and what it would let you do.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What you are trying to do today, and what gets in the way.

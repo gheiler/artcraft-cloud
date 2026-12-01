@@ -31,7 +31,46 @@ you have all of these:
 Memory: Stalwart idles around 55 MB, but its default caches can grow past 2 GB. Set the
 `mem_limit` in compose and lower the cache sizes in Stalwart's settings on small hosts.
 
-## Setting it up
+## With the cloud-init recipe: nothing to do
+
+The VPS recipe (`deploy/cloud-init/artcraft-cloud.yaml`, also used by the artcraftcloud.com deploy
+wizard) sets up mail by itself when `ARTCRAFT_MAIL=1`. You don't need SSH or Stalwart's admin
+UI. Its `mail-setup.sh`:
+
+1. Starts Stalwart with a one-time setup login (`STALWART_RECOVERY_ADMIN` in `/opt/artcraft/.env`).
+2. Finishes Stalwart's first-run setup through its API (`x:Bootstrap/set`), with host name
+   `mail.<your domain>`, mail domain `<your domain>` and DKIM keys.
+3. Restarts Stalwart, uses the administrator Stalwart created once to make an API key, and stores
+   only that key in artcraftCloud (encrypted).
+4. Removes the setup login again, because it is a full-access login while set.
+
+Then sign in to artcraftCloud and open **Mail**: the server is connected and its DNS records are
+listed, ready to publish. In **People**, give someone an address on your domain and the mailbox is
+created.
+
+**Which login is which:**
+
+| Login | Used for | Where it is |
+| --- | --- | --- |
+| artcraftCloud admin (`admin`) | artcraftCloud itself, in the browser | Shown once by the wizard; `/root/artcraft-admin-password.txt` |
+| A person's artcraftCloud login | artcraftCloud, and their mailbox in any mail app (address + same password) | Set in People |
+| Stalwart administrator (`admin@<domain>`) | Only Stalwart's own admin UI (relay, spam, advanced settings) | `/root/artcraft-mail-admin.txt` (0600) |
+| Server root | SSH and maintenance | Your SSH key, or the root password your host emailed |
+
+The artcraftCloud admin login **does not work in Stalwart**, and the Stalwart administrator does not
+work in artcraftCloud: they are separate accounts on separate servers. That is why signing in to
+**Mail › Admin account** with the artcraftCloud login fails with "the mail server refused the
+credential".
+
+If the setup could not finish (for example because the Stalwart image was still downloading), it
+is retried every time `install.sh` runs. You can also run it on its own: `bash
+/opt/artcraft/mail-setup.sh`. Its log is in `/var/log/artcraft-install.log`.
+
+Still to do by hand: Stalwart's TLS certificate for `mail.<domain>`. Until one is set,
+IMAP/SMTP use Stalwart's self-signed certificate, because Caddy holds ports 80 and 443 and so
+Stalwart's own ACME cannot answer.
+
+## Setting it up by hand (compose, Helm)
 
 1. **Start Stalwart.** `docker compose --profile mail up -d`. On first start Stalwart is in
    *bootstrap mode* and prints a one-time admin password: `docker compose logs stalwart`. (Or pin one
@@ -45,10 +84,13 @@ Memory: Stalwart idles around 55 MB, but its default caches can grow past 2 GB. 
      compose profile that is `http://stalwart:8080`, which the page offers (it comes from
      `ARTCRAFT_MAIL_URL`; Helm: `mailUrl`, or the chart's own Stalwart). Plain HTTP is fine on the
      internal network; use `https://` when the mail server is elsewhere.
-   - *Sign in with*: **API key (recommended, the default).** Create one in Stalwart's web UI as the
-     administrator (*Account › Credentials › API Keys*, permissions *Inherit*) and paste it. A key
+   - *Sign in with*: **API key (recommended, the default).** Sign in to Stalwart's web UI as
+     **Stalwart's** administrator (the account from its setup wizard, e.g. `admin@example.com`; not
+     your artcraftCloud login). Open *Account › Credentials › API Keys*, choose *Create*, enter a
+     description such as `artcraftCloud`, set the permissions to *Inherit*, save, and copy the key
+     (it starts with `API_` and is shown only once). Paste it here. A key
      can be revoked on its own and never exposes the admin password.
-   - Or **Admin account (fallback)**: the administrator's name and password. With *Use this login
+   - Or **Admin account (fallback)**: Stalwart's administrator name (e.g. `admin@example.com`) and password. With *Use this login
      once to create an API key* (on by default) artcraftCloud asks Stalwart for a key with that
      login, stores **only the key**, and forgets the password. Turn it off only if you must keep
      the admin login itself (it is then stored encrypted).

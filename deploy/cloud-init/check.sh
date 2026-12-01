@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Checks deploy/cloud-init/artcraft-cloud.yaml without a VPS: the YAML parses, the embedded files
-# parse, install.sh passes shellcheck (when installed), and a dry run with stubbed docker, ufw,
-# systemctl, ip and curl writes the expected .env and Caddyfile, with and without a domain.
+# parse, install.sh and mail-setup.sh pass shellcheck (when installed), a dry run with stubbed
+# docker, ufw, systemctl, ip and curl writes the expected .env and Caddyfile, with and without a
+# domain, and mail-setup.sh sets up and connects a fake Stalwart.
 # Usage: deploy/cloud-init/check.sh   (needs python3 with PyYAML)
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -29,7 +30,7 @@ for path, body in files.items():
 PY
 
 if command -v shellcheck > /dev/null; then
-  shellcheck -s bash "$work/root/install.sh"
+  shellcheck -s bash "$work/root/install.sh" "$work/root/mail-setup.sh"
 else
   echo "shellcheck not installed, skipped"
 fi
@@ -72,5 +73,97 @@ grep -q 'email me@example.eu' "$work/root/Caddyfile"
 grep -q '^cloud.example.eu {' "$work/root/Caddyfile"
 grep -q '^docker compose --profile mail up -d' "$work/calls"
 grep -q 'ufw allow 25/tcp' "$work/calls"
+# mail-setup.sh ran; the stubbed `mail test` succeeds, so it only retires the setup login.
+grep -q 'compose --profile mail exec -T artcraft-cloud artcraft-cloud mail test' "$work/calls"
+grep -qx 'STALWART_RECOVERY_ADMIN=' "$work/root/.env"
+[ -e "$work/root/.mail-ready" ]
+# With .mail-ready, a re-run does not touch mail again.
+: > "$work/calls"
+env PATH="$work/bin:$PATH" ARTCRAFT_ROOT="$work/root" ARTCRAFT_LOG="$work/log" \
+  ARTCRAFT_SECRET_FILE="$work/secret" ARTCRAFT_WAIT_SECONDS=0 bash "$work/root/install.sh" > /dev/null
+if grep -q 'mail test' "$work/calls"; then echo 'mail setup ran twice'; exit 1; fi
+rm "$work/root/.mail-ready"
+# Without it, a one-time Stalwart setup login is generated first.
+cp "$work/root/.env.orig" "$work/root/.env"
+printf '#!/bin/sh\nexit 1\n' > "$work/root/mail-setup.sh.stub"
+cp "$work/root/mail-setup.sh" "$work/root/mail-setup.sh.real"
+cp "$work/root/mail-setup.sh.stub" "$work/root/mail-setup.sh"
+env PATH="$work/bin:$PATH" ARTCRAFT_ROOT="$work/root" ARTCRAFT_LOG="$work/log" \
+  ARTCRAFT_SECRET_FILE="$work/secret" ARTCRAFT_WAIT_SECONDS=0 bash "$work/root/install.sh" > /dev/null
+grep -Eq '^STALWART_RECOVERY_ADMIN=admin:[A-Za-z0-9]{32}$' "$work/root/.env"
+grep -q 'Mail is not connected yet' "$work/log"
+cp "$work/root/mail-setup.sh.real" "$work/root/mail-setup.sh"
+
+# 3. mail-setup.sh against a fake Stalwart: bootstrap, restart, connect, retire the setup login.
+port=$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
+python3 - "$port" "$work" <<'PY' &
+import base64, json, os, sys
+from http.server import BaseHTTPRequestHandler, HTTPServer
+port, work = int(sys.argv[1]), sys.argv[2]
+state = {"setup": None}
+def login(h):
+    raw = h.headers.get("Authorization", "")
+    return base64.b64decode(raw[6:]).decode() if raw.startswith("Basic ") else ""
+def normal():  # the docker stub touches this file on "restart stalwart"
+    return state["setup"] is not None and os.path.exists(os.path.join(work, "restarted"))
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def reply(self, code, body):
+        data = json.dumps(body).encode()
+        self.send_response(code); self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data)
+    def do_GET(self):
+        who = login(self)
+        if not normal() and who == "admin:" + "R" * 32:
+            return self.reply(200, {"permissions": ["sysBootstrapGet", "sysBootstrapUpdate"]})
+        if normal() and who == "admin@cloud.example.eu:Gen3rated":
+            return self.reply(200, {"permissions": ["sysDomainGet", "sysAccountCreate"]})
+        self.reply(401, {})
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        call = body["methodCalls"][0]
+        if normal() or login(self) != "admin:" + "R" * 32 or call[0] != "x:Bootstrap/set":
+            return self.reply(401, {})
+        state["setup"] = call[1]["update"]["singleton"]
+        with open(os.path.join(work, "bootstrap.json"), "w") as f:
+            json.dump(state["setup"], f)
+        self.reply(200, {"methodResponses": [["x:Bootstrap/set", {"updated": {"singleton": {"username": "admin@cloud.example.eu", "secret": "Gen3rated"}}}, "b"]]})
+HTTPServer(("127.0.0.1", port), H).serve_forever()
+PY
+fake=$!
+trap 'kill "$fake" 2> /dev/null; rm -rf "$work"' EXIT
+mkdir -p "$work/bin3"
+cat > "$work/bin3/docker" <<SH
+#!/bin/sh
+echo "docker \$*" >> "$work/calls"
+case "\$*" in
+  *"mail test"*) exit 1 ;;
+  *"mail connect"*) cat > "$work/stdin"; exit 0 ;;
+  *"restart stalwart"*) touch "$work/restarted" ;;
+esac
+exit 0
+SH
+chmod +x "$work/bin3/docker"
+grep -v '^STALWART_RECOVERY_ADMIN=' "$work/root/.env" > "$work/env3"
+printf 'STALWART_RECOVERY_ADMIN=admin:%s\n' "$(printf 'R%.0s' $(seq 32))" >> "$work/env3"
+cp "$work/env3" "$work/root/.env"
+: > "$work/calls"
+env PATH="$work/bin3:$PATH" ARTCRAFT_ROOT="$work/root" ARTCRAFT_MAIL_SECRET_FILE="$work/mail-admin" \
+  ARTCRAFT_STALWART_API="http://127.0.0.1:$port" ARTCRAFT_WAIT_SECONDS=0.2 ARTCRAFT_WAIT_TRIES=50 \
+  bash "$work/root/mail-setup.sh" > "$work/mail-log"
+python3 - "$work/bootstrap.json" <<'PY'
+import json, sys
+b = json.load(open(sys.argv[1]))
+assert b["defaultHostname"] == "mail.cloud.example.eu" and b["defaultDomain"] == "cloud.example.eu", b
+assert b["generateDkimKeys"] is True and "dataStore" not in b, b
+PY
+grep -qx 'user: admin@cloud.example.eu' "$work/mail-admin"
+[ "$(stat -c %a "$work/mail-admin")" = 600 ]
+grep -qx 'Gen3rated' "$work/stdin"
+grep -q 'mail connect --url http://stalwart:8080 --admin admin@cloud.example.eu --public-host mail.cloud.example.eu' "$work/calls"
+grep -q 'compose --profile mail up -d stalwart' "$work/calls"
+grep -qx 'STALWART_RECOVERY_ADMIN=' "$work/root/.env"
+[ -e "$work/root/.mail-ready" ]
+if grep -q 'Gen3rated' "$work/mail-log"; then echo 'secret in the log'; exit 1; fi
 
 echo "cloud-init recipe OK"

@@ -72,7 +72,7 @@ impl Stalwart {
         let response = self.request(reqwest::Method::POST, "/jmap/").json(&body).send().await.map_err(reach)?;
         let status = response.status();
         if status == reqwest::StatusCode::UNAUTHORIZED || status == reqwest::StatusCode::FORBIDDEN {
-            return Err("the mail server refused the admin credential".into());
+            return Err("the mail server refused the credential (use an API key from Stalwart or Stalwart's own administrator, not your artcraftCloud login)".into());
         }
         if !status.is_success() {
             return Err(format!("the mail server answered {status}"));
@@ -105,7 +105,7 @@ impl Stalwart {
         };
         let status = response.status();
         if status == reqwest::StatusCode::UNAUTHORIZED || status == reqwest::StatusCode::FORBIDDEN {
-            return MailTest { ok: false, message: "the mail server refused the admin credential".into(), ..MailTest::default() };
+            return MailTest { ok: false, message: "the mail server refused the credential. Use an API key from Stalwart, or Stalwart's own administrator (e.g. admin@example.com), not your artcraftCloud login".into(), ..MailTest::default() };
         }
         if !status.is_success() {
             return MailTest { ok: false, message: format!("the mail server answered {status}; is this Stalwart?"), ..MailTest::default() };
@@ -116,7 +116,7 @@ impl Stalwart {
         let permissions: Vec<&str> = account.get("permissions").and_then(Value::as_array).map(|list| list.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
         let edition = account.get("edition").and_then(Value::as_str).unwrap_or_default().to_string();
         if permissions.contains(&"sysBootstrapUpdate") && !permissions.contains(&"sysDomainGet") {
-            return MailTest { ok: false, message: "Stalwart is still in setup mode: finish its setup at /admin first".into(), edition, can_manage: false };
+            return MailTest { ok: false, message: "Stalwart is still in setup mode. The cloud-init recipe finishes it for you (bash /opt/artcraft/mail-setup.sh); otherwise complete Stalwart's setup wizard first".into(), edition, can_manage: false };
         }
         let needed = NEEDED;
         let missing: Vec<&str> = needed.iter().copied().filter(|p| !permissions.contains(p)).collect();
