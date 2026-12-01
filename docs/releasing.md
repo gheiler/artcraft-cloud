@@ -12,8 +12,9 @@ pushed) and `:<version>` (e.g. `:0.2.0`) for a tag `v<version>`.
 ## Steps
 
 1. In a PR: bump `version` in `Cargo.toml` (then `cargo check` to update `Cargo.lock`), the image
-   tag in the recipe (two places), `deploy/kubernetes/artcraft-cloud.yaml`, and `version` /
-   `appVersion` in `deploy/helm/artcraft-cloud/Chart.yaml`. `deploy/cloud-init/check.sh` tells you
+   tag in the recipe (two places), and `version` / `appVersion` in
+   `deploy/helm/artcraft-cloud/Chart.yaml`; then `sh scripts/render-manifest.sh` (needs helm) for
+   `deploy/kubernetes/artcraft-cloud.yaml`. `deploy/cloud-init/check.sh` tells you
    what you missed.
 2. Merge it, then tag the merge commit and push the tag:
    `git tag v0.2.0 <merge commit> && git push origin v0.2.0`.
