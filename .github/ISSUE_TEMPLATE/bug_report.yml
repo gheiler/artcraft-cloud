@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in artcraftCloud, its apps or the deploy wizard does not work as it should.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - artcraftCloud (my own server)
+        - Deploy wizard (artcraftcloud.com/deploy)
+        - Mail (Stalwart, MailCraft)
+        - An app (Drive, CalendarCraft, …)
+        - Install (cloud-init, Docker, Helm)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and host
+      description: The version from https://<your server>/healthz, and where it runs (e.g. Hetzner cx23, Ubuntu 24.04).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "For example `docker compose -f /opt/artcraft/compose.yaml logs --tail 100`. Remove passwords, API keys and tokens first."
+      render: text

@@ -24,7 +24,7 @@ All	Todos
 Allow the app to enter full screen.	Permitir que o app entre em tela cheia.
 Allowed	Permitida
 Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Sempre incluído para um app com ponte do host: editar e salvar o arquivo aberto, e criar um novo arquivo pela caixa de diálogo de salvar da interface.
-An API key from Stalwart (Account › Credentials › API Keys) is recommended. An admin login also works, and can make the key for you.	Recomenda-se uma chave de API do Stalwart (Conta › Credenciais › Chaves de API). Um login de administrador também funciona e pode criar a chave para você.
+An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Recomenda-se uma chave de API do Stalwart: na administração do Stalwart abra Conta › Credenciais › Chaves de API, crie uma com as permissões em Herdar (Inherit) e cole-a. Ou entre uma vez com o administrador do Stalwart e deixe o artcraftCloud criar a chave. Com a receita cloud-init isso já está feito.
 Animations	Animações
 Anyone with the link	Qualquer pessoa com o link
 Anyone with the link can edit	Qualquer pessoa com o link pode editar
@@ -373,7 +373,7 @@ System	Sistema
 Test connection	Testar conexão
 Testing…	Testando…
 That app	Esse aplicativo
-The account name, e.g. admin or admin@example.com.	O nome da conta, por ex. admin ou admin@example.com.
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	O administrador do próprio Stalwart, por ex. admin@example.com. Não é o seu login do artcraftCloud: são contas separadas. A receita cloud-init o salva em /root/artcraft-mail-admin.txt.
 The account was created, but the mail server did not create the mailbox. Try again from Email.	A conta foi criada, mas o servidor de e-mail não criou a caixa de correio. Tente novamente em E-mail.
 The account was disabled and its mailbox suspended.	A conta foi desativada e sua caixa de correio suspensa.
 The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	A conta foi desativada, mas o servidor de e-mail ainda não suspendeu a caixa ({error}). O artcraftCloud tenta de novo a cada poucos minutos.
