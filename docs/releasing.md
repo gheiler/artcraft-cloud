@@ -7,7 +7,10 @@ server set up from a recipe runs the server code that recipe was written for: a 
 automatic mailboxes never meets an image without them.
 
 Images: CI pushes `:latest` and `:main` on every push to `main`, `:pr-N` for pull requests (built, not
-pushed) and `:<version>` (e.g. `:0.2.0`) for a tag `v<version>`.
+pushed) and `:<version>` (e.g. `:0.2.0`) for a tag `v<version>`. The Release workflow publishes
+`:<version>` on its own: after green CI on main it tags the merge commit `v<version>` — only when
+that tag does not exist yet — builds the image and opens the GitHub release. A merge that does not
+bump the version releases nothing.
 
 ## Steps
 
@@ -16,14 +19,12 @@ pushed) and `:<version>` (e.g. `:0.2.0`) for a tag `v<version>`.
    `deploy/helm/artcraft-cloud/Chart.yaml`; then `sh scripts/render-manifest.sh` (needs helm) for
    `deploy/kubernetes/artcraft-cloud.yaml`. `deploy/cloud-init/check.sh` tells you
    what you missed.
-2. Merge it, then tag the merge commit and push the tag:
-   `git tag v0.2.0 <merge commit> && git push origin v0.2.0`.
-3. Wait for CI on the tag: the `docker image` job publishes `ghcr.io/gheiler/artcraft-cloud:0.2.0`.
-   Until then the recipe on `main` names an image that does not exist yet, so do 2 and 3 right
-   after merging.
-4. artcraftcloud.com: set `scripts/cloud-init.ref` in artcraft-cloud-web to `v0.2.0`, run
-   `scripts/sync-cloud-init.sh`, and deploy the site. The wizard then hands out exactly the tagged
-   recipe.
+2. Merge it. When CI is green, the Release workflow tags the merge commit and publishes the image
+   in the same run — no manual tag, and no window where the recipe on `main` names an image that
+   does not exist yet.
+3. artcraftcloud.com: its CD's `recipe-ref` job opens a pull request pointing
+   `scripts/cloud-init.ref` at the new tag once the image is on ghcr. Merge that PR and the
+   wizard hands out exactly that recipe.
 
 Existing servers keep the image their `.env` names (`ARTCRAFT_IMAGE`). To update one: set
 `ARTCRAFT_IMAGE=ghcr.io/gheiler/artcraft-cloud:<version>` in `/opt/artcraft/.env` and run
