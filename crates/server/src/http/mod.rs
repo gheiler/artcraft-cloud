@@ -174,14 +174,14 @@ async fn ready(State(state): State<AppState>) -> Result<Json<HealthBody>, ApiErr
 }
 
 async fn serve_app_index(State(state): State<AppState>, req: Request) -> Response {
-    serve_app_at(&state, "", req.headers()).await
+    serve_app_at(&state, "", req.headers(), req.uri().query()).await
 }
 
 async fn serve_app(State(state): State<AppState>, axum::extract::Path(path): axum::extract::Path<String>, req: Request) -> Response {
-    serve_app_at(&state, &path, req.headers()).await
+    serve_app_at(&state, &path, req.headers(), req.uri().query()).await
 }
 
-async fn serve_app_at(state: &AppState, path: &str, headers: &axum::http::HeaderMap) -> Response {
+async fn serve_app_at(state: &AppState, path: &str, headers: &axum::http::HeaderMap, query: Option<&str>) -> Response {
     let mut parts = path.splitn(2, '/');
     let Some(id) = parts.next().filter(|id| !id.is_empty()) else {
         return StatusCode::NOT_FOUND.into_response();
@@ -231,6 +231,18 @@ async fn serve_app_at(state: &AppState, path: &str, headers: &axum::http::Header
             _ => None,
         }
     };
+    if id == "mailcraft" && isolation.is_none() && (rest.is_empty() || rest == "index.html") && !mail::look_around(query) {
+        // MailCraft starts from its sample mailbox when the page names none: say why instead.
+        let user = session::user_from_headers(state, headers);
+        let why = match &user {
+            Some(user) => mail::ensure_mailbox(state, user, None).await.err(),
+            None => Some(mail::NoMailbox::NotConfigured),
+        };
+        if let Some(why) = why {
+            let page = mail::no_mailbox_page(user.as_ref().map(|_| &why), user.as_ref().is_some_and(|u| u.is_super));
+            return app_response(state, None, ([(header::CONTENT_TYPE, "text/html; charset=utf-8"), (header::CACHE_CONTROL, "no-store")], page).into_response());
+        }
+    }
     if let Some(inject) = hook.filter(|_| rest.is_empty() || rest == "index.html") {
         // MailCraft and CalendarCraft learn the user's mailbox and calendars from a script that
         // must run before the app.

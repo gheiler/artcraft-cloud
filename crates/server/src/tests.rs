@@ -1967,3 +1967,130 @@ async fn a_zip_that_escapes_its_directory_is_refused() {
     assert_eq!(status, StatusCode::BAD_REQUEST, "{}", String::from_utf8_lossy(&body));
     assert!(String::from_utf8_lossy(&body).contains("unsafe") || String::from_utf8_lossy(&body).to_lowercase().contains("zip"));
 }
+
+/// MailCraft installed as a stand-in page (its index only), so `/apps/mailcraft/` can be served.
+fn fake_mailcraft(env: &Env) {
+    let data = env._dir.path();
+    let dir = crate::manifest::version_dir(data, "mailcraft", "0.15.0");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("index.html"), "<html><head><title>MailCraft</title></head><body>MailCraft app</body></html>").unwrap();
+    let mut manifest = crate::manifest::read_manifest(data);
+    manifest.apps.insert(
+        "mailcraft".into(),
+        crate::manifest::InstalledApp {
+            version: "0.15.0".into(),
+            previous: None,
+            sha256: String::new(),
+            signature: "ed25519".into(),
+            installed_at: 0,
+            disabled: None,
+            auto_update: false,
+            notice: None,
+            sideload: None,
+            size: 0,
+        },
+    );
+    crate::manifest::write_manifest(data, &manifest).unwrap();
+}
+
+#[tokio::test]
+async fn everyone_gets_a_mailbox_and_mailcraft_never_starts_on_its_sample() {
+    let env = Env::boot().await;
+    fake_mailcraft(&env);
+    let (url, fake) = fake_stalwart::start().await;
+    let get = |uri: &str| Request::builder().uri(uri).body(Body::empty()).unwrap();
+    let send = |method: &str, uri: &str, body: &str| Request::builder().method(method).uri(uri).body(Body::from(body.to_string())).unwrap();
+    let as_user = |mut req: Request<Body>, cookie: &str| {
+        req.headers_mut().insert(header::COOKIE, cookie.parse().unwrap());
+        req
+    };
+    let page = |body: &[u8]| String::from_utf8_lossy(body).to_string();
+
+    // No mail server yet: MailCraft's page says so instead of opening the sample mailbox.
+    let (status, _, body) = env.call(get("/apps/mailcraft/index.html")).await;
+    assert_eq!(status, StatusCode::OK);
+    let html = page(&body);
+    assert!(html.contains("Mail is not connected yet") && html.contains("?sample") && !html.contains("MailCraft app"), "{html}");
+    // The sample is one click away, and only when asked for.
+    let (_, _, body) = env.call(get("/apps/mailcraft/index.html?sample")).await;
+    assert!(page(&body).contains("MailCraft app") && page(&body).contains("/api/mail/mailcraft.js"));
+    // Signed out: no mailbox is made, and the page says to sign in.
+    let (_, _, body) = env.call(as_user(get("/apps/mailcraft/"), "artcraft_session=none")).await;
+    assert!(page(&body).contains("Sign in first"));
+    // A person made before mail was connected has no mailbox.
+    let (status, _, body) = env.call(send("POST", "/api/users", r#"{"username":"dan","password":"dan-password"}"#)).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert!(!json::<artcraft_cloud_types::User>(&body).mailbox);
+
+    // Connect the mail server (what mail-setup.sh does) with one domain.
+    let config = format!(r#"{{"base_url":"{url}","auth":"basic","username":"{}","secret":"{}","create_api_key":true}}"#, fake_stalwart::ADMIN.0, fake_stalwart::ADMIN.1);
+    let (status, _, _) = env.call(send("PUT", "/api/mail/config", &config)).await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, _, _) = env.call(send("POST", "/api/mail/domains", r#"{"name":"example.test"}"#)).await;
+    assert_eq!(status, StatusCode::CREATED);
+
+    // A new person without an email gets <username>@<the domain>, with their password.
+    let (status, _, body) = env.call(send("POST", "/api/users", r#"{"username":"cleo","password":"cleo-password"}"#)).await;
+    assert_eq!(status, StatusCode::CREATED);
+    let cleo: artcraft_cloud_types::User = json(&body);
+    assert_eq!((cleo.email.as_deref(), cleo.mailbox, cleo.mail_sync.as_str()), (Some("cleo@example.test"), true, "synced"));
+    assert_eq!(fake.lock().unwrap().account("cleo").password, "cleo-password");
+
+    // The first admin (made at install, before mail): the first MailCraft open makes the mailbox
+    // and MailCraft starts with it, the hook naming it.
+    let (_, _, body) = env.call(get("/apps/mailcraft/index.html")).await;
+    let html = page(&body);
+    assert!(html.contains("MailCraft app") && html.contains("/api/mail/mailcraft.js"), "{html}");
+    let (_, _, body) = env.call(get("/api/mail/mailcraft.js")).await;
+    let hook = page(&body);
+    assert!(hook.contains("\"admin@example.test\"") && hook.contains("mailcraft.mailbox.v1") && hook.contains("removeItem"), "{hook}");
+    let (_, _, body) = env.call(get("/api/mail/me")).await;
+    let me: artcraft_cloud_types::UserMail = json(&body);
+    assert_eq!((me.mailbox.as_deref(), me.password_sync.as_str()), (Some("admin@example.test"), "pending"));
+    assert_eq!(fake.lock().unwrap().accounts.iter().filter(|a| a.name == "admin").count(), 1, "made once");
+    // Its next sign-in gives it the artcraftCloud password, for other mail apps.
+    env.login("admin", "admin-password-test").await;
+    // Dan, made before mail, gets his at his next sign-in, with the password he typed.
+    env.login("dan", "dan-password").await;
+    for _ in 0..100 {
+        let done = {
+            let fake = fake.lock().unwrap();
+            fake.accounts.iter().any(|a| a.name == "dan" && a.password == "dan-password") && fake.account("admin").password == "admin-password-test"
+        };
+        if done {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+    }
+    assert_eq!(fake.lock().unwrap().account("dan").password, "dan-password");
+    assert_eq!(fake.lock().unwrap().account("admin").password, "admin-password-test");
+
+    // Someone whose email is elsewhere keeps it; MailCraft's page says why there is no mailbox.
+    let (status, _, _) = env.call(send("POST", "/api/users", r#"{"username":"eve","password":"eve-password","email":"eve@elsewhere.org"}"#)).await;
+    assert_eq!(status, StatusCode::CREATED);
+    let eve = env.login("eve", "eve-password").await;
+    let (_, _, body) = env.call(as_user(get("/apps/mailcraft/index.html"), &eve)).await;
+    let html = page(&body);
+    assert!(html.contains("eve@elsewhere.org") && html.contains("does not serve") && !html.contains("MailCraft app"), "{html}");
+
+    // A second domain: new people get no mailbox unless one is named (ARTCRAFT_MAIL_DOMAIN).
+    let (status, _, _) = env.call(send("POST", "/api/mail/domains", r#"{"name":"other.test"}"#)).await;
+    assert_eq!(status, StatusCode::CREATED);
+    let (_, _, body) = env.call(send("POST", "/api/users", r#"{"username":"fay","password":"fay-password"}"#)).await;
+    assert!(!json::<artcraft_cloud_types::User>(&body).mailbox);
+}
+
+#[tokio::test]
+async fn automatic_mailboxes_can_be_turned_off() {
+    let env = Env::boot_with(|c| c.mail_auto = false).await;
+    let (url, _fake) = fake_stalwart::start().await;
+    let send = |method: &str, uri: &str, body: &str| Request::builder().method(method).uri(uri).body(Body::from(body.to_string())).unwrap();
+    let config = format!(r#"{{"base_url":"{url}","auth":"basic","username":"{}","secret":"{}"}}"#, fake_stalwart::ADMIN.0, fake_stalwart::ADMIN.1);
+    env.call(send("PUT", "/api/mail/config", &config)).await;
+    env.call(send("POST", "/api/mail/domains", r#"{"name":"example.test"}"#)).await;
+    let (_, _, body) = env.call(send("POST", "/api/users", r#"{"username":"gil","password":"gil-password"}"#)).await;
+    assert!(!json::<artcraft_cloud_types::User>(&body).mailbox);
+    fake_mailcraft(&env);
+    let (_, _, body) = env.call(Request::builder().uri("/apps/mailcraft/").body(Body::empty()).unwrap()).await;
+    assert!(String::from_utf8_lossy(&body).contains("handed out by an administrator"));
+}

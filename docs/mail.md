@@ -40,13 +40,38 @@ UI. Its `mail-setup.sh`:
 1. Starts Stalwart with a one-time setup login (`STALWART_RECOVERY_ADMIN` in `/opt/artcraft/.env`).
 2. Finishes Stalwart's first-run setup through its API (`x:Bootstrap/set`), with host name
    `mail.<your domain>`, mail domain `<your domain>` and DKIM keys.
-3. Restarts Stalwart, uses the administrator Stalwart created once to make an API key, and stores
-   only that key in artcraftCloud (encrypted).
-4. Removes the setup login again, because it is a full-access login while set.
+3. Restarts Stalwart and renames the administrator it created from `admin@<domain>` to
+   `mailadmin@<domain>`, because `admin@<domain>` is the mailbox of artcraftCloud's own admin.
+4. Uses that administrator once to make an API key, and stores only that key in artcraftCloud
+   (encrypted).
+5. Removes the setup login again, because it is a full-access login while set.
 
-Then sign in to artcraftCloud and open **Mail**: the server is connected and its DNS records are
-listed, ready to publish. In **People**, give someone an address on your domain and the mailbox is
-created.
+Then everyone has a mailbox without anyone asking (see *Mailboxes come by themselves* below): the
+admin's is `admin@<domain>`, and MailCraft opens it straight away. **Mail** lists the DNS records
+to publish so mail from outside arrives.
+
+## Mailboxes come by themselves
+
+With a mail server connected, artcraftCloud gives every person a mailbox `<username>@<domain>`,
+whose password is their artcraftCloud password:
+
+- **New people** (*People › Add person* without an email): when they are made, with the password
+  the admin typed.
+- **People made before mail was connected**, including the first admin: at their next sign-in (with
+  the password they type), or the first time they open MailCraft (then the mailbox password follows
+  at the next sign-in; MailCraft works already).
+- **People with an email on a domain this server serves** get that address instead. People with an
+  email elsewhere (`ana@gmail.com`) get none; MailCraft says why, and an admin can change it.
+
+`<domain>` is `ARTCRAFT_MAIL_DOMAIN`, else the only domain Stalwart serves, else the one of
+`ARTCRAFT_PUBLIC_URL` when it serves several. `ARTCRAFT_MAIL_AUTO=0` turns this off; mailboxes are
+then handed out in People as before. A mailbox name that already exists on Stalwart and was not
+made by artcraftCloud is never taken over: that person gets none, and the reason is logged.
+
+**MailCraft never starts with its sample mailbox.** Without a mailbox its page says why (mail not
+connected, email on another domain, …) with a link to look around with sample mail (`?sample`,
+which saves nothing). A browser that still has MailCraft's sample from before drops it the first
+time it opens the person's mailbox.
 
 **Which login is which:**
 
@@ -54,7 +79,7 @@ created.
 | --- | --- | --- |
 | artcraftCloud admin (`admin`) | artcraftCloud itself, in the browser | Shown once by the wizard; `/root/artcraft-admin-password.txt` |
 | A person's artcraftCloud login | artcraftCloud, and their mailbox in any mail app (address + same password) | Set in People |
-| Stalwart administrator (`admin@<domain>`) | Only Stalwart's own admin UI (relay, spam, advanced settings) | `/root/artcraft-mail-admin.txt` (0600) |
+| Stalwart administrator (`mailadmin@<domain>`; `admin@<domain>` on servers set up before 0.2.0) | Only Stalwart's own admin UI (relay, spam, advanced settings) | `/root/artcraft-mail-admin.txt` (0600) |
 | Server root | SSH and maintenance | Your SSH key, or the root password your host emailed |
 
 The artcraftCloud admin login **does not work in Stalwart**, and the Stalwart administrator does not

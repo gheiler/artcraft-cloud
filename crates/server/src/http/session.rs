@@ -28,6 +28,13 @@ impl FromRequestParts<AppState> for AuthUser {
     }
 }
 
+/// The signed-in, enabled user of a request, for handlers that also answer without one.
+pub fn user_from_headers(state: &AppState, headers: &axum::http::HeaderMap) -> Option<Account> {
+    let header = headers.get(header::COOKIE).and_then(|value| value.to_str().ok()).unwrap_or("");
+    let token = cookie_value(header, "artcraft_session")?;
+    state.db.session_user(&token).ok().flatten().filter(|user| !user.disabled)
+}
+
 pub async fn login(State(state): State<AppState>, Json(body): Json<LoginRequest>) -> Result<Response, ApiError> {
     let username = normalize_username(&body.username).map_err(|_| invalid_login())?;
     if body.password.len() > 1024 || !state.throttle.allow(&format!("login:{username}"), 8, 600) {
@@ -45,7 +52,7 @@ pub async fn login(State(state): State<AppState>, Json(body): Json<LoginRequest>
     let token = random_token(32);
     state.db.insert_session(&token, account.id, state.config.session_ttl_secs).map_err(ApiError::from)?;
     state.store.ensure_home(account.id).map_err(ApiError::from)?;
-    super::mail::sync_after_login(&state, account.id, &body.password);
+    super::mail::sync_after_login(&state, &account, &body.password);
     let mut response = Json(user_view(&account, &state.config)).into_response();
     let cookie = session_cookie(&token, state.config.session_ttl_secs, state.config.cookie_is_secure());
     response.headers_mut().insert(header::SET_COOKIE, HeaderValue::from_str(&cookie).map_err(|_| ApiError::new(StatusCode::INTERNAL_SERVER_ERROR, "cookie"))?);

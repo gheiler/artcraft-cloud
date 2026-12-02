@@ -86,6 +86,17 @@ pub async fn create_user(State(state): State<AppState>, AuthUser(actor): AuthUse
             }
         }
     }
+    if user.email.is_none() {
+        // No email given: the mailbox `<username>@<domain>`, when a mail server is connected.
+        match super::mail::ensure_mailbox(&state, &account, Some(&body.password)).await {
+            Ok(address) => {
+                user.email = Some(address);
+                user.mailbox = true;
+                user.mail_sync = "synced".into();
+            }
+            Err(why) => tracing::debug!(user = %account.username, ?why, "no automatic mailbox"),
+        }
+    }
     Ok((StatusCode::CREATED, Json(user)))
 }
 

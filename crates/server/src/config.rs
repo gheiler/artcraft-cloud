@@ -28,6 +28,12 @@ pub struct Config {
     pub oidc_issuer: Option<String>,
     /// Mail server base URL to suggest in Settings › Mail (`ARTCRAFT_MAIL_URL`).
     pub mail_url: Option<String>,
+    /// Give every person a mailbox without being asked (`ARTCRAFT_MAIL_AUTO`, default on): new
+    /// people when they are made, everyone else at their next sign-in or first MailCraft open.
+    pub mail_auto: bool,
+    /// The domain those mailboxes go on (`ARTCRAFT_MAIL_DOMAIN`). Unset: the only domain the mail
+    /// server serves, or the one of `ARTCRAFT_PUBLIC_URL` when it serves several.
+    pub mail_domain: Option<String>,
     /// Where the app registry comes from and the keys it must be signed with.
     pub registry: crate::registry::RegistryConfig,
     /// What a registry block does to an installed version (`ARTCRAFT_BLOCKED_APPS`).
@@ -67,6 +73,8 @@ impl Config {
             .unwrap_or(512 * 1024 * 1024);
         let oidc_issuer = std::env::var("ARTCRAFT_OIDC_ISSUER").ok().filter(|s| !s.is_empty());
         let mail_url = std::env::var("ARTCRAFT_MAIL_URL").ok().filter(|s| !s.is_empty());
+        let mail_auto = !matches!(std::env::var("ARTCRAFT_MAIL_AUTO").ok().as_deref(), Some("0") | Some("false") | Some("no"));
+        let mail_domain = std::env::var("ARTCRAFT_MAIL_DOMAIN").ok().and_then(|d| crate::http::mail::normalize_domain(&d));
         let apps_url = parse_apps_url(std::env::var("ARTCRAFT_APPS_URL").ok(), public_url.as_deref(), listen.port());
         Ok(Self {
             data_dir,
@@ -84,6 +92,8 @@ impl Config {
             argon_parallelism: 1,
             oidc_issuer,
             mail_url,
+            mail_auto,
+            mail_domain,
             registry: crate::registry::RegistryConfig::from_env(),
             blocked_apps: crate::apps::BlockAction::from_env(),
             apps_url,
@@ -107,6 +117,8 @@ impl Config {
             argon_parallelism: 1,
             oidc_issuer: None,
             mail_url: None,
+            mail_auto: true,
+            mail_domain: None,
             registry: crate::registry::RegistryConfig::builtin(),
             blocked_apps: crate::apps::BlockAction::Security,
             // Same-domain sandbox is the default; tests that want a second host set this.

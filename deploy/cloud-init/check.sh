@@ -29,6 +29,15 @@ for path, body in files.items():
         f.write(body)
 PY
 
+# One release everywhere: the recipe, Helm and the Kubernetes manifest pull the image of the
+# workspace version (docs/releasing.md), so a deploy gets the server code its recipe was made for.
+version=$(sed -n 's/^version = "\(.*\)"$/\1/p' "$here/../../Cargo.toml" | head -1)
+for f in "$here/artcraft-cloud.yaml" "$here/../kubernetes/artcraft-cloud.yaml"; do
+  if grep -o 'ghcr.io/gheiler/artcraft-cloud:[^}" ]*' "$f" | grep -vqx "ghcr.io/gheiler/artcraft-cloud:$version"; then
+    echo "$f pulls another image than ghcr.io/gheiler/artcraft-cloud:$version"; exit 1
+  fi
+done
+grep -qx "appVersion: \"$version\"" "$here/../helm/artcraft-cloud/Chart.yaml" || { echo "Chart appVersion is not $version"; exit 1; }
 if command -v shellcheck > /dev/null; then
   shellcheck -s bash "$work/root/install.sh" "$work/root/mail-setup.sh"
 else
@@ -100,7 +109,7 @@ python3 - "$port" "$work" <<'PY' &
 import base64, json, os, sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 port, work = int(sys.argv[1]), sys.argv[2]
-state = {"setup": None}
+state = {"setup": None, "admin": "admin"}
 def login(h):
     raw = h.headers.get("Authorization", "")
     return base64.b64decode(raw[6:]).decode() if raw.startswith("Basic ") else ""
@@ -116,12 +125,20 @@ class H(BaseHTTPRequestHandler):
         who = login(self)
         if not normal() and who == "admin:" + "R" * 32:
             return self.reply(200, {"permissions": ["sysBootstrapGet", "sysBootstrapUpdate"]})
-        if normal() and who == "admin@cloud.example.eu:Gen3rated":
+        if normal() and who in ("admin@cloud.example.eu:Gen3rated", "mailadmin@cloud.example.eu:Gen3rated"):
             return self.reply(200, {"permissions": ["sysDomainGet", "sysAccountCreate"]})
         self.reply(401, {})
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         call = body["methodCalls"][0]
+        if normal() and login(self) == "admin@cloud.example.eu:Gen3rated" and call[0] == "x:Account/query":
+            return self.reply(200, {"methodResponses": [["x:Account/query", {"ids": ["b", "c"]}, "q"],
+                ["x:Account/get", {"list": [{"id": "c", "name": "someone"}, {"id": "b", "name": state["admin"]}]}, "g"]]})
+        if normal() and login(self) == "admin@cloud.example.eu:Gen3rated" and call[0] == "x:Account/set":
+            assert call[1] == {"update": {"b": {"name": "mailadmin"}}}, call
+            state["admin"] = "mailadmin"
+            open(os.path.join(work, "renamed"), "w").close()
+            return self.reply(200, {"methodResponses": [["x:Account/set", {"updated": {"b": None}}, "s"]]})
         if normal() or login(self) != "admin:" + "R" * 32 or call[0] != "x:Bootstrap/set":
             return self.reply(401, {})
         state["setup"] = call[1]["update"]["singleton"]
@@ -157,10 +174,12 @@ b = json.load(open(sys.argv[1]))
 assert b["defaultHostname"] == "mail.cloud.example.eu" and b["defaultDomain"] == "cloud.example.eu", b
 assert b["generateDkimKeys"] is True and "dataStore" not in b, b
 PY
-grep -qx 'user: admin@cloud.example.eu' "$work/mail-admin"
+# Stalwart's administrator was renamed so artcraftCloud's admin can have admin@<domain>.
+[ -e "$work/renamed" ]
+grep -qx 'user: mailadmin@cloud.example.eu' "$work/mail-admin"
 [ "$(stat -c %a "$work/mail-admin")" = 600 ]
 grep -qx 'Gen3rated' "$work/stdin"
-grep -q 'mail connect --url http://stalwart:8080 --admin admin@cloud.example.eu --public-host mail.cloud.example.eu' "$work/calls"
+grep -q 'mail connect --url http://stalwart:8080 --admin mailadmin@cloud.example.eu --public-host mail.cloud.example.eu' "$work/calls"
 grep -q 'compose --profile mail up -d stalwart' "$work/calls"
 grep -qx 'STALWART_RECOVERY_ADMIN=' "$work/root/.env"
 [ -e "$work/root/.mail-ready" ]
