@@ -1,0 +1,91 @@
+name: Release
+
+# After green CI on main: if Cargo.toml's version has no v<version> tag yet, this is a new
+# release. Tag the CI-tested commit, publish ghcr.io/gheiler/artcraft-cloud:<version> and open
+# the GitHub release. No manual tagging; a merge that does not bump the version releases nothing
+# (same version = same release, the tag points at whichever main head ran CI first for it).
+#
+# The image is built here, not by the tag's CI run: a tag pushed with GITHUB_TOKEN triggers no
+# workflows. Re-runs are safe: existing tag + existing image is a no-op, and a missing image is
+# rebuilt (e.g. after a failed publish).
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - id: state
+        name: what is out already?
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
+          echo "version from Cargo.toml: $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          repo=${GITHUB_REPOSITORY,,} # ghcr wants lowercase
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
+            echo "tag_exists=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag_exists=no" >> "$GITHUB_OUTPUT"
+          fi
+          token=$(curl -fsSL "https://ghcr.io/token?scope=repository:$repo:pull" | jq -r .token)
+          code=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $token" \
+            -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.docker.distribution.manifest.v2+json" \
+            "https://ghcr.io/v2/$repo/manifests/$version")
+          echo "image_exists=$([ "$code" = 200 ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+
+      - name: tag v${{ steps.state.outputs.version }}
+        if: steps.state.outputs.tag_exists == 'no'
+        run: |
+          git tag "v${{ steps.state.outputs.version }}" "$SHA"
+          git push origin "v${{ steps.state.outputs.version }}"
+
+      - uses: docker/setup-buildx-action@v3
+        if: steps.state.outputs.image_exists == 'no'
+
+      - uses: docker/login-action@v3
+        if: steps.state.outputs.image_exists == 'no'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: publish ghcr.io image for v${{ steps.state.outputs.version }}
+        if: steps.state.outputs.image_exists == 'no'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/${{ github.repository }}:${{ steps.state.outputs.version }}
+          build-args: CARGO_BUILD_JOBS=4
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: open the GitHub release
+        if: steps.state.outputs.tag_exists == 'no'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ steps.state.outputs.version }}" --generate-notes \
+            || echo "release object already exists; continuing"
