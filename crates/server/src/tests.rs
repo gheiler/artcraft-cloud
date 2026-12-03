@@ -10,6 +10,8 @@ use super::{bootstrap, router, Config};
 
 #[path = "files_tests.rs"]
 mod files_tests;
+#[path = "library_tests.rs"]
+mod library_tests;
 
 struct Env {
     _dir: tempfile::TempDir,

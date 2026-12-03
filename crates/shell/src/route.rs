@@ -5,6 +5,7 @@
 //! |---|---|
 //! | `/`, `/files/<folder>` | My files |
 //! | `/shared`, `/shared/<id>/<folder>` | Shared with me / inside a share |
+//! | `/recent`, `/starred` | Recently changed files, starred items |
 //! | `/trash`, `/people` | Trash, People (admins) |
 //! | `/admin/apps` | Apps (super admin) |
 //! | `/settings` | Settings |
@@ -18,6 +19,8 @@ pub enum Route {
     Files(String),
     Shared,
     Share(i64, String),
+    Recent,
+    Starred,
     Trash,
     People,
     Apps,
@@ -36,6 +39,11 @@ pub enum Route {
 }
 
 impl Route {
+    /// Pages that list my own files (so a row there can be renamed, moved, starred, trashed).
+    pub fn lists_my_files(&self) -> bool {
+        matches!(self, Route::Files(_) | Route::Recent | Route::Starred)
+    }
+
     pub fn is_doc(&self) -> bool {
         matches!(self, Route::Open { .. } | Route::New { .. })
     }
@@ -62,6 +70,8 @@ impl Route {
         match segments.first().map(String::as_str) {
             None => Route::Files(String::new()),
             Some("files") => Route::Files(rest(1)),
+            Some("recent") => Route::Recent,
+            Some("starred") => Route::Starred,
             Some("trash") => Route::Trash,
             Some("people") => Route::People,
             Some("admin") if segments.get(1).map(String::as_str) == Some("apps") => Route::Apps,
@@ -97,6 +107,8 @@ impl Route {
             Route::Shared => "/shared".into(),
             Route::Share(id, folder) if folder.is_empty() => format!("/shared/{id}"),
             Route::Share(id, folder) => format!("/shared/{id}/{}", encode_path(folder)),
+            Route::Recent => "/recent".into(),
+            Route::Starred => "/starred".into(),
             Route::Trash => "/trash".into(),
             Route::People => "/people".into(),
             Route::Apps => "/admin/apps".into(),
@@ -197,6 +209,8 @@ mod tests {
             Route::Shared,
             Route::Share(7, String::new()),
             Route::Share(7, "sub dir".into()),
+            Route::Recent,
+            Route::Starred,
             Route::Trash,
             Route::People,
             Route::Settings,

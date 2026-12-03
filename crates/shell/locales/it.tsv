@@ -101,6 +101,11 @@ Delete group	Elimina gruppo
 Delete link	Elimina link
 Delete mailbox and mail	Elimina casella e posta
 Delete mailbox…	Elimina casella…
+Delete {name} forever	Elimina {name} definitivamente
+Deleted for good in {n} days	Eliminato definitivamente tra {n} giorni
+Deleted for good today	Eliminato definitivamente oggi
+Deleted for good tomorrow	Eliminato definitivamente domani
+Deleted {date}	Eliminato il {date}
 Description	Descrizione
 Details	Dettagli
 Disable	Disattiva
@@ -191,6 +196,8 @@ Isolation	Isolamento
 Isolation changed	Isolamento modificato
 Isolation for {app}	Isolamento di {app}
 Isolation…	Isolamento…
+Items stay here for {days} days, then they are deleted for good.	Gli elementi restano qui per {days} giorni, poi vengono eliminati definitivamente.
+Items stay here until you delete them.	Gli elementi restano qui finché non li elimini.
 Language	Lingua
 Last check	Ultimo controllo
 Last fetched	Ultimo scaricamento
@@ -249,6 +256,7 @@ No app installs, updates or removals have been recorded yet.	Non è ancora stata
 No app opens this kind of file by its name. Pick one, or download it.	Nessuna app apre questo tipo di file in base al nome. Scegline una o scaricalo.
 No app takes this from the drive yet.	Nessuna app lo prende ancora dal drive.
 No files of that kind here.	Nessun file di questo tipo qui.
+No files yet. The ones you add or change show up here.	Ancora nessun file. Quelli che aggiungi o modifichi compaiono qui.
 No folders inside.	Nessuna cartella all'interno.
 No groups yet. Groups let you share with a team in one step.	Ancora nessun gruppo. I gruppi permettono di condividere con un team in un solo passaggio.
 No installed app opens {name}.	Nessuna app installata apre {name}.
@@ -266,6 +274,7 @@ Not installed yet	Non ancora installata
 Not verified	Non verificata
 Nothing has been shared with you yet.	Nessuno ha ancora condiviso nulla con te.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Ancora niente qui. Trascina file o cartelle in un punto qualsiasi di questa pagina, o crea un documento qui sopra.
+Nothing is starred yet. Star a file or folder to find it here.	Ancora niente con la stella. Aggiungi una stella a un file o una cartella per trovarli qui.
 Now in the official registry	Ora nel registro ufficiale
 Off	Disattivate
 On	Attivate
@@ -309,6 +318,7 @@ Publish these at your DNS provider so mail reaches this server and is trusted by
 Publisher	Editore
 Purpose	Scopo
 Read from and write to the clipboard while the app is open.	Leggi e scrivi negli appunti mentre l’app è aperta.
+Recent	Recenti
 Recommended	Consigliata
 Regular (same origin)	Regolare (stessa origine)
 Remove	Rimuovi
@@ -322,6 +332,8 @@ Rename	Rinomina
 Rename {current}	Rinomina {current}
 Reset password	Reimposta password
 Restore	Ripristina
+Restore {name}	Ripristina {name}
+Restored to {path}.	Ripristinato in {path}.
 Risk	Rischio
 Role	Ruolo
 Roll back to {version}	Torna a {version}
@@ -361,6 +373,7 @@ Shared by me	Condivisi da me
 Shared files	File condivisi
 Shared link	Link condiviso
 Shared with me	Condivisi con me
+Show in folder	Mostra nella cartella
 Shown next to your comments.	Mostrate accanto ai tuoi commenti.
 Shown on comments, tracked changes and document properties.	Mostrato su commenti, revisioni e proprietà del documento.
 Sign in	Accedi
@@ -381,11 +394,13 @@ Source…	Origine…
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	L'indirizzo web di Stalwart come lo raggiunge questo server, ad es. http://stalwart:8080 con il profilo compose mail.
 Star	Aggiungi la stella
 Star {name}	Aggiungi una stella a {name}
+Starred	Con stella
 Starred {n} items.	{n} elementi con la stella.
 Starred.	Stella aggiunta.
 Starting…	Avvio…
 Status	Stato
 Stop sharing	Interrompi condivisione
+Storage	Spazio
 Stored encrypted and never shown. Leave empty to keep it.	Salvato cifrato e mai mostrato. Lascia vuoto per mantenerlo.
 Stored encrypted on this server and never shown again.	Salvato cifrato su questo server e mai più mostrato.
 Suggested	Suggerita
@@ -530,3 +545,6 @@ Everyone gets a mailbox by themselves: new people when they are made (their user
 {n} in progress	{n} in corso
 {n} items	{n} elementi
 {n} selected	{n} selezionati
+{size} free on this server	{size} liberi su questo server
+{size} in the trash	{size} nel cestino
+{size} used	{size} usati

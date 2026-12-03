@@ -4,6 +4,7 @@ mod files;
 pub(crate) mod mail;
 mod session;
 mod shares;
+mod library;
 mod transfer;
 pub(crate) mod users;
 
@@ -70,6 +71,9 @@ pub fn router(state: AppState) -> Router {
         .route("/api/files/delete", post(files::delete_path))
         .route("/api/files/bulk", post(transfer::bulk))
         .route("/api/files/zip", get(transfer::zip))
+        .route("/api/files/recent", get(library::recent))
+        .route("/api/files/starred", get(library::starred))
+        .route("/api/files/usage", get(library::usage))
         .route("/api/trash", get(files::list_trash).delete(files::empty_trash))
         .route("/api/trash/{id}/restore", post(files::restore_trash))
         .route("/api/trash/{id}", axum::routing::delete(files::purge_trash))

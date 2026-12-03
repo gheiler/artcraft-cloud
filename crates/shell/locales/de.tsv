@@ -101,6 +101,11 @@ Delete group	Gruppe löschen
 Delete link	Link löschen
 Delete mailbox and mail	Postfach und E-Mails löschen
 Delete mailbox…	Postfach löschen …
+Delete {name} forever	{name} endgültig löschen
+Deleted for good in {n} days	Wird in {n} Tagen endgültig gelöscht
+Deleted for good today	Wird heute endgültig gelöscht
+Deleted for good tomorrow	Wird morgen endgültig gelöscht
+Deleted {date}	Gelöscht am {date}
 Description	Beschreibung
 Details	Details
 Disable	Deaktivieren
@@ -191,6 +196,8 @@ Isolation	Isolation
 Isolation changed	Isolation geändert
 Isolation for {app}	Isolation für {app}
 Isolation…	Isolation…
+Items stay here for {days} days, then they are deleted for good.	Elemente bleiben hier {days} Tage lang und werden dann endgültig gelöscht.
+Items stay here until you delete them.	Elemente bleiben hier, bis Sie sie löschen.
 Language	Sprache
 Last check	Letzte Prüfung
 Last fetched	Zuletzt geladen
@@ -249,6 +256,7 @@ No app installs, updates or removals have been recorded yet.	Es wurden noch kein
 No app opens this kind of file by its name. Pick one, or download it.	Keine App öffnet diese Dateiart anhand ihres Namens. Wählen Sie eine aus oder laden Sie die Datei herunter.
 No app takes this from the drive yet.	Noch keine App übernimmt das aus dem Drive.
 No files of that kind here.	Keine Dateien dieser Art hier.
+No files yet. The ones you add or change show up here.	Noch keine Dateien. Hinzugefügte oder geänderte Dateien erscheinen hier.
 No folders inside.	Keine Unterordner.
 No groups yet. Groups let you share with a team in one step.	Noch keine Gruppen. Mit Gruppen teilen Sie in einem Schritt mit einem ganzen Team.
 No installed app opens {name}.	Keine installierte App öffnet {name}.
@@ -266,6 +274,7 @@ Not installed yet	Noch nicht installiert
 Not verified	Nicht verifiziert
 Nothing has been shared with you yet.	Mit Ihnen wurde noch nichts geteilt.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Noch nichts hier. Legen Sie Dateien oder Ordner irgendwo auf dieser Seite ab oder erstellen Sie oben ein Dokument.
+Nothing is starred yet. Star a file or folder to find it here.	Noch nichts mit Stern markiert. Markieren Sie eine Datei oder einen Ordner, um sie hier zu finden.
 Now in the official registry	Jetzt im offiziellen Register
 Off	Aus
 On	An
@@ -309,6 +318,7 @@ Publish these at your DNS provider so mail reaches this server and is trusted by
 Publisher	Herausgeber
 Purpose	Zweck
 Read from and write to the clipboard while the app is open.	Lesen und Schreiben in der Zwischenablage, solange die App geöffnet ist.
+Recent	Zuletzt
 Recommended	Empfohlen
 Regular (same origin)	Regulär (gleicher Ursprung)
 Remove	Entfernen
@@ -322,6 +332,8 @@ Rename	Umbenennen
 Rename {current}	{current} umbenennen
 Reset password	Passwort zurücksetzen
 Restore	Wiederherstellen
+Restore {name}	{name} wiederherstellen
+Restored to {path}.	Wiederhergestellt unter {path}.
 Risk	Risiko
 Role	Rolle
 Roll back to {version}	Zurück auf {version}
@@ -361,6 +373,7 @@ Shared by me	Von mir geteilt
 Shared files	Geteilte Dateien
 Shared link	Geteilter Link
 Shared with me	Mit mir geteilt
+Show in folder	Im Ordner anzeigen
 Shown next to your comments.	Wird neben Ihren Kommentaren angezeigt.
 Shown on comments, tracked changes and document properties.	Erscheint bei Kommentaren, nachverfolgten Änderungen und in den Dokumenteigenschaften.
 Sign in	Anmelden
@@ -381,11 +394,13 @@ Source…	Quelle…
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Die Webadresse von Stalwart, wie dieser Server sie erreicht, z. B. http://stalwart:8080 mit dem Compose-Profil mail.
 Star	Mit Stern markieren
 Star {name}	{name} mit Stern markieren
+Starred	Mit Stern
 Starred {n} items.	{n} Elemente mit Stern markiert.
 Starred.	Mit Stern markiert.
 Starting…	Wird gestartet…
 Status	Status
 Stop sharing	Nicht mehr teilen
+Storage	Speicher
 Stored encrypted and never shown. Leave empty to keep it.	Verschlüsselt gespeichert und nie angezeigt. Leer lassen, um es zu behalten.
 Stored encrypted on this server and never shown again.	Verschlüsselt auf diesem Server gespeichert und nie wieder angezeigt.
 Suggested	Vorgeschlagen
@@ -530,3 +545,6 @@ Everyone gets a mailbox by themselves: new people when they are made (their user
 {n} in progress	{n} laufen
 {n} items	{n} Elemente
 {n} selected	{n} ausgewählt
+{size} free on this server	{size} frei auf diesem Server
+{size} in the trash	{size} im Papierkorb
+{size} used	{size} belegt
