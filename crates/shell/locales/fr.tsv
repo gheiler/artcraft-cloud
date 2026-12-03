@@ -1,6 +1,7 @@
 # artcraftCloud shell, fr: English<TAB>translation. Keep {placeholders}.
 (your own registry keys)	(vos propres clés de registre)
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Un propriétaire/dépôt GitHub avec les zips de version habituels, ou une URL https vers un manifeste.
+A bucket has no fixed size, so no free space is shown.	Un bucket n'a pas de taille fixe, l'espace libre n'est donc pas affiché.
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Une copie de la base de données est faite avant chaque mise à jour. Les 5 plus récentes restent sur le serveur, dans data/backups ; les fichiers enregistrés n'en font pas partie, car les mises à jour ne les modifient pas.
 Address for Finder and Linux	Adresse pour le Finder et Linux
 Android	Android
@@ -170,6 +171,10 @@ File types	Types de fichier
 File types for {app}	Types de fichier pour {app}
 File types…	Types de fichier…
 Files	Fichiers
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Les fichiers sont conservés dans un bucket S3 ({place}), monté avec rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Les fichiers sont conservés dans un bucket S3, monté avec rclone.
+Files are kept on this server's disk.	Les fichiers sont conservés sur le disque de ce serveur.
+Files are kept on this server's disk. {free} free.	Les fichiers sont conservés sur le disque de ce serveur. {free} libres.
 Filter by app	Filtrer par application
 Finished	Terminé
 Finished with problems: {error}	Terminé avec des problèmes : {error}
@@ -451,6 +456,7 @@ Starred.	Étoile ajoutée.
 Starting…	Démarrage…
 Status	Statut
 Stop sharing	Arrêter le partage
+Storage	Stockage
 Stored encrypted and never shown. Leave empty to keep it.	Stocké chiffré et jamais affiché. Laissez vide pour le conserver.
 Stored encrypted on this server and never shown again.	Stocké chiffré sur ce serveur et plus jamais affiché.
 Suggested	Suggérée
@@ -472,6 +478,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	L’app ouvre et enregistre le document que vous avez choisi, et ne peut créer un nouveau fichier que là où vous l’indiquez dans la boîte de dialogue d’enregistrement. Elle n’accède pas au reste de votre espace, sauf si vous l’autorisez aussi ci-dessous.
 The app registry is up to date.	Le registre d’apps est à jour.
 The app sent a save with no bytes.	L'application a envoyé un enregistrement vide.
+The bucket is not available: {problem}	Le bucket n'est pas disponible : {problem}
 The connection broke.	La connexion a été interrompue.
 The current password is not right.	Le mot de passe actuel est incorrect.
 The drive and the apps that have this language use it.	Le drive et les applications qui disposent de cette langue l'utilisent.

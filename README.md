@@ -11,7 +11,8 @@ save straight into it.
 - **A drive in Rust/wasm** (Leptos, no JavaScript framework): folders, upload (drag and drop
   anywhere, whole folders, progress, cancel), multi-select with bulk actions, folders and selections
   downloaded as a streamed zip, rename, move, copy, star, trash, sharing, and an app launcher
-  ([details](docs/files.md)).
+  ([details](docs/files.md)). Optionally kept in an S3-compatible bucket instead of the disk
+  ([docs/storage.md](docs/storage.md)).
 - **Multi-user**: argon2id passwords, cookie sessions, admins who create and disable accounts, and one
   super admin who alone makes or removes admins.
 - **Sharing**: with other users or groups (view or edit), a *Shared* view, and public links (view or
@@ -261,6 +262,7 @@ switch on the next request; no restart. No GitHub API calls are made, so no toke
 | `ARTCRAFT_APPS_URL` | unset | Optional second origin for sideloads set to separate-domain isolation. See [docs/sideloaded-apps.md](docs/sideloaded-apps.md) |
 | `ARTCRAFT_ADMIN_USER` / `ARTCRAFT_ADMIN_PASSWORD` | `admin` / generated | Only used when the database has no users yet |
 | `ARTCRAFT_COOKIE_SECURE` | `auto` | `1` / `0` to force |
+| `ARTCRAFT_STORAGE` / `ARTCRAFT_STORAGE_DIR` | `local` / under `ARTCRAFT_DATA` | `s3` keeps `files/`, `trash/` and `tmp/` in a folder that must be an rclone/FUSE mount of an S3 bucket (the server refuses to start otherwise); see [docs/storage.md](docs/storage.md) |
 | `ARTCRAFT_SESSION_HOURS` | `336` | |
 | `ARTCRAFT_MAX_UPLOAD_MB` | `512` | |
 | `ARTCRAFT_SKIP_APP_SYNC` | | `1` skips the first-start download of the default apps |

@@ -23,6 +23,18 @@ compose = yaml.safe_load(files["/opt/artcraft/compose.yaml"])
 assert {"artcraft-cloud", "caddy", "stalwart"} <= set(compose["services"]), "compose services"
 assert compose["services"]["stalwart"]["profiles"] == ["mail"]
 assert doc["runcmd"] == [["bash", "/opt/artcraft/install.sh"]]
+# The optional S3 bucket: an rclone container (profile s3) that alone has FUSE and the keys, and
+# a bind mount that reaches artcraftCloud (rslave) from it (rshared).
+storage = compose["services"]["storage"]
+assert storage["profiles"] == ["s3"] and storage["cap_add"] == ["SYS_ADMIN"], storage
+assert storage["volumes"][0]["bind"]["propagation"] == "rshared", storage["volumes"]
+server = compose["services"]["artcraft-cloud"]
+assert server["volumes"][-1]["bind"]["propagation"] == "rslave", server["volumes"]
+assert server["depends_on"]["storage"]["required"] is False
+assert not [k for k in server["environment"] if "S3" in k or "SECRET" in k and k != "ARTCRAFT_ADMIN_PASSWORD"], "the server must not see bucket keys"
+assert "cap_add" not in server and server["cap_drop"] == ["ALL"], server
+here = os.path.dirname(os.path.abspath(src))
+assert files["/opt/artcraft/storage-mount.sh"] == open(os.path.join(here, "..", "storage", "storage-mount.sh")).read(), "storage-mount.sh differs from deploy/storage/storage-mount.sh"
 os.makedirs(os.path.join(out, "root"))
 for path, body in files.items():
     with open(os.path.join(out, "root", os.path.basename(path)), "w") as f:
@@ -38,18 +50,22 @@ for f in "$here/artcraft-cloud.yaml" "$here/../kubernetes/artcraft-cloud.yaml"; 
   fi
 done
 grep -qx "appVersion: \"$version\"" "$here/../helm/artcraft-cloud/Chart.yaml" || { echo "Chart appVersion is not $version"; exit 1; }
+# One mount script: the recipe, Helm and compose.s3.yaml all run the same file.
+cmp -s "$here/../storage/storage-mount.sh" "$here/../helm/artcraft-cloud/files/storage-mount.sh" || { echo "deploy/helm/artcraft-cloud/files/storage-mount.sh differs from deploy/storage/storage-mount.sh"; exit 1; }
 if command -v shellcheck > /dev/null; then
   shellcheck -s bash "$work/root/install.sh" "$work/root/mail-setup.sh" "$work/root/update.sh"
+  shellcheck -s sh "$work/root/storage-mount.sh"
 else
   echo "shellcheck not installed, skipped"
 fi
 
 mkdir -p "$work/bin"
-for cmd in docker ufw systemctl chown; do
+for cmd in docker ufw systemctl chown modprobe mount; do
   printf '#!/bin/sh\necho "%s $*" >> "%s/calls"\n' "$cmd" "$work" > "$work/bin/$cmd"
 done
 printf '#!/bin/sh\necho "1.1.1.1 via 203.0.113.1 dev eth0 src 203.0.113.10 uid 0"\n' > "$work/bin/ip"
 printf '#!/bin/sh\nexit 0\n' > "$work/bin/curl"
+printf '#!/bin/sh\necho shared\n' > "$work/bin/findmnt"
 chmod +x "$work/bin/"*
 
 run() {
@@ -242,5 +258,82 @@ grep -qx 'docker compose stop artcraft-cloud' "$u/calls"
 : > "$u/calls"
 env PATH="$u/bin:$PATH" ARTCRAFT_ROOT="$u/root" ARTCRAFT_UPDATE_LOG="$u/log" bash "$u/root/update.sh"
 [ ! -s "$u/calls" ]
+# 5. Files in an S3 bucket: validated, written to .env for the storage container, never logged.
+secret_key='Zk3cretKeyValue+/0123456789abcdEFGH'
+s3_env() { # s3_env STORAGE ENDPOINT BUCKET [PREFIX]
+  cp "$work/root/.env.orig" "$work/root/.env"
+  sed -i -e "s|^ARTCRAFT_STORAGE=.*|ARTCRAFT_STORAGE=$1|" -e "s|^ARTCRAFT_S3_ENDPOINT=.*|ARTCRAFT_S3_ENDPOINT=$2|" \
+    -e "s|^ARTCRAFT_S3_BUCKET=.*|ARTCRAFT_S3_BUCKET=$3|" -e "s|^ARTCRAFT_S3_PREFIX=.*|ARTCRAFT_S3_PREFIX=${4:-}|" \
+    -e 's|^ARTCRAFT_S3_ACCESS_KEY_ID=.*|ARTCRAFT_S3_ACCESS_KEY_ID=AKIAEXAMPLE123|' \
+    -e "s|^ARTCRAFT_S3_SECRET_ACCESS_KEY=.*|ARTCRAFT_S3_SECRET_ACCESS_KEY=$secret_key|" -e 's|^ARTCRAFT_MAIL=.*|ARTCRAFT_MAIL=0|' "$work/root/.env"
+  : > "$work/calls"; rm -rf "$work/root/mnt"
+}
+install_s3() { env PATH="$work/bin:$PATH" ARTCRAFT_ROOT="$work/root" ARTCRAFT_LOG="$work/log" ARTCRAFT_SECRET_FILE="$work/secret" ARTCRAFT_WAIT_SECONDS=0 bash "$work/root/install.sh"; }
+: > "$work/log"
+s3_env s3 s3.eu-central.example.com my-bucket files
+install_s3 > "$work/out" 2>&1
+grep -qx 'ARTCRAFT_S3_ENDPOINT=https://s3.eu-central.example.com' "$work/root/.env"
+grep -qx 'ARTCRAFT_S3_PROVIDER=Other' "$work/root/.env"
+grep -qx 'ARTCRAFT_STORAGE_DIR=/mnt/storage' "$work/root/.env"
+grep -qx 'ARTCRAFT_STORAGE_LABEL=s3.eu-central.example.com/my-bucket/files' "$work/root/.env"
+grep -qx "ARTCRAFT_S3_SECRET_ACCESS_KEY=$secret_key" "$work/root/.env"
+grep -q '^docker compose --profile s3 up -d' "$work/calls"
+grep -q '^docker compose --profile s3 run --rm --no-deps --entrypoint sh storage' "$work/calls"
+[ "$(stat -c %a "$work/root/mnt")" = 755 ]
+if grep -q 'make-rshared' "$work/calls"; then echo 'unexpected propagation change'; exit 1; fi
+# Neither the keys nor the endpoint's credentials reach the log, the output or a command line.
+for f in "$work/log" "$work/out" "$work/calls"; do
+  if grep -Fq "$secret_key" "$f"; then echo "secret in $f"; exit 1; fi
+done
+grep -q 'S3 bucket ready' "$work/out"
+# A MinIO on a private network keeps http://.
+s3_env s3 http://minio.internal:9000 my-bucket
+install_s3 > "$work/out" 2>&1
+grep -qx 'ARTCRAFT_S3_ENDPOINT=http://minio.internal:9000' "$work/root/.env"
+grep -qx 'ARTCRAFT_STORAGE_LABEL=minio.internal:9000/my-bucket' "$work/root/.env"
+# Mail and S3 together, an AWS endpoint, and a host whose / is not shared.
+printf '#!/bin/sh\necho private\n' > "$work/bin/findmnt"
+s3_env s3 https://s3.eu-west-1.amazonaws.com/ my.bucket
+sed -i 's/^ARTCRAFT_MAIL=.*/ARTCRAFT_MAIL=1/' "$work/root/.env"
+touch "$work/root/.mail-ready"
+install_s3 > "$work/out" 2>&1
+rm -f "$work/root/.mail-ready"
+grep -qx 'ARTCRAFT_S3_PROVIDER=AWS' "$work/root/.env"
+grep -qx 'ARTCRAFT_STORAGE_LABEL=s3.eu-west-1.amazonaws.com/my.bucket' "$work/root/.env"
+grep -q '^docker compose --profile mail --profile s3 up -d' "$work/calls"
+grep -q 'mount --make-rshared /' "$work/calls"
+printf '#!/bin/sh\necho shared\n' > "$work/bin/findmnt"
+# Old files on this disk are called out, not moved.
+s3_env s3 s3.example.com my-bucket
+mkdir -p "$work/root/data/files/1" && echo old > "$work/root/data/files/1/a.txt"
+install_s3 > "$work/out" 2>&1
+grep -q 'already holds files' "$work/out"
+rm -rf "$work/root/data"
+# A failing bucket check stops before anything starts, and says so without the keys.
+cp "$work/bin/docker" "$work/docker.ok"
+printf '#!/bin/sh\necho "docker $*" >> "%s/calls"\ncase "$*" in *"run --rm"*) echo "Failed to ls: AccessDenied"; exit 1 ;; esac\nexit 0\n' "$work" > "$work/bin/docker"
+s3_env s3 s3.example.com my-bucket
+if install_s3 > "$work/out" 2>&1; then echo 'a bad bucket must stop the install'; exit 1; fi
+grep -q 'cannot be used' "$work/out"
+if grep -q ' up -d' "$work/calls"; then echo 'started with a bad bucket'; exit 1; fi
+if grep -Fq "$secret_key" "$work/out"; then echo 'secret in output'; exit 1; fi
+cp "$work/docker.ok" "$work/bin/docker"
+# Missing and malformed values are named (by variable, not by value) and stop the install.
+s3_env s3 s3.example.com my-bucket
+sed -i 's|^ARTCRAFT_S3_SECRET_ACCESS_KEY=.*|ARTCRAFT_S3_SECRET_ACCESS_KEY=|' "$work/root/.env"
+if install_s3 > "$work/out" 2>&1; then echo 'missing secret must fail'; exit 1; fi
+grep -q 'needs ARTCRAFT_S3_SECRET_ACCESS_KEY' "$work/out"
+s3_env s3 s3.example.com 'My_Bucket'
+if install_s3 > "$work/out" 2>&1; then echo 'bad bucket name must fail'; exit 1; fi
+grep -q 'not a valid bucket name' "$work/out"
+s3_env s3 s3.example.com/path my-bucket
+if install_s3 > "$work/out" 2>&1; then echo 'bad endpoint must fail'; exit 1; fi
+grep -q 'must be a host name' "$work/out"
+# Local storage again: no S3 profile, and the storage folder is the default.
+s3_env local '' ''
+install_s3 > "$work/out" 2>&1
+grep -qx 'ARTCRAFT_STORAGE_DIR=' "$work/root/.env"
+grep -q '^docker compose up -d' "$work/calls"
+if grep -q 'profile s3' "$work/calls"; then echo 'unexpected s3 profile'; exit 1; fi
 
 echo "cloud-init recipe OK"

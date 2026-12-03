@@ -54,6 +54,37 @@ stalwart:
       memory: 256Mi
 extraEnv: []
 
+# Optional: keep everyone's files in an S3-compatible bucket (Hetzner Object Storage, Backblaze B2,
+# Wasabi, MinIO, AWS) instead of the persistent volume (docs/storage.md; read it first). An rclone
+# sidecar mounts the bucket and artcraftCloud reads and writes it like a folder, so shares, trash
+# and WebDAV are unchanged. The sidecar is PRIVILEGED (FUSE and mount propagation): the namespace
+# must allow that (not the "restricted" Pod Security level). The database and the apps stay on the
+# persistent volume. Untested on a live cluster so far; `helm template` and lint are checked.
+storage:
+  s3:
+    enabled: false
+    endpoint: ""           # https://s3.example.com
+    region: ""
+    bucket: ""
+    prefix: ""             # optional folder inside the bucket
+    provider: Other        # AWS for Amazon S3
+    # The keys: either a Secret you made (keys access-key-id and secret-access-key) ...
+    existingSecret: ""
+    # ... or the values here, which the chart puts in its own Secret.
+    accessKeyId: ""
+    secretAccessKey: ""
+    cacheSize: 5G          # rclone's cache of uploads and downloads (--vfs-cache-max-size)
+    cacheVolumeSize: 8Gi   # size limit of the emptyDir that holds it; keep it above cacheSize
+    image:
+      repository: docker.io/rclone/rclone
+      tag: "1.76.0"
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+
 persistence:
   enabled: true
   size: 10Gi

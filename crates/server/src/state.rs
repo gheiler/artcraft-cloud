@@ -44,8 +44,14 @@ pub fn bootstrap(config: &Config) -> Result<Boot, Error> {
     oidc::reject_if_configured(config.oidc_issuer.as_deref())?;
     tracing::debug!(auth = oidc::active_method(), "local accounts");
     fs::create_dir_all(&config.data_dir)?;
-    fs::create_dir_all(config.data_dir.join("files"))?;
-    fs::create_dir_all(config.data_dir.join("trash"))?;
+    // Before anything is created in the storage folder: with an S3 bucket, no mount means files
+    // would land on this host's disk instead.
+    crate::storage::check(config).map_err(Error::Invalid)?;
+    let storage = &config.storage_dir;
+    fs::create_dir_all(storage.join("files"))?;
+    fs::create_dir_all(storage.join("trash"))?;
+    fs::create_dir_all(storage.join("tmp"))?;
+    // Scratch space for app downloads, which are never someone's files and stay on the host's disk.
     fs::create_dir_all(config.data_dir.join("tmp"))?;
     fs::create_dir_all(config.data_dir.join("apps"))?;
     let db = Db::open(&config.data_dir.join("db.sqlite"))?;
@@ -58,9 +64,9 @@ pub fn bootstrap(config: &Config) -> Result<Boot, Error> {
     )?);
     let store = Store {
         db: db.clone(),
-        files_root: config.data_dir.join("files"),
-        trash_root: config.data_dir.join("trash"),
-        tmp_root: config.data_dir.join("tmp"),
+        files_root: storage.join("files"),
+        trash_root: storage.join("trash"),
+        tmp_root: storage.join("tmp"),
     };
     let mut generated = None;
     if db.user_count()? == 0 {

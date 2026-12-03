@@ -68,6 +68,15 @@ spec:
             - name: ARTCRAFT_MAIL_URL
               value: {{ printf "http://%s-stalwart:8080" (include "artcraft-cloud.fullname" .) | quote }}
             {{- end }}
+            {{- if .Values.storage.s3.enabled }}
+            # Files live in the S3 bucket the storage container mounts on /mnt/storage.
+            - name: ARTCRAFT_STORAGE
+              value: s3
+            - name: ARTCRAFT_STORAGE_DIR
+              value: /mnt/storage
+            - name: ARTCRAFT_STORAGE_LABEL
+              value: {{ printf "%s/%s" (required "storage.s3.endpoint is required when storage.s3.enabled" .Values.storage.s3.endpoint) (required "storage.s3.bucket is required when storage.s3.enabled" .Values.storage.s3.bucket) | quote }}
+            {{- end }}
             {{- with .Values.extraEnv }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
@@ -92,6 +101,68 @@ spec:
               mountPath: /data
             - name: tmp
               mountPath: /tmp
+            {{- if .Values.storage.s3.enabled }}
+            - name: storage
+              mountPath: /mnt
+              mountPropagation: HostToContainer
+            {{- end }}
+        {{- if .Values.storage.s3.enabled }}
+        # Mounts the bucket with rclone (docs/storage.md). It needs FUSE and mount propagation,
+        # so this one container is privileged; it is the only one that holds the bucket keys.
+        - name: storage
+          image: "{{ .Values.storage.s3.image.repository }}:{{ .Values.storage.s3.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["sh", "/scripts/storage-mount.sh"]
+          env:
+            - name: RCLONE_CONFIG_S3_TYPE
+              value: s3
+            - name: RCLONE_CONFIG_S3_PROVIDER
+              value: {{ .Values.storage.s3.provider | quote }}
+            - name: RCLONE_CONFIG_S3_ENDPOINT
+              value: {{ .Values.storage.s3.endpoint | quote }}
+            - name: RCLONE_CONFIG_S3_REGION
+              value: {{ .Values.storage.s3.region | quote }}
+            - name: RCLONE_CONFIG_S3_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "artcraft-cloud.s3SecretName" . }}
+                  key: access-key-id
+            - name: RCLONE_CONFIG_S3_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "artcraft-cloud.s3SecretName" . }}
+                  key: secret-access-key
+            - name: ARTCRAFT_S3_BUCKET
+              value: {{ .Values.storage.s3.bucket | quote }}
+            - name: ARTCRAFT_S3_PREFIX
+              value: {{ .Values.storage.s3.prefix | quote }}
+            - name: ARTCRAFT_S3_CACHE_SIZE
+              value: {{ .Values.storage.s3.cacheSize | quote }}
+            - name: GOMEMLIMIT
+              value: 192MiB
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "awk '$5 == \"/mnt/storage\" { l = $0 } END { exit !(l ~ / - fuse/) }' /proc/self/mountinfo"]
+            periodSeconds: 10
+          resources: {{- toYaml .Values.storage.s3.resources | nindent 12 }}
+          securityContext:
+            privileged: true
+            runAsNonRoot: false
+            runAsUser: 0
+            runAsGroup: 0
+          volumeMounts:
+            - name: storage
+              mountPath: /mnt
+              mountPropagation: Bidirectional
+            - name: storage-cache
+              mountPath: /cache
+            - name: storage-script
+              mountPath: /scripts
+              readOnly: true
+        {{- end }}
+      {{- if .Values.storage.s3.enabled }}
+      terminationGracePeriodSeconds: 120
+      {{- end }}
       volumes:
         - name: data
           {{- if .Values.persistence.enabled }}
@@ -104,6 +175,17 @@ spec:
           emptyDir:
             medium: Memory
             sizeLimit: 16Mi
+        {{- if .Values.storage.s3.enabled }}
+        - name: storage
+          emptyDir: {}
+        - name: storage-cache
+          emptyDir:
+            sizeLimit: {{ .Values.storage.s3.cacheVolumeSize | quote }}
+        - name: storage-script
+          configMap:
+            name: {{ include "artcraft-cloud.fullname" . }}-storage
+            defaultMode: 0555
+        {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector: {{- toYaml . | nindent 8 }}
       {{- end }}

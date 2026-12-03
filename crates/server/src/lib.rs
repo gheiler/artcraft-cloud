@@ -16,6 +16,7 @@ mod paths;
 pub mod registry;
 mod state;
 mod sniff;
+mod storage;
 mod static_files;
 mod store;
 mod stalwart;

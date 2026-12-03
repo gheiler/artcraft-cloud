@@ -13,6 +13,13 @@ use crate::state::AppState;
 use crate::static_files::{attachment_disposition, content_type};
 use artcraft_cloud_types::{DirListing, FileEntry, PathBody, RenameBody, TransferBody, TrashEntry, WriteResult};
 
+/// Where files are kept, for the admin pages: the disk, or an S3 bucket and whether it is mounted.
+pub async fn admin_storage(State(state): State<AppState>, AuthUser(user): AuthUser) -> Result<Json<artcraft_cloud_types::StorageInfo>, ApiError> {
+    super::users::require_admin(&user)?;
+    let config = state.config.clone();
+    blocking(move || Ok(crate::storage::status(&config))).await.map(Json)
+}
+
 #[derive(Deserialize)]
 pub struct PathQuery {
     pub path: Option<String>,
