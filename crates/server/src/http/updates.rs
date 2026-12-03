@@ -7,7 +7,7 @@ use axum::Json;
 
 use artcraft_cloud_types::{AdminUpdates, AppChange, AppJob, AppUpdate, ServerUpdate, UpdateJob, UpdateRecord, UpdateRollbackRequest};
 
-use super::apps::{admin_view, audit, refresh_and_enforce, set_job};
+use super::apps::{admin_view, audit, kick_auto_updates, refresh_and_enforce, set_job};
 use super::session::AuthUser;
 use super::users::require_super;
 use crate::apps;
@@ -46,9 +46,16 @@ pub(crate) fn view(state: &AppState) -> AdminUpdates {
     let apps = apps_view
         .apps
         .into_iter()
-        .filter(|a| a.installed.is_some() && a.in_registry && !a.unverified)
+        .filter(|a| a.installed.is_some())
         .map(|a| AppUpdate {
             latest: a.update.clone().or(a.recommended.clone()).or(a.latest.clone()),
+            auto_update: a.auto_update,
+            previous: a.previous,
+            can_roll_back: a.can_roll_back,
+            in_registry: a.in_registry,
+            unverified: a.unverified,
+            has_source: a.source.is_some(),
+            versions: a.versions,
             id: a.id,
             title: a.title,
             installed: a.installed,
@@ -85,6 +92,7 @@ pub async fn get(State(state): State<AppState>, AuthUser(user): AuthUser) -> Res
 pub async fn check(State(state): State<AppState>, AuthUser(user): AuthUser) -> Result<Json<AdminUpdates>, ApiError> {
     require_super(&user)?;
     let _ = refresh_and_enforce(&state).await;
+    kick_auto_updates(&state);
     Ok(Json(view(&state)))
 }
 

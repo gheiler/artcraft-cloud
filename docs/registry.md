@@ -2,7 +2,7 @@
 
 artcraftCloud learns which apps exist, and which of their versions may run, from a public signed
 list: [`registry/apps.json`](../registry/apps.json) in this repository, with its signature in
-`registry/apps.json.sig`. A running server fetches it every 6 hours (and when the super admin
+`registry/apps.json.sig`. A running server fetches it when it starts, every 6 hours (and when the super admin
 presses **Check now** on Apps, or runs `artcraft-cloud apps registry refresh`), so a new app, a new
 version or a blocked version reaches every server without a new Docker image.
 
@@ -164,7 +164,7 @@ artcraft-cloud registry set-status filmcraft 0.21.0 incompatible --min-cloud 0.2
 artcraft-cloud registry set-status wordcraft 0.18.0 ok             # unblock
 ```
 
-Merge it to `main`; servers pick it up within 6 hours (or at once with **Check now**).
+Merge it to `main`; servers pick it up at start and within 6 hours (or at once with **Check now**).
 
 ### Sign, renew, verify
 
@@ -195,7 +195,7 @@ a bypass actor), so the workflow never pushes to `main`:
   changed per app, and starts CI on it (pushes made with `GITHUB_TOKEN` start no workflow by
   themselves, so the workflow dispatches CI). A `registry/renew` branch left over without a pull
   request is built on, so its push stays a fast-forward. After the merge, servers install the new
-  recommended versions within 6 hours (or at once with **Check now** and **Update**).
+  recommended versions at start, within 6 hours, and when you press **Check now**, if Auto-update is on for that app (or at once with **Update**).
 - GitHub Actions cron is UTC and often starts late (by hours), so the workflow is scheduled at
   00:00 and 01:00 UTC and each continues only in its own half of the year: 00:00 UTC while Berlin
   is on CEST, 01:00 UTC while it is on CET.

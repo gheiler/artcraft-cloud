@@ -91,7 +91,7 @@ fn confirm(message: &str) -> bool {
         .unwrap_or(false)
 }
 
-fn state_label(state: &str) -> String {
+pub(crate) fn state_label(state: &str) -> String {
     match state {
         "ok" => t("Allowed").to_string(),
         "blocked" => t("Blocked").to_string(),
@@ -101,7 +101,7 @@ fn state_label(state: &str) -> String {
     }
 }
 
-fn signature_label(signature: &str) -> String {
+pub(crate) fn signature_label(signature: &str) -> String {
     match signature {
         "verified" | "openpgp" | "ed25519" => t("Signed by the publisher").to_string(),
         "source" => t("Checksum from the app's source").to_string(),
@@ -111,7 +111,7 @@ fn signature_label(signature: &str) -> String {
     }
 }
 
-fn phase_label(job: &AppJob) -> String {
+pub(crate) fn phase_label(job: &AppJob) -> String {
     match job.phase.as_str() {
         "starting" => t("Starting…").to_string(),
         "downloading" => match job.percent {
@@ -203,30 +203,6 @@ pub fn AppsPage() -> impl IntoView {
                     ui.say(err);
                 }
             }
-        });
-    };
-    let rollback = move |app: AdminApp| {
-        let previous = app.previous.clone().unwrap_or_default();
-        if !confirm(&tf(
-            "Roll {app} back to {version}?",
-            &[("app", &app.title), ("version", &previous)],
-        )) {
-            return;
-        }
-        wasm_bindgen_futures::spawn_local(async move {
-            let result = api::json::<AdminApps>(
-                "POST",
-                &format!("/api/admin/apps/{}/rollback", app.id),
-                &serde_json::json!({}),
-            )
-            .await;
-            if result.is_ok() {
-                ui.say(tf(
-                    "{app} is back on {version}.",
-                    &[("app", &app.title), ("version", &previous)],
-                ));
-            }
-            finish(result);
         });
     };
     let remove = move |app: AdminApp| {
@@ -410,13 +386,7 @@ pub fn AppsPage() -> impl IntoView {
         let state = app.state.clone();
         let version = app.installed.clone().unwrap_or_default();
         let job = app.job.clone().filter(|j| !j.done);
-        let (a1, a2, a3, a4, a5) = (
-            app.clone(),
-            app.clone(),
-            app.clone(),
-            app.clone(),
-            app.clone(),
-        );
+        let (a4, a5) = (app.clone(), app.clone());
         let disabled = app.disabled.is_some();
         view! {
             <li class="app-row" class:blocked=state == "blocked">
@@ -436,12 +406,6 @@ pub fn AppsPage() -> impl IntoView {
                     </span>
                 </div>
                 <div class="app-row-actions">
-                    <label class="check" title=t("Install new allowed versions on its own (checked every 6 hours)")>
-                        <input type="checkbox" prop:checked=app.auto_update disabled=!app.in_registry && app.source.is_none() on:change=move |ev| settings(a1.id.clone(), serde_json::json!({ "auto_update": event_target_checked(&ev) })) />
-                        <span>{t("Auto-update")}</span>
-                    </label>
-                    {app.update.clone().map(|v| { let id = id.clone(); view! { <button type="button" class="button primary small" on:click=move |_| install(id.clone(), Some(v.clone()))>{t("Update")}</button> } })}
-                    {(app.in_registry || app.source.is_some()).then(|| view! { <button type="button" class="button small" on:click=move |_| versions_for.set(Some(a2.id.clone()))>{t("Versions…")}</button> })}
                     {app.official_available.then(|| {
                         let id = id.clone();
                         view! { <button type="button" class="button small primary" on:click=move |_| {
@@ -462,7 +426,6 @@ pub fn AppsPage() -> impl IntoView {
                             <button type="button" class="button small" on:click=move |_| source_for.set(Some(id_source.clone()))>{t("Source…")}</button>
                         }
                     })}
-                    {app.can_roll_back.then(|| view! { <button type="button" class="button small" on:click=move |_| rollback(a3.clone())>{tf("Roll back to {version}", &[("version", a3.previous.as_deref().unwrap_or(""))])}</button> })}
                     <button type="button" class="button small" disabled=state == "blocked" && disabled on:click=move |_| settings(a4.id.clone(), serde_json::json!({ "disabled": a4.disabled.is_none() }))>{if disabled { t("Enable") } else { t("Disable") }}</button>
                     <button type="button" class="button small danger" on:click=move |_| remove(a5.clone())>{t("Remove")}</button>
                 </div>
@@ -577,7 +540,7 @@ pub fn AppsPage() -> impl IntoView {
     view! {
         <section class="drive settings-page apps-page">
             <header class="toolbar"><nav class="crumbs"><span class="crumb">{t("Apps")}</span></nav></header>
-            <p class="muted intro">{t("Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.")}</p>
+            <p class="muted intro">{t("Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.")}</p>
             {alerts}
             <Show when=move || data.with(Option::is_some) fallback=|| view! { <div class="boot"><span class="spinner"></span></div> }>
                 <section class="card settings-card">

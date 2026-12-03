@@ -1349,17 +1349,37 @@ async fn apps_are_added_updated_blocked_and_rolled_back_at_runtime() {
     let (status, _, _) = env.call(send("POST", "/api/admin/apps/democraft/install", r#"{"version":"1.0.0"}"#)).await;
     assert_eq!(status, StatusCode::ACCEPTED);
     let demo = wait_for_job().await;
-    assert_eq!((demo.installed.as_deref(), demo.signature.as_deref(), demo.update.as_deref()), (Some("1.0.0"), Some("verified"), Some("1.1.0")));
+    assert_eq!((demo.installed.as_deref(), demo.signature.as_deref(), demo.update.as_deref(), demo.auto_update), (Some("1.0.0"), Some("verified"), Some("1.1.0"), false));
     let (_, _, body) = env.call(get("/api/catalog")).await;
     let catalog: Vec<artcraft_cloud_types::AppStatus> = json(&body);
     assert!(catalog.iter().any(|a| a.id == "democraft" && a.installed && a.extensions == ["demo"]));
     let (status, _, body) = env.call(get("/apps/democraft/")).await;
     assert_eq!(status, StatusCode::OK);
     assert!(String::from_utf8_lossy(&body).contains("DemoCraft 1.0.0"));
-    let (status, _, _) = env.call(send("POST", "/api/admin/apps/democraft/install", "{}")).await;
-    assert_eq!(status, StatusCode::ACCEPTED);
-    let demo = wait_for_job().await;
-    assert_eq!((demo.installed.as_deref(), demo.previous.as_deref(), demo.can_roll_back), (Some("1.1.0"), Some("1.0.0"), true));
+    // Check now without auto-update does not install the new version.
+    env.call(send("POST", "/api/admin/apps/refresh", "")).await;
+    let (_, _, body) = env.call(get("/api/admin/apps")).await;
+    assert_eq!(admin(&body).apps.iter().find(|a| a.id == "democraft").unwrap().installed.as_deref(), Some("1.0.0"));
+    // Turning auto-update on, then Check now, installs 1.1.0 (the 6-hour loop does the same, and also runs at start).
+    let (status, _, body) = env.call(send("PUT", "/api/admin/apps/democraft/settings", r#"{"auto_update":true}"#)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(admin(&body).apps.iter().find(|a| a.id == "democraft").unwrap().auto_update);
+    crate::http::apps::apply_auto_updates(&env.state).await;
+    let demo = {
+        let mut found = None;
+        for _ in 0..200 {
+            let (_, _, body) = env.call(get("/api/admin/apps")).await;
+            let app = admin(&body).apps.iter().find(|a| a.id == "democraft").cloned().unwrap();
+            if app.installed.as_deref() == Some("1.1.0") && app.job.as_ref().is_none_or(|j| j.done) {
+                assert!(app.job.as_ref().and_then(|j| j.error.clone()).is_none(), "{:?}", app.job);
+                found = Some(app);
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+        }
+        found.expect("auto-update did not install 1.1.0")
+    };
+    assert_eq!((demo.installed.as_deref(), demo.previous.as_deref(), demo.can_roll_back, demo.auto_update), (Some("1.1.0"), Some("1.0.0"), true, true));
     let (_, _, body) = env.call(get("/apps/democraft/")).await;
     assert!(String::from_utf8_lossy(&body).contains("DemoCraft 1.1.0"));
 

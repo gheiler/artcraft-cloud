@@ -192,6 +192,16 @@ pub async fn sync_missing(data: &Path, loaded: &Loaded) -> Result<(), String> {
 
 /// Update the apps whose auto-update is on to the version the registry points to.
 pub async fn auto_update(data: &Path, loaded: &Loaded) -> Vec<String> {
+    auto_update_with(data, loaded, no_progress(), |_id, _version| {}).await
+}
+
+/// Same as [`auto_update`], with a start hook (so the web UI can show a job) and install progress.
+pub async fn auto_update_with(
+    data: &Path,
+    loaded: &Loaded,
+    progress: Progress,
+    mut on_start: impl FnMut(&str, &str),
+) -> Vec<String> {
     let mut log = Vec::new();
     for (id, row) in read_manifest(data).apps {
         if !row.auto_update || row.disabled.is_some() {
@@ -202,7 +212,8 @@ pub async fn auto_update(data: &Path, loaded: &Loaded) -> Vec<String> {
                 // Official wins: do not keep pulling a source once the registry lists this id.
                 continue;
             }
-            match update_from_source(data, &id, None, Some(&loaded.registry), no_progress()).await {
+            on_start(&id, row.sideload.as_ref().and_then(|m| m.offered.as_ref()).map(|o| o.version.as_str()).unwrap_or(&row.version));
+            match update_from_source(data, &id, None, Some(&loaded.registry), progress.clone()).await {
                 Ok((version, _)) => log.push(format!("{id} updated to {version} from its source")),
                 Err(err) if err.contains("already") || err.contains("no newer") => {}
                 Err(err) => log.push(format!("{id}: {err}")),
@@ -214,7 +225,8 @@ pub async fn auto_update(data: &Path, loaded: &Loaded) -> Vec<String> {
         if compare_versions(&target.version, &row.version) != std::cmp::Ordering::Greater {
             continue;
         }
-        match install(data, loaded, &id, Some(&target.version), no_progress()).await {
+        on_start(&id, &target.version);
+        match install(data, loaded, &id, Some(&target.version), progress.clone()).await {
             Ok((version, _)) => log.push(format!("{id} updated to {version}")),
             Err(err) => log.push(format!("{id}: {err}")),
         }

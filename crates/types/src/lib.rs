@@ -779,6 +779,21 @@ pub struct AppUpdate {
     pub latest: Option<String>,
     /// The version Update installs, when it is newer.
     pub update: Option<String>,
+    #[serde(default)]
+    pub auto_update: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub previous: Option<String>,
+    #[serde(default)]
+    pub can_roll_back: bool,
+    #[serde(default)]
+    pub in_registry: bool,
+    #[serde(default)]
+    pub unverified: bool,
+    /// The app has a connected source (a sideload), so Versions and auto-update apply.
+    #[serde(default)]
+    pub has_source: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub versions: Vec<AdminVersion>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub job: Option<AppJob>,
 }

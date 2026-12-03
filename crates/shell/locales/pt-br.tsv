@@ -36,13 +36,16 @@ App id	ID do app
 App registry	Registro de apps
 Appearance	Aparência
 Applies to	Aplica-se a
+Applying auto-updates…	Aplicando atualizações automáticas…
 Apps	Apps
-Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.	Os apps vêm do registro de apps do artcraftCloud, uma lista assinada de apps e das versões seguras. Adicione ou atualize um app aqui; não é preciso atualizar este servidor.
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Os apps vêm do registro de apps assinado do artcraftCloud, com as versões seguras para executar. Instale, ative ou remova um app aqui. Versões, atualização automática e Atualizar ficam na página Atualizações.
 Apps origin is {origin}.	A origem dos apps é {origin}.
 Ask your administrator	Pergunte ao seu administrador
 At least 10 characters. Your other sessions are signed out.	Pelo menos 10 caracteres. Suas outras sessões serão encerradas.
 Audit log	Registro de auditoria
 Auto-update	Atualizar automaticamente
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	A atualização automática é por app e fica desligada até você ligá-la. O artcraftCloud só é atualizado quando você pressiona Atualizar tudo, não automaticamente.
+Auto-updates finished.	As atualizações automáticas terminaram.
 Autosave	Salvamento automático
 Autosaving…	Salvando automaticamente…
 Available	Disponíveis
@@ -141,6 +144,7 @@ Enable	Ativar
 Enabled	Ativado
 Enter a GitHub owner/repo or an https manifest URL.	Informe um owner/repo do GitHub ou um URL https de manifesto.
 Every app in the registry is installed.	Todos os apps do registro estão instalados.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Cada pessoa recebe sua caixa de correio sozinha: as novas ao serem criadas (seu nome de usuário no domínio de e-mail) e as demais no próximo login ou na primeira vez que abrem o MailCraft. Para excluir alguém, defina em Pessoas um e-mail de outro domínio.
 Everything in the trash is deleted for good. This cannot be undone.	Tudo na lixeira será excluído definitivamente. Isso não pode ser desfeito.
 Everything is up to date.	Tudo está atualizado.
 Expand	Expandir
@@ -189,7 +193,7 @@ Incompatible	Incompatível
 Initials	Iniciais
 Install	Instalar
 Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Instale um app que não está na lista de confiança do artcraftCloud. Ele roda em uma sandbox neste site e não pode usar a sessão iniciada. Adicione apenas software em que você confia.
-Install new allowed versions on its own (checked every 6 hours)	Instalar sozinho novas versões permitidas (verificado a cada 6 horas)
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Instalar sozinho novas versões permitidas. Verificado na inicialização, a cada 6 horas e ao pressionar Verificar agora.
 Install unverified app	Instalar app não verificado
 Installed	Instalados
 Installed by hand	Instalado manualmente
@@ -401,6 +405,7 @@ Source changed	Origem alterada
 Source code	Código-fonte
 Source for {app}	Origem de {app}
 Source…	Origem…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	O administrador do próprio Stalwart, por ex. admin@example.com. Não é o seu login do artcraftCloud: são contas separadas. A receita cloud-init o salva em /root/artcraft-mail-admin.txt.
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	O endereço web do Stalwart como este servidor o alcança, por ex. http://stalwart:8080 com o perfil mail do compose.
 Star	Marcar com estrela
 Star {name}	Marcar {name} com estrela
@@ -419,7 +424,6 @@ System	Sistema
 Test connection	Testar conexão
 Testing…	Testando…
 That app	Esse aplicativo
-Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	O administrador do próprio Stalwart, por ex. admin@example.com. Não é o seu login do artcraftCloud: são contas separadas. A receita cloud-init o salva em /root/artcraft-mail-admin.txt.
 The account was created, but the mail server did not create the mailbox. Try again from Email.	A conta foi criada, mas o servidor de e-mail não criou a caixa de correio. Tente novamente em E-mail.
 The account was disabled and its mailbox suspended.	A conta foi desativada e sua caixa de correio suspensa.
 The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	A conta foi desativada, mas o servidor de e-mail ainda não suspendeu a caixa ({error}). O artcraftCloud tenta de novo a cada poucos minutos.
@@ -499,6 +503,7 @@ Upload	Enviar
 Upload a zip or connect a source.	Envie um zip ou conecte uma origem.
 Upload folder	Enviar pasta
 Uploaded {n} files · {size}	{n} arquivos enviados · {size}
+Use Update everything	Use Atualizar tudo
 Use it	Usar
 Use this login once to create an API key, and store only the key (recommended)	Usar este login uma vez para criar uma chave de API e guardar só a chave (recomendado)
 Used once to create the API key, then forgotten.	Usada uma vez para criar a chave de API e depois descartada.
@@ -566,7 +571,6 @@ serial {serial}	série {serial}
 {loaded} received	{loaded} recebidos
 {loaded} received · {n} files, {size} before zipping	{loaded} recebidos · {n} arquivos, {size} antes de compactar
 {name} was added with the mailbox {address}.	{name} foi adicionado com a caixa de correio {address}.
-Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Cada pessoa recebe sua caixa de correio sozinha: as novas ao serem criadas (seu nome de usuário no domínio de e-mail) e as demais no próximo login ou na primeira vez que abrem o MailCraft. Para excluir alguém, defina em Pessoas um e-mail de outro domínio.
 {n} files	{n} arquivos
 {n} in progress	{n} em andamento
 {n} items	{n} itens

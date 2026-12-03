@@ -8,8 +8,10 @@ use leptos::prelude::*;
 use wasm_bindgen::{closure::Closure, JsCast};
 
 use crate::api;
+use crate::apps_admin::{signature_label, state_label};
 use crate::i18n::{t, tf};
 use crate::icons::{app_icon, icon, Icon};
+use crate::modal::Dialog;
 use crate::ui::ui;
 
 fn after(ms: i32, run: impl FnOnce() + 'static) {
@@ -51,6 +53,7 @@ fn busy(view: &AdminUpdates) -> bool {
     view.job.as_ref().is_some_and(|j| !j.done)
         || view.server.pending.is_some()
         || view.server.status.as_ref().is_some_and(|s| s.state == "running")
+        || view.apps.iter().any(|a| a.job.as_ref().is_some_and(|j| !j.done))
 }
 
 fn count(view: &AdminUpdates) -> usize {
@@ -63,6 +66,7 @@ fn job_text(job: &UpdateJob) -> String {
     match job.phase.as_str() {
         "backup" => t("Backing up the database…").to_string(),
         "apps" if job.action == "rollback" => t("Rolling back the apps…").to_string(),
+        "apps" if job.action == "auto" => t("Applying auto-updates…").to_string(),
         "apps" => tf("Updating {app}…", &[("app", &detail)]),
         "server" => tf(
             "artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.",
@@ -75,6 +79,7 @@ fn job_text(job: &UpdateJob) -> String {
         _ => match &job.error {
             Some(err) => tf("Finished with problems: {error}", &[("error", err)]),
             None if job.action == "rollback" => t("The last update was rolled back.").to_string(),
+            None if job.action == "auto" => t("Auto-updates finished.").to_string(),
             None => t("The update finished.").to_string(),
         },
     }
@@ -127,6 +132,58 @@ pub fn UpdatesPage() -> impl IntoView {
         }
     });
     load();
+
+    let versions_for = RwSignal::new(None::<String>);
+    let install_app = move |id: String, version: Option<String>| {
+        let _ = versions_for.try_set(None);
+        wasm_bindgen_futures::spawn_local(async move {
+            match api::json::<artcraft_cloud_types::AdminApps>(
+                "POST",
+                &format!("/api/admin/apps/{}/install", api::enc(&id)),
+                &serde_json::json!({ "version": version }),
+            )
+            .await
+            {
+                Ok(_) => load(),
+                Err(err) => ui.say(err),
+            }
+        });
+    };
+    let set_auto = move |id: String, on: bool| {
+        wasm_bindgen_futures::spawn_local(async move {
+            match api::json::<artcraft_cloud_types::AdminApps>(
+                "PUT",
+                &format!("/api/admin/apps/{}/settings", api::enc(&id)),
+                &serde_json::json!({ "auto_update": on }),
+            )
+            .await
+            {
+                Ok(_) => load(),
+                Err(err) => ui.say(err),
+            }
+        });
+    };
+    let roll_app = move |app: AppUpdate| {
+        let previous = app.previous.clone().unwrap_or_default();
+        if !confirm(&tf("Roll {app} back to {version}?", &[("app", &app.title), ("version", &previous)])) {
+            return;
+        }
+        wasm_bindgen_futures::spawn_local(async move {
+            match api::json::<artcraft_cloud_types::AdminApps>(
+                "POST",
+                &format!("/api/admin/apps/{}/rollback", api::enc(&app.id)),
+                &serde_json::json!({}),
+            )
+            .await
+            {
+                Ok(_) => {
+                    ui.say(tf("{app} is back on {version}.", &[("app", &app.title), ("version", &previous)]));
+                    load();
+                }
+                Err(err) => ui.say(err),
+            }
+        });
+    };
 
     let post = move |url: &'static str, body: serde_json::Value, done: Option<String>| {
         wasm_bindgen_futures::spawn_local(async move {
@@ -240,6 +297,13 @@ pub fn UpdatesPage() -> impl IntoView {
     };
     let app_row = move |app: AppUpdate| {
         let job = app.job.clone().filter(|j| !j.done);
+        let can_versions = app.in_registry || app.has_source;
+        let auto_ok = can_versions;
+        let id_auto = app.id.clone();
+        let id_upd = app.id.clone();
+        let id_ver = app.id.clone();
+        let update = app.update.clone();
+        let rollback = app.clone();
         view! {
             <tr>
                 <td><div class="update-name">{app_icon(&app.id, "app-row-icon small")}<span>{app.title.clone()}</span></div></td>
@@ -249,6 +313,17 @@ pub fn UpdatesPage() -> impl IntoView {
                     Some(_) => view! { <span class="badge">{t("Updating…")}</span> }.into_any(),
                     None => status_badge(app.update.clone(), app.latest.clone(), false).into_any(),
                 }}</td>
+                <td class="update-actions-cell">
+                    <div class="update-actions">
+                        <label class="check" title=t("Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.")>
+                            <input type="checkbox" prop:checked=app.auto_update disabled=!auto_ok on:change=move |ev| set_auto(id_auto.clone(), event_target_checked(&ev)) />
+                            <span>{t("Auto-update")}</span>
+                        </label>
+                        {update.map(|v| view! { <button type="button" class="button primary small" on:click=move |_| install_app(id_upd.clone(), Some(v.clone()))>{t("Update")}</button> })}
+                        {can_versions.then(move || view! { <button type="button" class="button small" on:click=move |_| versions_for.set(Some(id_ver.clone()))>{t("Versions…")}</button> })}
+                        {app.can_roll_back.then(move || view! { <button type="button" class="button small" on:click=move |_| roll_app(rollback.clone())>{tf("Roll back to {version}", &[("version", rollback.previous.as_deref().unwrap_or(""))])}</button> })}
+                    </div>
+                </td>
             </tr>
         }
     };
@@ -258,15 +333,17 @@ pub fn UpdatesPage() -> impl IntoView {
             view! {
                 <section class="card settings-card">
                     <h2>{t("Versions")}</h2>
+                    <p class="muted">{t("Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.")}</p>
                     <div class="table-scroll">
                         <table class="update-table">
-                            <thead><tr><th>{t("Name")}</th><th>{t("Installed")}</th><th>{t("Latest")}</th><th>{t("Status")}</th></tr></thead>
+                            <thead><tr><th>{t("Name")}</th><th>{t("Installed")}</th><th>{t("Latest")}</th><th>{t("Status")}</th><th>{t("Actions")}</th></tr></thead>
                             <tbody>
                                 <tr class="server-row">
                                     <td><div class="update-name"><span class="update-server-icon">{icon(Icon::Shield)}</span><span><strong>"artcraftCloud"</strong><br /><span class="muted small">{t("Server and this web interface")}</span></span></div></td>
                                     <td>{s.installed.clone()}</td>
                                     <td>{s.latest.clone().unwrap_or_else(|| "—".into())}</td>
                                     <td>{status_badge(s.update.clone(), s.latest.clone(), s.pending.is_some())}</td>
+                                    <td class="update-actions-cell"><span class="muted small">{t("Use Update everything")}</span></td>
                                 </tr>
                                 {d.apps.into_iter().map(app_row).collect_view()}
                             </tbody>
@@ -361,6 +438,56 @@ pub fn UpdatesPage() -> impl IntoView {
         })
     };
 
+
+    let versions_dialog = move || {
+        let id = versions_for.get()?;
+        let app = data.with(|d| d.as_ref()?.apps.iter().find(|a| a.id == id).cloned())?;
+        let close = Callback::new(move |_| versions_for.set(None));
+        let installed = app.installed.clone();
+        let title = app.title.clone();
+        Some(view! {
+            <Dialog title=tf("{app} versions", &[("app", &title)]) wide=true on_close=close>
+                <div class="dialog-body">
+                    <div class="files-head">
+                        <p class="muted">{if app.unverified { t("Versions from the connected source. Updates stay off until you turn auto-update on.") } else { t("Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.") }}</p>
+                        {app.has_source.then(|| {
+                            let id = id.clone();
+                            view! { <button type="button" class="button small" on:click=move |_| {
+                                let id = id.clone();
+                                wasm_bindgen_futures::spawn_local(async move {
+                                    match api::json::<artcraft_cloud_types::AdminApps>("POST", &format!("/api/admin/apps/{}/check", api::enc(&id)), &serde_json::json!({})).await {
+                                        Ok(_) => load(),
+                                        Err(err) => ui.say(err),
+                                    }
+                                });
+                            }>{t("Check for versions")}</button> }
+                        })}
+                    </div>
+                    <ul class="version-list">
+                        {app.versions.iter().map(|v| {
+                            let current = installed.as_deref() == Some(v.version.as_str());
+                            let id = id.clone();
+                            let version = v.version.clone();
+                            view! {
+                                <li class="version-row">
+                                    <strong>{v.version.clone()}</strong>
+                                    {v.recommended.then(|| view! { <span class="badge primary">{t("Recommended")}</span> })}
+                                    {current.then(|| view! { <span class="badge">{t("Installed")}</span> })}
+                                    <span class="badge" class:danger=v.status != "ok">{state_label(&v.status)}</span>
+                                    <span class="muted">{v.reason.clone().unwrap_or_else(|| signature_label(&v.signed))}</span>
+                                    <span class="grow"></span>
+                                    {(v.installable && !current).then(|| view! {
+                                        <button type="button" class="button small" on:click=move |_| install_app(id.clone(), Some(version.clone()))>{t("Install")}</button>
+                                    })}
+                                </li>
+                            }
+                        }).collect_view()}
+                    </ul>
+                </div>
+            </Dialog>
+        })
+    };
+
     view! {
         <section class="drive settings-page updates-page">
             <header class="toolbar"><nav class="crumbs"><span class="crumb">{t("Updates")}</span></nav></header>
@@ -371,6 +498,7 @@ pub fn UpdatesPage() -> impl IntoView {
                 {by_hand}
                 {last_card}
                 {backups_card}
+                {versions_dialog}
             </Show>
         </section>
     }

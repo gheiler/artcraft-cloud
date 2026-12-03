@@ -96,3 +96,27 @@ artcraft-cloud registry add-cloud-version <version> --recommend   # looks up the
 ```
 
 Until a release is listed there, the page shows *Not listed yet* and offers no server update.
+
+## Auto-update (apps)
+
+Each installed app has an **Auto-update** checkbox on this page (off until you turn it on). When it
+is on, the server installs the version the signed registry recommends (or, for a sideload, a newer
+version from its connected source):
+
+- when the server starts
+- every 6 hours after that
+- when you press **Check now** (Apps or Updates)
+
+There is no cron job or systemd timer on the host for this: it is a loop inside the
+artcraftCloud process. A server that used to postpone the first check until it had been up for
+6 hours would never auto-update if it restarted more often than that; from 0.3.0 it also runs at
+start.
+
+artcraftCloud **itself** (the server image) is not updated automatically. Press **Update everything**
+on a server set up with the cloud-init recipe (or run the commands the page shows, for Helm or a
+hand-made install). The host's `update.sh` only runs when that button writes a request file.
+
+Existing servers: after this release, turn Auto-update on for the apps you want, or use Update
+everything. No extra install step is needed for app auto-update. Server updates still need the
+0.3.0 recipe (`update.sh` and the systemd path unit), as described above.
+

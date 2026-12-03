@@ -224,8 +224,110 @@ pub(crate) async fn refresh_and_enforce(state: &AppState) -> Result<(), String> 
     result
 }
 
+/// Apply auto-updates for apps that have it on. Used at start, every six hours, on Check now,
+/// and when auto-update is turned on. Skipped while a manual Update everything is running.
+pub async fn apply_auto_updates(state: &AppState) {
+
+    if state.update_job.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|j| !j.done && j.action != "auto") {
+        return;
+    }
+    if state.auto_update_busy.compare_exchange(false, true, std::sync::atomic::Ordering::SeqCst, std::sync::atomic::Ordering::SeqCst).is_err() {
+        return;
+    }
+    let finish_busy = || state.auto_update_busy.store(false, std::sync::atomic::Ordering::SeqCst);
+    let Some(loaded) = state.registry.current() else { finish_busy(); return };
+    let current = std::sync::Arc::new(std::sync::Mutex::new(String::new()));
+    let progress: apps::Progress = {
+        let state = state.clone();
+        let current = current.clone();
+        std::sync::Arc::new(move |phase: &str, percent: Option<u8>| {
+            let id = current.lock().unwrap_or_else(|e| e.into_inner()).clone();
+            if id.is_empty() {
+                return;
+            }
+            let previous = state.app_jobs.lock().unwrap_or_else(|e| e.into_inner()).get(&id).cloned();
+            set_job(&state, &id, artcraft_cloud_types::AppJob {
+                action: "update".into(),
+                version: previous.as_ref().and_then(|j| j.version.clone()),
+                phase: phase.into(),
+                percent,
+                error: None,
+                done: phase == "done" || phase == "failed",
+                started: previous.as_ref().map(|j| j.started).unwrap_or_else(crate::registry::unix_now),
+            });
+        })
+    };
+    let state_for_jobs = state.clone();
+    let current_for_start = current.clone();
+    let started = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+    let started_for_hook = started.clone();
+    for line in apps::auto_update_with(&state.config.data_dir, &loaded, progress, move |id, version| {
+        *current_for_start.lock().unwrap_or_else(|e| e.into_inner()) = id.to_string();
+        started_for_hook.lock().unwrap_or_else(|e| e.into_inner()).push(id.to_string());
+        set_job(&state_for_jobs, id, artcraft_cloud_types::AppJob {
+            action: "update".into(),
+            version: Some(version.into()),
+            phase: "starting".into(),
+            percent: None,
+            error: None,
+            done: false,
+            started: crate::registry::unix_now(),
+        });
+    }).await {
+        tracing::info!("auto-update: {line}");
+    }
+    // install() reports progress phases, but not "done"; close the jobs so a later Update or
+    // install is not blocked.
+    let mut jobs = state.app_jobs.lock().unwrap_or_else(|e| e.into_inner());
+    for id in started.lock().unwrap_or_else(|e| e.into_inner()).iter() {
+        if let Some(job) = jobs.get_mut(id) {
+            if !job.done {
+                job.done = true;
+                if job.phase != "failed" {
+                    job.phase = "done".into();
+                }
+            }
+        }
+    }
+    drop(jobs);
+    finish_busy();
+}
+
+/// Start [`apply_auto_updates`] in the background, and mark a short-lived job so the Updates page
+/// polls until it finishes.
+pub fn kick_auto_updates(state: &AppState) {
+    let any = crate::read_manifest(&state.config.data_dir).apps.values().any(|r| r.auto_update && r.disabled.is_none());
+    if !any {
+        return;
+    }
+    {
+        let mut guard = state.update_job.lock().unwrap_or_else(|e| e.into_inner());
+        if guard.as_ref().is_some_and(|j| !j.done) {
+            return;
+        }
+        *guard = Some(artcraft_cloud_types::UpdateJob {
+            action: "auto".into(),
+            phase: "apps".into(),
+            detail: None,
+            error: None,
+            done: false,
+            started: crate::registry::unix_now(),
+        });
+    }
+    let state = state.clone();
+    tokio::spawn(async move {
+        apply_auto_updates(&state).await;
+        let mut guard = state.update_job.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(job) = guard.as_mut().filter(|j| j.action == "auto") {
+            job.done = true;
+            job.phase = "done".into();
+        }
+    });
+}
+
 /// Every six hours: the registry, its blocks, and the apps set to update by themselves. On start,
-/// also the default apps a new install is missing.
+/// also the default apps a new install is missing, then auto-updates (so a restart does not
+/// postpone them by another six hours).
 pub async fn apps_loop(state: AppState) {
     let _ = refresh_and_enforce(&state).await;
     if !state.config.skip_app_sync {
@@ -235,16 +337,14 @@ pub async fn apps_loop(state: AppState) {
             }
         }
     }
+    apply_auto_updates(&state).await;
+    check_sideload_sources(&state).await;
     let mut tick = tokio::time::interval(std::time::Duration::from_secs(6 * 3600));
     tick.tick().await;
     loop {
         tick.tick().await;
         let _ = refresh_and_enforce(&state).await;
-        if let Some(loaded) = state.registry.current() {
-            for line in apps::auto_update(&state.config.data_dir, &loaded).await {
-                tracing::info!("auto-update: {line}");
-            }
-        }
+        apply_auto_updates(&state).await;
         check_sideload_sources(&state).await;
     }
 }
@@ -408,6 +508,7 @@ pub async fn admin_refresh(State(state): State<AppState>, AuthUser(user): AuthUs
     require_super(&user)?;
     // A failed fetch keeps the registry in use; the error shows in the view.
     let _ = refresh_and_enforce(&state).await;
+    kick_auto_updates(&state);
     Ok(Json(admin_view(&state)))
 }
 
@@ -518,7 +619,11 @@ pub async fn admin_settings(State(state): State<AppState>, AuthUser(user): AuthU
             }
         }
     }
+    let turned_on = body.auto_update == Some(true);
     apply_settings(&state, &user, &id, body)?;
+    if turned_on {
+        kick_auto_updates(&state);
+    }
     Ok(Json(admin_view(&state)))
 }
 
