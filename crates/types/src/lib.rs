@@ -316,6 +316,26 @@ pub struct MailClient {
     pub smtp_starttls_port: u16,
 }
 
+/// A WebDAV app password (`GET /api/webdav/passwords`). The secret itself is only set on create.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct WebDavPassword {
+    pub id: i64,
+    pub name: String,
+    pub created_at: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_used_at: Option<i64>,
+    /// Plaintext, only in the response to `POST /api/webdav/passwords`. Shown once.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub password: Option<String>,
+}
+
+/// `POST /api/webdav/passwords`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct WebDavPasswordCreate {
+    #[serde(default)]
+    pub name: String,
+}
+
 /// `POST /api/me/password`, `POST /api/users/{id}/password`, `POST /api/users/{id}/disable` and
 /// `/enable`: what happened to the mailbox.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]

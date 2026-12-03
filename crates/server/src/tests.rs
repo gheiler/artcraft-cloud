@@ -444,6 +444,401 @@ async fn webdav_round_trip() {
     assert_eq!(response.status(), StatusCode::NOT_FOUND);
 }
 
+#[tokio::test]
+async fn webdav_options_locks_and_app_passwords() {
+    let env = Env::boot().await;
+    let account_auth = format!(
+        "Basic {}",
+        base64::engine::general_purpose::STANDARD.encode("admin:admin-password-test")
+    );
+
+    // OPTIONS is public so clients can discover WebDAV (class 2, LOCK).
+    let (status, headers, _) = env
+        .call(
+            Request::builder()
+                .method(Method::OPTIONS)
+                .uri("/dav/")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    assert_eq!(headers.get("dav").unwrap().to_str().unwrap(), "1,2");
+    let allow = headers.get(header::ALLOW).unwrap().to_str().unwrap();
+    assert!(allow.contains("LOCK"), "{allow}");
+    assert!(allow.contains("PROPFIND"), "{allow}");
+
+    let (status, headers, _) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"PROPFIND").unwrap())
+                .uri("/dav/")
+                .header("depth", "0")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    assert!(headers.get(header::WWW_AUTHENTICATE).is_some());
+
+    // Create a file, then a lock, and refuse a PUT without the token.
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("PUT")
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::from("one"))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::CREATED);
+
+    let lock_body = r#"<?xml version="1.0"?><d:lockinfo xmlns:d="DAV:"><d:lockscope><d:exclusive/></d:lockscope><d:locktype><d:write/></d:locktype><d:owner><d:href>finder</d:href></d:owner></d:lockinfo>"#;
+    let (status, headers, body) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"LOCK").unwrap())
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .header("timeout", "Second-120")
+                .header("depth", "0")
+                .body(Body::from(lock_body))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+    let token = headers
+        .get("lock-token")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("")
+        .trim_matches(['<', '>'])
+        .to_string();
+    assert!(token.starts_with("opaquelocktoken:"), "{token}");
+    let xml = String::from_utf8_lossy(&body);
+    assert!(xml.contains(&token), "{xml}");
+    assert!(headers.get(header::CONTENT_LENGTH).is_some());
+
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("PUT")
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::from("two"))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::LOCKED);
+
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("PUT")
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .header("if", format!("(<{token})"))
+                .body(Body::from("two"))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+
+    let (status, _, body) = env
+        .call(
+            Request::builder()
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(&body[..], b"two");
+    // Content-Length must match the body (Finder and rclone both check it).
+    let (status, headers, _) = env
+        .call(
+            Request::builder()
+                .method(Method::HEAD)
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(headers.get(header::CONTENT_LENGTH).unwrap(), "3");
+
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"UNLOCK").unwrap())
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .header("lock-token", format!("<{token}>"))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("PUT")
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::from("three"))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+
+    // GET of a folder is 405; PROPFIND lists it and includes content length and lock support.
+    let (status, headers, _) = env
+        .call(
+            Request::builder()
+                .uri("/dav/")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::METHOD_NOT_ALLOWED);
+    assert!(headers.get(header::ALLOW).is_some());
+
+    let (status, headers, body) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"PROPFIND").unwrap())
+                .uri("/dav/")
+                .header(header::AUTHORIZATION, &account_auth)
+                .header("depth", "1")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::MULTI_STATUS);
+    assert!(headers.get(header::CONTENT_LENGTH).is_some());
+    let xml = String::from_utf8_lossy(&body);
+    assert!(xml.contains("locked.txt"), "{xml}");
+    assert!(xml.contains("getcontentlength"), "{xml}");
+    assert!(xml.contains("supportedlock"), "{xml}");
+
+    // MKCOL of an existing folder is 405.
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"MKCOL").unwrap())
+                .uri("/dav/folder-exists")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::CREATED);
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"MKCOL").unwrap())
+                .uri("/dav/folder-exists")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::METHOD_NOT_ALLOWED);
+
+    // A large file keeps its Content-Length on GET.
+    let payload = vec![b'A'; 1_048_576];
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("PUT")
+                .uri("/dav/large.bin")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::from(payload.clone()))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::CREATED);
+    let (status, headers, body) = env
+        .call(
+            Request::builder()
+                .uri("/dav/large.bin")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(headers.get(header::CONTENT_LENGTH).unwrap(), "1048576");
+    assert_eq!(body.len(), 1_048_576);
+    assert_eq!(body, payload);
+
+    // App passwords: created once, hashed at rest, work for WebDAV, and stop working when revoked.
+    let (status, _, body) = env
+        .call(
+            Request::builder()
+                .method("POST")
+                .uri("/api/webdav/passwords")
+                .body(Body::from(r#"{"name":"Laptop"}"#))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(
+        status,
+        StatusCode::CREATED,
+        "{}",
+        String::from_utf8_lossy(&body)
+    );
+    let created: artcraft_cloud_types::WebDavPassword = json(&body);
+    assert_eq!(created.name, "Laptop");
+    let secret = created.password.expect("shown once");
+    assert!(secret.starts_with("accw_"), "{secret}");
+    let (status, _, body) = env
+        .call(
+            Request::builder()
+                .uri("/api/webdav/passwords")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    let listed: Vec<artcraft_cloud_types::WebDavPassword> = json(&body);
+    assert_eq!(listed.len(), 1);
+    assert!(
+        listed[0].password.is_none(),
+        "the secret is not stored or listed again"
+    );
+
+    let app_auth = format!(
+        "Basic {}",
+        base64::engine::general_purpose::STANDARD.encode(format!("admin:{secret}"))
+    );
+    let (status, _, body) = env
+        .call(
+            Request::builder()
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &app_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(&body[..], b"three");
+
+    // A second user cannot use this password, and the account password still works.
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("POST")
+                .uri("/api/users")
+                .body(Body::from(
+                    r#"{"username":"ada","password":"ada-password","role":"user"}"#,
+                ))
+                .unwrap(),
+        )
+        .await;
+    assert!(status.is_success(), "create ada {status}");
+    let ada_auth = format!(
+        "Basic {}",
+        base64::engine::general_purpose::STANDARD.encode(format!("ada:{secret}"))
+    );
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .uri("/dav/")
+                .header(header::AUTHORIZATION, &ada_auth)
+                .header("depth", "0")
+                .method(Method::from_bytes(b"PROPFIND").unwrap())
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("DELETE")
+                .uri(format!("/api/webdav/passwords/{}", created.id))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &app_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+
+    let (status, _, body) = env
+        .call(
+            Request::builder()
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(&body[..], b"three");
+
+    // A live client sends many requests; only failed sign-ins are rate limited.
+    for i in 0..25 {
+        let (status, _, _) = env
+            .call(
+                Request::builder()
+                    .method(Method::from_bytes(b"PROPFIND").unwrap())
+                    .uri("/dav/")
+                    .header(header::AUTHORIZATION, &account_auth)
+                    .header("depth", "0")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await;
+        assert_eq!(
+            status,
+            StatusCode::MULTI_STATUS,
+            "successful request {i} must not be throttled"
+        );
+    }
+    let bad = format!(
+        "Basic {}",
+        base64::engine::general_purpose::STANDARD.encode("admin:wrong-password-xx")
+    );
+    let mut last = StatusCode::UNAUTHORIZED;
+    for _ in 0..25 {
+        let (status, _, _) = env
+            .call(
+                Request::builder()
+                    .method(Method::from_bytes(b"PROPFIND").unwrap())
+                    .uri("/dav/")
+                    .header(header::AUTHORIZATION, &bad)
+                    .header("depth", "0")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await;
+        last = status;
+        if status == StatusCode::TOO_MANY_REQUESTS {
+            break;
+        }
+    }
+    assert_eq!(
+        last,
+        StatusCode::TOO_MANY_REQUESTS,
+        "failed sign-ins are still rate limited"
+    );
+}
+
 trait StatusParts {
     fn into_parts_status(self) -> (StatusCode, axum::http::HeaderMap);
 }

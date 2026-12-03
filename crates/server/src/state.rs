@@ -5,6 +5,7 @@ use std::sync::Arc;
 use rand::RngCore;
 
 use crate::config::Config;
+use crate::davlock::DavLocks;
 use crate::db::Db;
 use crate::error::Error;
 use crate::oidc;
@@ -26,6 +27,7 @@ pub struct AppState {
     /// Installs and updates started from the Apps page, by app id.
     pub app_jobs: Arc<std::sync::Mutex<std::collections::HashMap<String, artcraft_cloud_types::AppJob>>>,
     pub capabilities: Arc<crate::capability::CapabilityStore>,
+    pub dav_locks: Arc<DavLocks>,
 }
 
 pub struct Boot {
@@ -88,6 +90,7 @@ pub fn bootstrap(config: &Config) -> Result<Boot, Error> {
         registry: Arc::new(crate::registry::RegistryStore::new(&config.data_dir, config.registry.clone())),
         app_jobs: Arc::default(),
         capabilities: Arc::new(crate::capability::CapabilityStore::new()),
+        dav_locks: Arc::new(DavLocks::default()),
     };
     Ok(Boot { state, generated_admin_password: generated })
 }

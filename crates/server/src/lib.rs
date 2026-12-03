@@ -20,6 +20,7 @@ mod store;
 mod stalwart;
 mod throttle;
 mod vault;
+mod davlock;
 mod webdav;
 
 pub use config::Config;
