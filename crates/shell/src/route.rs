@@ -7,7 +7,9 @@
 //! | `/shared`, `/shared/<id>/<folder>` | Shared with me / inside a share |
 //! | `/trash`, `/people` | Trash, People (admins) |
 //! | `/admin/apps` | Apps (super admin) |
+//! | `/admin/updates` | Updates (super admin) |
 //! | `/settings` | Settings |
+//! | `/connect` | Connect to your computer |
 //! | `/s/<token>` | A public link |
 //! | `/open/<path>` (`?app=<id>`) | A file of mine, full screen |
 //! | `/shared/<id>/open/<path>` | A file inside a share, full screen |
@@ -21,8 +23,10 @@ pub enum Route {
     Trash,
     People,
     Apps,
+    Updates,
     Mail,
     Settings,
+    Connect,
     Public(String),
     Open {
         share: Option<i64>,
@@ -65,8 +69,10 @@ impl Route {
             Some("trash") => Route::Trash,
             Some("people") => Route::People,
             Some("admin") if segments.get(1).map(String::as_str) == Some("apps") => Route::Apps,
+            Some("admin") if segments.get(1).map(String::as_str) == Some("updates") => Route::Updates,
             Some("mail") => Route::Mail,
             Some("settings") => Route::Settings,
+            Some("connect") => Route::Connect,
             Some("s") => Route::Public(segments.get(1).cloned().unwrap_or_default()),
             Some("open") if segments.len() > 1 => Route::Open {
                 share: None,
@@ -100,8 +106,10 @@ impl Route {
             Route::Trash => "/trash".into(),
             Route::People => "/people".into(),
             Route::Apps => "/admin/apps".into(),
+            Route::Updates => "/admin/updates".into(),
             Route::Mail => "/mail".into(),
             Route::Settings => "/settings".into(),
+            Route::Connect => "/connect".into(),
             Route::Public(token) => format!("/s/{token}"),
             Route::Open { share, path, app } => {
                 let base = match share {

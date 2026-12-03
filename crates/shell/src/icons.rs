@@ -35,6 +35,8 @@ pub enum Icon {
     Mail,
     Key,
     Apps,
+    Update,
+    Computer,
 }
 
 fn paths(icon: Icon) -> &'static str {
@@ -97,6 +99,9 @@ fn paths(icon: Icon) -> &'static str {
         Icon::Grip => {
             r#"<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>"#
         }
+        Icon::Update => {
+            r#"<path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18 3v4.5h-4.5"/><path d="M6 21v-4.5h4.5"/>"#
+        }
         Icon::Restore => r#"<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>"#,
         Icon::Plus => r#"<path d="M12 5v14M5 12h14"/>"#,
         Icon::Logout => {
@@ -108,6 +113,9 @@ fn paths(icon: Icon) -> &'static str {
         Icon::Chevron => r#"<path d="m9 6 6 6-6 6"/>"#,
         Icon::Settings => {
             r#"<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>"#
+        }
+        Icon::Computer => {
+            r#"<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>"#
         }
     }
 }

@@ -583,7 +583,7 @@ fn link_of(token: &str) -> String {
     format!("{origin}/s/{token}")
 }
 
-fn copy_text(text: &str) {
+pub(crate) fn copy_text(text: &str) {
     if let Some(window) = web_sys::window() {
         let _ = window.navigator().clipboard().write_text(text);
     }

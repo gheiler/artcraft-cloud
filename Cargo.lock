@@ -132,7 +132,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-cloud"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "artcraft-cloud-server",
  "artcraft-cloud-types",
@@ -147,7 +147,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-cloud-server"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "argon2",
  "artcraft-cloud-types",
@@ -185,7 +185,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-cloud-shell"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "artcraft-cloud-types",
  "console_error_panic_hook",
@@ -200,7 +200,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-cloud-types"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_json",

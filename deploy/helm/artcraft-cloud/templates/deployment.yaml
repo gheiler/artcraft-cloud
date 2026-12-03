@@ -31,6 +31,9 @@ spec:
           env:
             - name: ARTCRAFT_PUBLIC_URL
               value: {{ .Values.publicUrl | quote }}
+            # The Updates page shows the kubectl / helm command for a new server image here.
+            - name: ARTCRAFT_DEPLOY
+              value: "kubernetes"
             {{- with .Values.appsUrl }}
             - name: ARTCRAFT_APPS_URL
               value: {{ . | quote }}

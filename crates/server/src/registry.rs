@@ -370,7 +370,7 @@ mod tests {
     const SEED: &str = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=";
 
     fn reg(serial: u64, expires: i64) -> Registry {
-        Registry { schema: REGISTRY_SCHEMA, serial, issued: 1, expires, apps: vec![] }
+        Registry { schema: REGISTRY_SCHEMA, serial, issued: 1, expires, apps: vec![], cloud: None }
     }
 
     #[test]

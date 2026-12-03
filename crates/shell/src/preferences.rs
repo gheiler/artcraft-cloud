@@ -10,7 +10,8 @@ use leptos::prelude::*;
 
 use crate::api;
 use crate::i18n::{self, t, tf};
-use crate::icons::app_icon;
+use crate::icons::{app_icon, icon, Icon};
+use crate::route::Route;
 use crate::ui::ui;
 
 const THEME_KEY: &str = "artcraft-cloud:theme";
@@ -200,7 +201,21 @@ pub fn Settings() -> impl IntoView {
             <header class="toolbar"><nav class="crumbs"><span class="crumb">{t("Settings")}</span></nav></header>
             <p class="muted intro">{t("These settings are yours on every browser. A change is written into each app's own options and takes effect the next time the app opens.")}</p>
 
+
             <crate::mail::AccountCard />
+
+            <div class="card settings-card">
+                <h2>{t("Connect to your computer")}</h2>
+                <div class="setting">
+                    <div class="setting-text">
+                        <strong>{t("WebDAV")}</strong>
+                        <span class="muted">{t("Open your files in Finder, File Explorer, or a sync app.")}</span>
+                    </div>
+                    <button type="button" class="button" on:click=move |_| ui.go(Route::Connect)>
+                        {icon(Icon::Computer)}<span>{t("Open setup")}</span>
+                    </button>
+                </div>
+            </div>
 
             <div class="card settings-card">
                 <h2>{t("Appearance")}</h2>

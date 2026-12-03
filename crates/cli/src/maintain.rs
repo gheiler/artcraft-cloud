@@ -16,7 +16,7 @@ pub const KEY_ENV: &str = "ARTCRAFT_REGISTRY_SIGNING_KEY";
 pub fn load(path: &Path) -> Result<Registry, String> {
     match fs::read(path) {
         Ok(bytes) => serde_json::from_slice(&bytes).map_err(|err| format!("{}: {err}", path.display())),
-        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(Registry { schema: REGISTRY_SCHEMA, serial: 0, issued: 0, expires: 1, apps: Vec::new() }),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(Registry { schema: REGISTRY_SCHEMA, serial: 0, issued: 0, expires: 1, apps: Vec::new(), cloud: None }),
         Err(err) => Err(format!("{}: {err}", path.display())),
     }
 }
@@ -294,6 +294,54 @@ pub async fn add_version(path: &Path, new: NewVersion, key_file: Option<&Path>) 
         app.recommended = Some(version);
     }
     let _ = fs::remove_dir_all(&dir);
+    save(path, &mut reg, key_file)
+}
+
+/// The digest ghcr.io serves for `ghcr.io/gheiler/artcraft-cloud:<version>` (anonymous pull token).
+pub async fn ghcr_digest(version: &str) -> Result<String, String> {
+    let repo = artcraft_cloud_types::registry::CLOUD_IMAGE.trim_start_matches("ghcr.io/");
+    let client = reqwest::Client::builder().user_agent(USER_AGENT).build().map_err(|err| err.to_string())?;
+    let token: serde_json::Value = client.get(format!("https://ghcr.io/token?scope=repository:{repo}:pull")).send().await.map_err(|err| err.to_string())?.json().await.map_err(|err| err.to_string())?;
+    let token = token.get("token").and_then(|t| t.as_str()).ok_or("ghcr.io gave no pull token")?.to_string();
+    let url = format!("https://ghcr.io/v2/{repo}/manifests/{version}");
+    let response = client
+        .head(&url)
+        .bearer_auth(token)
+        .header("Accept", "application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json")
+        .send()
+        .await
+        .map_err(|err| format!("{url}: {err}"))?;
+    if !response.status().is_success() {
+        return Err(format!("{url}: {} (is v{version} published?)", response.status()));
+    }
+    let digest = response.headers().get("docker-content-digest").and_then(|v| v.to_str().ok()).ok_or("ghcr.io sent no Docker-Content-Digest")?.to_string();
+    if !artcraft_cloud_types::registry::valid_digest(&digest) {
+        return Err(format!("unexpected digest {digest:?}"));
+    }
+    Ok(digest)
+}
+
+/// `registry add-cloud-version`: list an artcraftCloud release (its image digest) for the Updates
+/// page, and optionally recommend it.
+pub async fn add_cloud_version(path: &Path, version: &str, digest: Option<String>, recommend: bool, replace: bool, key_file: Option<&Path>) -> Result<(), String> {
+    use artcraft_cloud_types::registry::{CloudVersion, RegistryCloud, CLOUD_IMAGE};
+    let version = version.trim_start_matches('v').to_string();
+    let mut reg = load(path)?;
+    if reg.cloud.as_ref().and_then(|c| c.version(&version)).is_some() && !replace {
+        return Err(format!("artcraftCloud {version} is already listed (--replace to recompute it)"));
+    }
+    let digest = match digest {
+        Some(d) => d,
+        None => ghcr_digest(&version).await?,
+    };
+    println!("artcraftCloud {version}: {CLOUD_IMAGE}@{digest}");
+    let cloud = reg.cloud.get_or_insert_with(|| RegistryCloud { image: CLOUD_IMAGE.into(), recommended: None, versions: Vec::new() });
+    cloud.versions.retain(|v| v.version != version);
+    cloud.versions.push(CloudVersion { version: version.clone(), digest, status: VersionStatus::Ok, reason: None });
+    cloud.versions.sort_by(|a, b| artcraft_cloud_types::registry::compare_versions(&a.version, &b.version));
+    if recommend {
+        cloud.recommended = Some(version);
+    }
     save(path, &mut reg, key_file)
 }
 
