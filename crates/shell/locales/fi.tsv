@@ -1,0 +1,532 @@
+# artcraftCloud shell, fi: English<TAB>translation. Keep {placeholders}.
+(your own registry keys)	(omat rekisteriavaimesi)
+A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub-omistaja/repo, jossa on tavalliset julkaisu-zipit, tai manifestin https-osoite.
+API key	API-avain
+API key (recommended)	API-avain (suositus)
+API key created and stored. The admin password was not kept.	API-avain luotu ja tallennettu. Ylläpitäjän salasanaa ei säilytetty.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL ja toinen isäntänimi
+Account	Tili
+Accounts	Tilit
+Action	Toiminto
+Actions	Toiminnot
+Active	Aktiivinen
+Add	Lisää
+Add a member	Lisää jäsen
+Add a person	Lisää henkilö
+Add domain	Lisää verkkotunnus
+Add people or groups	Lisää henkilöitä tai ryhmiä
+Adding {app}	Lisätään {app}
+Address to confirm	Vahvistettava osoite
+Admin	Ylläpitäjä
+Admin account	Ylläpitäjän tili
+Admin account (fallback)	Ylläpitäjän tili (varalla)
+All	Kaikki
+Allow the app to enter full screen.	Salli sovelluksen siirtyä koko näytön tilaan.
+Allowed	Sallittu
+Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Aina mukana isäntäsiltasovelluksessa: avatun tiedoston muokkaaminen ja tallentaminen sekä uuden tiedoston luominen kuoren tallennusikkunan kautta.
+An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Stalwartin API-avainta suositellaan: avaa Stalwartin hallinnassa Tili › Tunnistetiedot › API-avaimet, luo avain oikeuksilla Inherit ja liitä se tähän. Tai kirjaudu kerran Stalwartin ylläpitäjällä ja anna artcraftCloudin luoda avain. Cloud-init-reseptillä tämä on jo tehty.
+Animations	Animaatiot
+Anyone with the link	Kaikki, joilla on linkki
+Anyone with the link can edit	Kaikki, joilla on linkki, voivat muokata
+Anyone with the link can view	Kaikki, joilla on linkki, voivat katsella
+App	Sovellus
+App id	Sovelluksen tunnus
+App registry	Sovellusrekisteri
+Appearance	Ulkoasu
+Applies to	Koskee
+Apps	Sovellukset
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.	Sovellukset tulevat artcraftCloudin sovellusrekisteristä, allekirjoitetusta luettelosta sovelluksista ja versioista, jotka on turvallista ajaa. Lisää tai päivitä sovellus täällä; tätä palvelinta ei tarvitse päivittää.
+Apps origin is {origin}.	Sovellusten alkuperä on {origin}.
+Ask your administrator	Kysy ylläpitäjältäsi
+At least 10 characters. Your other sessions are signed out.	Vähintään 10 merkkiä. Muut istuntosi kirjataan ulos.
+Audit log	Tarkastusloki
+Auto-update	Automaattinen päivitys
+Autosave	Automaattitallennus
+Autosaving…	Tallennetaan automaattisesti…
+Available	Saatavilla
+Back to your files	Takaisin tiedostoihisi
+Blocked	Estetty
+Browser storage	Selaimen tallennustila
+Can edit	Voi muokata
+Can view	Voi katsella
+Cancel	Peruuta
+Cancelled	Peruutettu
+Centimeters	Senttimetrit
+Change password	Vaihda salasana
+Changing {app}	Muutetaan {app}
+Check for versions	Hae versiot
+Check now	Tarkista nyt
+Checking signatures and checksums…	Tarkistetaan allekirjoituksia ja tarkistussummia…
+Checking…	Tarkistetaan…
+Checksum from the app's source	Tarkistussumma sovelluksen lähteestä
+Checksum from the registry	Tarkistussumma rekisteristä
+Choose a file	Valitse tiedosto
+Choose a folder, then name the file. The app cannot see the rest of your drive.	Valitse kansio ja anna sitten tiedostolle nimi. Sovellus ei näe muuta levyäsi.
+Choose how this app is kept apart from the rest of artcraftCloud. You can change this later. Sandboxed iframe is the default.	Valitse, miten tämä sovellus eristetään muusta artcraftCloudista. Voit muuttaa tätä myöhemmin. Oletus on hiekkalaatikossa toimiva iframe.
+Clear	Tyhjennä
+Clear selection	Tyhjennä valinta
+Clipboard	Leikepöytä
+Close	Sulje
+Collapse	Tiivistä
+Collapse or expand	Tiivistä tai laajenna
+Collapse sidebar	Tiivistä sivupalkki
+Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Pilkuilla erotetut päätteet, jotka sovelluksen tulee avata, esimerkiksi md,txt. Ei oteta zipistä.
+Comma-separated suffixes, for example md,txt.	Pilkuilla erotetut päätteet, esimerkiksi md,txt.
+Confirm new password	Vahvista uusi salasana
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Yhdistä Stalwart-sähköpostipalvelin. Ihmiset, joiden sähköpostiosoite on jossakin sen verkkotunnuksessa, voivat saada siellä postilaatikon. MailCraft avaa sen kysymättä salasanaa, ja muut sähköpostisovellukset kirjautuvat osoitteella ja artcraftCloud-salasanalla.
+Connect a mail server first.	Yhdistä ensin sähköpostipalvelin.
+Connected.	Yhdistetty.
+Continue anyway	Jatka silti
+Copied.	Kopioitu.
+Copy	Kopioi
+Copy built into this artcraftCloud	Tähän artcraftCloudiin sisäänrakennettu kopio
+Copy here	Kopioi tähän
+Copy {name}	Kopioi {name}
+Could not find a free name.	Vapaata nimeä ei löytynyt.
+Could not save file types.	Tiedostotyyppejä ei voitu tallentaa.
+Could not save the settings: {error}	Asetuksia ei voitu tallentaa: {error}
+Create	Luo
+Create a mailbox for this address on the mail server	Luo tälle osoitteelle postilaatikko sähköpostipalvelimelle
+Create group	Luo ryhmä
+Create link	Luo linkki
+Create the mailbox {address} on the mail server	Luo postilaatikko {address} sähköpostipalvelimelle
+Current password	Nykyinen salasana
+Danger zone	Vaaravyöhyke
+Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Vaara: tavallinen sivulataus-sovellus voi kutsua API:a istuntosi kanssa ja säilyttää tietoja selaimessa. Rastita alla oleva lisävahvistus.
+Dark	Tumma
+Delete	Poista
+Delete forever	Poista pysyvästi
+Delete forever?	Poistetaanko pysyvästi?
+Delete group	Poista ryhmä
+Delete link	Poista linkki
+Delete mailbox and mail	Poista postilaatikko ja posti
+Delete mailbox…	Poista postilaatikko…
+Description	Kuvaus
+Details	Tiedot
+Disable	Poista käytöstä
+Disabled	Ei käytössä
+Discard changes	Hylkää muutokset
+Discard unsaved changes?	Hylätäänkö tallentamattomat muutokset?
+Disconnect	Katkaise yhteys
+Disconnected. Mailboxes stay on the mail server; people keep their email addresses.	Yhteys katkaistu. Postilaatikot jäävät sähköpostipalvelimelle; ihmiset säilyttävät sähköpostiosoitteensa.
+Dismiss	Ohita
+Documents	Asiakirjat
+Domains	Verkkotunnukset
+Done.	Valmis.
+Download	Lataa
+Download {name}	Lataa {name}
+Downloaded · {size}	Ladattu · {size}
+Downloading…	Ladataan…
+Downloading… {percent}%	Ladataan… {percent} %
+Drag to move	Siirrä vetämällä
+Drop to upload to My files	Pudota ladataksesi kansioon Omat tiedostot
+Drop to upload to {folder}	Pudota ladataksesi kansioon {folder}
+Each app's default	Kunkin sovelluksen oletus
+Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Avatun tiedoston muokkaaminen ja tallentaminen sekä uuden tiedoston luominen kuoren tallennusikkunan kautta (valitset kansion ja nimen).
+Email	Sähköposti
+Email (optional)	Sähköposti (valinnainen)
+Email address	Sähköpostiosoite
+Email address only	Vain sähköpostiosoite
+Email for {username}	Sähköposti käyttäjälle {username}
+Email saved.	Sähköposti tallennettu.
+Empty the trash?	Tyhjennetäänkö roskakori?
+Empty trash	Tyhjennä roskakori
+Enable	Ota käyttöön
+Enabled	Käytössä
+Enter a GitHub owner/repo or an https manifest URL.	Anna GitHub-omistaja/repo tai manifestin https-osoite.
+Every app in the registry is installed.	Kaikki rekisterin sovellukset on asennettu.
+Everything in the trash is deleted for good. This cannot be undone.	Kaikki roskakorissa oleva poistetaan lopullisesti. Tätä ei voi perua.
+Expand	Laajenna
+Expand sidebar	Laajenna sivupalkki
+Expires	Vanhenee
+Fades and smooth scrolling in the apps.	Häivytykset ja sujuva vieritys sovelluksissa.
+Failed.	Epäonnistui.
+Fetched from the registry	Haettu rekisteristä
+File name	Tiedoston nimi
+File types	Tiedostotyypit
+File types for {app}	Sovelluksen {app} tiedostotyypit
+File types…	Tiedostotyypit…
+Files	Tiedostot
+Filter by app	Suodata sovelluksen mukaan
+Finished	Valmistunut
+Folder	Kansio
+Folder name	Kansion nimi
+Folder {name}	Kansio {name}
+Folders keep their structure.	Kansiot säilyttävät rakenteensa.
+For rulers, margins and sizes.	Viivaimille, marginaaleille ja koille.
+From this device…	Tältä laitteelta…
+Full (localStorage, IndexedDB, cookies)	Täysi (localStorage, IndexedDB, evästeet)
+Full name (optional)	Koko nimi (valinnainen)
+Full screen	Koko näyttö
+GitHub releases	GitHub-julkaisut
+Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Anna henkilölle sähköpostiosoite kohdassa Ihmiset. Kun osoitteen verkkotunnus on tällä palvelimella, artcraftCloud luo postilaatikon henkilön artcraftCloud-salasanalla, jotta hän voi käyttää myös muita sähköpostisovelluksia, ja vaihtaa sen aina, kun henkilö vaihtaa omansa. MailCraft pääsee sisään erillisellä sovellussalasanalla, jota tämä palvelin säilyttää sinetöitynä. Henkilön poistaminen käytöstä keskeyttää postilaatikon, joten mikään sähköpostisovellus ei voi kirjautua eikä lähettää ennen kuin hänet otetaan taas käyttöön, mutta hänelle lähetetty posti saapuu edelleen; postilaatikon poistaminen irrottaa sen, ellet valitse sen poistamista.
+Grants for {app}	Sovelluksen {app} oikeudet
+Grants…	Oikeudet…
+Group {group}	Ryhmä {group}
+Group · 1 member	Ryhmä · 1 jäsen
+Group · {count} members	Ryhmä · {count} jäsentä
+Groups	Ryhmät
+Handed off from the previous app.	Siirretty edellisestä sovelluksesta.
+Has a mailbox on the mail server	On postilaatikko sähköpostipalvelimella
+Hide	Piilota
+High — treat this like giving the app your login	Korkea – suhtaudu tähän kuin antaisit sovellukselle kirjautumistunnuksesi
+Host bridge	Isäntäsilta
+How the modes compare	Tilojen vertailu
+I understand this app can act as the signed-in user and I still want regular isolation.	Ymmärrän, että tämä sovellus voi toimia kirjautuneena käyttäjänä, ja haluan silti tavallisen eristyksen.
+I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Ymmärrän, ettei tämä koontiversio ole artcraftCloudin luotettujen luettelossa, ja luotan lisäämääni tiedostoon.
+In use	Käytössä
+Inches	Tuumaa
+Incoming (IMAP)	Saapuva (IMAP)
+Incompatible	Ei yhteensopiva
+Initials	Nimikirjaimet
+Install	Asenna
+Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Asenna sovellus, joka ei ole artcraftCloudin luotettujen luettelossa. Se toimii hiekkalaatikossa tällä sivustolla eikä voi käyttää kirjautunutta istuntoa. Lisää vain ohjelmistoja, joihin luotat.
+Install new allowed versions on its own (checked every 6 hours)	Asenna uudet sallitut versiot itse (tarkistus 6 tunnin välein)
+Install unverified app	Asenna vahvistamaton sovellus
+Installed	Asennettu
+Installed by hand	Asennettu käsin
+Installing…	Asennetaan…
+Interface language	Käyttöliittymän kieli
+Isolation	Eristys
+Isolation changed	Eristystä muutettu
+Isolation for {app}	Sovelluksen {app} eristys
+Isolation…	Eristys…
+Language	Kieli
+Last check	Viimeisin tarkistus
+Last fetched	Viimeksi haettu
+Light	Vaalea
+Light, dark, or the same as your system.	Vaalea, tumma tai sama kuin järjestelmässäsi.
+Link copied.	Linkki kopioitu.
+Link created and copied.	Linkki luotu ja kopioitu.
+Link permission	Linkin oikeus
+Links	Linkit
+Loading	Ladataan
+Low — no session, own origin	Matala – ei istuntoa, oma alkuperä
+Low — opaque origin	Matala – läpinäkymätön alkuperä
+Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Pieniä kirjaimia, numeroita ja yhdysmerkkejä. Tästä tulee kansion nimi polussa /apps.
+Mail	Posti
+Mail host for other apps	Sähköpostin isäntä muille sovelluksille
+Mail server	Sähköpostipalvelin
+Mail server saved.	Sähköpostipalvelin tallennettu.
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft avaa tämän postilaatikon heille. Jos haluat vaihtaa osoitteen, irrota ensin postilaatikko.
+Mailbox	Postilaatikko
+Mailbox deleted from the mail server.	Postilaatikko poistettu sähköpostipalvelimelta.
+Mailbox unlinked. It is still on the mail server.	Postilaatikko irrotettu. Se on yhä sähköpostipalvelimella.
+Mailbox {address} created.	Postilaatikko {address} luotu.
+Mailboxes	Postilaatikot
+Make admin	Tee ylläpitäjäksi
+Make it the default app for these file types, even if an official app already opens them	Tee oletussovellus näille tiedostotyypeille, vaikka virallinen sovellus avaisi ne jo
+Make this the default app for these types if an official app already opens them	Tee tästä oletussovellus näille tyypeille, jos virallinen sovellus avaa ne jo
+Make user	Tee käyttäjäksi
+Manifest URL	Manifestin URL
+Measurement units	Mittayksiköt
+Member	Jäsen
+Millimeters	Millimetrit
+Modified	Muokattu
+Move	Siirrä
+Move here	Siirrä tähän
+Move to trash	Siirrä roskakoriin
+Move {name}	Siirrä {name}
+Move {name} to the trash?	Siirretäänkö {name} roskakoriin?
+Move {n} items	Siirrä {n} kohdetta
+Move {n} items to the trash?	Siirretäänkö {n} kohdetta roskakoriin?
+Moved to the trash.	Siirretty roskakoriin.
+Moved {n} items to the trash.	{n} kohdetta siirretty roskakoriin.
+Moved {n} items.	{n} kohdetta siirretty.
+Moved.	Siirretty.
+My files	Omat tiedostot
+Name	Nimi
+Navigation	Siirtyminen
+New document	Uusi asiakirja
+New folder	Uusi kansio
+New group name	Uuden ryhmän nimi
+New name	Uusi nimi
+New password	Uusi salasana
+New password for {username}	Uusi salasana käyttäjälle {username}
+New {app} document	Uusi {app}-asiakirja
+No	Ei
+No app installs, updates or removals have been recorded yet.	Sovellusten asennuksia, päivityksiä tai poistoja ei ole vielä kirjattu.
+No app opens this kind of file by its name. Pick one, or download it.	Mikään sovellus ei avaa tämän tyyppistä tiedostoa nimen perusteella. Valitse sovellus tai lataa tiedosto.
+No app takes this from the drive yet.	Mikään sovellus ei vielä ota tätä vastaan levyltä.
+No files of that kind here.	Täällä ei ole tämän tyyppisiä tiedostoja.
+No folders inside.	Ei kansioita sisällä.
+No groups yet. Groups let you share with a team in one step.	Ei vielä ryhmiä. Ryhmillä voit jakaa tiimille yhdellä kertaa.
+No installed app opens {name}.	Mikään asennettu sovellus ei avaa tiedostoa {name}.
+No mail server is connected, so only the address is kept.	Sähköpostipalvelinta ei ole yhdistetty, joten vain osoite säilytetään.
+No matching files in this folder.	Tässä kansiossa ei ole vastaavia tiedostoja.
+No registry	Ei rekisteriä
+None (default)	Ei mitään (oletus)
+None (zip only)	Ei mitään (vain zip)
+None — settings go through the bridge	Ei mitään – asetukset kulkevat sillan kautta
+None, plus the extra confirmation	Ei mitään, plus lisävahvistus
+Not connected.	Ei yhdistetty.
+Not in the registry	Ei rekisterissä
+Not installed	Ei asennettu
+Not installed yet	Ei vielä asennettu
+Not verified	Vahvistamaton
+Nothing has been shared with you yet.	Kanssasi ei ole vielä jaettu mitään.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Täällä ei ole vielä mitään. Pudota tiedostoja tai kansioita mihin tahansa tällä sivulla tai luo asiakirja yllä.
+Now in the official registry	Nyt virallisessa rekisterissä
+Off	Pois
+On	Päällä
+Only admins manage people.	Vain ylläpitäjät hallitsevat ihmisiä.
+Only the super admin manages apps.	Vain pääylläpitäjä hallitsee sovelluksia.
+Only the super admin sets up mail.	Vain pääylläpitäjä määrittää sähköpostin.
+Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Vain sovellusrekisterin sallimat versiot voidaan asentaa. Jokainen tarkistetaan rekisterin tarkistussummaa ja julkaisijan allekirjoitusta vasten.
+Only you.	Vain sinä.
+Open Apps	Avaa Sovellukset
+Open MailCraft	Avaa MailCraft
+Open People	Avaa Ihmiset
+Open anyway	Avaa silti
+Open with	Avaa sovelluksella
+Open with…	Avaa sovelluksella…
+Open {app}	Avaa {app}
+Open {name} with	Avaa {name} sovelluksella
+Opened document	Avattu asiakirja
+Opening…	Avataan…
+Other files on the drive	Muut levyn tiedostot
+Other mail apps	Muut sähköpostisovellukset
+Outgoing (SMTP)	Lähtevä (SMTP)
+Own origin (localStorage, IndexedDB, cookies on the apps host)	Oma alkuperä (localStorage, IndexedDB, evästeet sovellusisännällä)
+Password	Salasana
+Password (10+ characters)	Salasana (10+ merkkiä)
+Password (at least 10 characters)	Salasana (vähintään 10 merkkiä)
+Password (optional)	Salasana (valinnainen)
+Password changed for artcraftCloud and the mailbox. Their sessions were signed out.	Salasana vaihdettu artcraftCloudissa ja postilaatikossa. Heidän istuntonsa kirjattiin ulos.
+Password changed for artcraftCloud and your mailbox. You were signed out everywhere else.	Salasana vaihdettu artcraftCloudissa ja postilaatikossasi. Sinut kirjattiin ulos kaikkialta muualta.
+Password changed for artcraftCloud, but not yet for your mailbox. See Other mail apps below.	Salasana vaihdettu artcraftCloudissa, mutta ei vielä postilaatikossasi. Katso alta Muut sähköpostisovellukset.
+Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Salasana vaihdettu, mutta sähköpostipalvelin ei ole vielä ottanut sitä käyttöön ({error}). Heidän postilaatikkonsa pitää vanhan salasanan, kunnes artcraftCloudin uusi yritys onnistuu.
+Password changed. Their sessions were signed out.	Salasana vaihdettu. Heidän istuntonsa kirjattiin ulos.
+Password changed. You were signed out everywhere else.	Salasana vaihdettu. Sinut kirjattiin ulos kaikkialta muualta.
+People	Ihmiset
+People with access	Käyttöoikeuden omaavat
+People you add find it under Shared.	Lisäämäsi ihmiset löytävät sen kohdasta Jaetut.
+People you add see everything in this folder.	Lisäämäsi ihmiset näkevät kaiken tässä kansiossa.
+Permission	Oikeus
+Points	Osoittaa kohteeseen
+Preparing…	Valmistellaan…
+Publish these at your DNS provider so mail reaches this server and is trusted by others.	Julkaise nämä DNS-palveluntarjoajallasi, jotta posti tavoittaa tämän palvelimen ja muut luottavat siihen.
+Publisher	Julkaisija
+Purpose	Tarkoitus
+Read from and write to the clipboard while the app is open.	Lue leikepöydältä ja kirjoita sinne, kun sovellus on auki.
+Recommended	Suositeltu
+Regular (same origin)	Tavallinen (sama alkuperä)
+Remove	Poista
+Remove access	Poista käyttöoikeus
+Remove from group	Poista ryhmästä
+Remove source	Poista lähde
+Remove star	Poista tähti
+Remove {app} from this server? Documents stay in the drive; it is not installed again until you add it.	Poistetaanko {app} tältä palvelimelta? Asiakirjat jäävät levylle; sovellusta ei asenneta uudelleen, ennen kuin lisäät sen.
+Removed	Poistettu
+Rename	Nimeä uudelleen
+Rename {current}	Nimeä uudelleen {current}
+Reset password	Nollaa salasana
+Restore	Palauta
+Risk	Riski
+Role	Rooli
+Roll back to {version}	Palaa versioon {version}
+Roll {app} back to {version}?	Palautetaanko {app} versioon {version}?
+Rolled back	Palautettu aiempaan
+Same as the browser	Sama kuin selain
+Same as the system	Sama kuin järjestelmä
+Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Sama alkuperä kuin virallisella sovelluksella: täysi selaimen tallennustila (localStorage, IndexedDB, evästeet). Sovellus voi toimia kirjautuneena käyttäjänä. Suuri riski – vain ohjelmistoille, joihin luotat täysin. Avatulle tiedostolle annetaan edelleen käyttöoikeustunnisteet.
+Same site, opaque origin. No lasting localStorage, IndexedDB or cookies — settings go through the host bridge. Cannot use the signed-in session. No extra hostname.	Sama sivusto, läpinäkymätön alkuperä. Ei pysyvää localStoragea, IndexedDB:tä tai evästeitä – asetukset kulkevat isäntäsillan kautta. Ei voi käyttää kirjautunutta istuntoa. Ei ylimääräistä isäntänimeä.
+Sandboxed iframe	Hiekkalaatikossa toimiva iframe
+Save	Tallenna
+Save a copy	Tallenna kopio
+Save and create mailbox	Tallenna ja luo postilaatikko
+Save as	Tallenna nimellä
+Save changes to the drive a few seconds after you stop typing	Tallenna muutokset levylle muutaman sekunnin kuluttua kirjoittamisen lopettamisesta
+Saved copy of an earlier fetch	Aiemman haun tallennettu kopio
+Saved {candidate}.	Tallennettu {candidate}.
+Saved.	Tallennettu.
+Saved. Each app uses it the next time it opens.	Tallennettu. Jokainen sovellus käyttää tätä seuraavalla avauskerralla.
+Security	Turvallisuus
+Select all	Valitse kaikki
+Select {name}	Valitse {name}
+Selected items	Valitut kohteet
+Separate domain	Erillinen verkkotunnus
+Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Erillinen verkkotunnus ei ole käytettävissä, ennen kuin ARTCRAFT_APPS_URL asetetaan saman palvelimen toiseen isäntänimeen (esimerkiksi https://apps.your-domain). Aseta Helmissä appsUrl ja ingress.appsHost ja lataa sitten tämä sivu uudelleen.
+Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Tarjoillaan osoitteesta ARTCRAFT_APPS_URL, omalla todellisella alkuperällä ja toimivalla selaimen tallennustilalla. Ei voi käyttää kirjautunutta istuntoa. Vaatii toisen isäntänimen ja varmenteen.
+Server	Palvelin
+Server address	Palvelimen osoite
+Set password	Aseta salasana
+Settings	Asetukset
+Settings changed	Asetuksia muutettu
+Setup	Käyttöönotto
+Share	Jaa
+Share {name}	Jaa {name}
+Shared	Jaetut
+Shared by me	Minun jakamani
+Shared files	Jaetut tiedostot
+Shared link	Jaettu linkki
+Shared with me	Kanssani jaetut
+Shown next to your comments.	Näytetään kommenttiesi vieressä.
+Shown on comments, tracked changes and document properties.	Näytetään kommenteissa, seuratuissa muutoksissa ja asiakirjan ominaisuuksissa.
+Sign in	Kirjaudu sisään
+Sign in with	Kirjaudu sisään tunnuksella
+Sign out	Kirjaudu ulos
+Signature	Allekirjoitus
+Signed by the publisher	Julkaisijan allekirjoittama
+Signed-in session	Kirjautunut istunto
+Size	Koko
+Someone else changed this file.	Joku muu muutti tätä tiedostoa.
+Someone else changed this file. Save a copy to keep your version.	Joku muu muutti tätä tiedostoa. Tallenna kopio säilyttääksesi oman versiosi.
+Source	Lähde
+Source URL or owner/repo	Lähteen URL tai omistaja/repo
+Source changed	Lähde muuttui
+Source code	Lähdekoodi
+Source for {app}	Sovelluksen {app} lähde
+Source…	Lähde…
+Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Stalwartin verkko-osoite sellaisena kuin tämä palvelin sen tavoittaa, esim. http://stalwart:8080 compose-profiililla mail.
+Star	Lisää tähti
+Star {name}	Lisää tähti kohteelle {name}
+Starred {n} items.	{n} kohdetta tähdellä.
+Starred.	Tähdellä merkitty.
+Starting…	Käynnistetään…
+Status	Tila
+Stop sharing	Lopeta jakaminen
+Stored encrypted and never shown. Leave empty to keep it.	Tallennetaan salattuna eikä näytetä koskaan. Jätä tyhjäksi säilyttääksesi sen.
+Stored encrypted on this server and never shown again.	Tallennetaan salattuna tälle palvelimelle eikä näytetä enää koskaan.
+Suggested	Ehdotettu
+Super admin	Pääylläpitäjä
+Switch this install to the official, trusted build from the app registry?	Vaihdetaanko tämä asennus sovellusrekisterin viralliseen, luotettuun versioon?
+Switch to official	Vaihda viralliseen
+System	Järjestelmä
+Test connection	Testaa yhteys
+Testing…	Testataan…
+That app	Tuo sovellus
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Stalwartin oma ylläpitäjä, esim. admin@example.com. Se ei ole artcraftCloud-kirjautumisesi: ne ovat kaksi erillistä tiliä. Cloud-init-resepti tallentaa sen tiedostoon /root/artcraft-mail-admin.txt.
+The account was created, but the mail server did not create the mailbox. Try again from Email.	Tili luotiin, mutta sähköpostipalvelin ei luonut postilaatikkoa. Yritä uudelleen kohdasta Sähköposti.
+The account was disabled and its mailbox suspended.	Tili poistettiin käytöstä ja sen postilaatikko keskeytettiin.
+The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Tili poistettiin käytöstä, mutta sähköpostipalvelin ei ole vielä keskeyttänyt postilaatikkoa ({error}). artcraftCloud yrittää uudelleen muutaman minuutin välein.
+The account was enabled and its mailbox restored.	Tili otettiin käyttöön ja sen postilaatikko palautettiin.
+The account was enabled, but the mail server did not restore the mailbox yet ({error}). artcraftCloud retries every few minutes.	Tili otettiin käyttöön, mutta sähköpostipalvelin ei ole vielä palauttanut postilaatikkoa ({error}). artcraftCloud yrittää uudelleen muutaman minuutin välein.
+The admin password is then kept on this server (encrypted). An API key can be revoked on its own without changing the admin password.	Ylläpitäjän salasana säilytetään sitten tällä palvelimella (salattuna). API-avain voidaan peruuttaa erikseen muuttamatta ylläpitäjän salasanaa.
+The app can open or insert other files you pick in the shell's file dialog (File ▸ Open, a picture…). It still cannot use your signed-in session. Only grant this if you trust the app with any file you might choose.	Sovellus voi avata tai lisätä muita tiedostoja, jotka valitset kuoren tiedostoikkunassa (Tiedosto ▸ Avaa, kuva…). Se ei silti voi käyttää kirjautunutta istuntoasi. Anna tämä vain, jos luotat sovellukseen minkä tahansa valitsemasi tiedoston kanssa.
+The app can open or insert other files you pick in the shell's file dialog. Only grant this if you trust the app with any file you might choose.	Sovellus voi avata tai lisätä muita tiedostoja, jotka valitset kuoren tiedostoikkunassa. Anna tämä vain, jos luotat sovellukseen minkä tahansa valitsemasi tiedoston kanssa.
+The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Sovellus avaa ja tallentaa valitsemasi asiakirjan ja voi luoda uuden tiedoston vain sinne, minne osoitat tallennusikkunassa. Se ei saa muuta levyäsi, ellet anna sitä myös alla.
+The app registry is up to date.	Sovellusrekisteri on ajan tasalla.
+The app sent a save with no bytes.	Sovellus lähetti tallennuksen ilman tavuja.
+The connection broke.	Yhteys katkesi.
+The current password is not right.	Nykyinen salasana ei ole oikein.
+The drive and the apps that have this language use it.	Levy ja sovellukset, joilla on tämä kieli, käyttävät sitä.
+The drive is not translated into this language yet and shows English; the apps that have it use it.	Levyä ei ole vielä käännetty tälle kielelle, ja se näyttää englantia; sovellukset, joilla kieli on, käyttävät sitä.
+The mail server does not serve this domain, so only the address is kept.	Sähköpostipalvelin ei palvele tätä verkkotunnusta, joten vain osoite säilytetään.
+The mail server has no domains yet. Add the one your addresses end in.	Sähköpostipalvelimella ei ole vielä verkkotunnuksia. Lisää se, johon osoitteesi päättyvät.
+The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Sähköpostipalvelin ei ole vielä palauttanut postilaatikkoa: {error}. artcraftCloud yrittää uudelleen muutaman minuutin välein.
+The mail server has not suspended the mailbox yet: {error}. artcraftCloud retries every few minutes.	Sähköpostipalvelin ei ole vielä keskeyttänyt postilaatikkoa: {error}. artcraftCloud yrittää uudelleen muutaman minuutin välein.
+The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Postilaatikolla on yhä luotu salasana. Siitä tulee heidän artcraftCloud-salasanansa seuraavalla kirjautumisella tai salasanan vaihdolla; siihen asti muut sähköpostisovellukset eivät voi kirjautua.
+The new password is the same as the current one.	Uusi salasana on sama kuin nykyinen.
+The new passwords do not match.	Uudet salasanat eivät täsmää.
+The registry could not be fetched: {error}	Rekisteriä ei voitu hakea: {error}
+The trash is empty.	Roskakori on tyhjä.
+Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Heidän viimeisin salasanan vaihtonsa ei tavoittanut sähköpostipalvelinta. artcraftCloud yrittää uudelleen muutaman minuutin välein ja heidän seuraavalla kirjautumisellaan.
+Theme	Teema
+These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Nämä rajoitukset koskevat alkuperän eristyksen lisäksi. Sovellus ei silti voi käyttää kirjautunutta istuntoa. Sähköpostin ja kalenterin käyttöä ei voi myöntää.
+These settings are yours on every browser. A change is written into each app's own options and takes effect the next time the app opens.	Nämä asetukset ovat omiasi kaikissa selaimissa. Muutos kirjoitetaan kunkin sovelluksen omiin asetuksiin ja tulee voimaan sovelluksen seuraavalla avauskerralla.
+They cannot sign in to the mailbox from any app (IMAP, SMTP, MailCraft) and cannot send mail. Mail sent to them is still delivered. Enabling the person restores it.	He eivät voi kirjautua postilaatikkoon miltään sovellukselta (IMAP, SMTP, MailCraft) eivätkä voi lähettää postia. Heille lähetetty posti toimitetaan yhä. Henkilön ottaminen takaisin käyttöön palauttaa sen.
+This app is not allowed to open other files.	Tämä sovellus ei saa avata muita tiedostoja.
+This app is not allowed to save files.	Tämä sovellus ei saa tallentaa tiedostoja.
+This cannot be undone.	Tätä ei voi perua.
+This deletes {address} and all of its mail on the mail server. It cannot be undone. Type the address to confirm.	Tämä poistaa osoitteen {address} ja kaiken sen postin sähköpostipalvelimelta. Tätä ei voi perua. Vahvista kirjoittamalla osoite.
+This file is too large for this server.	Tämä tiedosto on liian suuri tälle palvelimelle.
+This file type is already used.	Tämä tiedostotyyppi on jo käytössä.
+This link has a password	Tällä linkillä on salasana
+This link has expired.	Tämä linkki on vanhentunut.
+This server was started with ARTCRAFT_MAIL_URL={url}.	Tämä palvelin käynnistettiin arvolla ARTCRAFT_MAIL_URL={url}.
+Tick the box to confirm you understand this app is not on the trust list.	Rastita ruutu vahvistaaksesi, että ymmärrät, ettei tämä sovellus ole luotettujen luettelossa.
+Tick “continue anyway” below if you still want to install, then try again.	Rastita alla ”Jatka silti”, jos haluat silti asentaa, ja yritä uudelleen.
+Tick “continue anyway” below if you still want to save.	Rastita alla ”Jatka silti”, jos haluat silti tallentaa.
+Toggle sidebar	Näytä tai piilota sivupalkki
+Too many tries. Wait a few minutes and try again.	Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.
+Transfers	Siirrot
+Trash	Roskakori
+Type	Tyyppi
+Unknown	Tuntematon
+Unlink mailbox	Irrota postilaatikko
+Unlock	Avaa lukitus
+Unsaved changes	Tallentamattomia muutoksia
+Unstar	Poista tähti
+Unstarred {n} items.	Tähti poistettu {n} kohteesta.
+Unstarred.	Tähti poistettu.
+Unverified	Vahvistamaton
+Unverified app	Vahvistamaton sovellus
+Up one folder	Yksi kansio ylös
+Update	Päivitä
+Update available: {version}	Päivitys saatavilla: {version}
+Updated	Päivitetty
+Updating {app}	Päivitetään {app}
+Upload	Lähetä
+Upload a zip or connect a source.	Lähetä zip tai yhdistä lähde.
+Upload folder	Lähetä kansio
+Uploaded {n} files · {size}	Lähetetty {n} tiedostoa · {size}
+Use it	Käytä sitä
+Use this login once to create an API key, and store only the key (recommended)	Käytä tätä kirjautumista kerran API-avaimen luomiseen ja tallenna vain avain (suositus)
+Used once to create the API key, then forgotten.	Käytetään kerran API-avaimen luomiseen ja unohdetaan sen jälkeen.
+User	Käyttäjä
+Username	Käyttäjänimi
+Valid until	Voimassa asti
+Value	Arvo
+Verified	Vahvistettu
+Version	Versio
+Version {version}	Versio {version}
+Versions from the connected source. Updates stay off until you turn auto-update on.	Versiot yhdistetystä lähteestä. Päivitykset pysyvät pois päältä, kunnes otat automaattisen päivityksen käyttöön.
+Versions…	Versiot…
+View only — the file was not stored.	Vain katselu – tiedostoa ei tallennettu.
+What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Mitä ihmiset syöttävät IMAP- ja SMTP-palvelimeksi muissa sähköpostisovelluksissa. Jätä tyhjäksi käyttääksesi heidän verkkotunnuksensa MX-isäntää.
+What this app may do	Mitä tämä sovellus saa tehdä
+When	Milloin
+Who	Kuka
+Yes — the app can act as the signed-in user	Kyllä – sovellus voi toimia kirjautuneena käyttäjänä
+You can restore it from the trash later.	Voit palauttaa sen myöhemmin roskakorista.
+You can restore them from the trash later.	Voit palauttaa ne myöhemmin roskakorista.
+You have not shared anything yet.	Et ole vielä jakanut mitään.
+Your artcraftCloud password	artcraftCloud-salasanasi
+Your browser is downloading this. Its download list shows the progress.	Selaimesi lataa tätä. Sen latauslista näyttää etenemisen.
+Your files	Tiedostosi
+Your files, in the Crafting Apps.	Tiedostosi Crafting Appseissa.
+Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Viimeisin salasanan vaihtosi ei ole vielä tavoittanut sähköpostipalvelinta ({error}). Muut sähköpostisovellukset käyttävät yhä edellistä salasanaasi; artcraftCloud yrittää uudelleen muutaman minuutin välein ja seuraavalla kirjautumisellasi.
+Your latest changes to this document have not been saved to the drive.	Viimeisimpiä muutoksiasi tähän asiakirjaan ei ole tallennettu levylle.
+Your mailbox gets your artcraftCloud password the next time you sign in or change it. Until then other mail apps cannot sign in; MailCraft works already.	Postilaatikkosi saa artcraftCloud-salasanasi seuraavalla kirjautumiskerralla tai kun vaihdat sen. Siihen asti muut sähköpostisovellukset eivät voi kirjautua; MailCraft toimii jo.
+Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phones) with your email address and your artcraftCloud password.	Postilaatikkosi toimii missä tahansa IMAP-sähköpostisovelluksessa (Thunderbird, Apple Mail, Outlook, puhelimet) sähköpostiosoitteellasi ja artcraftCloud-salasanallasi.
+Your name in documents	Nimesi asiakirjoissa
+Your session ended. Sign in again.	Istuntosi päättyi. Kirjaudu sisään uudelleen.
+Zip file	Zip-tiedosto
+and {n} more	ja {n} muuta
+expired: new apps cannot be installed until it is renewed	vanhentunut: uusia sovelluksia ei voi asentaa, ennen kuin se uusitaan
+mail password at next sign-in	sähköpostin salasana seuraavalla kirjautumisella
+mail password not updated	sähköpostin salasanaa ei päivitetty
+mailbox not suspended yet	postilaatikkoa ei ole vielä keskeytetty
+mailbox still suspended	postilaatikko on yhä keskeytetty
+mailbox suspended	postilaatikko keskeytetty
+never	ei koskaan
+password	salasana
+port {port}, SSL/TLS	portti {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	portti {port}, SSL/TLS (tai {starttls} STARTTLS:llä)
+serial {serial}	sarjanumero {serial}
+{app} is back on {version}.	{app} on taas versiossa {version}.
+{app} is still downloading	{app} latautuu vielä
+{app} versions	{app}-versiot
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	Ylläpitäjä lisäsi sovelluksen {app}, eikä se ole artcraftCloudin luotettujen luettelossa. Se toimii hiekkalaatikossa tällä sivustolla eikä voi käyttää kirjautunutta istuntoasi. Se voi muokata tässä avaamaasi asiakirjaa ja voi luoda uuden tiedoston vain sinne, minne osoitat tallennusikkunassa.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on a separate domain with its own browser storage, and it cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	Ylläpitäjä lisäsi sovelluksen {app}, eikä se ole artcraftCloudin luotettujen luettelossa. Se toimii erillisellä verkkotunnuksella omalla selaimen tallennustilallaan eikä voi käyttää kirjautunutta istuntoasi. Se voi muokata tässä avaamaasi asiakirjaa ja voi luoda uuden tiedoston vain sinne, minne osoitat tallennusikkunassa.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on this site like an official app: it has full browser storage and can act as your signed-in user. Only open it if you trust this software.	Ylläpitäjä lisäsi sovelluksen {app}, eikä se ole artcraftCloudin luotettujen luettelossa. Se toimii tällä sivustolla kuin virallinen sovellus: sillä on täysi selaimen tallennustila ja se voi toimia kirjautuneena käyttäjänä. Avaa se vain, jos luotat tähän ohjelmistoon.
+{app} {version} is blocked by the app registry ({reason}). It was disabled because no allowed earlier version is on this server.	Sovellusrekisteri estää version {app} {version} ({reason}). Se poistettiin käytöstä, koska tällä palvelimella ei ole sallittua aiempaa versiota.
+{app} {version} is blocked by the app registry ({reason}). It was rolled back to {to} automatically.	Sovellusrekisteri estää version {app} {version} ({reason}). Se palautettiin automaattisesti versioon {to}.
+{app} {version} is blocked by the app registry ({reason}). Update it or roll it back.	Sovellusrekisteri estää version {app} {version} ({reason}). Päivitä se tai palauta aiempaan.
+{app} {version} is installed. People see it the next time their page loads.	{app} {version} on asennettu. Ihmiset näkevät sen seuraavan sivulatauksen yhteydessä.
+{count} DNS records	{count} DNS-tietuetta
+{count} optional records (autoconfig, SRV, MTA-STS…)	{count} valinnaista tietuetta (autoconfig, SRV, MTA-STS…)
+{domain} added. Publish its DNS records below.	{domain} lisätty. Julkaise sen DNS-tietueet alla.
+{done} done, {failed} failed: {name}: {error}	{done} valmista, {failed} epäonnistui: {name}: {error}
+{done} of {total} files · {loaded} of {size} · {percent}%	{done} / {total} tiedostoa · {loaded} / {size} · {percent} %
+{done} of {total} uploaded	{done} / {total} lähetetty
+{loaded} of {size} · {percent}%	{loaded} / {size} · {percent} %
+{loaded} received	{loaded} vastaanotettu
+{loaded} received · {n} files, {size} before zipping	{loaded} vastaanotettu · {n} tiedostoa, {size} ennen pakkaamista
+{name} was added with the mailbox {address}.	{name} lisättiin postilaatikolla {address}.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Jokainen saa postilaatikon itse: uudet ihmiset kun heidät luodaan (käyttäjänimi sähköpostin verkkotunnuksessa), kaikki muut seuraavalla kirjautumisella tai kun avaavat MailCraftin ensimmäisen kerran. Määritä sähköposti muualla kohdassa Ihmiset, jos haluat jättää jonkun pois.
+{n} files	{n} tiedostoa
+{n} in progress	{n} käynnissä
+{n} items	{n} kohdetta
+{n} selected	{n} valittu

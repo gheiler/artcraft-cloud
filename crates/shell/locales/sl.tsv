@@ -1,0 +1,532 @@
+# artcraftCloud shell, sl: English<TAB>translation. Keep {placeholders}.
+(your own registry keys)	(lastni ključi registra)
+A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub lastnik/repozitorij z običajnimi zip datotekami izdaj ali https naslov manifesta.
+API key	Ključ API
+API key (recommended)	Ključ API (priporočeno)
+API key created and stored. The admin password was not kept.	Ključ API je ustvarjen in shranjen. Skrbniško geslo ni bilo shranjeno.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL in drugo ime gostitelja
+Account	Račun
+Accounts	Računi
+Action	Dejanje
+Actions	Dejanja
+Active	Aktivno
+Add	Dodaj
+Add a member	Dodaj člana
+Add a person	Dodaj osebo
+Add domain	Dodaj domeno
+Add people or groups	Dodaj osebe ali skupine
+Adding {app}	Dodajanje aplikacije {app}
+Address to confirm	Naslov za potrditev
+Admin	Skrbnik
+Admin account	Skrbniški račun
+Admin account (fallback)	Skrbniški račun (nadomestni)
+All	Vse
+Allow the app to enter full screen.	Aplikaciji dovoli celozaslonski način.
+Allowed	Dovoljeno
+Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Vedno vključeno za aplikacijo z gostiteljskim mostom: urejanje in shranjevanje odprte datoteke ter ustvarjanje nove datoteke prek shraniti-pogovornega okna lupine.
+An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Priporočamo ključ API iz Stalwarta: v skrbniškem vmesniku Stalwarta odprite Račun › Poverilnice › Ključi API, ustvarite ključ z dovoljenji, nastavljenimi na Inherit, in ga prilepite. Ali pa se enkrat prijavite s skrbnikom Stalwarta in pustite, da artcraftCloud ustvari ključ. Z receptom cloud-init je to že opravljeno.
+Animations	Animacije
+Anyone with the link	Vsakdo s povezavo
+Anyone with the link can edit	Vsakdo s povezavo lahko ureja
+Anyone with the link can view	Vsakdo s povezavo si lahko ogleda
+App	Aplikacija
+App id	ID aplikacije
+App registry	Register aplikacij
+Appearance	Videz
+Applies to	Velja za
+Apps	Aplikacije
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.	Aplikacije prihajajo iz registra aplikacij artcraftCloud, podpisanega seznama aplikacij in različic, ki jih je varno zagnati. Tu dodate ali posodobite aplikacijo; tega strežnika ni treba posodabljati.
+Apps origin is {origin}.	Izvor aplikacij je {origin}.
+Ask your administrator	Vprašajte svojega skrbnika
+At least 10 characters. Your other sessions are signed out.	Vsaj 10 znakov. Vaše druge seje bodo odjavljene.
+Audit log	Dnevnik revizije
+Auto-update	Samodejna posodobitev
+Autosave	Samodejno shranjevanje
+Autosaving…	Samodejno shranjevanje …
+Available	Na voljo
+Back to your files	Nazaj na vaše datoteke
+Blocked	Blokirano
+Browser storage	Shramba brskalnika
+Can edit	Lahko ureja
+Can view	Lahko si ogleda
+Cancel	Prekliči
+Cancelled	Preklicano
+Centimeters	Centimetri
+Change password	Spremeni geslo
+Changing {app}	Spreminjanje aplikacije {app}
+Check for versions	Preveri različice
+Check now	Preveri zdaj
+Checking signatures and checksums…	Preverjanje podpisov in kontrolnih vsot …
+Checking…	Preverjanje …
+Checksum from the app's source	Kontrolna vsota iz vira aplikacije
+Checksum from the registry	Kontrolna vsota iz registra
+Choose a file	Izberite datoteko
+Choose a folder, then name the file. The app cannot see the rest of your drive.	Izberite mapo in nato poimenujte datoteko. Aplikacija ne vidi preostalega diska.
+Choose how this app is kept apart from the rest of artcraftCloud. You can change this later. Sandboxed iframe is the default.	Izberite, kako je ta aplikacija ločena od preostanka artcraftCloud. To lahko pozneje spremenite. Privzeta je izolirana iframe.
+Clear	Počisti
+Clear selection	Počisti izbor
+Clipboard	Odložišče
+Close	Zapri
+Collapse	Strni
+Collapse or expand	Strni ali razširi
+Collapse sidebar	Strni stransko vrstico
+Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Končnice, ločene z vejico, ki jih mora aplikacija odpirati, na primer md,txt. Ne vzamejo se iz zipa.
+Comma-separated suffixes, for example md,txt.	Končnice, ločene z vejico, na primer md,txt.
+Confirm new password	Potrdite novo geslo
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Povežite poštni strežnik Stalwart. Osebe, katerih e-poštni naslov je na eni od njegovih domen, lahko tam dobijo nabiralnik. MailCraft ga odpre brez vprašanja za geslo, druge poštne aplikacije pa se prijavijo z naslovom in geslom artcraftCloud.
+Connect a mail server first.	Najprej povežite poštni strežnik.
+Connected.	Povezano.
+Continue anyway	Vseeno nadaljuj
+Copied.	Kopirano.
+Copy	Kopiraj
+Copy built into this artcraftCloud	Kopija, vgrajena v ta artcraftCloud
+Copy here	Kopiraj sem
+Copy {name}	Kopiraj {name}
+Could not find a free name.	Ni bilo mogoče najti prostega imena.
+Could not save file types.	Vrst datotek ni bilo mogoče shraniti.
+Could not save the settings: {error}	Nastavitev ni bilo mogoče shraniti: {error}
+Create	Ustvari
+Create a mailbox for this address on the mail server	Ustvari nabiralnik za ta naslov na poštnem strežniku
+Create group	Ustvari skupino
+Create link	Ustvari povezavo
+Create the mailbox {address} on the mail server	Ustvari nabiralnik {address} na poštnem strežniku
+Current password	Trenutno geslo
+Danger zone	Nevarno območje
+Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Pozor: navadna ročno nameščena aplikacija lahko kliče API z vašo sejo in hrani podatke v brskalniku. Obkljukajte dodatno potrditev spodaj.
+Dark	Temno
+Delete	Izbriši
+Delete forever	Izbriši za vedno
+Delete forever?	Izbrišem za vedno?
+Delete group	Izbriši skupino
+Delete link	Izbriši povezavo
+Delete mailbox and mail	Izbriši nabiralnik in pošto
+Delete mailbox…	Izbriši nabiralnik …
+Description	Opis
+Details	Podrobnosti
+Disable	Onemogoči
+Disabled	Onemogočeno
+Discard changes	Opusti spremembe
+Discard unsaved changes?	Opustim neshranjene spremembe?
+Disconnect	Prekini povezavo
+Disconnected. Mailboxes stay on the mail server; people keep their email addresses.	Povezava prekinjena. Nabiralniki ostanejo na poštnem strežniku; osebe obdržijo svoje e-poštne naslove.
+Dismiss	Opusti
+Documents	Dokumenti
+Domains	Domene
+Done.	Končano.
+Download	Prenesi
+Download {name}	Prenesi {name}
+Downloaded · {size}	Preneseno · {size}
+Downloading…	Prenašanje …
+Downloading… {percent}%	Prenašanje … {percent} %
+Drag to move	Povlecite za premik
+Drop to upload to My files	Spustite za nalaganje v Moje datoteke
+Drop to upload to {folder}	Spustite za nalaganje v {folder}
+Each app's default	Privzeto za vsako aplikacijo
+Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Urejanje in shranjevanje odprte datoteke ter ustvarjanje nove datoteke prek shraniti-pogovornega okna lupine (mapo in ime izberete vi).
+Email	E-pošta
+Email (optional)	E-pošta (neobvezno)
+Email address	E-poštni naslov
+Email address only	Samo e-poštni naslov
+Email for {username}	E-pošta za {username}
+Email saved.	E-pošta shranjena.
+Empty the trash?	Izpraznim koš?
+Empty trash	Izprazni koš
+Enable	Omogoči
+Enabled	Omogočeno
+Enter a GitHub owner/repo or an https manifest URL.	Vnesite GitHub lastnik/repozitorij ali https naslov manifesta.
+Every app in the registry is installed.	Nameščene so vse aplikacije iz registra.
+Everything in the trash is deleted for good. This cannot be undone.	Vse v košu bo izbrisano za vedno. Tega ni mogoče razveljaviti.
+Expand	Razširi
+Expand sidebar	Razširi stransko vrstico
+Expires	Poteče
+Fades and smooth scrolling in the apps.	Pojemanje in tekoče drsenje v aplikacijah.
+Failed.	Ni uspelo.
+Fetched from the registry	Pridobljeno iz registra
+File name	Ime datoteke
+File types	Vrste datotek
+File types for {app}	Vrste datotek za {app}
+File types…	Vrste datotek …
+Files	Datoteke
+Filter by app	Filtriraj po aplikaciji
+Finished	Končano
+Folder	Mapa
+Folder name	Ime mape
+Folder {name}	Mapa {name}
+Folders keep their structure.	Mape ohranijo svojo strukturo.
+For rulers, margins and sizes.	Za ravnila, robove in velikosti.
+From this device…	Iz te naprave …
+Full (localStorage, IndexedDB, cookies)	Polno (localStorage, IndexedDB, piškotki)
+Full name (optional)	Polno ime (neobvezno)
+Full screen	Celoten zaslon
+GitHub releases	Izdaje na GitHubu
+Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Osebi dodelite e-poštni naslov v razdelku Osebe. Če je njegova domena na tem strežniku, artcraftCloud ustvari nabiralnik z geslom osebe za artcraftCloud, tako da lahko uporablja tudi druge poštne aplikacije, in ga spremeni, kadar osebe spremenijo svoje. MailCraft vstopi z ločenim geslom aplikacije, ki ga ta strežnik hrani zapečatenega. Z onemogočitvijo osebe se nabiralnik začasno ustavi, tako da se nobena poštna aplikacija ne more prijaviti ali pošiljati, dokler osebe znova ne omogočite, pošta zanjo pa še vedno prispe; z odstranitvijo nabiralnika se ta odveže, razen če ga izberete za izbris.
+Grants for {app}	Dovoljenja za {app}
+Grants…	Dovoljenja …
+Group {group}	Skupina {group}
+Group · 1 member	Skupina · 1 član
+Group · {count} members	Skupina · članov: {count}
+Groups	Skupine
+Handed off from the previous app.	Predano iz prejšnje aplikacije.
+Has a mailbox on the mail server	Ima nabiralnik na poštnem strežniku
+Hide	Skrij
+High — treat this like giving the app your login	Visoko — obravnavajte kot dajanje svoje prijave aplikaciji
+Host bridge	Gostiteljski most
+How the modes compare	Primerjava načinov
+I understand this app can act as the signed-in user and I still want regular isolation.	Razumem, da lahko ta aplikacija deluje kot prijavljeni uporabnik, in vseeno želim običajno izolacijo.
+I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Razumem, da ta različica ni na seznamu zaupanja artcraftCloud, in zaupam datoteki, ki jo dodajam.
+In use	V uporabi
+Inches	Palci
+Incoming (IMAP)	Dohodna (IMAP)
+Incompatible	Nezdružljivo
+Initials	Začetnice
+Install	Namesti
+Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Namestite aplikacijo, ki ni na seznamu zaupanja artcraftCloud. Teče v peskovniku na tem mestu in ne more uporabljati prijavljene seje. Dodajajte samo programsko opremo, ki ji zaupate.
+Install new allowed versions on its own (checked every 6 hours)	Samodejno namesti nove dovoljene različice (preverjanje vsakih 6 ur)
+Install unverified app	Namesti nepreverjeno aplikacijo
+Installed	Nameščeno
+Installed by hand	Nameščeno ročno
+Installing…	Nameščanje …
+Interface language	Jezik vmesnika
+Isolation	Izolacija
+Isolation changed	Izolacija spremenjena
+Isolation for {app}	Izolacija za {app}
+Isolation…	Izolacija …
+Language	Jezik
+Last check	Zadnje preverjanje
+Last fetched	Nazadnje pridobljeno
+Light	Svetlo
+Light, dark, or the same as your system.	Svetlo, temno ali enako kot vaš sistem.
+Link copied.	Povezava kopirana.
+Link created and copied.	Povezava ustvarjena in kopirana.
+Link permission	Dovoljenje povezave
+Links	Povezave
+Loading	Nalaganje
+Low — no session, own origin	Nizko — brez seje, lasten izvor
+Low — opaque origin	Nizko — neprozoren izvor
+Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Male črke, številke in vezaji. To postane ime mape pod /apps.
+Mail	Pošta
+Mail host for other apps	Poštni gostitelj za druge aplikacije
+Mail server	Poštni strežnik
+Mail server saved.	Poštni strežnik shranjen.
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft jim odpre ta nabiralnik. Če želite spremeniti naslov, najprej odvežite nabiralnik.
+Mailbox	Nabiralnik
+Mailbox deleted from the mail server.	Nabiralnik izbrisan s poštnega strežnika.
+Mailbox unlinked. It is still on the mail server.	Nabiralnik odvezan. Še vedno je na poštnem strežniku.
+Mailbox {address} created.	Nabiralnik {address} ustvarjen.
+Mailboxes	Nabiralniki
+Make admin	Nastavi za skrbnika
+Make it the default app for these file types, even if an official app already opens them	Naj bo privzeta aplikacija za te vrste datotek, tudi če jih že odpira uradna aplikacija
+Make this the default app for these types if an official app already opens them	Naj bo privzeta aplikacija za te vrste, če jih že odpira uradna aplikacija
+Make user	Nastavi za uporabnika
+Manifest URL	URL manifesta
+Measurement units	Merske enote
+Member	Član
+Millimeters	Milimetri
+Modified	Spremenjeno
+Move	Premakni
+Move here	Premakni sem
+Move to trash	Premakni v koš
+Move {name}	Premakni {name}
+Move {name} to the trash?	Premaknem {name} v koš?
+Move {n} items	Premakni elemente: {n}
+Move {n} items to the trash?	Premaknem elemente v koš: {n}?
+Moved to the trash.	Premaknjeno v koš.
+Moved {n} items to the trash.	V koš premaknjenih elementov: {n}.
+Moved {n} items.	Premaknjenih elementov: {n}.
+Moved.	Premaknjeno.
+My files	Moje datoteke
+Name	Ime
+Navigation	Navigacija
+New document	Nov dokument
+New folder	Nova mapa
+New group name	Ime nove skupine
+New name	Novo ime
+New password	Novo geslo
+New password for {username}	Novo geslo za {username}
+New {app} document	Nov dokument {app}
+No	Ne
+No app installs, updates or removals have been recorded yet.	Namestitve, posodobitve ali odstranitve aplikacij še niso bile zabeležene.
+No app opens this kind of file by its name. Pick one, or download it.	Nobena aplikacija ne odpre te vrste datoteke po njenem imenu. Izberite eno ali jo prenesite.
+No app takes this from the drive yet.	Nobena aplikacija tega še ne prevzame z diska.
+No files of that kind here.	Tu ni datotek te vrste.
+No folders inside.	Znotraj ni map.
+No groups yet. Groups let you share with a team in one step.	Še ni skupin. S skupinami delite z ekipo v enem koraku.
+No installed app opens {name}.	Nobena nameščena aplikacija ne odpre {name}.
+No mail server is connected, so only the address is kept.	Noben poštni strežnik ni povezan, zato se hrani samo naslov.
+No matching files in this folder.	V tej mapi ni ujemajočih se datotek.
+No registry	Brez registra
+None (default)	Brez (privzeto)
+None (zip only)	Brez (samo zip)
+None — settings go through the bridge	Brez — nastavitve gredo prek mostu
+None, plus the extra confirmation	Brez, plus dodatna potrditev
+Not connected.	Ni povezano.
+Not in the registry	Ni v registru
+Not installed	Ni nameščeno
+Not installed yet	Še ni nameščeno
+Not verified	Ni preverjeno
+Nothing has been shared with you yet.	Z vami še ni bilo deljeno nič.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Tu še ni ničesar. Spustite datoteke ali mape kamor koli na tej strani ali zgoraj ustvarite dokument.
+Now in the official registry	Zdaj v uradnem registru
+Off	Izklopljeno
+On	Vklopljeno
+Only admins manage people.	Osebe upravljajo samo skrbniki.
+Only the super admin manages apps.	Aplikacije upravlja samo glavni skrbnik.
+Only the super admin sets up mail.	Pošto nastavi samo glavni skrbnik.
+Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Namestiti je mogoče samo različice, ki jih dovoljuje register aplikacij. Vsaka se preveri s kontrolno vsoto registra in podpisom izdajatelja.
+Only you.	Samo vi.
+Open Apps	Odpri Aplikacije
+Open MailCraft	Odpri MailCraft
+Open People	Odpri Osebe
+Open anyway	Vseeno odpri
+Open with	Odpri z
+Open with…	Odpri z …
+Open {app}	Odpri {app}
+Open {name} with	Odpri {name} z
+Opened document	Odprt dokument
+Opening…	Odpiranje …
+Other files on the drive	Druge datoteke na disku
+Other mail apps	Druge poštne aplikacije
+Outgoing (SMTP)	Odhodna (SMTP)
+Own origin (localStorage, IndexedDB, cookies on the apps host)	Lasten izvor (localStorage, IndexedDB, piškotki na gostitelju aplikacij)
+Password	Geslo
+Password (10+ characters)	Geslo (10+ znakov)
+Password (at least 10 characters)	Geslo (vsaj 10 znakov)
+Password (optional)	Geslo (neobvezno)
+Password changed for artcraftCloud and the mailbox. Their sessions were signed out.	Geslo spremenjeno za artcraftCloud in nabiralnik. Njihove seje so bile odjavljene.
+Password changed for artcraftCloud and your mailbox. You were signed out everywhere else.	Geslo spremenjeno za artcraftCloud in vaš nabiralnik. Drugod ste bili odjavljeni.
+Password changed for artcraftCloud, but not yet for your mailbox. See Other mail apps below.	Geslo spremenjeno za artcraftCloud, a še ne za vaš nabiralnik. Glejte spodaj Druge poštne aplikacije.
+Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Geslo spremenjeno, a ga poštni strežnik še ni sprejel ({error}). Njihov nabiralnik obdrži staro geslo, dokler ponovni poskus artcraftCloud ne uspe.
+Password changed. Their sessions were signed out.	Geslo spremenjeno. Njihove seje so bile odjavljene.
+Password changed. You were signed out everywhere else.	Geslo spremenjeno. Drugod ste bili odjavljeni.
+People	Osebe
+People with access	Osebe z dostopom
+People you add find it under Shared.	Osebe, ki jih dodate, to najdejo pod Deljeno.
+People you add see everything in this folder.	Osebe, ki jih dodate, vidijo vse v tej mapi.
+Permission	Dovoljenje
+Points	Kaže na
+Preparing…	Pripravljanje …
+Publish these at your DNS provider so mail reaches this server and is trusted by others.	Objavite jih pri svojem ponudniku DNS, da pošta prispe na ta strežnik in da mu drugi zaupajo.
+Publisher	Izdajatelj
+Purpose	Namen
+Read from and write to the clipboard while the app is open.	Branje iz odložišča in pisanje vanj, medtem ko je aplikacija odprta.
+Recommended	Priporočeno
+Regular (same origin)	Običajno (isti izvor)
+Remove	Odstrani
+Remove access	Odstrani dostop
+Remove from group	Odstrani iz skupine
+Remove source	Odstrani vir
+Remove star	Odstrani zvezdico
+Remove {app} from this server? Documents stay in the drive; it is not installed again until you add it.	Odstranim {app} s tega strežnika? Dokumenti ostanejo na disku; aplikacija ni nameščena znova, dokler je ne dodate.
+Removed	Odstranjeno
+Rename	Preimenuj
+Rename {current}	Preimenuj {current}
+Reset password	Ponastavi geslo
+Restore	Obnovi
+Risk	Tveganje
+Role	Vloga
+Roll back to {version}	Povrni na {version}
+Roll {app} back to {version}?	Povrnem {app} na {version}?
+Rolled back	Povrnjeno
+Same as the browser	Enako kot brskalnik
+Same as the system	Enako kot sistem
+Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Isti izvor kot uradna aplikacija: polna shramba brskalnika (localStorage, IndexedDB, piškotki). Aplikacija lahko deluje kot prijavljeni uporabnik. Visoko tveganje — samo za programsko opremo, ki ji popolnoma zaupate. Za odprto datoteko se še vedno izdajo žetoni zmožnosti.
+Same site, opaque origin. No lasting localStorage, IndexedDB or cookies — settings go through the host bridge. Cannot use the signed-in session. No extra hostname.	Isto mesto, neprozoren izvor. Brez trajnih localStorage, IndexedDB ali piškotkov — nastavitve gredo prek gostiteljskega mostu. Ne more uporabljati prijavljene seje. Brez dodatnega imena gostitelja.
+Sandboxed iframe	Izolirana iframe
+Save	Shrani
+Save a copy	Shrani kopijo
+Save and create mailbox	Shrani in ustvari nabiralnik
+Save as	Shrani kot
+Save changes to the drive a few seconds after you stop typing	Shrani spremembe na disk nekaj sekund po tem, ko nehate tipkati
+Saved copy of an earlier fetch	Shranjena kopija prejšnjega prenosa
+Saved {candidate}.	Shranjeno {candidate}.
+Saved.	Shranjeno.
+Saved. Each app uses it the next time it opens.	Shranjeno. Vsaka aplikacija to uporabi ob naslednjem odprtju.
+Security	Varnost
+Select all	Izberi vse
+Select {name}	Izberi {name}
+Selected items	Izbrani elementi
+Separate domain	Ločena domena
+Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Ločena domena ni na voljo, dokler ARTCRAFT_APPS_URL ni nastavljen na drugo ime gostitelja za isti strežnik (na primer https://apps.your-domain). V Helmu nastavite appsUrl in ingress.appsHost ter znova naložite to stran.
+Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Streženo iz ARTCRAFT_APPS_URL, z lastnim pravim izvorom in delujočo shrambo brskalnika. Ne more uporabljati prijavljene seje. Potrebuje drugo ime gostitelja in potrdilo.
+Server	Strežnik
+Server address	Naslov strežnika
+Set password	Nastavi geslo
+Settings	Nastavitve
+Settings changed	Nastavitve spremenjene
+Setup	Nastavitev
+Share	Deli
+Share {name}	Deli {name}
+Shared	Deljeno
+Shared by me	Deljeno z mojo strani
+Shared files	Deljene datoteke
+Shared link	Deljena povezava
+Shared with me	Deljeno z mano
+Shown next to your comments.	Prikazano ob vaših komentarjih.
+Shown on comments, tracked changes and document properties.	Prikazano pri komentarjih, sledenih spremembah in lastnostih dokumenta.
+Sign in	Prijava
+Sign in with	Prijava z
+Sign out	Odjava
+Signature	Podpis
+Signed by the publisher	Podpisal izdajatelj
+Signed-in session	Prijavljena seja
+Size	Velikost
+Someone else changed this file.	Nekdo drug je spremenil to datoteko.
+Someone else changed this file. Save a copy to keep your version.	Nekdo drug je spremenil to datoteko. Shranite kopijo, da obdržite svojo različico.
+Source	Vir
+Source URL or owner/repo	URL vira ali lastnik/repozitorij
+Source changed	Vir spremenjen
+Source code	Izvorna koda
+Source for {app}	Vir za {app}
+Source…	Vir …
+Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Spletni naslov Stalwarta, kot ga doseže ta strežnik, npr. http://stalwart:8080 s poštnim profilom compose.
+Star	Dodaj zvezdico
+Star {name}	Dodaj zvezdico {name}
+Starred {n} items.	Z zvezdico označenih elementov: {n}.
+Starred.	Označeno z zvezdico.
+Starting…	Zagon …
+Status	Stanje
+Stop sharing	Prenehaj deliti
+Stored encrypted and never shown. Leave empty to keep it.	Shranjeno šifrirano in nikoli prikazano. Pustite prazno, da ga obdržite.
+Stored encrypted on this server and never shown again.	Shranjeno šifrirano na tem strežniku in nikoli več prikazano.
+Suggested	Predlagano
+Super admin	Glavni skrbnik
+Switch this install to the official, trusted build from the app registry?	Preklopim to namestitev na uradno, zaupanja vredno različico iz registra aplikacij?
+Switch to official	Preklopi na uradno
+System	Sistem
+Test connection	Preizkusi povezavo
+Testing…	Preizkušanje …
+That app	Ta aplikacija
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Lasten skrbnik Stalwarta, npr. admin@example.com. To ni vaša prijava v artcraftCloud: gre za ločena računa. Recept cloud-init ga shrani v /root/artcraft-mail-admin.txt.
+The account was created, but the mail server did not create the mailbox. Try again from Email.	Račun je bil ustvarjen, a poštni strežnik ni ustvaril nabiralnika. Poskusite znova v razdelku E-pošta.
+The account was disabled and its mailbox suspended.	Račun je bil onemogočen in njegov nabiralnik začasno ustavljen.
+The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Račun je bil onemogočen, a poštni strežnik nabiralnika še ni začasno ustavil ({error}). artcraftCloud poskusi znova vsakih nekaj minut.
+The account was enabled and its mailbox restored.	Račun je bil omogočen in njegov nabiralnik obnovljen.
+The account was enabled, but the mail server did not restore the mailbox yet ({error}). artcraftCloud retries every few minutes.	Račun je bil omogočen, a poštni strežnik nabiralnika še ni obnovil ({error}). artcraftCloud poskusi znova vsakih nekaj minut.
+The admin password is then kept on this server (encrypted). An API key can be revoked on its own without changing the admin password.	Skrbniško geslo se nato hrani na tem strežniku (šifrirano). Ključ API je mogoče preklicati ločeno, ne da bi spremenili skrbniško geslo.
+The app can open or insert other files you pick in the shell's file dialog (File ▸ Open, a picture…). It still cannot use your signed-in session. Only grant this if you trust the app with any file you might choose.	Aplikacija lahko odpre ali vstavi druge datoteke, ki jih izberete v pogovornem oknu datotek lupine (Datoteka ▸ Odpri, slika …). Še vedno ne more uporabljati vaše prijavljene seje. To dovolite le, če aplikaciji zaupate s katero koli datoteko, ki bi jo lahko izbrali.
+The app can open or insert other files you pick in the shell's file dialog. Only grant this if you trust the app with any file you might choose.	Aplikacija lahko odpre ali vstavi druge datoteke, ki jih izberete v pogovornem oknu datotek lupine. To dovolite le, če aplikaciji zaupate s katero koli datoteko, ki bi jo lahko izbrali.
+The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Aplikacija odpre in shrani dokument, ki ste ga izbrali, in lahko ustvari novo datoteko samo tam, kamor pokažete v pogovornem oknu za shranjevanje. Preostalega diska ne dobi, razen če to dovolite tudi spodaj.
+The app registry is up to date.	Register aplikacij je posodobljen.
+The app sent a save with no bytes.	Aplikacija je poslala shranjevanje brez bajtov.
+The connection broke.	Povezava se je prekinila.
+The current password is not right.	Trenutno geslo ni pravilno.
+The drive and the apps that have this language use it.	Uporabljata ga disk in aplikacije, ki imajo ta jezik.
+The drive is not translated into this language yet and shows English; the apps that have it use it.	Disk še ni preveden v ta jezik in prikazuje angleščino; aplikacije, ki ga imajo, ga uporabljajo.
+The mail server does not serve this domain, so only the address is kept.	Poštni strežnik ne streže te domene, zato se hrani samo naslov.
+The mail server has no domains yet. Add the one your addresses end in.	Poštni strežnik še nima domen. Dodajte tisto, s katero se končajo vaši naslovi.
+The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Poštni strežnik nabiralnika še ni obnovil: {error}. artcraftCloud poskusi znova vsakih nekaj minut.
+The mail server has not suspended the mailbox yet: {error}. artcraftCloud retries every few minutes.	Poštni strežnik nabiralnika še ni začasno ustavil: {error}. artcraftCloud poskusi znova vsakih nekaj minut.
+The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Nabiralnik ima še vedno ustvarjeno geslo. Postane njihovo geslo za artcraftCloud ob naslednji prijavi ali spremembi gesla; do takrat se druge poštne aplikacije ne morejo prijaviti.
+The new password is the same as the current one.	Novo geslo je enako trenutnemu.
+The new passwords do not match.	Novi gesli se ne ujemata.
+The registry could not be fetched: {error}	Registra ni bilo mogoče pridobiti: {error}
+The trash is empty.	Koš je prazen.
+Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Njihova zadnja sprememba gesla ni dosegla poštnega strežnika. artcraftCloud poskusi znova vsakih nekaj minut in ob njihovi naslednji prijavi.
+Theme	Tema
+These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Te omejitve veljajo poleg izolacije izvora. Aplikacija še vedno ne more uporabljati prijavljene seje. Dostopa do pošte in koledarja ni mogoče odobriti.
+These settings are yours on every browser. A change is written into each app's own options and takes effect the next time the app opens.	Te nastavitve so vaše v vsakem brskalniku. Sprememba se zapiše v možnosti posamezne aplikacije in začne veljati ob naslednjem odprtju aplikacije.
+They cannot sign in to the mailbox from any app (IMAP, SMTP, MailCraft) and cannot send mail. Mail sent to them is still delivered. Enabling the person restores it.	Ne morejo se prijaviti v nabiralnik iz nobene aplikacije (IMAP, SMTP, MailCraft) in ne morejo pošiljati pošte. Pošta, poslana njim, se še vedno dostavi. Z omogočitvijo osebe se to obnovi.
+This app is not allowed to open other files.	Ta aplikacija ne sme odpirati drugih datotek.
+This app is not allowed to save files.	Ta aplikacija ne sme shranjevati datotek.
+This cannot be undone.	Tega ni mogoče razveljaviti.
+This deletes {address} and all of its mail on the mail server. It cannot be undone. Type the address to confirm.	S tem izbrišete {address} in vso njegovo pošto na poštnem strežniku. Tega ni mogoče razveljaviti. Za potrditev vnesite naslov.
+This file is too large for this server.	Ta datoteka je za ta strežnik prevelika.
+This file type is already used.	Ta vrsta datoteke je že v uporabi.
+This link has a password	Ta povezava ima geslo
+This link has expired.	Ta povezava je potekla.
+This server was started with ARTCRAFT_MAIL_URL={url}.	Ta strežnik je bil zagnan z ARTCRAFT_MAIL_URL={url}.
+Tick the box to confirm you understand this app is not on the trust list.	Obkljukajte polje in potrdite, da razumete, da ta aplikacija ni na seznamu zaupanja.
+Tick “continue anyway” below if you still want to install, then try again.	Če vseeno želite namestiti, spodaj obkljukajte »Vseeno nadaljuj« in poskusite znova.
+Tick “continue anyway” below if you still want to save.	Če vseeno želite shraniti, spodaj obkljukajte »Vseeno nadaljuj«.
+Toggle sidebar	Preklopi stransko vrstico
+Too many tries. Wait a few minutes and try again.	Preveč poskusov. Počakajte nekaj minut in poskusite znova.
+Transfers	Prenosi
+Trash	Koš
+Type	Vrsta
+Unknown	Neznano
+Unlink mailbox	Odveži nabiralnik
+Unlock	Odkleni
+Unsaved changes	Neshranjene spremembe
+Unstar	Odstrani zvezdico
+Unstarred {n} items.	Zvezdica odstranjena z elementov: {n}.
+Unstarred.	Zvezdica odstranjena.
+Unverified	Nepreverjeno
+Unverified app	Nepreverjena aplikacija
+Up one folder	Eno mapo više
+Update	Posodobi
+Update available: {version}	Na voljo je posodobitev: {version}
+Updated	Posodobljeno
+Updating {app}	Posodabljanje aplikacije {app}
+Upload	Naloži
+Upload a zip or connect a source.	Naložite zip ali povežite vir.
+Upload folder	Naloži mapo
+Uploaded {n} files · {size}	Naloženih datotek: {n} · {size}
+Use it	Uporabi
+Use this login once to create an API key, and store only the key (recommended)	To prijavo uporabite enkrat za ustvarjanje ključa API in shranite samo ključ (priporočeno)
+Used once to create the API key, then forgotten.	Uporabljeno enkrat za ustvarjanje ključa API, nato pozabljeno.
+User	Uporabnik
+Username	Uporabniško ime
+Valid until	Velja do
+Value	Vrednost
+Verified	Preverjeno
+Version	Različica
+Version {version}	Različica {version}
+Versions from the connected source. Updates stay off until you turn auto-update on.	Različice iz povezanega vira. Posodobitve ostanejo izklopljene, dokler ne vklopite samodejne posodobitve.
+Versions…	Različice …
+View only — the file was not stored.	Samo ogled — datoteka ni bila shranjena.
+What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Kaj osebe vnesejo kot strežnik IMAP in SMTP v drugih poštnih aplikacijah. Pustite prazno za uporabo gostitelja MX njihove domene.
+What this app may do	Kaj sme ta aplikacija početi
+When	Kdaj
+Who	Kdo
+Yes — the app can act as the signed-in user	Da — aplikacija lahko deluje kot prijavljeni uporabnik
+You can restore it from the trash later.	Pozneje ga lahko obnovite iz koša.
+You can restore them from the trash later.	Pozneje jih lahko obnovite iz koša.
+You have not shared anything yet.	Še niste delili ničesar.
+Your artcraftCloud password	Vaše geslo za artcraftCloud
+Your browser is downloading this. Its download list shows the progress.	Vaš brskalnik to prenaša. Napredek kaže njegov seznam prenosov.
+Your files	Vaše datoteke
+Your files, in the Crafting Apps.	Vaše datoteke v Crafting Apps.
+Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Vaša zadnja sprememba gesla še ni dosegla poštnega strežnika ({error}). Druge poštne aplikacije še vedno uporabljajo vaše prejšnje geslo; artcraftCloud poskuša znova vsakih nekaj minut in ob vaši naslednji prijavi.
+Your latest changes to this document have not been saved to the drive.	Vaše zadnje spremembe tega dokumenta niso bile shranjene na disk.
+Your mailbox gets your artcraftCloud password the next time you sign in or change it. Until then other mail apps cannot sign in; MailCraft works already.	Vaš nabiralnik dobi vaše geslo za artcraftCloud ob naslednji prijavi ali spremembi gesla. Do takrat se druge poštne aplikacije ne morejo prijaviti; MailCraft že deluje.
+Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phones) with your email address and your artcraftCloud password.	Vaš nabiralnik deluje v kateri koli poštni aplikaciji IMAP (Thunderbird, Apple Mail, Outlook, telefoni) z vašim e-poštnim naslovom in geslom za artcraftCloud.
+Your name in documents	Vaše ime v dokumentih
+Your session ended. Sign in again.	Vaša seja se je končala. Prijavite se znova.
+Zip file	Datoteka zip
+and {n} more	in še {n}
+expired: new apps cannot be installed until it is renewed	poteklo: novih aplikacij ni mogoče namestiti, dokler ni obnovljeno
+mail password at next sign-in	poštno geslo ob naslednji prijavi
+mail password not updated	poštno geslo ni posodobljeno
+mailbox not suspended yet	nabiralnik še ni začasno ustavljen
+mailbox still suspended	nabiralnik je še vedno začasno ustavljen
+mailbox suspended	nabiralnik je začasno ustavljen
+never	nikoli
+password	geslo
+port {port}, SSL/TLS	vrata {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	vrata {port}, SSL/TLS (ali {starttls} s STARTTLS)
+serial {serial}	serijska številka {serial}
+{app} is back on {version}.	{app} je spet na {version}.
+{app} is still downloading	{app} se še prenaša
+{app} versions	Različice aplikacije {app}
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	Aplikacijo {app} je dodal skrbnik in ni na seznamu zaupanja artcraftCloud. Teče v peskovniku na tem mestu in ne more uporabljati vaše prijavljene seje. Lahko ureja dokument, ki ga tu odprete, novo datoteko pa lahko ustvari samo tam, kamor pokažete v pogovornem oknu za shranjevanje.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on a separate domain with its own browser storage, and it cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	Aplikacijo {app} je dodal skrbnik in ni na seznamu zaupanja artcraftCloud. Teče na ločeni domeni z lastno shrambo brskalnika in ne more uporabljati vaše prijavljene seje. Lahko ureja dokument, ki ga tu odprete, novo datoteko pa lahko ustvari samo tam, kamor pokažete v pogovornem oknu za shranjevanje.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on this site like an official app: it has full browser storage and can act as your signed-in user. Only open it if you trust this software.	Aplikacijo {app} je dodal skrbnik in ni na seznamu zaupanja artcraftCloud. Teče na tem mestu kot uradna aplikacija: ima polno shrambo brskalnika in lahko deluje kot prijavljeni uporabnik. Odprite jo samo, če tej programski opremi zaupate.
+{app} {version} is blocked by the app registry ({reason}). It was disabled because no allowed earlier version is on this server.	{app} {version} je blokirana s strani registra aplikacij ({reason}). Onemogočena je bila, ker na tem strežniku ni nobene dovoljene prejšnje različice.
+{app} {version} is blocked by the app registry ({reason}). It was rolled back to {to} automatically.	{app} {version} je blokirana s strani registra aplikacij ({reason}). Samodejno je bila povrnjena na {to}.
+{app} {version} is blocked by the app registry ({reason}). Update it or roll it back.	{app} {version} je blokirana s strani registra aplikacij ({reason}). Posodobite jo ali jo povrnite.
+{app} {version} is installed. People see it the next time their page loads.	{app} {version} je nameščena. Osebe jo bodo videle ob naslednjem nalaganju strani.
+{count} DNS records	Zapisov DNS: {count}
+{count} optional records (autoconfig, SRV, MTA-STS…)	Neobveznih zapisov: {count} (autoconfig, SRV, MTA-STS …)
+{domain} added. Publish its DNS records below.	Domena {domain} dodana. Spodaj objavite njene zapise DNS.
+{done} done, {failed} failed: {name}: {error}	Končano: {done}, neuspelo: {failed}: {name}: {error}
+{done} of {total} files · {loaded} of {size} · {percent}%	{done} od {total} datotek · {loaded} od {size} · {percent} %
+{done} of {total} uploaded	Naloženo {done} od {total}
+{loaded} of {size} · {percent}%	{loaded} od {size} · {percent} %
+{loaded} received	Prejeto: {loaded}
+{loaded} received · {n} files, {size} before zipping	Prejeto: {loaded} · datotek: {n}, {size} pred zipanjem
+{name} was added with the mailbox {address}.	{name} je bil dodan z nabiralnikom {address}.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Vsakdo dobi nabiralnik samodejno: novi uporabniki ob ustvarjanju (njihovo uporabniško ime na poštni domeni), vsi drugi ob naslednji prijavi ali ob prvem odprtju MailCrafta. Če želite nekoga izključiti, drugje v razdelku Osebe nastavite e-pošto.
+{n} files	Datotek: {n}
+{n} in progress	V teku: {n}
+{n} items	Elementov: {n}
+{n} selected	Izbrano: {n}

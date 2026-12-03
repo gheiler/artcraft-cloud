@@ -1,0 +1,532 @@
+# artcraftCloud shell, et: English<TAB>translation. Keep {placeholders}.
+(your own registry keys)	(sinu enda registrivõtmed)
+A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHubi omanik/hoidla tavaliste väljalaske-zip-failidega või manifesti https-aadress.
+API key	API-võti
+API key (recommended)	API-võti (soovitatav)
+API key created and stored. The admin password was not kept.	API-võti loodi ja salvestati. Administraatori parooli ei säilitatud.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL ja teine hostinimi
+Account	Konto
+Accounts	Kontod
+Action	Toiming
+Actions	Toimingud
+Active	Aktiivne
+Add	Lisa
+Add a member	Lisa liige
+Add a person	Lisa inimene
+Add domain	Lisa domeen
+Add people or groups	Lisa inimesi või rühmi
+Adding {app}	Rakenduse {app} lisamine
+Address to confirm	Kinnitatav aadress
+Admin	Administraator
+Admin account	Administraatori konto
+Admin account (fallback)	Administraatori konto (varu)
+All	Kõik
+Allow the app to enter full screen.	Luba rakendusel minna täisekraanile.
+Allowed	Lubatud
+Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Alati kaasatud hostisilla rakenduse puhul: avatud faili muutmine ja salvestamine ning uue faili loomine kesta salvestusdialoogi kaudu.
+An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Soovitatav on Stalwarti API-võti: ava Stalwarti haldusliideses Konto › Mandaadid › API-võtmed, loo võti õigustega Inherit ja kleebi see siia. Või logi korra sisse Stalwarti administraatoriga ja lase artcraftCloudil võti luua. Cloud-init retseptiga on see juba tehtud.
+Animations	Animatsioonid
+Anyone with the link	Kõik, kellel on link
+Anyone with the link can edit	Kõik, kellel on link, saavad muuta
+Anyone with the link can view	Kõik, kellel on link, saavad vaadata
+App	Rakendus
+App id	Rakenduse ID
+App registry	Rakenduste register
+Appearance	Välimus
+Applies to	Kehtib
+Apps	Rakendused
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.	Rakendused tulevad artcraftCloudi rakenduste registrist – allkirjastatud loendist rakendustest ja versioonidest, mida on ohutu käivitada. Lisa või uuenda rakendust siin; seda serverit pole vaja uuendada.
+Apps origin is {origin}.	Rakenduste päritolu on {origin}.
+Ask your administrator	Küsi oma administraatorilt
+At least 10 characters. Your other sessions are signed out.	Vähemalt 10 märki. Sinu muud seansid logitakse välja.
+Audit log	Auditilogi
+Auto-update	Automaatne uuendamine
+Autosave	Automaatne salvestamine
+Autosaving…	Salvestan automaatselt…
+Available	Saadaval
+Back to your files	Tagasi su failide juurde
+Blocked	Blokeeritud
+Browser storage	Brauseri salvestusruum
+Can edit	Saab muuta
+Can view	Saab vaadata
+Cancel	Tühista
+Cancelled	Tühistatud
+Centimeters	Sentimeetrid
+Change password	Muuda parooli
+Changing {app}	Rakenduse {app} muutmine
+Check for versions	Otsi versioone
+Check now	Kontrolli kohe
+Checking signatures and checksums…	Allkirjade ja kontrollsummade kontrollimine…
+Checking…	Kontrollin…
+Checksum from the app's source	Kontrollsumma rakenduse allikast
+Checksum from the registry	Kontrollsumma registrist
+Choose a file	Vali fail
+Choose a folder, then name the file. The app cannot see the rest of your drive.	Vali kaust ja anna failile nimi. Rakendus ei näe ülejäänud ketast.
+Choose how this app is kept apart from the rest of artcraftCloud. You can change this later. Sandboxed iframe is the default.	Vali, kuidas see rakendus ülejäänud artcraftCloudist eraldatakse. Seda saab hiljem muuta. Vaikimisi on liivakastis iframe.
+Clear	Tühjenda
+Clear selection	Tühista valik
+Clipboard	Lõikelaud
+Close	Sulge
+Collapse	Ahenda
+Collapse or expand	Ahenda või laienda
+Collapse sidebar	Ahenda külgriba
+Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Komadega eraldatud laiendid, mida rakendus peab avama, nt md,txt. Neid ei võeta zipist.
+Comma-separated suffixes, for example md,txt.	Komadega eraldatud laiendid, nt md,txt.
+Confirm new password	Kinnita uus parool
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Ühenda Stalwarti meiliserver. Inimesed, kelle e-posti aadress on ühes selle domeenis, saavad seal postkasti. MailCraft avab selle ilma parooli küsimata ja teised meilirakendused logivad sisse aadressi ja artcraftCloudi parooliga.
+Connect a mail server first.	Ühenda esmalt meiliserver.
+Connected.	Ühendatud.
+Continue anyway	Jätka ikkagi
+Copied.	Kopeeritud.
+Copy	Kopeeri
+Copy built into this artcraftCloud	Selle artcraftCloudi sisse ehitatud koopia
+Copy here	Kopeeri siia
+Copy {name}	Kopeeri {name}
+Could not find a free name.	Vaba nime ei leitud.
+Could not save file types.	Failitüüpe ei saanud salvestada.
+Could not save the settings: {error}	Seadeid ei saanud salvestada: {error}
+Create	Loo
+Create a mailbox for this address on the mail server	Loo sellele aadressile meiliserveris postkast
+Create group	Loo rühm
+Create link	Loo link
+Create the mailbox {address} on the mail server	Loo meiliserveris postkast {address}
+Current password	Praegune parool
+Danger zone	Ohutsoon
+Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Oht: tavaline kõrvalt laaditud rakendus võib kutsuda API-t sinu seansiga ja hoida andmeid brauseris. Märgi allpool lisakinnitus.
+Dark	Tume
+Delete	Kustuta
+Delete forever	Kustuta jäädavalt
+Delete forever?	Kustutada jäädavalt?
+Delete group	Kustuta rühm
+Delete link	Kustuta link
+Delete mailbox and mail	Kustuta postkast ja meilid
+Delete mailbox…	Kustuta postkast…
+Description	Kirjeldus
+Details	Üksikasjad
+Disable	Keela
+Disabled	Keelatud
+Discard changes	Loobu muudatustest
+Discard unsaved changes?	Loobuda salvestamata muudatustest?
+Disconnect	Katkesta ühendus
+Disconnected. Mailboxes stay on the mail server; people keep their email addresses.	Ühendus katkestatud. Postkastid jäävad meiliserverisse; inimesed säilitavad oma e-posti aadressid.
+Dismiss	Sulge
+Documents	Dokumendid
+Domains	Domeenid
+Done.	Valmis.
+Download	Laadi alla
+Download {name}	Laadi alla {name}
+Downloaded · {size}	Alla laaditud · {size}
+Downloading…	Allalaadimine…
+Downloading… {percent}%	Allalaadimine… {percent}%
+Drag to move	Lohista teisaldamiseks
+Drop to upload to My files	Lase lahti, et üles laadida kausta Minu failid
+Drop to upload to {folder}	Lase lahti, et üles laadida kausta {folder}
+Each app's default	Iga rakenduse vaikeväärtus
+Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Avatud faili muutmine ja salvestamine ning uue faili loomine kesta salvestusdialoogi kaudu (kausta ja nime valid sina).
+Email	E-post
+Email (optional)	E-post (valikuline)
+Email address	E-posti aadress
+Email address only	Ainult e-posti aadress
+Email for {username}	{username} e-post
+Email saved.	E-post salvestatud.
+Empty the trash?	Tühjendada prügikast?
+Empty trash	Tühjenda prügikast
+Enable	Luba
+Enabled	Lubatud
+Enter a GitHub owner/repo or an https manifest URL.	Sisesta GitHubi omanik/hoidla või manifesti https-aadress.
+Every app in the registry is installed.	Kõik registri rakendused on paigaldatud.
+Everything in the trash is deleted for good. This cannot be undone.	Kõik prügikastis olev kustutatakse jäädavalt. Seda ei saa tagasi võtta.
+Expand	Laienda
+Expand sidebar	Laienda külgriba
+Expires	Aegub
+Fades and smooth scrolling in the apps.	Hajumised ja sujuv kerimine rakendustes.
+Failed.	Ebaõnnestus.
+Fetched from the registry	Laaditud registrist
+File name	Faili nimi
+File types	Failitüübid
+File types for {app}	Rakenduse {app} failitüübid
+File types…	Failitüübid…
+Files	Failid
+Filter by app	Filtreeri rakenduse järgi
+Finished	Lõpetatud
+Folder	Kaust
+Folder name	Kausta nimi
+Folder {name}	Kaust {name}
+Folders keep their structure.	Kaustad säilitavad oma struktuuri.
+For rulers, margins and sizes.	Joonlaudade, äärevahede ja suuruste jaoks.
+From this device…	Sellest seadmest…
+Full (localStorage, IndexedDB, cookies)	Täielik (localStorage, IndexedDB, küpsised)
+Full name (optional)	Täisnimi (valikuline)
+Full screen	Täisekraan
+GitHub releases	GitHubi väljalasked
+Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Anna inimesele jaotises Inimesed e-posti aadress. Kui selle domeen on sellel serveril, loob artcraftCloud postkasti inimese artcraftCloudi parooliga, et ta saaks kasutada ka teisi meilirakendusi, ja muudab seda alati, kui inimene enda oma muudab. MailCraft pääseb sisse eraldi rakenduseparooliga, mida see server hoiab pitseeritult. Inimese keelamine peatab postkasti, nii et ükski meilirakendus ei saa sisse logida ega saata, kuni inimene uuesti lubatakse, kuid talle saadetud meilid jõuavad ikka kohale; postkasti eemaldamine ühendab selle lahti, kui sa ei vali selle kustutamist.
+Grants for {app}	Rakenduse {app} load
+Grants…	Load…
+Group {group}	Rühm {group}
+Group · 1 member	Rühm · 1 liige
+Group · {count} members	Rühm · {count} liiget
+Groups	Rühmad
+Handed off from the previous app.	Üle antud eelmisest rakendusest.
+Has a mailbox on the mail server	Tal on postkast meiliserveris
+Hide	Peida
+High — treat this like giving the app your login	Kõrge – käsitle seda nii, nagu annaksid rakendusele oma sisselogimise
+Host bridge	Hostisild
+How the modes compare	Režiimide võrdlus
+I understand this app can act as the signed-in user and I still want regular isolation.	Saan aru, et see rakendus võib tegutseda sisselogitud kasutajana, ja soovin siiski tavalist isolatsiooni.
+I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Saan aru, et see versioon pole artcraftCloudi usaldusloendis, ja usaldan faili, mida lisan.
+In use	Kasutusel
+Inches	Tollid
+Incoming (IMAP)	Sissetulev (IMAP)
+Incompatible	Ühildumatu
+Initials	Initsiaalid
+Install	Paigalda
+Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Paigalda rakendus, mis pole artcraftCloudi usaldusloendis. See töötab sellel saidil liivakastis ega saa kasutada sisselogitud seanssi. Lisa ainult tarkvara, mida usaldad.
+Install new allowed versions on its own (checked every 6 hours)	Paigalda uued lubatud versioonid ise (kontroll iga 6 tunni järel)
+Install unverified app	Paigalda kontrollimata rakendus
+Installed	Paigaldatud
+Installed by hand	Käsitsi paigaldatud
+Installing…	Paigaldan…
+Interface language	Liidese keel
+Isolation	Isolatsioon
+Isolation changed	Isolatsiooni muudeti
+Isolation for {app}	Rakenduse {app} isolatsioon
+Isolation…	Isolatsioon…
+Language	Keel
+Last check	Viimane kontroll
+Last fetched	Viimati laaditud
+Light	Hele
+Light, dark, or the same as your system.	Hele, tume või süsteemiga sama.
+Link copied.	Link kopeeritud.
+Link created and copied.	Link loodud ja kopeeritud.
+Link permission	Lingi õigus
+Links	Lingid
+Loading	Laadimine
+Low — no session, own origin	Madal – seanssi pole, oma päritolu
+Low — opaque origin	Madal – läbipaistmatu päritolu
+Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Väiketähed, numbrid ja sidekriipsud. Sellest saab kausta nimi aadressi /apps all.
+Mail	Meil
+Mail host for other apps	Meilihost teistele rakendustele
+Mail server	Meiliserver
+Mail server saved.	Meiliserver salvestatud.
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft avab selle postkasti nende jaoks. Aadressi muutmiseks eralda postkast esmalt lahti.
+Mailbox	Postkast
+Mailbox deleted from the mail server.	Postkast kustutati meiliserverist.
+Mailbox unlinked. It is still on the mail server.	Postkast eraldati. See on endiselt meiliserveris.
+Mailbox {address} created.	Postkast {address} loodud.
+Mailboxes	Postkastid
+Make admin	Tee administraatoriks
+Make it the default app for these file types, even if an official app already opens them	Tee see nende failitüüpide vaikerakenduseks, ka siis, kui ametlik rakendus neid juba avab
+Make this the default app for these types if an official app already opens them	Tee see nende tüüpide vaikerakenduseks, kui ametlik rakendus neid juba avab
+Make user	Tee kasutajaks
+Manifest URL	Manifesti URL
+Measurement units	Mõõtühikud
+Member	Liige
+Millimeters	Millimeetrid
+Modified	Muudetud
+Move	Teisalda
+Move here	Teisalda siia
+Move to trash	Teisalda prügikasti
+Move {name}	Teisalda {name}
+Move {name} to the trash?	Teisaldada {name} prügikasti?
+Move {n} items	Teisalda {n} üksust
+Move {n} items to the trash?	Teisaldada {n} üksust prügikasti?
+Moved to the trash.	Teisaldatud prügikasti.
+Moved {n} items to the trash.	{n} üksust teisaldati prügikasti.
+Moved {n} items.	{n} üksust teisaldati.
+Moved.	Teisaldatud.
+My files	Minu failid
+Name	Nimi
+Navigation	Navigeerimine
+New document	Uus dokument
+New folder	Uus kaust
+New group name	Uue rühma nimi
+New name	Uus nimi
+New password	Uus parool
+New password for {username}	Uus parool kasutajale {username}
+New {app} document	Uus {app} dokument
+No	Ei
+No app installs, updates or removals have been recorded yet.	Rakenduste paigaldamisi, uuendamisi ega eemaldamisi pole veel registreeritud.
+No app opens this kind of file by its name. Pick one, or download it.	Ükski rakendus ei ava seda tüüpi faili nime järgi. Vali üks või laadi fail alla.
+No app takes this from the drive yet.	Ükski rakendus ei võta seda veel kettalt vastu.
+No files of that kind here.	Siin pole sedalaadi faile.
+No folders inside.	Sees pole kaustu.
+No groups yet. Groups let you share with a team in one step.	Rühmi veel pole. Rühmadega saab jagada tiimiga ühe sammuga.
+No installed app opens {name}.	Ükski paigaldatud rakendus ei ava faili {name}.
+No mail server is connected, so only the address is kept.	Meiliserverit pole ühendatud, seega säilitatakse ainult aadress.
+No matching files in this folder.	Selles kaustas pole sobivaid faile.
+No registry	Registrit pole
+None (default)	Puudub (vaikimisi)
+None (zip only)	Puudub (ainult zip)
+None — settings go through the bridge	Puudub – seaded liiguvad silla kaudu
+None, plus the extra confirmation	Puudub, pluss lisakinnitus
+Not connected.	Pole ühendatud.
+Not in the registry	Pole registris
+Not installed	Pole paigaldatud
+Not installed yet	Pole veel paigaldatud
+Not verified	Kontrollimata
+Nothing has been shared with you yet.	Sinuga pole veel midagi jagatud.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Siin pole veel midagi. Lase failid või kaustad lahti kuhu tahes sellel lehel või loo ülal dokument.
+Now in the official registry	Nüüd ametlikus registris
+Off	Väljas
+On	Sees
+Only admins manage people.	Inimesi haldavad ainult administraatorid.
+Only the super admin manages apps.	Rakendusi haldab ainult superadministraator.
+Only the super admin sets up mail.	Meili seadistab ainult superadministraator.
+Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Paigaldada saab ainult versioone, mida rakenduste register lubab. Igaüht kontrollitakse registri kontrollsumma ja avaldaja allkirja vastu.
+Only you.	Ainult sina.
+Open Apps	Ava Rakendused
+Open MailCraft	Ava MailCraft
+Open People	Ava Inimesed
+Open anyway	Ava ikkagi
+Open with	Ava rakendusega
+Open with…	Ava rakendusega…
+Open {app}	Ava {app}
+Open {name} with	Ava {name} rakendusega
+Opened document	Avatud dokument
+Opening…	Avan…
+Other files on the drive	Muud failid kettal
+Other mail apps	Muud meilirakendused
+Outgoing (SMTP)	Väljaminev (SMTP)
+Own origin (localStorage, IndexedDB, cookies on the apps host)	Oma päritolu (localStorage, IndexedDB, küpsised rakenduste hostis)
+Password	Parool
+Password (10+ characters)	Parool (10+ märki)
+Password (at least 10 characters)	Parool (vähemalt 10 märki)
+Password (optional)	Parool (valikuline)
+Password changed for artcraftCloud and the mailbox. Their sessions were signed out.	Parool muudeti artcraftCloudis ja postkastis. Nende seansid logiti välja.
+Password changed for artcraftCloud and your mailbox. You were signed out everywhere else.	Parool muudeti artcraftCloudis ja sinu postkastis. Sind logiti mujal välja.
+Password changed for artcraftCloud, but not yet for your mailbox. See Other mail apps below.	Parool muudeti artcraftCloudis, kuid mitte veel sinu postkastis. Vaata allpool jaotist Muud meilirakendused.
+Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Parool muudeti, kuid meiliserver ei võtnud seda veel vastu ({error}). Nende postkast jääb vana parooli peale, kuni artcraftCloudi uus katse õnnestub.
+Password changed. Their sessions were signed out.	Parool muudeti. Nende seansid logiti välja.
+Password changed. You were signed out everywhere else.	Parool muudeti. Sind logiti mujal välja.
+People	Inimesed
+People with access	Juurdepääsuga inimesed
+People you add find it under Shared.	Sinu lisatud inimesed leiavad selle jaotisest Jagatud.
+People you add see everything in this folder.	Sinu lisatud inimesed näevad kõike selles kaustas.
+Permission	Luba
+Points	Viitab
+Preparing…	Ettevalmistus…
+Publish these at your DNS provider so mail reaches this server and is trusted by others.	Avalda need oma DNS-teenuse pakkujal, et meilid jõuaksid sellesse serverisse ja teised usaldaksid seda.
+Publisher	Avaldaja
+Purpose	Otstarve
+Read from and write to the clipboard while the app is open.	Loe lõikelauast ja kirjuta sinna, kui rakendus on avatud.
+Recommended	Soovitatav
+Regular (same origin)	Tavaline (sama päritolu)
+Remove	Eemalda
+Remove access	Eemalda juurdepääs
+Remove from group	Eemalda rühmast
+Remove source	Eemalda allikas
+Remove star	Eemalda täht
+Remove {app} from this server? Documents stay in the drive; it is not installed again until you add it.	Eemaldada {app} sellest serverist? Dokumendid jäävad kettale; rakendust ei paigaldata uuesti, kuni sa seda lisad.
+Removed	Eemaldatud
+Rename	Nimeta ümber
+Rename {current}	Nimeta ümber {current}
+Reset password	Lähtesta parool
+Restore	Taasta
+Risk	Risk
+Role	Roll
+Roll back to {version}	Pööra tagasi versioonile {version}
+Roll {app} back to {version}?	Pöörata {app} tagasi versioonile {version}?
+Rolled back	Tagasi pööratud
+Same as the browser	Sama mis brauseril
+Same as the system	Sama mis süsteemil
+Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Sama päritolu mis ametlikul rakendusel: täielik brauseri salvestusruum (localStorage, IndexedDB, küpsised). Rakendus võib tegutseda sisselogitud kasutajana. Kõrge risk – ainult tarkvarale, mida täielikult usaldad. Avatud faili jaoks väljastatakse endiselt võimesümboleid.
+Same site, opaque origin. No lasting localStorage, IndexedDB or cookies — settings go through the host bridge. Cannot use the signed-in session. No extra hostname.	Sama sait, läbipaistmatu päritolu. Püsivat localStorage'i, IndexedDB-d ega küpsiseid pole – seaded liiguvad hostisilla kaudu. Ei saa kasutada sisselogitud seanssi. Lisahostinime pole.
+Sandboxed iframe	Liivakastis iframe
+Save	Salvesta
+Save a copy	Salvesta koopia
+Save and create mailbox	Salvesta ja loo postkast
+Save as	Salvesta nimega
+Save changes to the drive a few seconds after you stop typing	Salvesta muudatused kettale mõni sekund pärast kirjutamise lõpetamist
+Saved copy of an earlier fetch	Eelmise laadimise salvestatud koopia
+Saved {candidate}.	{candidate} salvestatud.
+Saved.	Salvestatud.
+Saved. Each app uses it the next time it opens.	Salvestatud. Iga rakendus kasutab seda järgmisel avamisel.
+Security	Turvalisus
+Select all	Vali kõik
+Select {name}	Vali {name}
+Selected items	Valitud üksused
+Separate domain	Eraldi domeen
+Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Eraldi domeen pole saadaval, kuni ARTCRAFT_APPS_URL pole seatud sama serveri teisele hostinimele (nt https://apps.your-domain). Helmis sea appsUrl ja ingress.appsHost ning laadi see leht uuesti.
+Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Serveeritakse aadressilt ARTCRAFT_APPS_URL, oma tõelise päritolu ja toimiva brauseri salvestusruumiga. Ei saa kasutada sisselogitud seanssi. Vajab teist hostinime ja sertifikaati.
+Server	Server
+Server address	Serveri aadress
+Set password	Sea parool
+Settings	Seaded
+Settings changed	Seaded muudetud
+Setup	Seadistus
+Share	Jaga
+Share {name}	Jaga {name}
+Shared	Jagatud
+Shared by me	Minu jagatud
+Shared files	Jagatud failid
+Shared link	Jagatud link
+Shared with me	Minuga jagatud
+Shown next to your comments.	Kuvatakse sinu kommentaaride kõrval.
+Shown on comments, tracked changes and document properties.	Kuvatakse kommentaaridel, jälgitud muudatustel ja dokumendi omadustes.
+Sign in	Logi sisse
+Sign in with	Logi sisse kasutades
+Sign out	Logi välja
+Signature	Allkiri
+Signed by the publisher	Allkirjastanud avaldaja
+Signed-in session	Sisselogitud seanss
+Size	Suurus
+Someone else changed this file.	Keegi teine muutis seda faili.
+Someone else changed this file. Save a copy to keep your version.	Keegi teine muutis seda faili. Salvesta koopia, et oma versioon alles hoida.
+Source	Allikas
+Source URL or owner/repo	Allika URL või omanik/hoidla
+Source changed	Allikas muutus
+Source code	Lähtekood
+Source for {app}	Rakenduse {app} allikas
+Source…	Allikas…
+Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Stalwarti veebiaadress, nagu see server seda kätte saab, nt http://stalwart:8080 compose'i profiiliga mail.
+Star	Märgi tähega
+Star {name}	Märgi tähega {name}
+Starred {n} items.	{n} üksust märgiti tähega.
+Starred.	Märgitud tähega.
+Starting…	Käivitan…
+Status	Olek
+Stop sharing	Lõpeta jagamine
+Stored encrypted and never shown. Leave empty to keep it.	Salvestatakse krüptituna ja ei kuvata kunagi. Jäta tühjaks, et säilitada.
+Stored encrypted on this server and never shown again.	Salvestatakse krüptituna sellel serveril ja ei kuvata enam kunagi.
+Suggested	Soovitatud
+Super admin	Superadministraator
+Switch this install to the official, trusted build from the app registry?	Lülitada see paigaldus üle rakenduste registri ametlikule usaldusväärsele versioonile?
+Switch to official	Lülita üle ametlikule
+System	Süsteem
+Test connection	Testi ühendust
+Testing…	Testin…
+That app	See rakendus
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Stalwarti enda administraator, nt admin@example.com. See pole sinu artcraftCloudi sisselogimine: need on kaks eraldi kontot. Cloud-init retsept salvestab selle faili /root/artcraft-mail-admin.txt.
+The account was created, but the mail server did not create the mailbox. Try again from Email.	Konto loodi, kuid meiliserver ei loonud postkasti. Proovi uuesti jaotisest E-post.
+The account was disabled and its mailbox suspended.	Konto keelati ja selle postkast peatati.
+The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Konto keelati, kuid meiliserver pole postkasti veel peatanud ({error}). artcraftCloud proovib uuesti iga mõne minuti järel.
+The account was enabled and its mailbox restored.	Konto lubati ja selle postkast taastati.
+The account was enabled, but the mail server did not restore the mailbox yet ({error}). artcraftCloud retries every few minutes.	Konto lubati, kuid meiliserver pole postkasti veel taastanud ({error}). artcraftCloud proovib uuesti iga mõne minuti järel.
+The admin password is then kept on this server (encrypted). An API key can be revoked on its own without changing the admin password.	Seejärel hoitakse administraatori parooli sellel serveril (krüptituna). API-võtme saab eraldi tühistada, administraatori parooli muutmata.
+The app can open or insert other files you pick in the shell's file dialog (File ▸ Open, a picture…). It still cannot use your signed-in session. Only grant this if you trust the app with any file you might choose.	Rakendus võib avada või lisada muid faile, mille valid kesta failidialoogis (Fail ▸ Ava, pilt…). Ta ei saa siiski kasutada sinu sisselogitud seanssi. Anna see ainult siis, kui usaldad rakendust iga failiga, mille võiksid valida.
+The app can open or insert other files you pick in the shell's file dialog. Only grant this if you trust the app with any file you might choose.	Rakendus võib avada või lisada muid faile, mille valid kesta failidialoogis. Anna see ainult siis, kui usaldad rakendust iga failiga, mille võiksid valida.
+The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Rakendus avab ja salvestab sinu valitud dokumendi ning võib luua uue faili ainult kohta, mille salvestusdialoogis valid. Ülejäänud ketast ta ei saa, kui sa seda allpool ei luba.
+The app registry is up to date.	Rakenduste register on ajakohane.
+The app sent a save with no bytes.	Rakendus saatis salvestuse ilma baitideta.
+The connection broke.	Ühendus katkes.
+The current password is not right.	Praegune parool pole õige.
+The drive and the apps that have this language use it.	Seda kasutavad ketas ja rakendused, millel see keel on.
+The drive is not translated into this language yet and shows English; the apps that have it use it.	Ketas pole veel sellesse keelde tõlgitud ja näitab inglise keelt; rakendused, millel see keel on, kasutavad seda.
+The mail server does not serve this domain, so only the address is kept.	Meiliserver ei teenusta seda domeeni, seega säilitatakse ainult aadress.
+The mail server has no domains yet. Add the one your addresses end in.	Meiliserveris pole veel domeene. Lisa see, millega su aadressid lõpevad.
+The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Meiliserver pole postkasti veel taastanud: {error}. artcraftCloud proovib uuesti iga mõne minuti järel.
+The mail server has not suspended the mailbox yet: {error}. artcraftCloud retries every few minutes.	Meiliserver pole postkasti veel peatanud: {error}. artcraftCloud proovib uuesti iga mõne minuti järel.
+The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Postkastil on endiselt loodud parool. Sellest saab nende artcraftCloudi parool järgmisel sisselogimisel või parooli muutmisel; seni ei saa teised meilirakendused sisse logida.
+The new password is the same as the current one.	Uus parool on sama mis praegune.
+The new passwords do not match.	Uued paroolid ei kattu.
+The registry could not be fetched: {error}	Registrit ei saanud laadida: {error}
+The trash is empty.	Prügikast on tühi.
+Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Nende viimane paroolimuudatus ei jõudnud meiliserverisse. artcraftCloud proovib uuesti iga mõne minuti järel ja nende järgmisel sisselogimisel.
+Theme	Teema
+These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Need piirangud kehtivad lisaks päritolu isolatsioonile. Rakendus ei saa siiski kasutada sisselogitud seanssi. Meili ja kalendri juurdepääsu ei saa anda.
+These settings are yours on every browser. A change is written into each app's own options and takes effect the next time the app opens.	Need seaded on sinu omad igas brauseris. Muudatus kirjutatakse iga rakenduse enda valikutesse ja jõustub rakenduse järgmisel avamisel.
+They cannot sign in to the mailbox from any app (IMAP, SMTP, MailCraft) and cannot send mail. Mail sent to them is still delivered. Enabling the person restores it.	Nad ei saa postkasti ühestki rakendusest (IMAP, SMTP, MailCraft) sisse logida ega meile saata. Neile saadetud meilid toimetatakse endiselt kätte. Inimese lubamine taastab selle.
+This app is not allowed to open other files.	See rakendus ei tohi muid faile avada.
+This app is not allowed to save files.	See rakendus ei tohi faile salvestada.
+This cannot be undone.	Seda ei saa tagasi võtta.
+This deletes {address} and all of its mail on the mail server. It cannot be undone. Type the address to confirm.	See kustutab aadressi {address} ja kogu selle meili meiliserveris. Seda ei saa tagasi võtta. Kinnitamiseks sisesta aadress.
+This file is too large for this server.	See fail on sellele serverile liiga suur.
+This file type is already used.	Seda failitüüpi kasutatakse juba.
+This link has a password	Sellel lingil on parool
+This link has expired.	See link on aegunud.
+This server was started with ARTCRAFT_MAIL_URL={url}.	See server käivitati väärtusega ARTCRAFT_MAIL_URL={url}.
+Tick the box to confirm you understand this app is not on the trust list.	Märgi ruut, et kinnitada, et saad aru, et see rakendus pole usaldusloendis.
+Tick “continue anyway” below if you still want to install, then try again.	Märgi allpool „Jätka ikkagi“, kui soovid siiski paigaldada, ja proovi uuesti.
+Tick “continue anyway” below if you still want to save.	Märgi allpool „Jätka ikkagi“, kui soovid siiski salvestada.
+Toggle sidebar	Lülita külgriba
+Too many tries. Wait a few minutes and try again.	Liiga palju katseid. Oota mõni minut ja proovi uuesti.
+Transfers	Ülekanded
+Trash	Prügikast
+Type	Tüüp
+Unknown	Teadmata
+Unlink mailbox	Eralda postkast
+Unlock	Ava lukust
+Unsaved changes	Salvestamata muudatused
+Unstar	Eemalda täht
+Unstarred {n} items.	{n} üksuselt eemaldati täht.
+Unstarred.	Täht eemaldatud.
+Unverified	Kontrollimata
+Unverified app	Kontrollimata rakendus
+Up one folder	Üks kaust üles
+Update	Uuenda
+Update available: {version}	Uuendus saadaval: {version}
+Updated	Uuendatud
+Updating {app}	Rakenduse {app} uuendamine
+Upload	Laadi üles
+Upload a zip or connect a source.	Laadi üles zip või ühenda allikas.
+Upload folder	Laadi kaust üles
+Uploaded {n} files · {size}	Üles laaditi {n} faili · {size}
+Use it	Kasuta seda
+Use this login once to create an API key, and store only the key (recommended)	Kasuta seda sisselogimist üks kord API-võtme loomiseks ja salvesta ainult võti (soovitatav)
+Used once to create the API key, then forgotten.	Kasutatakse üks kord API-võtme loomiseks ja unustatakse seejärel.
+User	Kasutaja
+Username	Kasutajanimi
+Valid until	Kehtib kuni
+Value	Väärtus
+Verified	Kontrollitud
+Version	Versioon
+Version {version}	Versioon {version}
+Versions from the connected source. Updates stay off until you turn auto-update on.	Versioonid ühendatud allikast. Uuendused jäävad välja lülitatuks, kuni lülitad automaatse uuendamise sisse.
+Versions…	Versioonid…
+View only — the file was not stored.	Ainult vaatamiseks – faili ei salvestatud.
+What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Mida inimesed sisestavad teistes meilirakendustes IMAP- ja SMTP-serveriks. Jäta tühjaks, et kasutada nende domeeni MX-hosti.
+What this app may do	Mida see rakendus tohib
+When	Millal
+Who	Kes
+Yes — the app can act as the signed-in user	Jah – rakendus võib tegutseda sisselogitud kasutajana
+You can restore it from the trash later.	Saad selle hiljem prügikastist taastada.
+You can restore them from the trash later.	Saad need hiljem prügikastist taastada.
+You have not shared anything yet.	Sa pole veel midagi jaganud.
+Your artcraftCloud password	Sinu artcraftCloudi parool
+Your browser is downloading this. Its download list shows the progress.	Sinu brauser laeb seda alla. Selle allalaadimisloend näitab edenemist.
+Your files	Sinu failid
+Your files, in the Crafting Apps.	Sinu failid Crafting Appsis.
+Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Sinu viimane paroolimuudatus pole veel meiliserverisse jõudnud ({error}). Teised meilirakendused kasutavad endiselt sinu eelmist parooli; artcraftCloud proovib uuesti iga mõne minuti järel ja sinu järgmisel sisselogimisel.
+Your latest changes to this document have not been saved to the drive.	Sinu viimaseid muudatusi selles dokumendis pole kettale salvestatud.
+Your mailbox gets your artcraftCloud password the next time you sign in or change it. Until then other mail apps cannot sign in; MailCraft works already.	Sinu postkast saab sinu artcraftCloudi parooli järgmisel sisselogimisel või selle muutmisel. Seni ei saa teised meilirakendused sisse logida; MailCraft juba töötab.
+Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phones) with your email address and your artcraftCloud password.	Sinu postkast töötab igas IMAP-meilirakenduses (Thunderbird, Apple Mail, Outlook, telefonid) sinu e-posti aadressi ja artcraftCloudi parooliga.
+Your name in documents	Sinu nimi dokumentides
+Your session ended. Sign in again.	Sinu seanss lõppes. Logi uuesti sisse.
+Zip file	Zip-fail
+and {n} more	ja veel {n}
+expired: new apps cannot be installed until it is renewed	aegunud: uusi rakendusi ei saa paigaldada, kuni see pole uuendatud
+mail password at next sign-in	meiliparool järgmisel sisselogimisel
+mail password not updated	meiliparooli ei uuendatud
+mailbox not suspended yet	postkasti pole veel peatatud
+mailbox still suspended	postkast on endiselt peatatud
+mailbox suspended	postkast on peatatud
+never	mitte kunagi
+password	parool
+port {port}, SSL/TLS	port {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	port {port}, SSL/TLS (või {starttls} STARTTLS-iga)
+serial {serial}	seerianumber {serial}
+{app} is back on {version}.	{app} on tagasi versioonil {version}.
+{app} is still downloading	{app} alles laaditakse alla
+{app} versions	{app} versioonid
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	Rakenduse {app} lisas administraator ja see pole artcraftCloudi usaldusloendis. See töötab sellel saidil liivakastis ega saa kasutada sinu sisselogitud seanssi. See võib muuta dokumenti, mille siin avad, ja luua uue faili ainult kohta, mille salvestusdialoogis valid.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on a separate domain with its own browser storage, and it cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	Rakenduse {app} lisas administraator ja see pole artcraftCloudi usaldusloendis. See töötab eraldi domeenil oma brauseri salvestusruumiga ega saa kasutada sinu sisselogitud seanssi. See võib muuta dokumenti, mille siin avad, ja luua uue faili ainult kohta, mille salvestusdialoogis valid.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on this site like an official app: it has full browser storage and can act as your signed-in user. Only open it if you trust this software.	Rakenduse {app} lisas administraator ja see pole artcraftCloudi usaldusloendis. See töötab sellel saidil nagu ametlik rakendus: tal on täielik brauseri salvestusruum ja ta võib tegutseda sisselogitud kasutajana. Ava see ainult siis, kui usaldad seda tarkvara.
+{app} {version} is blocked by the app registry ({reason}). It was disabled because no allowed earlier version is on this server.	Rakenduste register blokeerib versiooni {app} {version} ({reason}). See keelati, sest sellel serveril pole lubatud varasemat versiooni.
+{app} {version} is blocked by the app registry ({reason}). It was rolled back to {to} automatically.	Rakenduste register blokeerib versiooni {app} {version} ({reason}). See pöörati automaatselt tagasi versioonile {to}.
+{app} {version} is blocked by the app registry ({reason}). Update it or roll it back.	Rakenduste register blokeerib versiooni {app} {version} ({reason}). Uuenda see või pööra tagasi.
+{app} {version} is installed. People see it the next time their page loads.	{app} {version} on paigaldatud. Inimesed näevad seda järgmisel lehe laadimisel.
+{count} DNS records	{count} DNS-kirjet
+{count} optional records (autoconfig, SRV, MTA-STS…)	{count} valikulist kirjet (autoconfig, SRV, MTA-STS…)
+{domain} added. Publish its DNS records below.	{domain} lisatud. Avalda selle DNS-kirjed allpool.
+{done} done, {failed} failed: {name}: {error}	{done} valmis, {failed} ebaõnnestus: {name}: {error}
+{done} of {total} files · {loaded} of {size} · {percent}%	{done} / {total} faili · {loaded} / {size} · {percent}%
+{done} of {total} uploaded	{done} / {total} üles laaditud
+{loaded} of {size} · {percent}%	{loaded} / {size} · {percent}%
+{loaded} received	{loaded} vastu võetud
+{loaded} received · {n} files, {size} before zipping	{loaded} vastu võetud · {n} faili, {size} enne zippimist
+{name} was added with the mailbox {address}.	{name} lisati postkastiga {address}.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Igaüks saab postkasti ise: uued inimesed nende loomisel (nende kasutajanimi meilidomeenis), kõik teised järgmisel sisselogimisel või MailCrafti esmakordsel avamisel. Määra e-post mujal jaotises Inimesed, et keegi välja jätta.
+{n} files	{n} faili
+{n} in progress	{n} pooleli
+{n} items	{n} üksust
+{n} selected	{n} valitud
