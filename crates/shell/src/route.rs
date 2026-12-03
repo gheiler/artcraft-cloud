@@ -7,6 +7,7 @@
 //! | `/shared`, `/shared/<id>/<folder>` | Shared with me / inside a share |
 //! | `/trash`, `/people` | Trash, People (admins) |
 //! | `/admin/apps` | Apps (super admin) |
+//! | `/admin/updates` | Updates (super admin) |
 //! | `/settings` | Settings |
 //! | `/connect` | Connect to your computer |
 //! | `/s/<token>` | A public link |
@@ -22,6 +23,7 @@ pub enum Route {
     Trash,
     People,
     Apps,
+    Updates,
     Mail,
     Settings,
     Connect,
@@ -67,6 +69,7 @@ impl Route {
             Some("trash") => Route::Trash,
             Some("people") => Route::People,
             Some("admin") if segments.get(1).map(String::as_str) == Some("apps") => Route::Apps,
+            Some("admin") if segments.get(1).map(String::as_str) == Some("updates") => Route::Updates,
             Some("mail") => Route::Mail,
             Some("settings") => Route::Settings,
             Some("connect") => Route::Connect,
@@ -103,6 +106,7 @@ impl Route {
             Route::Trash => "/trash".into(),
             Route::People => "/people".into(),
             Route::Apps => "/admin/apps".into(),
+            Route::Updates => "/admin/updates".into(),
             Route::Mail => "/mail".into(),
             Route::Settings => "/settings".into(),
             Route::Connect => "/connect".into(),

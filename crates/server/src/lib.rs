@@ -2,6 +2,7 @@
 //! the static Crafting App builds.
 
 pub mod apps;
+mod archive;
 mod capability;
 mod config;
 mod db;
@@ -19,6 +20,7 @@ mod static_files;
 mod store;
 mod stalwart;
 mod throttle;
+pub mod updates;
 mod vault;
 mod davlock;
 mod webdav;

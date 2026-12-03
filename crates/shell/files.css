@@ -1,0 +1,119 @@
+/* My files: selection, bulk bar, stars, drop overlay and the transfers panel. */
+
+/* Checkbox in the name cell, so the table keeps its four columns. */
+.file-table .name-cell .file-name { flex: 1; width: auto; min-width: 0; }
+.file-table .name-cell { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
+.file-table th.name-col .row-check { vertical-align: middle; margin-right: var(--space-8); }
+.row-check {
+  appearance: none; -webkit-appearance: none; flex: none;
+  width: 18px; height: 18px; margin: 0; border: 1.5px solid var(--black-40); border-radius: var(--radius-4);
+  background: transparent; cursor: pointer; display: inline-grid; place-content: center;
+}
+.row-check:hover { border-color: var(--primary-strong); }
+.row-check:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.row-check:checked, .row-check:indeterminate { background: var(--primary-strong); border-color: var(--primary-strong); }
+.row-check:checked::after {
+  content: ""; width: 5px; height: 9px; margin-top: -2px; border: solid var(--on-primary-strong); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.row-check:indeterminate::after { content: ""; width: 9px; height: 2px; background: var(--on-primary-strong); }
+.file-table tr.row.selected td { background: var(--primary-faint); }
+.file-table tr.row.selected:hover td { background: var(--primary-soft); }
+
+/* Bulk bar: replaces nothing, sits above the table while something is ticked. */
+.bulk-bar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: var(--space-8); flex-wrap: wrap;
+  padding: var(--space-8) var(--space-12); margin: 0 0 var(--space-8);
+  background: var(--primary-faint); border: 1px solid var(--primary-soft); border-radius: var(--radius-12);
+  backdrop-filter: blur(var(--glass-1-blur));
+}
+.bulk-count { margin-right: var(--space-8); }
+.bulk-bar .button { gap: var(--space-4); }
+.bulk-clear { margin-left: auto; }
+
+/* Stars */
+.star-icon svg { transition: fill .12s ease, color .12s ease; }
+.star-on { color: #d99400; }
+.star-on svg { fill: currentColor; }
+:root[data-theme="dark"] .star-on { color: var(--yellow); }
+@media (prefers-color-scheme: dark) { :root[data-theme="system"] .star-on { color: var(--yellow); } }
+.file-table tr.row .row-actions .icon-button.star-on { opacity: 1; }
+.button .star-icon { display: inline-grid; }
+
+/* Drop overlay: over the whole window, never in the way of the pointer. */
+.drop-overlay {
+  position: fixed; inset: 0; z-index: 80; pointer-events: none; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  backdrop-filter: blur(2px);
+}
+.drop-overlay::before {
+  content: ""; position: absolute; inset: var(--space-12); border: 2px dashed var(--primary-strong); border-radius: var(--radius-20);
+}
+.drop-card {
+  position: relative; display: grid; justify-items: center; gap: var(--space-8); text-align: center;
+  padding: var(--space-28) var(--space-40); background: var(--background-1); border-radius: var(--radius-16);
+  box-shadow: var(--glass-2-shadow); max-width: min(420px, calc(100vw - 48px));
+}
+.drop-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--radius-full); background: var(--primary-soft); color: var(--primary-strong); }
+.drop-icon svg { width: 24px; height: 24px; }
+.drop-card strong { font-size: var(--text-16); line-height: var(--leading-16); overflow-wrap: anywhere; }
+
+/* Transfers panel */
+.transfers {
+  position: fixed; right: var(--space-16); bottom: var(--space-16); z-index: 55;
+  width: min(380px, calc(100vw - 32px)); max-height: min(70vh, 520px); display: flex; flex-direction: column;
+  background: var(--background-1); border: 1px solid var(--line); border-radius: var(--radius-16);
+  box-shadow: var(--glass-2-shadow); overflow: hidden;
+}
+.transfers > header { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-8) var(--space-4) var(--space-4); border-bottom: 1px solid var(--line); }
+.transfers-title { flex: 1; display: flex; align-items: center; gap: var(--space-8); border: 0; background: none; padding: var(--space-8); cursor: pointer; text-align: left; border-radius: var(--radius-8); }
+.transfers-title:hover { background: var(--hover); }
+.transfers-title .chev { display: inline-grid; transition: transform .15s ease; transform: rotate(-90deg); }
+.transfers-title .chev.open { transform: rotate(90deg); }
+.transfer-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+.transfer { display: flex; align-items: flex-start; gap: var(--space-12); padding: var(--space-12) var(--space-12) var(--space-12) var(--space-16); border-bottom: 1px solid var(--surface-2); }
+.transfer:last-child { border-bottom: 0; }
+.transfer-icon { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--radius-8); background: var(--primary-faint); color: var(--primary-strong); }
+.transfer.failed .transfer-icon { background: var(--danger-soft); color: var(--danger); }
+.transfer-main { flex: 1; min-width: 0; display: grid; gap: var(--space-4); }
+.transfer-title { font-weight: var(--weight-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.transfer-sub { font-size: var(--text-12); line-height: var(--leading-12); overflow-wrap: anywhere; }
+.transfer.failed .transfer-sub { color: var(--danger); }
+.transfer .progress { height: 6px; }
+.transfer.failed .progress-bar { background: var(--danger); }
+.transfer .progress.indeterminate .progress-bar { width: 40%; }
+.transfer-files, .transfer-errors { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: 2px; font-size: var(--text-12); line-height: var(--leading-12); }
+.transfer-files li { display: flex; justify-content: space-between; gap: var(--space-8); }
+.transfer-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.transfer-errors { color: var(--danger); overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .drive .tools { flex-wrap: wrap; }
+  .file-table .name-cell { gap: var(--space-4); }
+  .row-check { width: 22px; height: 22px; }
+  .bulk-bar { gap: var(--space-4); padding: var(--space-8); }
+  .bulk-count { width: 100%; margin: 0; }
+  .bulk-clear { margin-left: 0; }
+  .transfers { right: var(--space-8); left: var(--space-8); bottom: var(--space-8); width: auto; }
+  .drop-card { padding: var(--space-20); }
+}
+
+/* The columns size to their content (the name takes the rest), so the row actions keep to a line. */
+.file-table { table-layout: auto; }
+.file-table .name-col { max-width: 0; overflow: hidden; }
+.file-table .name-cell .label { white-space: nowrap; }
+.file-table th:nth-child(2), .file-table th:nth-child(3), .file-table td:nth-child(2), .file-table td:nth-child(3) { white-space: nowrap; }
+.file-table th.actions-col, .file-table td.row-actions { width: 1%; white-space: nowrap; }
+@media (max-width: 760px) {
+  /* A row becomes two lines: the name and size, then the actions (up to eight) wrapping beneath. */
+  .file-table th:nth-child(n+3) { display: none; }
+  .file-table th.name-col { max-width: none; }
+  .file-table tbody tr.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid var(--surface-2); }
+  .file-table tbody tr.row td { display: block; border-bottom: 0; height: auto; min-width: 0; }
+  .file-table tbody tr.row td.name-col { max-width: none; }
+  .file-table tbody tr.row td:nth-child(2) { display: none; }
+  .file-table tbody tr.row td:nth-child(3) { align-self: center; }
+  .file-table tbody tr.row td.row-actions { grid-column: 1 / -1; width: auto; text-align: left; white-space: normal; padding-top: 0; }
+  .file-table tbody tr.row td.row-actions > :first-child { margin-left: 0; }
+  .file-table tbody tr.row td[colspan] { grid-column: 1 / -1; }
+}

@@ -2,7 +2,7 @@
 
 artcraftCloud learns which apps exist, and which of their versions may run, from a public signed
 list: [`registry/apps.json`](../registry/apps.json) in this repository, with its signature in
-`registry/apps.json.sig`. A running server fetches it every 6 hours (and when the super admin
+`registry/apps.json.sig`. A running server fetches it when it starts, every 6 hours (and when the super admin
 presses **Check now** on Apps, or runs `artcraft-cloud apps registry refresh`), so a new app, a new
 version or a blocked version reaches every server without a new Docker image.
 
@@ -88,6 +88,27 @@ does the same for every block, `warn` never acts. `"status": "incompatible"` wit
   `min_cloud` / `max_cloud`, inclusive).
 - `recommended`: what Add and Update install; when unset or not allowed, the newest allowed version.
 
+## artcraftCloud releases
+
+An optional `cloud` section lists the server's own releases for the [Updates page](updates.md):
+
+```json
+"cloud": {
+  "image": "ghcr.io/gheiler/artcraft-cloud",
+  "recommended": "0.3.0",
+  "versions": [{"version": "0.3.0", "digest": "sha256:…", "status": "ok"}]
+}
+```
+
+`image` must be the official image; each `digest` is the `sha256:<64 hex>` ghcr publishes for
+`v<version>`, and it is what the host pulls. `status` is `ok` or `blocked` (with `reason`); a
+blocked release is neither installed nor rolled back to. Servers older than 0.3.0 ignore the
+section. Add a release after the Release workflow published it:
+
+```sh
+artcraft-cloud registry add-cloud-version 0.3.0 --recommend   # reads the digest from ghcr
+```
+
 ## Maintaining it
 
 Every command below edits `registry/apps.json`, bumps `serial`, renews `issued`/`expires` and
@@ -95,6 +116,9 @@ validates the result. It signs too when the key is at hand (`--key-file` or
 `ARTCRAFT_REGISTRY_SIGNING_KEY`); otherwise the registry workflow signs after the change is merged.
 
 ### Add a version
+
+The registry workflow does this every day for each app's latest release (`registry bump`;
+`--dry-run` only says what would change). By hand:
 
 ```sh
 artcraft-cloud registry add-version wordcraft 0.19.0 --recommend
@@ -140,7 +164,7 @@ artcraft-cloud registry set-status filmcraft 0.21.0 incompatible --min-cloud 0.2
 artcraft-cloud registry set-status wordcraft 0.18.0 ok             # unblock
 ```
 
-Merge it to `main`; servers pick it up within 6 hours (or at once with **Check now**).
+Merge it to `main`; servers pick it up at start and within 6 hours (or at once with **Check now**).
 
 ### Sign, renew, verify
 
@@ -153,18 +177,30 @@ artcraft-cloud registry keygen --out-dir ~/registry-keys --name registry-primary
 
 ### The workflow
 
-[`.github/workflows/registry.yml`](../.github/workflows/registry.yml) signs and renews the registry.
+[`.github/workflows/registry.yml`](../.github/workflows/registry.yml) keeps the apps current, signs
+and renews the registry.
 `main` is protected (a pull request with one approving review, squash only; GitHub Actions is not
 a bypass actor), so the workflow never pushes to `main`:
 
 - On a pull request that touches `registry/`, it signs the branch so the signature is reviewed
   and merged with the change.
-- Weekly, Monday at 02:00 Europe/Berlin, or by hand, it renews the expiry (a new serial; a
-  signature is valid for 120 days, so a weekly renew is well within that) and opens a pull
-  request. If a renew pull request is already open, it updates that one instead of opening
-  another. GitHub Actions cron is UTC, so the workflow is scheduled at both 00:00 and 01:00
-  UTC on Monday and continues only when the Europe/Berlin hour is 02, which is correct in
-  both winter (CET) and summer (CEST).
+- Daily at 02:00 Europe/Berlin, or by hand (Actions › App registry › Run workflow), it runs
+  `registry bump`: for each app it looks up the latest GitHub release (not drafts or
+  pre-releases such as nightlies) and, when it is newer than every listed version, lists it with
+  the same checks as `add-version` (checksum, `SHA256SUMS.txt`, the publisher's signature with the
+  pinned key) and makes it the recommended version. A release that fails a check is skipped and
+  named in the pull request; the other apps still move on. On Mondays (and by hand) it also renews
+  the expiry when no app moved (a signature is valid for 120 days).
+- It then opens a pull request from `registry/renew`, or updates the one already open, lists what
+  changed per app, and starts CI on it (pushes made with `GITHUB_TOKEN` start no workflow by
+  themselves, so the workflow dispatches CI). A `registry/renew` branch left over without a pull
+  request is built on, so its push stays a fast-forward. After the merge, servers install the new
+  recommended versions at start, within 6 hours, and when you press **Check now**, if Auto-update is on for that app (or at once with **Update**).
+- GitHub Actions cron is UTC and often starts late (by hours), so the workflow is scheduled at
+  00:00 and 01:00 UTC and each continues only in its own half of the year: 00:00 UTC while Berlin
+  is on CEST, 01:00 UTC while it is on CET.
+- It needs **Allow GitHub Actions to create and approve pull requests** (Settings › Actions ›
+  General › Workflow permissions).
 - After a merge to `main` it only verifies. If the copy is unsigned, the job fails and says to
   sign in the pull request, or to add the GitHub Actions app as a bypass actor on the main
   ruleset (Settings › Rules).

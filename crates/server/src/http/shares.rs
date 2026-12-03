@@ -351,7 +351,7 @@ fn listing(state: &AppState, owner: i64, root: &RelPath, full: &RelPath, rel: &R
         one.path = relative_to(full, root);
         vec![one]
     };
-    Ok(DirListing { path: rel.as_str().to_string(), entries })
+    Ok(DirListing { path: rel.as_str().to_string(), entries, starred: Vec::new() })
 }
 
 fn relative_to(full: &RelPath, root: &RelPath) -> String {

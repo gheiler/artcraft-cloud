@@ -7,8 +7,11 @@ use wasm_bindgen::JsCast;
 
 use crate::api;
 use crate::catalog::{app_by_id, app_for_name, catalog};
+use crate::dropzone;
 use crate::editor::{file_name, parent_folder, Launch, SaveKind};
+use crate::files::{files, size_label};
 use crate::icons::{app_icon, icon, Icon};
+use crate::transfer;
 use crate::route::Route;
 use crate::ui::{ui, Modal};
 
@@ -33,6 +36,28 @@ pub fn Drive() -> impl IntoView {
     let public_permission = RwSignal::new(String::from("edit"));
     let busy = RwSignal::new(false);
     let filter = RwSignal::new(None::<String>);
+    // A folder picker is a file input with the `webkitdirectory` attribute, which the view macro
+    // has no name for.
+    let folder_input = NodeRef::<leptos::html::Input>::new();
+    Effect::new(move |_| {
+        if let Some(input) = folder_input.get() {
+            let _ = input.set_attribute("webkitdirectory", "");
+        }
+    });
+
+    // The selection belongs to one folder: leaving it, or a row that went away, drops it.
+    let state = files();
+    Effect::new(move |previous: Option<Route>| {
+        let current = ui.route.get();
+        if previous.is_some_and(|p| p != current) {
+            state.clear_selection();
+        }
+        current
+    });
+    Effect::new(move |_| {
+        let present: std::collections::BTreeSet<String> = entries.with(|list| list.iter().map(|e| e.path.clone()).collect());
+        state.selected.update(|set| set.retain(|p| present.contains(p)));
+    });
 
     Effect::new(move |_| {
         ui.tick.get();
@@ -60,16 +85,7 @@ pub fn Drive() -> impl IntoView {
     });
 
     view! {
-        <div class="drive"
-            on:dragover=move |ev| ev.prevent_default()
-            on:drop=move |ev| {
-                ev.prevent_default();
-                let Some(files) = ev.data_transfer().and_then(|dt| dt.files()) else { return };
-                if let Route::Files(folder) = ui.route.get_untracked() {
-                    upload_files(files, folder);
-                }
-            }
-        >
+        <div class="drive">
             <header class="toolbar">
                 <Crumbs />
                 <div class="tools">
@@ -79,9 +95,20 @@ pub fn Drive() -> impl IntoView {
                             {icon(Icon::Upload)}<span>{t("Upload")}</span>
                             <input type="file" class="hidden" multiple on:change=move |ev| {
                                 let input = event_target::<web_sys::HtmlInputElement>(&ev);
-                                let Some(files) = input.files() else { return };
+                                let Some(list) = input.files() else { return };
                                 if let Route::Files(folder) = ui.route.get_untracked() {
-                                    upload_files(files, folder);
+                                    dropzone::upload_picked_files(list, folder);
+                                }
+                                input.set_value("");
+                            } />
+                        </label>
+                        <label class="button">
+                            {icon(Icon::Folder)}<span>{t("Upload folder")}</span>
+                            <input type="file" class="hidden" multiple node_ref=folder_input on:change=move |ev| {
+                                let input = event_target::<web_sys::HtmlInputElement>(&ev);
+                                let Some(list) = input.files() else { return };
+                                if let Route::Files(folder) = ui.route.get_untracked() {
+                                    dropzone::upload_picked_folder(list, folder);
                                 }
                                 input.set_value("");
                             } />
@@ -115,30 +142,14 @@ pub fn Drive() -> impl IntoView {
                         <h2>{move || if matches!(ui.route.get(), Route::Files(_)) { t("Files") } else { t("Shared files") }}</h2>
                         <Filters entries=entries filter=filter />
                     </div>
+                    <Show when=move || matches!(ui.route.get(), Route::Files(_))>
+                        <BulkBar entries=entries />
+                    </Show>
                     <FileTable entries=entries permission=public_permission filter=filter />
                 </section>
             </Show>
         </div>
     }
-}
-
-fn upload_files(files: web_sys::FileList, folder: String) {
-    let ui = ui();
-    wasm_bindgen_futures::spawn_local(async move {
-        for index in 0..files.length() {
-            let Some(file) = files.item(index) else {
-                continue;
-            };
-            let Ok(buffer) = wasm_bindgen_futures::JsFuture::from(file.array_buffer()).await else {
-                continue;
-            };
-            let bytes = js_sys::Uint8Array::new(&buffer).to_vec();
-            if let Err(err) = api::upload(&folder, &file.name(), &bytes).await {
-                ui.say(err);
-            }
-        }
-        ui.refresh();
-    });
 }
 
 #[component]
@@ -273,6 +284,7 @@ async fn load(
     match route {
         Route::Files(path) => {
             let listing = api::list_dir(&path).await?;
+            let _ = files().starred.try_set(listing.starred.into_iter().collect());
             let _ = entries.try_set(sorted(listing.entries));
             let _ = permission.try_set("edit".into());
             let _ = needs_password.try_set(false);
@@ -333,6 +345,7 @@ async fn load(
         }
         Route::People
         | Route::Apps
+        | Route::Updates
         | Route::Mail
         | Route::Settings
         | Route::Connect
@@ -358,6 +371,7 @@ fn FileTable(
     filter: RwSignal<Option<String>>,
 ) -> impl IntoView {
     let ui = ui();
+    let state = files();
     let visible = move || {
         let filter = filter.get();
         entries
@@ -371,18 +385,45 @@ fn FileTable(
             })
             .collect::<Vec<_>>()
     };
+    // What "select all" selects: the rows on screen, filter applied.
+    Effect::new(move |_| {
+        let paths: Vec<String> = visible().into_iter().map(|e| e.path).collect();
+        let _ = state.visible.try_set(paths);
+    });
+    let selectable = move || matches!(ui.route.get(), Route::Files(_));
+    let all_selected = move || {
+        state.visible.with(|rows| !rows.is_empty() && state.selected.with(|set| rows.iter().all(|p| set.contains(p))))
+    };
+    let some_selected = move || state.selected.with(|set| !set.is_empty());
+    let colspan = || 4;
     let up = move || match ui.route.get() {
         Route::Files(path) if !path.is_empty() => Some(Route::Files(parent_folder(&path))),
         Route::Share(id, path) if !path.is_empty() => Some(Route::Share(id, parent_folder(&path))),
         _ => None,
     };
     view! {
-        <table class="file-table">
-            <thead><tr><th class="name-col">{t("Name")}</th><th>{t("Modified")}</th><th>{t("Size")}</th><th class="actions-col"><span class="sr-only">{t("Actions")}</span></th></tr></thead>
+        <table class="file-table" class:selectable=selectable>
+            <thead><tr>
+                <th class="name-col">
+                    <Show when=selectable>
+                        <input type="checkbox" class="row-check" aria-label=t("Select all")
+                            prop:checked=all_selected
+                            prop:indeterminate=move || some_selected() && !all_selected()
+                            on:change=move |ev| {
+                                if event_target::<web_sys::HtmlInputElement>(&ev).checked() {
+                                    state.select_all();
+                                } else {
+                                    state.clear_selection();
+                                }
+                            } />
+                    </Show>
+                    <span>{t("Name")}</span>
+                </th>
+                <th>{t("Modified")}</th><th>{t("Size")}</th><th class="actions-col"><span class="sr-only">{t("Actions")}</span></th></tr></thead>
             <tbody>
                 {move || up().map(|target| view! {
                     <tr class="row up">
-                        <td colspan="4"><button type="button" class="file-name" on:click=move |_| ui.go(target.clone())>
+                        <td colspan=colspan()><button type="button" class="file-name" on:click=move |_| ui.go(target.clone())>
                             <span class="file-icon">{icon(Icon::Back)}</span><span>{t("Up one folder")}</span>
                         </button></td>
                     </tr>
@@ -391,10 +432,135 @@ fn FileTable(
                     <FileRow entry=entry permission=permission />
                 </For>
                 <Show when=move || visible().is_empty()>
-                    <tr><td colspan="4" class="empty">{move || if filter.get().is_some() { t("No files of that kind here.") } else { t("Nothing here yet. Drop files on this page or create a document above.") }}</td></tr>
+                    <tr><td colspan=colspan() class="empty">{move || if filter.get().is_some() { t("No files of that kind here.") } else { t("Nothing here yet. Drop files or folders anywhere on this page, or create a document above.") }}</td></tr>
                 </Show>
             </tbody>
         </table>
+    }
+}
+
+/// Bulk star, unstar, move and trash through one request; the answer says what went through.
+pub fn run_bulk(op: &'static str, paths: Vec<String>, to_dir: Option<String>) {
+    let ui = ui();
+    wasm_bindgen_futures::spawn_local(async move {
+        let total = paths.len();
+        let body = serde_json::json!({"op": op, "paths": paths, "to_dir": to_dir});
+        match api::json::<artcraft_cloud_types::files::BulkResult>("POST", "/api/files/bulk", &body).await {
+            Ok(result) => {
+                let failed: std::collections::BTreeSet<&str> = result.failed.iter().map(|f| f.path.as_str()).collect();
+                files().selected.update(|set| set.retain(|p| failed.contains(p.as_str())));
+                if let Some(first) = result.failed.first() {
+                    ui.say(tf(
+                        "{done} done, {failed} failed: {name}: {error}",
+                        &[("done", &result.done.to_string()), ("failed", &result.failed.len().to_string()), ("name", &file_name(&first.path)), ("error", &first.error)],
+                    ));
+                } else {
+                    let n = total.to_string();
+                    ui.say(match (op, total) {
+                        ("trash", 1) => t("Moved to the trash.").to_string(),
+                        ("trash", _) => tf("Moved {n} items to the trash.", &[("n", &n)]),
+                        ("move", 1) => t("Moved.").to_string(),
+                        ("move", _) => tf("Moved {n} items.", &[("n", &n)]),
+                        ("star", 1) => t("Starred.").to_string(),
+                        ("star", _) => tf("Starred {n} items.", &[("n", &n)]),
+                        (_, 1) => t("Unstarred.").to_string(),
+                        _ => tf("Unstarred {n} items.", &[("n", &n)]),
+                    });
+                }
+            }
+            Err(err) => ui.say(err),
+        }
+        ui.refresh();
+    });
+}
+
+/// What is ticked, with the actions that work on all of it.
+#[component]
+fn BulkBar(entries: RwSignal<Vec<FileEntry>>) -> impl IntoView {
+    let ui = ui();
+    let state = files();
+    let count = move || state.selected.with(|set| set.len());
+    let any = move || count() > 0;
+    let paths = move || state.selected.get_untracked().into_iter().collect::<Vec<_>>();
+    let all_starred = move || state.starred.with(|stars| state.selected.with(|set| !set.is_empty() && set.iter().all(|p| stars.contains(p))));
+    let folder = move || match ui.route.get_untracked() {
+        Route::Files(folder) => folder,
+        _ => String::new(),
+    };
+    view! {
+        <Show when=any>
+            <div class="bulk-bar" role="toolbar" aria-label=t("Selected items")>
+                <strong class="bulk-count">{move || tf("{n} selected", &[("n", &count().to_string())])}</strong>
+                <button type="button" class="button small" on:click=move |_| {
+                    let picked = paths();
+                    let dir = folder();
+                    let entries_named: Vec<String> = picked.iter().map(|p| file_name(p)).collect();
+                    // One plain file goes straight; anything else is zipped on the server.
+                    let single = if picked.len() == 1 {
+                        entries.with_untracked(|list| list.iter().find(|e| e.path == picked[0] && !e.is_dir).map(|e| e.size as f64))
+                    } else {
+                        None
+                    };
+                    match single {
+                        Some(size) => transfer::download_file(api::home_content(&picked[0]), entries_named[0].clone(), size),
+                        None => transfer::download_zip(dir, entries_named),
+                    }
+                }>{icon(Icon::Download)}<span>{t("Download")}</span></button>
+                <button type="button" class="button small" on:click=move |_| run_bulk(if all_starred() { "unstar" } else { "star" }, paths(), None)>
+                    <span class="star-icon" class:star-on=all_starred>{icon(Icon::Star)}</span><span>{move || if all_starred() { t("Unstar") } else { t("Star") }}</span>
+                </button>
+                <button type="button" class="button small" on:click=move |_| ui.open_modal(Modal::MoveMany { paths: paths() })>{icon(Icon::Move)}<span>{t("Move")}</span></button>
+                <button type="button" class="button small danger" on:click=move |_| ui.open_modal(Modal::TrashMany { paths: paths() })>{icon(Icon::Trash)}<span>{t("Delete")}</span></button>
+                <button type="button" class="icon-button bulk-clear" title=t("Clear selection") aria-label=t("Clear selection") on:click=move |_| state.clear_selection()>{icon(Icon::Close)}</button>
+            </div>
+        </Show>
+    }
+}
+
+/// The tick box of a row; shift-click ticks everything between it and the last one ticked.
+#[component]
+fn RowCheck(path: String, name: String) -> impl IntoView {
+    let state = files();
+    let checked_path = path.clone();
+    view! {
+        <input type="checkbox" class="row-check" aria-label=tf("Select {name}", &[("name", &name)])
+            prop:checked=move || state.selected.with(|set| set.contains(&checked_path))
+            on:click=move |ev: web_sys::MouseEvent| {
+                let on = event_target::<web_sys::HtmlInputElement>(&ev).checked();
+                state.toggle(&path, on, ev.shift_key());
+            } />
+    }
+}
+
+/// Download one file, or a folder as a zip.
+#[component]
+fn RowDownload(path: String, name: String, is_dir: bool, size: u64) -> impl IntoView {
+    let ui = ui();
+    let label = tf("Download {name}", &[("name", &name)]);
+    view! {
+        <button type="button" class="icon-button" title=t("Download") aria-label=label on:click=move |_| {
+            if is_dir {
+                transfer::download_zip(parent_folder(&path), vec![name.clone()]);
+            } else {
+                transfer::download_file(download_href(&ui.route.get_untracked(), &path), name.clone(), size as f64);
+            }
+        }>{icon(Icon::Download)}</button>
+    }
+}
+
+#[component]
+fn RowStar(path: String, name: String) -> impl IntoView {
+    let state = files();
+    let starred = {
+        let path = path.clone();
+        Memo::new(move |_| state.starred.with(|set| set.contains(&path)))
+    };
+    let label = tf("Star {name}", &[("name", &name)]);
+    view! {
+        <button type="button" class="icon-button star-icon" class:star-on=starred
+            title=move || if starred.get() { t("Remove star") } else { t("Star") }
+            aria-pressed=move || starred.get().to_string() aria-label=label
+            on:click=move |_| run_bulk(if starred.get() { "unstar" } else { "star" }, vec![path.clone()], None)>{icon(Icon::Star)}</button>
     }
 }
 
@@ -418,7 +584,9 @@ fn FileRow(entry: FileEntry, permission: RwSignal<String>) -> impl IntoView {
             && permission.try_get().is_some_and(|p| p != "view")
     };
     let is_home = move || matches!(ui.route.get(), Route::Files(_));
-    let download = download_href(&ui.route.get_untracked(), &path);
+    let state = files();
+    let row_path = path.clone();
+    let is_selected = move || state.selected.with(|set| set.contains(&row_path));
     let p = path.clone();
     let action = move |modal: fn(String) -> Modal| {
         let path = p.clone();
@@ -426,9 +594,15 @@ fn FileRow(entry: FileEntry, permission: RwSignal<String>) -> impl IntoView {
     };
     let share_path = path.clone();
     let open_with_path = path.clone();
+    let (check_path, check_name) = (path.clone(), name.clone());
+    let (dl_path, dl_name) = (path.clone(), name.clone());
+    let (star_path, star_name) = (path.clone(), name.clone());
     view! {
-        <tr class="row">
-            <td class="name-col">
+        <tr class="row" class:selected=is_selected>
+            <td class="name-col"><div class="name-cell">
+                <Show when=is_home>
+                    <RowCheck path=check_path.clone() name=check_name.clone() />
+                </Show>
                 <button type="button" class="file-name" on:click=move |_| open_entry(opened.clone())>
                     <span class="file-icon">{match (is_dir, app) {
                         (true, _) => icon(Icon::Folder).into_any(),
@@ -437,13 +611,16 @@ fn FileRow(entry: FileEntry, permission: RwSignal<String>) -> impl IntoView {
                     }}</span>
                     <span class="label">{name.clone()}</span>
                 </button>
-            </td>
+            </div></td>
             <td class="muted">{format_date(modified)}</td>
             <td class="muted">{if is_dir { "—".to_string() } else { format_size(size) }}</td>
             <td class="row-actions">
-                {(!is_dir).then(|| view! {
-                    <a class="icon-button" href=download.clone() download=name.clone() title=t("Download") aria-label=tf("Download {name}", &[("name", &name)])>{icon(Icon::Download)}</a>
-                })}
+                <Show when=move || !is_dir || is_home()>
+                    <RowDownload path=dl_path.clone() name=dl_name.clone() is_dir=is_dir size=size />
+                </Show>
+                <Show when=is_home>
+                    <RowStar path=star_path.clone() name=star_name.clone() />
+                </Show>
                 <Show when=move || !is_dir && (is_home() || matches!(ui.route.get(), Route::Share(_, _)))>
                     <button type="button" class="icon-button" title=t("Open with…") aria-label=t("Open with") on:click={
                         let path = open_with_path.clone();
@@ -750,10 +927,8 @@ fn PublicUnlock() -> impl IntoView {
 pub fn format_size(size: u64) -> String {
     if size < 1024 {
         format!("{size} B")
-    } else if size < 1024 * 1024 {
-        format!("{} KB", size / 1024)
     } else {
-        format!("{:.1} MB", size as f64 / 1024.0 / 1024.0)
+        size_label(size as f64)
     }
 }
 

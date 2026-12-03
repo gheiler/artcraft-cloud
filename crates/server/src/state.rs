@@ -1,5 +1,6 @@
 use std::fs;
 use std::path::Path;
+use std::sync::atomic::AtomicBool;
 use std::sync::Arc;
 
 use rand::RngCore;
@@ -28,6 +29,10 @@ pub struct AppState {
     pub app_jobs: Arc<std::sync::Mutex<std::collections::HashMap<String, artcraft_cloud_types::AppJob>>>,
     pub capabilities: Arc<crate::capability::CapabilityStore>,
     pub dav_locks: Arc<DavLocks>,
+    /// The update or rollback started from the Updates page.
+    pub update_job: Arc<std::sync::Mutex<Option<artcraft_cloud_types::UpdateJob>>>,
+    /// Only one auto-update pass at a time (start, the 6-hour loop, Check now, the toggle).
+    pub auto_update_busy: Arc<AtomicBool>,
 }
 
 pub struct Boot {
@@ -91,6 +96,8 @@ pub fn bootstrap(config: &Config) -> Result<Boot, Error> {
         app_jobs: Arc::default(),
         capabilities: Arc::new(crate::capability::CapabilityStore::new()),
         dav_locks: Arc::new(DavLocks::default()),
+        update_job: Arc::default(),
+        auto_update_busy: Arc::default(),
     };
     Ok(Boot { state, generated_admin_password: generated })
 }

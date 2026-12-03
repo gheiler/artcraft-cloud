@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "serial": 15,
-  "issued": 1795614588,
-  "expires": 1805982588,
+  "serial": 25,
+  "issued": 1796330902,
+  "expires": 1806698902,
   "apps": [
     {
       "id": "wordcraft",
@@ -32,7 +32,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.18.1",
+      "recommended": "0.19.1",
       "versions": [
         {
           "version": "0.18.0",
@@ -49,6 +49,15 @@
           "asset": "wordcraft-web-0.18.1.zip",
           "sha256": "3daa7c2d1f209a7eeb2527fcefa3fe31e875848fb1970d68f54edae55fe0bc9f",
           "size": 22536015,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.19.1",
+          "tag": "v0.19.1",
+          "asset": "wordcraft-web-0.19.1.zip",
+          "sha256": "4124c4979e85619f00c12129b87164c841befeffafd752ab07cfe6ddc02a051a",
+          "size": 24860696,
           "signed": "openpgp",
           "status": "ok"
         }
@@ -77,7 +86,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.19.1",
+      "recommended": "0.20.0",
       "versions": [
         {
           "version": "0.19.1",
@@ -85,6 +94,15 @@
           "asset": "gridcraft-web-0.19.1.zip",
           "sha256": "48c5d1b101befebb3c5ba3b7a14914f01c3207934813ed07dc4251b7ae116a78",
           "size": 9679862,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.20.0",
+          "tag": "v0.20.0",
+          "asset": "gridcraft-web-0.20.0.zip",
+          "sha256": "0ae1cc078775c692fcdb1f034367024d56f41cd143d9e47086f1b63796f07e4e",
+          "size": 14452431,
           "signed": "openpgp",
           "status": "ok"
         }
@@ -116,7 +134,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.18.1",
+      "recommended": "0.20.0",
       "versions": [
         {
           "version": "0.18.1",
@@ -124,6 +142,15 @@
           "asset": "deckcraft-web-0.18.1.zip",
           "sha256": "3196e537fcfab538aaa2e88584bc74e29bb584459b916ab584ac22fbafe32db5",
           "size": 11910503,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.20.0",
+          "tag": "v0.20.0",
+          "asset": "deckcraft-web-0.20.0.zip",
+          "sha256": "43df09982a8472b7abf3519b9018c049f3b5024e77f7983ed7fd9644860e0551",
+          "size": 14201850,
           "signed": "openpgp",
           "status": "ok"
         }
@@ -152,7 +179,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.22.0",
+      "recommended": "0.23.2",
       "versions": [
         {
           "version": "0.22.0",
@@ -160,6 +187,15 @@
           "asset": "pdfcraft-web-0.22.0.zip",
           "sha256": "5da6db0d6d0d5ae517e9bb62c39eb57285f8befd81ef6555e9a807ccf5da5954",
           "size": 37379269,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.23.2",
+          "tag": "v0.23.2",
+          "asset": "pdfcraft-web-0.23.2.zip",
+          "sha256": "b5e754838b000e4ad1633cfe9f73b268a3a1dc905ffcfbfdbadd530c9358dedb",
+          "size": 49477450,
           "signed": "openpgp",
           "status": "ok"
         }
@@ -188,7 +224,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.20.1",
+      "recommended": "0.21.0",
       "versions": [
         {
           "version": "0.20.1",
@@ -196,6 +232,15 @@
           "asset": "cadcraft-web-0.20.1.zip",
           "sha256": "300e870c50b66d371055915ba95e3ddbfd4c45431466d5214743b5dcab95a0e1",
           "size": 11420690,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.21.0",
+          "tag": "v0.21.0",
+          "asset": "cadcraft-web-0.21.0.zip",
+          "sha256": "196dcb94489b088079790378ee331765d7abf4738da262563ceb08019b408ee3",
+          "size": 17897992,
           "signed": "openpgp",
           "status": "ok"
         }
@@ -225,7 +270,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.18.1",
+      "recommended": "0.19.0",
       "versions": [
         {
           "version": "0.18.1",
@@ -233,6 +278,15 @@
           "asset": "figcraft-web-0.18.1.zip",
           "sha256": "2fbeb93f5022b0a7cc9d8528f1ed7e2b54c94d213ef79e65128aa898c399f02b",
           "size": 10534024,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.19.0",
+          "tag": "v0.19.0",
+          "asset": "figcraft-web-0.19.0.zip",
+          "sha256": "db0ac66af79f44a65d6f797d9687b82f0318f1d8d0e82f0ed6902d4874658302",
+          "size": 12602506,
           "signed": "openpgp",
           "status": "ok"
         }
@@ -269,7 +323,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.21.1",
+      "recommended": "0.22.0",
       "versions": [
         {
           "version": "0.21.1",
@@ -277,6 +331,15 @@
           "asset": "lightcraft-web-0.21.1.zip",
           "sha256": "57147383a46eaab3b0cc036acf9443b221450c6a19f5dc303ae165bb9678b8cb",
           "size": 74569049,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.22.0",
+          "tag": "v0.22.0",
+          "asset": "lightcraft-web-0.22.0.zip",
+          "sha256": "396e1bc37c89a9066aa11ecc7362aea3842fd9c4cb85c9f8d6e1f2143cd23d28",
+          "size": 79720557,
           "signed": "openpgp",
           "status": "ok"
         }
@@ -305,7 +368,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.20.1",
+      "recommended": "0.21.0",
       "versions": [
         {
           "version": "0.20.1",
@@ -313,6 +376,15 @@
           "asset": "filmcraft-web-0.20.1.zip",
           "sha256": "1cf3072e3f3b6535fcd024d6f6ab2a16cf7776345d868037dc630de0ad0dbbb8",
           "size": 15630847,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.21.0",
+          "tag": "v0.21.0",
+          "asset": "filmcraft-web-0.21.0.zip",
+          "sha256": "7d4106842646bcd68401a7ccab31cf129e2c3171ed7c18a58a5dfca891869a1f",
+          "size": 23520826,
           "signed": "openpgp",
           "status": "ok"
         }
@@ -344,7 +416,7 @@
           "jF5sjrTxNhzH0nffbxO2SXoeITH3UsofUPTEu9IKPEk="
         ]
       },
-      "recommended": "0.2.2",
+      "recommended": "0.3.5",
       "versions": [
         {
           "version": "0.2.0",
@@ -372,6 +444,15 @@
           "size": 1541026,
           "signed": "ed25519",
           "status": "ok"
+        },
+        {
+          "version": "0.3.5",
+          "tag": "v0.3.5",
+          "asset": "calendarcraft-web-0.3.5.zip",
+          "sha256": "220baafe1f71325476d8f14653989b4b779b0193dacfacab9c4c26ad51a7d5a8",
+          "size": 1807263,
+          "signed": "ed25519",
+          "status": "ok"
         }
       ]
     },
@@ -397,7 +478,7 @@
           "XV6WRgW06/mGhZCHhFVKMIEZDmLevQduZPLSj/UW5zI="
         ]
       },
-      "recommended": "0.15.0",
+      "recommended": "0.16.0",
       "versions": [
         {
           "version": "0.15.0",
@@ -405,6 +486,15 @@
           "asset": "mailcraft-web-0.15.0.zip",
           "sha256": "9c9cf9940700af68183d69ea148b5c2e56279d53d2bdb82608271dcb73f80f84",
           "size": 14579305,
+          "signed": "ed25519",
+          "status": "ok"
+        },
+        {
+          "version": "0.16.0",
+          "tag": "v0.16.0",
+          "asset": "mailcraft-web-0.16.0.zip",
+          "sha256": "be71f9230ac23029e5ff2c9d0d5958bec9f015b348f546c56660821954fcc4cd",
+          "size": 16593852,
           "signed": "ed25519",
           "status": "ok"
         }

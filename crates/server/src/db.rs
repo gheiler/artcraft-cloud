@@ -827,6 +827,57 @@ impl Db {
         })
     }
 
+    /// Star or unstar `path` (a file or a folder of this person's drive).
+    pub fn set_star(&self, owner: i64, path: &str, on: bool) -> Result<(), Error> {
+        self.with(|c| {
+            if on {
+                c.execute(
+                    "INSERT OR IGNORE INTO file_stars (owner_id, path, starred_at) VALUES (?1, ?2, ?3)",
+                    params![owner, path, now_secs()],
+                )?;
+            } else {
+                c.execute("DELETE FROM file_stars WHERE owner_id = ?1 AND path = ?2", params![owner, path])?;
+            }
+            Ok(())
+        })
+    }
+
+    /// The starred paths directly inside `dir` (`""` is the top).
+    pub fn starred_in(&self, owner: i64, dir: &str) -> Result<Vec<String>, Error> {
+        self.with(|c| {
+            let prefix = if dir.is_empty() { String::new() } else { format!("{dir}/") };
+            let mut stmt = c.prepare(
+                "SELECT path FROM file_stars WHERE owner_id = ?1 AND substr(path, 1, length(?2)) = ?2",
+            )?;
+            let rows = stmt.query_map(params![owner, prefix], |row| row.get::<_, String>(0))?;
+            let all = rows.collect::<Result<Vec<_>, _>>()?;
+            Ok(all.into_iter().filter(|path| !path[prefix.len()..].contains('/')).collect())
+        })
+    }
+
+    /// Forget the stars of `path` and of everything inside it (it moved to the trash).
+    pub fn delete_star_tree(&self, owner: i64, path: &str) -> Result<(), Error> {
+        self.with(|c| {
+            c.execute(
+                "DELETE FROM file_stars WHERE owner_id = ?1 AND (path = ?2 OR substr(path, 1, length(?2) + 1) = ?2 || '/')",
+                params![owner, path],
+            )?;
+            Ok(())
+        })
+    }
+
+    /// Stars follow a rename or move of `from` (and everything inside it) to `to`.
+    pub fn rewrite_star_prefix(&self, owner: i64, from: &str, to: &str) -> Result<(), Error> {
+        self.with(|c| {
+            c.execute(
+                "UPDATE file_stars SET path = ?1 || substr(path, length(?2) + 1)
+                 WHERE owner_id = ?3 AND (path = ?2 OR substr(path, 1, length(?2) + 1) = ?2 || '/')",
+                params![to, from, owner],
+            )?;
+            Ok(())
+        })
+    }
+
     pub fn rewrite_share_prefix(&self, owner: i64, from: &str, to: &str) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
@@ -870,6 +921,15 @@ impl Db {
         })
     }
 
+    /// A consistent copy of the whole database at `path` (which must not exist), while it is in use.
+    pub fn backup_into(&self, path: &Path) -> Result<(), Error> {
+        let target = path.to_str().ok_or_else(|| Error::Invalid("backup path is not UTF-8".into()))?.to_string();
+        self.with(|c| {
+            c.execute("VACUUM INTO ?1", [target])?;
+            Ok(())
+        })
+    }
+
     pub fn ping(&self) -> Result<(), Error> {
         self.with(|c| {
             c.query_row("SELECT 1", [], |_| Ok(()))?;
@@ -884,16 +944,25 @@ impl Db {
                 "INSERT INTO app_audit (at, actor, action, app, version, sha256, source, detail) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
                 params![now_secs(), actor, action, app, version, sha256, source, detail],
             )?;
-            // Keep the log bounded; the Apps page shows the last events.
+            // Keep the log bounded; the Apps page pages through it (25 at a time).
             c.execute("DELETE FROM app_audit WHERE id < (SELECT MAX(id) FROM app_audit) - 500", [])?;
             Ok(())
         })
     }
 
+    /// How many audit rows the Apps page shows at once.
+    pub const APP_AUDIT_PAGE: i64 = 25;
+
     pub fn list_app_audit(&self, limit: i64) -> Result<Vec<artcraft_cloud_types::AuditEvent>, Error> {
+        Ok(self.list_app_audit_page(limit, None, None)?.0)
+    }
+
+    /// One page of the audit log, newest first. `before` is older than this id; `after` is newer.
+    /// The two flags say whether another page exists in that direction.
+    pub fn list_app_audit_page(&self, limit: i64, before: Option<i64>, after: Option<i64>) -> Result<(Vec<artcraft_cloud_types::AuditEvent>, bool, bool), Error> {
+        let limit = limit.clamp(1, 100);
         self.with(|c| {
-            let mut stmt = c.prepare("SELECT id, at, actor, action, app, version, sha256, source, detail FROM app_audit ORDER BY id DESC LIMIT ?1")?;
-            let rows = stmt.query_map(params![limit], |row| {
+            let map = |row: &rusqlite::Row<'_>| {
                 Ok(artcraft_cloud_types::AuditEvent {
                     id: row.get(0)?,
                     at: row.get(1)?,
@@ -905,8 +974,28 @@ impl Db {
                     source: row.get(7)?,
                     detail: row.get(8)?,
                 })
-            })?;
-            rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
+            };
+            let sql = "SELECT id, at, actor, action, app, version, sha256, source, detail FROM app_audit";
+            let events: Vec<artcraft_cloud_types::AuditEvent> = if let Some(after) = after.filter(|id| *id > 0) {
+                let mut stmt = c.prepare(&format!("{sql} WHERE id > ?1 ORDER BY id ASC LIMIT ?2"))?;
+                let rows: Vec<_> = stmt.query_map(params![after, limit], map)?.collect::<Result<Vec<_>, _>>()?;
+                rows.into_iter().rev().collect()
+            } else if let Some(before) = before.filter(|id| *id > 0) {
+                let mut stmt = c.prepare(&format!("{sql} WHERE id < ?1 ORDER BY id DESC LIMIT ?2"))?;
+                let rows: Vec<_> = stmt.query_map(params![before, limit], map)?.collect::<Result<Vec<_>, _>>()?;
+                rows
+            } else {
+                let mut stmt = c.prepare(&format!("{sql} ORDER BY id DESC LIMIT ?1"))?;
+                let rows: Vec<_> = stmt.query_map(params![limit], map)?.collect::<Result<Vec<_>, _>>()?;
+                rows
+            };
+            let older = events.last().is_some_and(|e| {
+                c.query_row("SELECT EXISTS(SELECT 1 FROM app_audit WHERE id < ?1)", params![e.id], |r| r.get(0)).unwrap_or(false)
+            });
+            let newer = events.first().is_some_and(|e| {
+                c.query_row("SELECT EXISTS(SELECT 1 FROM app_audit WHERE id > ?1)", params![e.id], |r| r.get(0)).unwrap_or(false)
+            });
+            Ok((events, older, newer))
         })
     }
 
@@ -1041,6 +1130,12 @@ CREATE TABLE IF NOT EXISTS file_meta (
     etag TEXT NOT NULL,
     rev INTEGER NOT NULL,
     is_dir INTEGER NOT NULL,
+    PRIMARY KEY (owner_id, path)
+);
+CREATE TABLE IF NOT EXISTS file_stars (
+    owner_id INTEGER NOT NULL,
+    path TEXT NOT NULL,
+    starred_at INTEGER NOT NULL,
     PRIMARY KEY (owner_id, path)
 );
 CREATE TABLE IF NOT EXISTS trash (
@@ -1303,6 +1398,28 @@ mod migration_tests {
         assert_eq!(db.list_webdav_passwords(1).unwrap().len(), 1);
         db.delete_webdav_password(1, row.id).unwrap();
         assert!(db.list_webdav_passwords(1).unwrap().is_empty());
+    }
+
+    #[test]
+    fn app_audit_is_paged_newest_first() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = Db::open(&dir.path().join("db.sqlite")).unwrap();
+        for i in 1..=30 {
+            db.append_app_audit("admin", "install", "demo", Some(&format!("0.{i}.0")), None, None, None).unwrap();
+        }
+        let (page, older, newer) = db.list_app_audit_page(Db::APP_AUDIT_PAGE, None, None).unwrap();
+        assert_eq!(page.len(), 25);
+        assert!(older && !newer, "the first page is the newest 25");
+        assert!(page.windows(2).all(|w| w[0].id > w[1].id), "newest first");
+        let oldest = page.last().unwrap().id;
+        let newest = page.first().unwrap().id;
+        let (older_page, has_older, has_newer) = db.list_app_audit_page(Db::APP_AUDIT_PAGE, Some(oldest), None).unwrap();
+        assert_eq!(older_page.len(), 5);
+        assert!(!has_older && has_newer);
+        assert!(older_page.iter().all(|e| e.id < oldest));
+        let (back, older2, newer2) = db.list_app_audit_page(Db::APP_AUDIT_PAGE, None, Some(older_page.first().unwrap().id)).unwrap();
+        assert_eq!(back.first().unwrap().id, newest);
+        assert!(older2 && !newer2);
     }
 }
 

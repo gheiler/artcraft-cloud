@@ -3,7 +3,9 @@ mod apps_admin;
 mod catalog;
 mod connect;
 mod drive;
+mod dropzone;
 mod editor;
+mod files;
 mod i18n;
 mod icons;
 mod mail;
@@ -13,7 +15,10 @@ mod picker;
 mod preferences;
 mod route;
 mod settings;
+mod transfer;
+mod transfer_ui;
 mod ui;
+mod updates;
 
 use crate::i18n::t;
 use catalog::app_by_id;
@@ -49,6 +54,9 @@ pub fn App() -> impl IntoView {
     settings::install();
     install_history();
     install_escape();
+    files::init();
+    transfer::install();
+    dropzone::install();
     ui.route.set(location_route());
 
     wasm_bindgen_futures::spawn_local(async move {
@@ -135,6 +143,7 @@ pub fn App() -> impl IntoView {
                 </Show>
             </Show>
             <Modals />
+            <transfer_ui::TransferLayer />
             <Show when=move || !ui.toast.get().is_empty()>
                 <div class="toast" role="status">
                     <span>{move || ui.toast.get()}</span>
@@ -290,6 +299,7 @@ fn Workspace() -> impl IntoView {
                     <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin))>
                         {nav(t("Mail"), Icon::Mail, Route::Mail)}
                         {nav(t("Apps"), Icon::Apps, Route::Apps)}
+                        {nav(t("Updates"), Icon::Update, Route::Updates)}
                     </Show>
                 </nav>
                 <div class="sidebar-who">
@@ -318,7 +328,13 @@ fn Workspace() -> impl IntoView {
                     <Show when=move || matches!(ui.route.get(), Route::Connect) fallback=move || view! {
                     <Show when=move || matches!(ui.route.get(), Route::People) fallback=move || view! {
                         <Show when=move || matches!(ui.route.get(), Route::Mail) fallback=move || view! {
-                            <Show when=move || matches!(ui.route.get(), Route::Apps) fallback=|| view! { <Drive /> }>
+                            <Show when=move || matches!(ui.route.get(), Route::Apps) fallback=move || view! {
+                                <Show when=move || matches!(ui.route.get(), Route::Updates) fallback=|| view! { <Drive /> }>
+                                    <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin)) fallback=|| view! { <p class="empty">{t("Only the super admin updates artcraftCloud.")}</p> }>
+                                        <updates::UpdatesPage />
+                                    </Show>
+                                </Show>
+                            }>
                                 <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin)) fallback=|| view! { <p class="empty">{t("Only the super admin manages apps.")}</p> }>
                                     <apps_admin::AppsPage />
                                 </Show>
