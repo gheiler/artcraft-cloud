@@ -75,6 +75,14 @@ write and delete one small marker) before it starts anything and stops with a cl
 that fails. `.env` is `0600`, root only; the keys are never written to the install log, shown by
 the script, or given to the artcraftCloud container (only to the storage container).
 
+If you paste the recipe into a host's "user data" box (or the artcraftcloud.com wizard does it for
+you), the keys are part of that user data, and hosts keep user data: in the project, on the server
+in `/var/lib/cloud` (root only) and, on many, at a metadata address the server can read. So make an
+access key **limited to this one bucket**, and rotate it if the recipe ever leaves your hands. To keep
+the keys out of the user data altogether, leave the two key lines empty in the recipe: the first start then stops
+with a message asking for them; add them to `/opt/artcraft/.env` over SSH and run
+`bash /opt/artcraft/install.sh` again.
+
 ### With Docker Compose
 
 Put the same variables in `.env` (`chmod 600 .env`) and run:
