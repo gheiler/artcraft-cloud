@@ -391,7 +391,7 @@ pub(crate) fn admin_view(state: &AppState) -> AdminApps {
 }
 
 #[allow(clippy::too_many_arguments)]
-fn audit(state: &AppState, actor: &str, action: &str, app: &str, version: Option<&str>, sha256: Option<&str>, source: Option<&str>, detail: Option<&str>) {
+pub(crate) fn audit(state: &AppState, actor: &str, action: &str, app: &str, version: Option<&str>, sha256: Option<&str>, source: Option<&str>, detail: Option<&str>) {
     if let Err(err) = state.db.append_app_audit(actor, action, app, version, sha256, source, detail) {
         tracing::warn!("app audit log: {err}");
     }
@@ -411,7 +411,7 @@ pub async fn admin_refresh(State(state): State<AppState>, AuthUser(user): AuthUs
     Ok(Json(admin_view(&state)))
 }
 
-fn set_job(state: &AppState, id: &str, job: AppJob) {
+pub(crate) fn set_job(state: &AppState, id: &str, job: AppJob) {
     state.app_jobs.lock().unwrap_or_else(|e| e.into_inner()).insert(id.to_string(), job);
 }
 

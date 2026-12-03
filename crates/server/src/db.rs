@@ -816,6 +816,15 @@ impl Db {
         })
     }
 
+    /// A consistent copy of the whole database at `path` (which must not exist), while it is in use.
+    pub fn backup_into(&self, path: &Path) -> Result<(), Error> {
+        let target = path.to_str().ok_or_else(|| Error::Invalid("backup path is not UTF-8".into()))?.to_string();
+        self.with(|c| {
+            c.execute("VACUUM INTO ?1", [target])?;
+            Ok(())
+        })
+    }
+
     pub fn ping(&self) -> Result<(), Error> {
         self.with(|c| {
             c.query_row("SELECT 1", [], |_| Ok(()))?;

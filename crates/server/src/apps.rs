@@ -1016,6 +1016,7 @@ mod tests {
             serial: 1,
             issued: 1,
             expires: i64::MAX,
+            cloud: None,
             apps: vec![RegistryApp {
                 id: "wordcraft".into(),
                 title: "WordCraft".into(),

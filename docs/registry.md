@@ -88,6 +88,27 @@ does the same for every block, `warn` never acts. `"status": "incompatible"` wit
   `min_cloud` / `max_cloud`, inclusive).
 - `recommended`: what Add and Update install; when unset or not allowed, the newest allowed version.
 
+## artcraftCloud releases
+
+An optional `cloud` section lists the server's own releases for the [Updates page](updates.md):
+
+```json
+"cloud": {
+  "image": "ghcr.io/gheiler/artcraft-cloud",
+  "recommended": "0.3.0",
+  "versions": [{"version": "0.3.0", "digest": "sha256:…", "status": "ok"}]
+}
+```
+
+`image` must be the official image; each `digest` is the `sha256:<64 hex>` ghcr publishes for
+`v<version>`, and it is what the host pulls. `status` is `ok` or `blocked` (with `reason`); a
+blocked release is neither installed nor rolled back to. Servers older than 0.3.0 ignore the
+section. Add a release after the Release workflow published it:
+
+```sh
+artcraft-cloud registry add-cloud-version 0.3.0 --recommend   # reads the digest from ghcr
+```
+
 ## Maintaining it
 
 Every command below edits `registry/apps.json`, bumps `serial`, renews `issued`/`expires` and

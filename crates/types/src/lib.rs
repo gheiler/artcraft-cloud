@@ -715,6 +715,128 @@ pub struct ErrorBody {
     pub conflicts: Vec<TypeConflict>,
 }
 
+/// `GET /api/admin/updates`: the Updates page (super admin).
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct AdminUpdates {
+    pub server: ServerUpdate,
+    pub apps: Vec<AppUpdate>,
+    pub registry: RegistryStatus,
+    /// The update or rollback running now (until the server restarts).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub job: Option<UpdateJob>,
+    /// The last update; Roll back undoes it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last: Option<UpdateRecord>,
+    /// Database snapshots, newest first.
+    #[serde(default)]
+    pub backups: Vec<BackupInfo>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ServerUpdate {
+    /// The running artcraftCloud.
+    pub installed: String,
+    /// The newest release the signed registry allows.
+    pub latest: Option<String>,
+    /// `latest` when it is newer than `installed`.
+    pub update: Option<String>,
+    /// The image Update pulls, `ghcr.io/gheiler/artcraft-cloud:<version>@sha256:…`.
+    pub reference: Option<String>,
+    /// How the server is replaced: `compose` (the host helper of the cloud-init recipe does it),
+    /// `kubernetes` (Helm chart or manifest) or `manual`; for the last two the page shows the command.
+    pub mode: String,
+    /// An update or rollback handed to the host helper and not finished yet.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pending: Option<String>,
+    /// What the host helper last reported.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<HostStatus>,
+}
+
+/// `updates/status.json`, written by the host helper.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct HostStatus {
+    pub id: String,
+    /// `running`, `done`, `failed` or `reverted` (the new version did not come up; the old one runs).
+    pub state: String,
+    #[serde(default)]
+    pub version: String,
+    #[serde(default)]
+    pub message: String,
+    #[serde(default)]
+    pub at: i64,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct AppUpdate {
+    pub id: String,
+    pub title: String,
+    pub installed: Option<String>,
+    pub latest: Option<String>,
+    /// The version Update installs, when it is newer.
+    pub update: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub job: Option<AppJob>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct UpdateJob {
+    /// `update` or `rollback`.
+    pub action: String,
+    /// `backup`, `apps`, `server` (handed to the host; it restarts the server), `done` or `failed`.
+    pub phase: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detail: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
+    pub done: bool,
+    pub started: i64,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct UpdateRecord {
+    pub id: String,
+    pub at: i64,
+    pub by: String,
+    /// The backup taken first.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub backup: Option<String>,
+    pub server_from: String,
+    /// Set when the server was updated too.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub server_to: Option<String>,
+    #[serde(default)]
+    pub apps: Vec<AppChange>,
+    #[serde(default)]
+    pub rolled_back: bool,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct AppChange {
+    pub id: String,
+    pub title: String,
+    pub from: Option<String>,
+    pub to: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct BackupInfo {
+    pub id: String,
+    pub at: i64,
+    /// The artcraftCloud version that wrote it.
+    pub version: String,
+    pub bytes: u64,
+}
+
+/// `POST /api/admin/updates/rollback`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct UpdateRollbackRequest {
+    /// Also put back the database from the backup taken before the update (needs the server to be
+    /// rolled back too; changes made since are lost).
+    #[serde(default)]
+    pub restore_data: bool,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct HealthBody {
     pub status: String,

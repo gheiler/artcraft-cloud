@@ -330,6 +330,7 @@ async fn load(
         }
         Route::People
         | Route::Apps
+        | Route::Updates
         | Route::Mail
         | Route::Settings
         | Route::Open { .. }
