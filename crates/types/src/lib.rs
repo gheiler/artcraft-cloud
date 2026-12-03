@@ -3,6 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
+pub mod files;
 pub mod prefs;
 pub mod registry;
 
@@ -343,6 +344,9 @@ pub struct FileEntry {
 pub struct DirListing {
     pub path: String,
     pub entries: Vec<FileEntry>,
+    /// Paths of the entries the person starred (My files only).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub starred: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

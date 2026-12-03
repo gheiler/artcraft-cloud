@@ -26,6 +26,14 @@ pub enum Modal {
     Trash {
         path: String,
     },
+    /// Move every selected path to the trash.
+    TrashMany {
+        paths: Vec<String>,
+    },
+    /// Choose a folder to move every selected path into.
+    MoveMany {
+        paths: Vec<String>,
+    },
     /// Delete one trash entry, or all of them, for good.
     Purge {
         id: Option<String>,

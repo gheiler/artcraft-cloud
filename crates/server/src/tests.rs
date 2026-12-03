@@ -8,6 +8,9 @@ use tower::ServiceExt;
 
 use super::{bootstrap, router, Config};
 
+#[path = "files_tests.rs"]
+mod files_tests;
+
 struct Env {
     _dir: tempfile::TempDir,
     app: axum::Router,
