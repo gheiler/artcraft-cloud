@@ -8,7 +8,7 @@ use leptos::prelude::*;
 use wasm_bindgen::{closure::Closure, JsCast};
 
 use crate::api;
-use crate::apps_admin::{signature_label, state_label};
+use crate::apps_admin::{signature_label, state_label, state_title};
 use crate::i18n::{t, tf};
 use crate::icons::{app_icon, icon, Icon};
 use crate::modal::Dialog;
@@ -473,7 +473,7 @@ pub fn UpdatesPage() -> impl IntoView {
                                     <strong>{v.version.clone()}</strong>
                                     {v.recommended.then(|| view! { <span class="badge primary">{t("Recommended")}</span> })}
                                     {current.then(|| view! { <span class="badge">{t("Installed")}</span> })}
-                                    <span class="badge" class:danger=v.status != "ok">{state_label(&v.status)}</span>
+                                    <span class="badge" class:danger=v.status != "ok" title=state_title(&v.status)>{state_label(&v.status)}</span>
                                     <span class="muted">{v.reason.clone().unwrap_or_else(|| signature_label(&v.signed))}</span>
                                     <span class="grow"></span>
                                     {(v.installable && !current).then(|| view! {

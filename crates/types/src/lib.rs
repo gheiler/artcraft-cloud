@@ -484,9 +484,15 @@ pub struct AdminApps {
     pub apps: Vec<AdminApp>,
     /// Installed versions the registry blocks, and what was done about them.
     pub alerts: Vec<AppAlert>,
-    /// Recent install, update, disable and remove actions (newest first).
+    /// Recent install, update, disable and remove actions (newest first, one page).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub audit: Vec<AuditEvent>,
+    /// There are older audit events than this page (`?audit_before=` the oldest id here).
+    #[serde(default)]
+    pub audit_older: bool,
+    /// There are newer audit events than this page (`?audit_after=` the newest id here).
+    #[serde(default)]
+    pub audit_newer: bool,
     /// Origin isolated apps are served from, when configured.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub apps_origin: Option<String>,

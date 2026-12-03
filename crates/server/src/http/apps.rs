@@ -3,7 +3,8 @@
 
 use std::path::PathBuf;
 
-use axum::extract::{Path, State};
+use axum::extract::{Path, Query, State};
+use serde::Deserialize;
 use axum::http::{header, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::Json;
@@ -350,6 +351,16 @@ pub async fn apps_loop(state: AppState) {
 }
 
 pub(crate) fn admin_view(state: &AppState) -> AdminApps {
+    admin_view_audit(state, None, None)
+}
+
+#[derive(Debug, Default, Deserialize)]
+pub struct AuditQuery {
+    pub audit_before: Option<i64>,
+    pub audit_after: Option<i64>,
+}
+
+pub(crate) fn admin_view_audit(state: &AppState, before: Option<i64>, after: Option<i64>) -> AdminApps {
     let data = &state.config.data_dir;
     let manifest = read_manifest(data);
     let loaded = state.registry.current();
@@ -480,12 +491,15 @@ pub(crate) fn admin_view(state: &AppState) -> AdminApps {
             }
         }
     }
+    let page = state.db.list_app_audit_page(crate::db::Db::APP_AUDIT_PAGE, before, after).unwrap_or_default();
     AdminApps {
         registry: state.registry.status(),
         cloud_version: cloud.to_string(),
         apps: apps_out,
         alerts,
-        audit: state.db.list_app_audit(80).unwrap_or_default(),
+        audit: page.0,
+        audit_older: page.1,
+        audit_newer: page.2,
         apps_origin: state.config.apps_origin().map(str::to_string),
     }
 }
@@ -498,9 +512,9 @@ pub(crate) fn audit(state: &AppState, actor: &str, action: &str, app: &str, vers
 }
 
 /// `GET /api/admin/apps`.
-pub async fn admin_list(State(state): State<AppState>, AuthUser(user): AuthUser) -> Result<Json<AdminApps>, ApiError> {
+pub async fn admin_list(State(state): State<AppState>, AuthUser(user): AuthUser, Query(query): Query<AuditQuery>) -> Result<Json<AdminApps>, ApiError> {
     require_super(&user)?;
-    Ok(Json(admin_view(&state)))
+    Ok(Json(admin_view_audit(&state, query.audit_before, query.audit_after)))
 }
 
 /// `POST /api/admin/apps/refresh`: fetch the registry now.

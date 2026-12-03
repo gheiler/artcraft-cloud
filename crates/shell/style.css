@@ -566,6 +566,8 @@ select.field { padding-right: var(--space-8); }
 .audit-log { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .audit-log th, .audit-log td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--border, #ddd); vertical-align: top; }
 .audit-log code, .audit-log td:last-child { word-break: break-all; }
+.audit-scroll { max-height: 22rem; overflow: auto; }
+.audit-pager { display: flex; gap: var(--space-8); }
 @media (max-width: 720px) {
     .sideload-grid { grid-template-columns: 1fr; }
     .sideload-grid .wide { grid-column: auto; }

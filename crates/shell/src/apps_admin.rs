@@ -93,11 +93,22 @@ fn confirm(message: &str) -> bool {
 
 pub(crate) fn state_label(state: &str) -> String {
     match state {
-        "ok" => t("Allowed").to_string(),
+        "ok" => t("Allowed by the registry").to_string(),
         "blocked" => t("Blocked").to_string(),
         "incompatible" => t("Incompatible").to_string(),
         "unlisted" => t("Not in the registry").to_string(),
         _ => t("Not installed").to_string(),
+    }
+}
+
+/// What the version-status badge is about: the signed registry, not whether the app is enabled.
+pub(crate) fn state_title(state: &str) -> String {
+    match state {
+        "ok" => t("The signed app registry lists this version as safe to run.").to_string(),
+        "blocked" => t("The signed app registry has blocked this version.").to_string(),
+        "incompatible" => t("This version does not work with the running artcraftCloud.").to_string(),
+        "unlisted" => t("This version is not in the signed app registry.").to_string(),
+        _ => String::new(),
     }
 }
 
@@ -307,30 +318,60 @@ pub fn AppsPage() -> impl IntoView {
             </section>
         }
     };
+    let load_audit = move |before: Option<i64>, after: Option<i64>| {
+        wasm_bindgen_futures::spawn_local(async move {
+            let mut url = "/api/admin/apps".to_string();
+            if let Some(id) = before {
+                url = format!("{url}?audit_before={id}");
+            } else if let Some(id) = after {
+                url = format!("{url}?audit_after={id}");
+            }
+            match api::get_json::<AdminApps>(&url).await {
+                Ok(view) => adopt(view),
+                Err(err) => ui.say(err),
+            }
+        });
+    };
     let audit_log = move || {
-        let events = data.with(|d| d.as_ref().map(|d| d.audit.clone()).unwrap_or_default());
-        view! {
-            <section class="card settings-card">
-                <h2>{t("Audit log")}</h2>
-                <Show when={ let events = events.clone(); move || !events.is_empty() } fallback=|| view! { <p class="empty">{t("No app installs, updates or removals have been recorded yet.")}</p> }>
-                    <table class="audit-log">
-                        <thead><tr><th>{t("When")}</th><th>{t("Who")}</th><th>{t("Action")}</th><th>{t("App")}</th><th>{t("Version")}</th><th>{t("Details")}</th></tr></thead>
-                        <tbody>
-                            {events.iter().map(|e| view! {
-                                <tr>
-                                    <td>{when(Some(e.at))}</td>
-                                    <td>{e.actor.clone()}</td>
-                                    <td>{audit_action(&e.action)}</td>
-                                    <td>{e.app.clone()}</td>
-                                    <td>{e.version.clone().unwrap_or_default()}</td>
-                                    <td class="muted">{e.detail.clone().or(e.source.clone()).or(e.sha256.clone().map(|s| format!("sha256 {s}")))}</td>
-                                </tr>
-                            }).collect_view()}
-                        </tbody>
-                    </table>
-                </Show>
-            </section>
-        }
+        data.get().map(|d| {
+            let events = d.audit.clone();
+            let older = d.audit_older;
+            let newer = d.audit_newer;
+            let oldest = events.last().map(|e| e.id);
+            let newest = events.first().map(|e| e.id);
+            view! {
+                <section class="card settings-card">
+                    <div class="files-head">
+                        <h2>{t("Audit log")}</h2>
+                        {(older || newer).then(|| view! {
+                            <div class="audit-pager">
+                                <button type="button" class="button small" disabled={!newer} on:click=move |_| load_audit(None, newest)>{t("Newer")}</button>
+                                <button type="button" class="button small" disabled={!older} on:click=move |_| load_audit(oldest, None)>{t("Older")}</button>
+                            </div>
+                        })}
+                    </div>
+                    <Show when={ let empty = events.is_empty(); move || !empty } fallback=|| view! { <p class="empty">{t("No app installs, updates or removals have been recorded yet.")}</p> }>
+                        <div class="audit-scroll">
+                            <table class="audit-log">
+                                <thead><tr><th>{t("When")}</th><th>{t("Who")}</th><th>{t("Action")}</th><th>{t("App")}</th><th>{t("Version")}</th><th>{t("Details")}</th></tr></thead>
+                                <tbody>
+                                    {events.iter().map(|e| view! {
+                                        <tr>
+                                            <td>{when(Some(e.at))}</td>
+                                            <td>{e.actor.clone()}</td>
+                                            <td>{audit_action(&e.action)}</td>
+                                            <td>{e.app.clone()}</td>
+                                            <td>{e.version.clone().unwrap_or_default()}</td>
+                                            <td class="muted">{e.detail.clone().or(e.source.clone()).or(e.sha256.clone().map(|s| format!("sha256 {s}")))}</td>
+                                        </tr>
+                                    }).collect_view()}
+                                </tbody>
+                            </table>
+                        </div>
+                    </Show>
+                </section>
+            }
+        })
     };
     let registry_card = move || {
         data.get().map(|d| {
@@ -396,7 +437,7 @@ pub fn AppsPage() -> impl IntoView {
                     <span class="muted">{app.publisher.clone()}" · "{signature_label(app.signature.as_deref().unwrap_or(""))}</span>
                     <span class="app-row-badges">
                         {app.unverified.then(|| view! { <span class="badge danger">{t("Unverified")}</span> })}
-                        <span class="badge" class:danger=state == "blocked" || state == "incompatible">{state_label(&state)}</span>
+                        {(state != "ok").then(|| view! { <span class="badge" class:danger=state == "blocked" || state == "incompatible" title=state_title(&state)>{state_label(&state)}</span> })}
                         {app.reason.clone().map(|r| view! { <span class="muted">{r}</span> })}
                         {disabled.then(|| view! { <span class="badge danger">{t("Disabled")}</span> })}
                         {app.update.clone().map(|v| view! { <span class="badge primary">{tf("Update available: {version}", &[("version", &v)])}</span> })}
@@ -522,7 +563,7 @@ pub fn AppsPage() -> impl IntoView {
                                     <strong>{v.version.clone()}</strong>
                                     {v.recommended.then(|| view! { <span class="badge primary">{t("Recommended")}</span> })}
                                     {current.then(|| view! { <span class="badge">{t("Installed")}</span> })}
-                                    <span class="badge" class:danger=v.status != "ok">{state_label(&v.status)}</span>
+                                    <span class="badge" class:danger=v.status != "ok" title=state_title(&v.status)>{state_label(&v.status)}</span>
                                     <span class="muted">{v.reason.clone().unwrap_or_else(|| signature_label(&v.signed))}</span>
                                     <span class="grow"></span>
                                     {(v.installable && !current).then(|| view! {

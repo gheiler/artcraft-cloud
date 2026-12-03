@@ -23,7 +23,7 @@ Admin account	Cuenta de administrador
 Admin account (fallback)	Cuenta de administrador (alternativa)
 All	Todos
 Allow the app to enter full screen.	Permitir que la app pase a pantalla completa.
-Allowed	Permitida
+Allowed by the registry	Permitida por el registro
 Also put back the database from the backup taken before the update. Changes made since are lost.	Restaurar también la base de datos de la copia hecha antes de la actualización. Se pierden los cambios hechos desde entonces.
 Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Siempre incluido para una app con puente al host: editar y guardar el archivo abierto, y crear un archivo nuevo mediante el diálogo de guardar del entorno.
 An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Se recomienda una clave de API de Stalwart: en la administración de Stalwart abre Cuenta › Credenciales › Claves de API, crea una con los permisos en Heredar (Inherit) y pégala. O inicia sesión una vez con el administrador de Stalwart y deja que artcraftCloud cree la clave. Con la receta de cloud-init esto ya está hecho.
@@ -261,6 +261,7 @@ New name	Nuevo nombre
 New password	Nueva contraseña
 New password for {username}	Nueva contraseña para {username}
 New {app} document	Nuevo documento de {app}
+Newer	Más recientes
 No	No
 No app installs, updates or removals have been recorded yet.	Aún no se han registrado instalaciones, actualizaciones ni eliminaciones de apps.
 No app opens this kind of file by its name. Pick one, or download it.	Ninguna aplicación abre este tipo de archivo por su nombre. Elige una o descárgalo.
@@ -288,6 +289,7 @@ Nothing has been shared with you yet.	Todavía no se ha compartido nada contigo.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Aún no hay nada. Suelta archivos o carpetas en cualquier parte de esta página, o crea un documento arriba.
 Now in the official registry	Ya está en el registro oficial
 Off	Desactivadas
+Older	Anteriores
 On	Activadas
 Only admins manage people.	Solo los administradores gestionan a las personas.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Solo se instalan versiones de la lista de apps firmada: apps con la firma y la suma de comprobación del editor, y artcraftCloud como imagen oficial por su digest.
@@ -449,6 +451,8 @@ The mailbox still has a generated password. It becomes their artcraftCloud passw
 The new password is the same as the current one.	La nueva contraseña es igual a la actual.
 The new passwords do not match.	Las nuevas contraseñas no coinciden.
 The registry could not be fetched: {error}	No se pudo obtener el registro: {error}
+The signed app registry has blocked this version.	La lista de apps firmada ha bloqueado esta versión.
+The signed app registry lists this version as safe to run.	La lista de apps firmada incluye esta versión como segura para ejecutar.
 The trash is empty.	La papelera está vacía.
 The update finished.	La actualización ha terminado.
 The update stopped: {error}	La actualización se detuvo: {error}
@@ -468,6 +472,8 @@ This link has expired.	Este enlace ha caducado.
 This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Este servidor funciona en Kubernetes, así que Actualizar todo solo actualiza las apps. Haz una copia y luego ejecuta uno de estos:
 This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Este servidor no se configuró con la receta de artcraftCloud, así que Actualizar todo solo actualiza las apps. Haz una copia y luego ejecuta:
 This server was started with ARTCRAFT_MAIL_URL={url}.	Este servidor se inició con ARTCRAFT_MAIL_URL={url}.
+This version does not work with the running artcraftCloud.	Esta versión no funciona con el artcraftCloud en marcha.
+This version is not in the signed app registry.	Esta versión no está en la lista de apps firmada.
 Tick the box to confirm you understand this app is not on the trust list.	Marca la casilla para confirmar que entiendes que esta app no está en la lista de confianza.
 Tick “continue anyway” below if you still want to install, then try again.	Marca “Continuar de todos modos” abajo si aún quieres instalar, y vuelve a intentarlo.
 Tick “continue anyway” below if you still want to save.	Marca “Continuar de todos modos” abajo si aún quieres guardar.
