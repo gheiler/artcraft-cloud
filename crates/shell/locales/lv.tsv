@@ -1,10 +1,7 @@
 # artcraftCloud shell, lv: English<TAB>translation. Keep {placeholders}.
 (your own registry keys)	(jūsu paša reģistra atslēgas)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Pirms katras atjaunināšanas tiek izveidota datubāzes kopija. Jaunākās 5 tiek glabātas serverī mapē data/backups; cilvēku saglabātie faili tajā neietilpst, jo atjauninājumi tos nemaina.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub īpašnieks/repozitorijs ar parastajiem laidienu zip failiem vai manifesta https adrese.
-API key	API atslēga
-API key (recommended)	API atslēga (ieteicams)
-API key created and stored. The admin password was not kept.	API atslēga izveidota un saglabāta. Administratora parole netika saglabāta.
-ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL un otrs resursdatora nosaukums
 Account	Konts
 Accounts	Konti
 Action	Darbība
@@ -16,35 +13,55 @@ Add a person	Pievienot personu
 Add domain	Pievienot domēnu
 Add people or groups	Pievienot personas vai grupas
 Adding {app}	Notiek {app} pievienošana
+Address for Finder and Linux	Adrese Finder un Linux lietotnēm
 Address to confirm	Apstiprināmā adrese
 Admin	Administrators
 Admin account	Administratora konts
 Admin account (fallback)	Administratora konts (rezerves)
 All	Visi
 Allow the app to enter full screen.	Ļaut lietotnei pāriet pilnekrāna režīmā.
-Allowed	Atļauts
+Allowed by the registry	Reģistra atļauts
+Also put back the database from the backup taken before the update. Changes made since are lost.	Atjauno arī datubāzi no rezerves kopijas, kas izveidota pirms atjaunināšanas. Kopš tā laika veiktās izmaiņas tiks zaudētas.
 Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Vienmēr iekļauts resursdatora tilta lietotnei: rediģēt un saglabāt atvērto failu un izveidot jaunu failu, izmantojot čaulas saglabāšanas dialogu.
 An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Ieteicama Stalwart API atslēga: Stalwart administrēšanā atveriet Konts › Akreditācijas dati › API atslēgas, izveidojiet atslēgu ar atļaujām Inherit un ielīmējiet to. Vai arī vienreiz pierakstieties ar Stalwart administratoru un ļaujiet artcraftCloud izveidot atslēgu. Ar cloud-init recepti tas jau ir izdarīts.
+and {n} more	un vēl {n}
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	Android lietotnei Faili nav WebDAV klienta. Izmanto failu lietotni, kurai tāds ir: FolderSync, Solid Explorer vai WebDAV Provider, vai rclone Termux.
 Animations	Animācijas
 Anyone with the link	Ikviens ar saiti
 Anyone with the link can edit	Ikviens ar saiti var rediģēt
 Anyone with the link can view	Ikviens ar saiti var skatīt
+API key	API atslēga
+API key (recommended)	API atslēga (ieteicams)
+API key created and stored. The admin password was not kept.	API atslēga izveidota un saglabāta. Administratora parole netika saglabāta.
 App	Lietotne
 App id	Lietotnes ID
+App password revoked.	Lietotnes parole atsaukta.
+App passwords	Lietotņu paroles
 App registry	Lietotņu reģistrs
 Appearance	Izskats
 Applies to	Attiecas uz
+Applying auto-updates…	Tiek lietoti automātiskie atjauninājumi…
 Apps	Lietotnes
-Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.	Lietotnes nāk no artcraftCloud lietotņu reģistra — parakstīta lietotņu un versiju saraksta, ko ir droši palaist. Pievienojiet vai atjauniniet lietotni šeit; šo serveri atjaunināt nav vajadzīgs.
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Lietotnes nāk no artcraftCloud lietotņu reģistra — parakstīta lietotņu un drošu palaišanai versiju saraksta. Šeit instalē, iespējo vai noņem lietotni. Versijas, automātiskā atjaunināšana un Atjaunināt ir lapā Atjauninājumi.
 Apps origin is {origin}.	Lietotņu izcelsme ir {origin}.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL un otrs resursdatora nosaukums
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	artcraftCloud restartēsies ar {version} apmēram pēc minūtes. Šī lapa pārlādēsies, kad tas būs atpakaļ.
+artcraftCloud {version} is running.	artcraftCloud {version} darbojas.
 Ask your administrator	Jautājiet savam administratoram
 At least 10 characters. Your other sessions are signed out.	Vismaz 10 rakstzīmes. Pārējās jūsu sesijas tiks izbeigtas.
 Audit log	Audita žurnāls
 Auto-update	Automātiska atjaunināšana
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	Automātiskā atjaunināšana ir katrai lietotnei atsevišķa un ir izslēgta, līdz to ieslēdz. Pats artcraftCloud tiek atjaunināts tikai tad, kad nospied Atjaunināt visu, nevis automātiski.
+Auto-updates finished.	Automātiskie atjauninājumi pabeigti.
 Autosave	Automātiska saglabāšana
 Autosaving…	Notiek automātiska saglabāšana…
 Available	Pieejams
 Back to your files	Atpakaļ uz jūsu failiem
+Back up now	Izveidot rezerves kopiju tagad
+Backed up.	Rezerves kopija izveidota.
+Backing up the database…	Tiek veidota datubāzes rezerves kopija…
+Backups	Rezerves kopijas
 Blocked	Bloķēts
 Browser storage	Pārlūka krātuve
 Can edit	Var rediģēt
@@ -72,24 +89,30 @@ Collapse or expand	Sakļaut vai izvērst
 Collapse sidebar	Sakļaut sānjoslu
 Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Ar komatiem atdalīti paplašinājumi, ko lietotnei jāatver, piemēram, md,txt. Netiek ņemti no zip faila.
 Comma-separated suffixes, for example md,txt.	Ar komatiem atdalīti paplašinājumi, piemēram, md,txt.
+Computer	Dators
 Confirm new password	Apstipriniet jauno paroli
-Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Pievienojiet Stalwart pasta serveri. Personas, kuru e-pasta adrese ir kādā no tā domēniem, tur var saņemt pastkasti. MailCraft to atver, neprasot paroli, bet citas pasta lietotnes pierakstās ar adresi un artcraftCloud paroli.
 Connect a mail server first.	Vispirms pievienojiet pasta serveri.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Pievienojiet Stalwart pasta serveri. Personas, kuru e-pasta adrese ir kādā no tā domēniem, tur var saņemt pastkasti. MailCraft to atver, neprasot paroli, bet citas pasta lietotnes pierakstās ar adresi un artcraftCloud paroli.
+Connect to your computer	Savienojies ar savu datoru
 Connected.	Pievienots.
 Continue anyway	Tomēr turpināt
+Copied	Nokopēts
 Copied.	Nokopēts.
 Copy	Kopēt
 Copy built into this artcraftCloud	Šajā artcraftCloud iebūvēta kopija
 Copy here	Kopēt šeit
+Copy rclone commands	Kopēt rclone komandas
 Copy {name}	Kopēt {name}
 Could not find a free name.	Neizdevās atrast brīvu nosaukumu.
 Could not save file types.	Neizdevās saglabāt failu tipus.
 Could not save the settings: {error}	Neizdevās saglabāt iestatījumus: {error}
 Create	Izveidot
 Create a mailbox for this address on the mail server	Izveidot šai adresei pastkasti pasta serverī
+Create app password	Izveidot lietotnes paroli
 Create group	Izveidot grupu
 Create link	Izveidot saiti
 Create the mailbox {address} on the mail server	Izveidot pastkasti {address} pasta serverī
+Created	Izveidota
 Current password	Pašreizējā parole
 Danger zone	Bīstamā zona
 Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Bīstami: parasta pēcielādēta lietotne var izsaukt API ar jūsu sesiju un glabāt datus pārlūkā. Atzīmējiet tālāk papildu apstiprinājumu.
@@ -122,6 +145,7 @@ Drag to move	Velciet, lai pārvietotu
 Drop to upload to My files	Atlaidiet, lai augšupielādētu sadaļā Mani faili
 Drop to upload to {folder}	Atlaidiet, lai augšupielādētu mapē {folder}
 Each app's default	Katras lietotnes noklusējums
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Katra parole tiek parādīta tikai vienreiz. Tā tiek glabāta kā jaucējkods, tāpat kā tava pieteikšanās parole, un turpina darboties, ja šo paroli nomaini. Atsauc to, ja dators tiek pazaudēts.
 Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Rediģēt un saglabāt atvērto failu un izveidot jaunu failu, izmantojot čaulas saglabāšanas dialogu (mapi un nosaukumu izvēlaties jūs).
 Email	E-pasts
 Email (optional)	E-pasts (neobligāti)
@@ -135,9 +159,12 @@ Enable	Iespējot
 Enabled	Iespējots
 Enter a GitHub owner/repo or an https manifest URL.	Ievadiet GitHub īpašnieku/repozitoriju vai manifesta https adresi.
 Every app in the registry is installed.	Ir instalēta katra reģistra lietotne.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Ikviens pastkasti saņem pats: jaunas personas — kad tās tiek izveidotas (viņu lietotājvārds pasta domēnā), visi pārējie — nākamajā pierakstīšanās reizē vai pirmoreiz atverot MailCraft. Iestatiet e-pastu citur sadaļā Personas, lai kādu izslēgtu.
 Everything in the trash is deleted for good. This cannot be undone.	Viss atkritnē tiks neatgriezeniski dzēsts. To nevar atsaukt.
+Everything is up to date.	Viss ir atjaunināts.
 Expand	Izvērst
 Expand sidebar	Izvērst sānjoslu
+expired: new apps cannot be installed until it is renewed	beidzies: jaunas lietotnes nevar instalēt, kamēr tas nav atjaunots
 Expires	Beidzas
 Fades and smooth scrolling in the apps.	Pāreju efekti un vienmērīga ritināšana lietotnēs.
 Failed.	Neizdevās.
@@ -149,6 +176,7 @@ File types…	Failu tipi…
 Files	Faili
 Filter by app	Filtrēt pēc lietotnes
 Finished	Pabeigts
+Finished with problems: {error}	Pabeigts ar problēmām: {error}
 Folder	Mape
 Folder name	Mapes nosaukums
 Folder {name}	Mape {name}
@@ -160,6 +188,7 @@ Full name (optional)	Pilns vārds (neobligāti)
 Full screen	Pilnekrāns
 GitHub releases	GitHub laidieni
 Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Piešķiriet personai e-pasta adresi sadaļā Personas. Ja tās domēns ir šajā serverī, artcraftCloud izveido pastkasti ar personas artcraftCloud paroli, lai tā varētu izmantot arī citas pasta lietotnes, un maina to ikreiz, kad persona nomaina savu. MailCraft piekļūst ar atsevišķu lietotnes paroli, ko šis serveris glabā aizzīmogotu. Personas atspējošana aptur pastkasti, tāpēc neviena pasta lietotne nevar pierakstīties vai sūtīt, kamēr persona netiek iespējota atkal, savukārt tai sūtītais pasts joprojām tiek piegādāts; pastkastes noņemšana to atvieno, ja vien neizvēlaties to dzēst.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: atver adreses joslu. Ielīmē no šīs lapas „Adrese Finder un Linux lietotnēm”.
 Grants for {app}	{app} atļaujas
 Grants…	Atļaujas…
 Group {group}	Grupa {group}
@@ -174,6 +203,8 @@ Host bridge	Resursdatora tilts
 How the modes compare	Kā režīmi atšķiras
 I understand this app can act as the signed-in user and I still want regular isolation.	Es saprotu, ka šī lietotne var darboties kā pierakstītais lietotājs, un tomēr vēlos parasto izolāciju.
 I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Es saprotu, ka šī būve nav artcraftCloud uzticamo sarakstā, un uzticos failam, ko pievienoju.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	File Explorer izvēlies This PC ▸ Map network drive. Mapei ielīmē WebDAV adresi no šīs lapas.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	Finder atver Go ▸ Connect to Server vai nospied Command-K.
 In use	Tiek izmantots
 Inches	Collas
 Incoming (IMAP)	Ienākošais (IMAP)
@@ -181,39 +212,53 @@ Incompatible	Nesaderīgs
 Initials	Iniciāļi
 Install	Instalēt
 Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Instalējiet lietotni, kas nav artcraftCloud uzticamo sarakstā. Tā darbojas smilškastē šajā vietnē un nevar izmantot pierakstīto sesiju. Pievienojiet tikai programmatūru, kurai uzticaties.
-Install new allowed versions on its own (checked every 6 hours)	Instalēt jaunas atļautās versijas pašai (pārbauda ik pēc 6 stundām)
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Pats instalē jaunas atļautās versijas. Pārbauda, kad serveris startē, ik pēc 6 stundām un kad nospied Pārbaudīt tagad.
 Install unverified app	Instalēt nepārbaudītu lietotni
 Installed	Instalēts
 Installed by hand	Instalēts manuāli
+Installing artcraftCloud {version}	Tiek instalēts artcraftCloud {version}
 Installing…	Notiek instalēšana…
 Interface language	Saskarnes valoda
+iPhone and iPad	iPhone un iPad
 Isolation	Izolācija
 Isolation changed	Izolācija mainīta
 Isolation for {app}	{app} izolācija
 Isolation…	Izolācija…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Uzturi artcraftCloud un tā lietotnes atjauninātas vienā solī. Vispirms tiek izveidota datubāzes rezerves kopija, un pēdējo atjauninājumu var atcelt.
 Language	Valoda
 Last check	Pēdējā pārbaude
+Last checked: {when}	Pēdējā pārbaude: {when}
 Last fetched	Pēdējoreiz iegūts
+Last update	Pēdējais atjauninājums
+Last used	Pēdējoreiz lietots
+Latest	Jaunākā
 Light	Gaišs
 Light, dark, or the same as your system.	Gaišs, tumšs vai tāds pats kā sistēmai.
 Link copied.	Saite nokopēta.
 Link created and copied.	Saite izveidota un nokopēta.
 Link permission	Saites atļauja
 Links	Saites
+Linux	Linux
 Loading	Notiek ielāde
 Low — no session, own origin	Zems — nav sesijas, sava izcelsme
 Low — opaque origin	Zems — necaurredzama izcelsme
 Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Mazie burti, cipari un domuzīmes. Tas kļūst par mapes nosaukumu zem /apps.
+macOS	macOS
 Mail	Pasts
 Mail host for other apps	Pasta resursdators citām lietotnēm
+mail password at next sign-in	pasta parole nākamajā pierakstīšanās reizē
+mail password not updated	pasta parole nav atjaunināta
 Mail server	Pasta serveris
 Mail server saved.	Pasta serveris saglabāts.
-MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft atver šo pastkasti viņu vietā. Lai mainītu adresi, vispirms atvienojiet pastkasti.
 Mailbox	Pastkaste
 Mailbox deleted from the mail server.	Pastkaste izdzēsta no pasta servera.
+mailbox not suspended yet	pastkaste vēl nav apturēta
+mailbox still suspended	pastkaste joprojām apturēta
+mailbox suspended	pastkaste apturēta
 Mailbox unlinked. It is still on the mail server.	Pastkaste atvienota. Tā joprojām ir pasta serverī.
 Mailbox {address} created.	Pastkaste {address} izveidota.
 Mailboxes	Pastkastes
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft atver šo pastkasti viņu vietā. Lai mainītu adresi, vispirms atvienojiet pastkasti.
 Make admin	Padarīt par administratoru
 Make it the default app for these file types, even if an official app already opens them	Padarīt par noklusējuma lietotni šiem failu tipiem, pat ja tos jau atver oficiāla lietotne
 Make this the default app for these types if an official app already opens them	Padarīt par noklusējuma lietotni šiem tipiem, ja tos jau atver oficiāla lietotne
@@ -237,6 +282,8 @@ Moved.	Pārvietots.
 My files	Mani faili
 Name	Nosaukums
 Navigation	Navigācija
+never	nekad
+Never	Nekad
 New document	Jauns dokuments
 New folder	Jauna mape
 New group name	Jaunās grupas nosaukums
@@ -244,10 +291,12 @@ New name	Jauns nosaukums
 New password	Jauna parole
 New password for {username}	Jauna parole lietotājam {username}
 New {app} document	Jauns {app} dokuments
+Newer	Jaunāka
 No	Nē
 No app installs, updates or removals have been recorded yet.	Lietotņu instalēšana, atjaunināšana vai noņemšana vēl nav reģistrēta.
 No app opens this kind of file by its name. Pick one, or download it.	Neviena lietotne neatver šāda veida failu pēc nosaukuma. Izvēlieties kādu vai lejupielādējiet to.
 No app takes this from the drive yet.	Neviena lietotne vēl to nepieņem no diska.
+No backups yet.	Rezerves kopiju vēl nav.
 No files of that kind here.	Šeit nav šāda veida failu.
 No folders inside.	Iekšā nav mapju.
 No groups yet. Groups let you share with a team in one step.	Grupu vēl nav. Ar grupām var dalīties ar komandu vienā solī.
@@ -255,6 +304,7 @@ No installed app opens {name}.	Neviena instalētā lietotne neatver {name}.
 No mail server is connected, so only the address is kept.	Pasta serveris nav pievienots, tāpēc tiek glabāta tikai adrese.
 No matching files in this folder.	Šajā mapē nav atbilstošu failu.
 No registry	Nav reģistra
+No update has been made from this page yet.	No šīs lapas vēl nav veikts neviens atjauninājums.
 None (default)	Nav (noklusējums)
 None (zip only)	Nav (tikai zip)
 None — settings go through the bridge	Nav — iestatījumi iet caur tiltu
@@ -263,32 +313,43 @@ Not connected.	Nav pievienots.
 Not in the registry	Nav reģistrā
 Not installed	Nav instalēts
 Not installed yet	Vēl nav instalēts
+Not listed yet	Vēl nav sarakstā
 Not verified	Nepārbaudīts
 Nothing has been shared with you yet.	Ar jums vēl nekas nav kopīgots.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Šeit vēl nekā nav. Nometiet failus vai mapes jebkur šajā lapā vai izveidojiet dokumentu augstāk.
 Now in the official registry	Tagad oficiālajā reģistrā
 Off	Izslēgts
+Older	Vecāka
 On	Ieslēgts
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Ar rclone 1.66 vai jaunāku vari pievienot --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Personas pārvalda tikai administratori.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Tiek instalēti tikai izlaidumi, kas norādīti parakstītajā lietotņu reģistrā: lietotnes ar izdevēja parakstu un kontrolsummu, artcraftCloud kā oficiāls attēls pēc sava digest.
 Only the super admin manages apps.	Lietotnes pārvalda tikai galvenais administrators.
 Only the super admin sets up mail.	Pastu iestata tikai galvenais administrators.
+Only the super admin updates artcraftCloud.	artcraftCloud atjaunina tikai galvenais administrators.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Var instalēt tikai versijas, ko atļauj lietotņu reģistrs. Katra tiek pārbaudīta pret reģistra kontrolsummu un izdevēja parakstu.
 Only you.	Tikai jūs.
+Open anyway	Tomēr atvērt
 Open Apps	Atvērt Lietotnes
 Open MailCraft	Atvērt MailCraft
 Open People	Atvērt Personas
-Open anyway	Tomēr atvērt
+Open setup	Atvērt iestatīšanu
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Atver lietotni Faili, pieskaries izvēlnei ⋯, tad Connect to Server (dažās versijās tas ir sadaļā Browse).
 Open with	Atvērt ar
 Open with…	Atvērt ar…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Atver savus failus kā mapi šajā datorā vai uzturi mapi sinhronizētu abos virzienos. Izmanto lietotnes paroli, lai nekad nebūtu jāraksta sava artcraftCloud parole Finder vai sinhronizācijas lietotnē.
+Open your files in Finder, File Explorer, or a sync app.	Atver savus failus Finder, File Explorer vai sinhronizācijas lietotnē.
 Open {app}	Atvērt {app}
 Open {name} with	Atvērt {name} ar
 Opened document	Atvērtais dokuments
 Opening…	Notiek atvēršana…
+Operating system	Operētājsistēma
 Other files on the drive	Citi faili diskā
 Other mail apps	Citas pasta lietotnes
 Outgoing (SMTP)	Izejošais (SMTP)
 Own origin (localStorage, IndexedDB, cookies on the apps host)	Sava izcelsme (localStorage, IndexedDB, sīkdatnes lietotņu resursdatorā)
 Password	Parole
+password	parole
 Password (10+ characters)	Parole (10+ rakstzīmes)
 Password (at least 10 characters)	Parole (vismaz 10 rakstzīmes)
 Password (optional)	Parole (neobligāti)
@@ -298,16 +359,21 @@ Password changed for artcraftCloud, but not yet for your mailbox. See Other mail
 Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Parole nomainīta, bet pasta serveris to vēl nepieņēma ({error}). Viņu pastkaste saglabā veco paroli, līdz izdodas artcraftCloud atkārtotais mēģinājums.
 Password changed. Their sessions were signed out.	Parole nomainīta. Viņu sesijas tika izbeigtas.
 Password changed. You were signed out everywhere else.	Parole nomainīta. Visur citur jūs izrakstīja.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Ielīmē {url} (vai {https}, ja tavs Mac prasa https). Noklikšķini uz Connect.
+Paste {url} and sign in with the username {user} and an app password.	Ielīmē {url} un piesakies ar lietotājvārdu {user} un lietotnes paroli.
 People	Personas
 People with access	Personas ar piekļuvi
 People you add find it under Shared.	Jūsu pievienotās personas to atradīs sadaļā Kopīgotie.
 People you add see everything in this folder.	Jūsu pievienotās personas redz visu šajā mapē.
 Permission	Atļauja
 Points	Norāda uz
+port {port}, SSL/TLS	ports {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	ports {port}, SSL/TLS (vai {starttls} ar STARTTLS)
 Preparing…	Notiek sagatavošana…
 Publish these at your DNS provider so mail reaches this server and is trusted by others.	Publicējiet tos pie sava DNS pakalpojumu sniedzēja, lai pasts nonāktu šajā serverī un citi tam uzticētos.
 Publisher	Izdevējs
 Purpose	Mērķis
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopē abos virzienos. Pirmajā reizē vajag --resync. Pēc tam palaid otro komandu (vai ieplānotu uzdevumu), lai mape un mākonis paliktu sinhronizēti. Ja abas puses maina vienu failu, rclone saglabā abus un vienu nosauc ar konflikta piedēkli.
 Read from and write to the clipboard while the app is open.	Lasīt no starpliktuves un rakstīt tajā, kamēr lietotne ir atvērta.
 Recommended	Ieteicams
 Regular (same origin)	Parasts (tā pati izcelsme)
@@ -321,12 +387,18 @@ Removed	Noņemts
 Rename	Pārdēvēt
 Rename {current}	Pārdēvēt {current}
 Reset password	Atiestatīt paroli
+Restarting…	Notiek restartēšana…
 Restore	Atjaunot
+Revoke	Atsaukt
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Vai atsaukt lietotnes paroli „{name}”? Šis dators vairs nevarēs savienoties, kamēr nepievienosi jaunu.
 Risk	Risks
 Role	Loma
+Roll back	Atcelt atjauninājumu
+Roll back the last update?	Vai atcelt pēdējo atjauninājumu?
 Roll back to {version}	Atgriezt uz {version}
 Roll {app} back to {version}?	Atgriezt {app} uz {version}?
 Rolled back	Atgriezts
+Rolling back the apps…	Notiek lietotņu atcelšana…
 Same as the browser	Tāpat kā pārlūkam
 Same as the system	Tāpat kā sistēmai
 Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Tā pati izcelsme kā oficiālai lietotnei: pilna pārlūka krātuve (localStorage, IndexedDB, sīkdatnes). Lietotne var darboties kā pierakstītais lietotājs. Augsts risks — tikai programmatūrai, kurai pilnībā uzticaties. Atvērtajam failam joprojām tiek izsniegti spēju žetoni.
@@ -337,6 +409,7 @@ Save a copy	Saglabāt kopiju
 Save and create mailbox	Saglabāt un izveidot pastkasti
 Save as	Saglabāt kā
 Save changes to the drive a few seconds after you stop typing	Saglabāt izmaiņas diskā dažas sekundes pēc rakstīšanas pārtraukšanas
+Save this password for {name}. It will not be shown again.	Saglabā šo paroli: {name}. Tā vairs netiks rādīta.
 Saved copy of an earlier fetch	Iepriekšējas iegūšanas saglabātā kopija
 Saved {candidate}.	Saglabāts {candidate}.
 Saved.	Saglabāts.
@@ -347,9 +420,12 @@ Select {name}	Atlasīt {name}
 Selected items	Atlasītie vienumi
 Separate domain	Atsevišķs domēns
 Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Atsevišķs domēns nav pieejams, kamēr ARTCRAFT_APPS_URL nav iestatīts uz otru resursdatora nosaukumu tam pašam serverim (piemēram, https://apps.your-domain). Helm iestatiet appsUrl un ingress.appsHost, pēc tam pārlādējiet šo lapu.
+serial {serial}	sērijas numurs {serial}
 Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Tiek sniegts no ARTCRAFT_APPS_URL, ar savu īsto izcelsmi un strādājošu pārlūka krātuvi. Nevar izmantot pierakstīto sesiju. Nepieciešams otrs resursdatora nosaukums un sertifikāts.
 Server	Serveris
 Server address	Servera adrese
+Server and this web interface	Serveris un šī tīmekļa saskarne
+Set it up on your computer	Iestati to savā datorā
 Set password	Iestatīt paroli
 Settings	Iestatījumi
 Settings changed	Iestatījumi mainīti
@@ -365,6 +441,8 @@ Shown next to your comments.	Tiek rādīts blakus jūsu komentāriem.
 Shown on comments, tracked changes and document properties.	Tiek rādīts komentāros, izsekotajās izmaiņās un dokumenta rekvizītos.
 Sign in	Pierakstīties
 Sign in with	Pierakstīties ar
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Piesakies ar lietotājvārdu {user} un lietotnes paroli no šīs lapas (nevis ar savu artcraftCloud paroli).
+Sign in with the username {user} and an app password.	Piesakies ar lietotājvārdu {user} un lietotnes paroli.
 Sign out	Izrakstīties
 Signature	Paraksts
 Signed by the publisher	Parakstījis izdevējs
@@ -373,11 +451,12 @@ Size	Izmērs
 Someone else changed this file.	Šo failu mainīja kāds cits.
 Someone else changed this file. Save a copy to keep your version.	Šo failu mainīja kāds cits. Saglabājiet kopiju, lai paturētu savu versiju.
 Source	Avots
-Source URL or owner/repo	Avota URL vai īpašnieks/repozitorijs
 Source changed	Avots mainījies
 Source code	Pirmkods
 Source for {app}	{app} avots
+Source URL or owner/repo	Avota URL vai īpašnieks/repozitorijs
 Source…	Avots…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Stalwart pašas administrators, piem., admin@example.com. Tā nav jūsu artcraftCloud pieteikšanās: abi konti ir atsevišķi. Cloud-init recepte to saglabā failā /root/artcraft-mail-admin.txt.
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Stalwart tīmekļa adrese, kā to sasniedz šis serveris, piem., http://stalwart:8080 ar compose profilu mail.
 Star	Atzīmēt ar zvaigznīti
 Star {name}	Atzīmēt ar zvaigznīti {name}
@@ -396,7 +475,6 @@ System	Sistēma
 Test connection	Pārbaudīt savienojumu
 Testing…	Notiek pārbaude…
 That app	Tā lietotne
-Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Stalwart pašas administrators, piem., admin@example.com. Tā nav jūsu artcraftCloud pieteikšanās: abi konti ir atsevišķi. Cloud-init recepte to saglabā failā /root/artcraft-mail-admin.txt.
 The account was created, but the mail server did not create the mailbox. Try again from Email.	Konts izveidots, bet pasta serveris neizveidoja pastkasti. Mēģiniet vēlreiz sadaļā E-pasts.
 The account was disabled and its mailbox suspended.	Konts tika atspējots, un tā pastkaste apturēta.
 The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Konts tika atspējots, bet pasta serveris vēl nav apturējis pastkasti ({error}). artcraftCloud mēģina vēlreiz ik pēc dažām minūtēm.
@@ -412,6 +490,9 @@ The connection broke.	Savienojums tika pārtraukts.
 The current password is not right.	Pašreizējā parole nav pareiza.
 The drive and the apps that have this language use it.	To izmanto disks un lietotnes, kurām ir šī valoda.
 The drive is not translated into this language yet and shows English; the apps that have it use it.	Disks vēl nav tulkots šajā valodā un rāda angļu valodu; lietotnes, kurām tā ir, to izmanto.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	Mape, ko pievieno Finder vai File Explorer, ir tiešraides, bet nav rezerves kopija, un dažām lietotnēm nepatīk darboties tīkla diskā. Īstai abpusējai kopijai šajā datorā izmanto rclone bisync vai sinhronizācijas klientu, piemēram, Cyberduck, Mountain Duck vai WinSCP.
+The last server update did not go through: {message}	Pēdējais servera atjauninājums neizdevās: {message}
+The last update was rolled back.	Pēdējais atjauninājums tika atcelts.
 The mail server does not serve this domain, so only the address is kept.	Pasta serveris neapkalpo šo domēnu, tāpēc tiek glabāta tikai adrese.
 The mail server has no domains yet. Add the one your addresses end in.	Pasta serverī vēl nav domēnu. Pievienojiet to, ar kuru beidzas jūsu adreses.
 The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Pasta serveris vēl nav atjaunojis pastkasti: {error}. artcraftCloud mēģina vēlreiz ik pēc dažām minūtēm.
@@ -419,8 +500,15 @@ The mail server has not suspended the mailbox yet: {error}. artcraftCloud retrie
 The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Pastkastei joprojām ir ģenerēta parole. Tā kļūst par viņu artcraftCloud paroli nākamajā pierakstīšanās reizē vai paroles maiņā; līdz tam citas pasta lietotnes nevar pierakstīties.
 The new password is the same as the current one.	Jaunā parole ir tāda pati kā pašreizējā.
 The new passwords do not match.	Jaunās paroles nesakrīt.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	Parole tiek sūtīta ar Basic autentifikāciju. Tas ir pieņemami HTTPS, ko šī vietne izmanto.
 The registry could not be fetched: {error}	Reģistru neizdevās iegūt: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	Serveris ir {url}, lietotājvārds ir {user}, un parole ir lietotnes parole no šīs lapas.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	Serveris pēc tam parādās sadaļā Shared lietotnē Faili. Darbojas arī trešo pušu lietotnes, piemēram, Documents by Readdle, ar to pašu adresi.
+The signed app registry has blocked this version.	Parakstītais lietotņu reģistrs ir bloķējis šo versiju.
+The signed app registry lists this version as safe to run.	Parakstītais lietotņu reģistrs norāda šo versiju kā drošu palaišanai.
 The trash is empty.	Atkritne ir tukša.
+The update finished.	Atjauninājums pabeigts.
+The update stopped: {error}	Atjauninājums apstājās: {error}
 Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Viņu pēdējā paroles maiņa nenonāca pasta serverī. artcraftCloud mēģina vēlreiz ik pēc dažām minūtēm un viņu nākamajā pierakstīšanās reizē.
 Theme	Motīvs
 These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Šie ierobežojumi darbojas papildus izcelsmes izolācijai. Lietotne joprojām nevar izmantot pierakstīto sesiju. Piekļuvi pastam un kalendāram nevar piešķirt.
@@ -434,14 +522,23 @@ This file is too large for this server.	Šis fails ir pārāk liels šim serveri
 This file type is already used.	Šis failu tips jau tiek izmantots.
 This link has a password	Šai saitei ir parole
 This link has expired.	Šīs saites derīguma termiņš ir beidzies.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Šis serveris darbojas Kubernetes, tāpēc Atjaunināt visu atjaunina tikai lietotnes. Izveido rezerves kopiju un tad palaid vienu no šīm:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Šis serveris nav iestatīts ar artcraftCloud recepti, tāpēc Atjaunināt visu atjaunina tikai lietotnes. Izveido rezerves kopiju un tad palaid:
 This server was started with ARTCRAFT_MAIL_URL={url}.	Šis serveris tika palaists ar ARTCRAFT_MAIL_URL={url}.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	Šī vietne nav HTTPS. Windows File Explorer sūta paroli tikai pa HTTPS; izmanto rclone, Cyberduck vai RaiDrive, vai novieto vietni aiz HTTPS.
+This version does not work with the running artcraftCloud.	Šī versija nedarbojas ar darbojošos artcraftCloud.
+This version is not in the signed app registry.	Šīs versijas nav parakstītajā lietotņu reģistrā.
 Tick the box to confirm you understand this app is not on the trust list.	Atzīmējiet lodziņu, lai apstiprinātu, ka saprotat — šī lietotne nav uzticamo sarakstā.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Atzīmē „Connect using different credentials”. Piesakies ar savu artcraftCloud lietotājvārdu un lietotnes paroli.
 Tick “continue anyway” below if you still want to install, then try again.	Atzīmējiet tālāk „Tomēr turpināt”, ja tomēr vēlaties instalēt, un mēģiniet vēlreiz.
 Tick “continue anyway” below if you still want to save.	Atzīmējiet tālāk „Tomēr turpināt”, ja tomēr vēlaties saglabāt.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Atzīmē „Remember this password in my keychain”, ja vēlies to saglabāt. Mape tad parādās Finder sānjoslā sadaļā Locations.
+To mount with davfs2:	Lai pievienotu ar davfs2:
 Toggle sidebar	Pārslēgt sānjoslu
 Too many tries. Wait a few minutes and try again.	Pārāk daudz mēģinājumu. Uzgaidiet dažas minūtes un mēģiniet vēlreiz.
 Transfers	Pārsūtīšanas
 Trash	Atkritne
+Two-way sync	Abpusēja sinhronizācija
 Type	Tips
 Unknown	Nezināms
 Unlink mailbox	Atvienot pastkasti
@@ -453,16 +550,26 @@ Unstarred.	Zvaigznīte noņemta.
 Unverified	Nepārbaudīts
 Unverified app	Nepārbaudīta lietotne
 Up one folder	Viena mape uz augšu
+Up to date	Atjaunināts
 Update	Atjaunināt
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	Vai atjaunināt artcraftCloud uz {version} un visas lietotnes tagad? Vispirms tiek izveidota datubāzes rezerves kopija, un artcraftCloud pats restartējas (apmēram minūte).
 Update available: {version}	Pieejams atjauninājums: {version}
+Update every app now? The database is backed up first.	Vai atjaunināt visas lietotnes tagad? Vispirms tiek izveidota datubāzes rezerves kopija.
+Update everything	Atjaunināt visu
+Update the apps	Atjaunināt lietotnes
 Updated	Atjaunināts
+Updates	Atjauninājumi
+Updates available: {count}	Pieejamie atjauninājumi: {count}
 Updating {app}	Notiek {app} atjaunināšana
+Updating {app}…	Tiek atjaunināts {app}…
+Updating…	Notiek atjaunināšana…
 Upload	Augšupielādēt
 Upload a zip or connect a source.	Augšupielādējiet zip vai pievienojiet avotu.
 Upload folder	Augšupielādēt mapi
 Uploaded {n} files · {size}	Augšupielādēti {n} faili · {size}
 Use it	Izmantot
 Use this login once to create an API key, and store only the key (recommended)	Izmantojiet šo pieteikšanos vienreiz, lai izveidotu API atslēgu, un saglabājiet tikai atslēgu (ieteicams)
+Use Update everything	Izmanto Atjaunināt visu
 Used once to create the API key, then forgotten.	Tiek izmantota vienu reizi API atslēgas izveidei, pēc tam aizmirsta.
 User	Lietotājs
 Username	Lietotājvārds
@@ -471,19 +578,26 @@ Value	Vērtība
 Verified	Pārbaudīts
 Version	Versija
 Version {version}	Versija {version}
+Versions	Versijas
 Versions from the connected source. Updates stay off until you turn auto-update on.	Versijas no pievienotā avota. Atjauninājumi paliek izslēgti, kamēr neieslēdzat automātisko atjaunināšanu.
 Versions…	Versijas…
 View only — the file was not stored.	Tikai skatīšanai — fails netika saglabāts.
+WebDAV	WebDAV
+WebDAV address	WebDAV adrese
 What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Ko cilvēki ievada kā IMAP un SMTP serveri citās pasta lietotnēs. Atstājiet tukšu, lai izmantotu viņu domēna MX resursdatoru.
 What this app may do	Ko šī lietotne drīkst darīt
 When	Kad
 Who	Kas
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	Windows šo paroli sūta tikai pa HTTPS. Jādarbojas pakalpojumam WebClient (services.msc ▸ WebClient). Ja pievienošana neizdodas, izmanto RaiDrive, Cyberduck vai rclone; tie ir uzticamāki nekā File Explorer.
 Yes — the app can act as the signed-in user	Jā — lietotne var darboties kā pierakstītais lietotājs
+You already have 10 app passwords. Revoke one to add another.	Tev jau ir 10 lietotņu paroles. Atsauc vienu, lai pievienotu citu.
 You can restore it from the trash later.	Vēlāk to varēsiet atjaunot no atkritnes.
 You can restore them from the trash later.	Vēlāk tos varēsiet atjaunot no atkritnes.
 You have not shared anything yet.	Jūs vēl neko neesat kopīgojis.
 Your artcraftCloud password	Jūsu artcraftCloud parole
 Your browser is downloading this. Its download list shows the progress.	Jūsu pārlūks to lejupielādē. Tā lejupielāžu saraksts rāda norisi.
+Your connection	Tavs savienojums
 Your files	Jūsu faili
 Your files, in the Crafting Apps.	Jūsu faili Crafting Apps lietotnēs.
 Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Jūsu pēdējā paroles maiņa vēl nav nonākusi pasta serverī ({error}). Citas pasta lietotnes joprojām izmanto jūsu iepriekšējo paroli; artcraftCloud mēģina vēlreiz ik pēc dažām minūtēm un jūsu nākamajā pierakstīšanās reizē.
@@ -493,18 +607,6 @@ Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phone
 Your name in documents	Jūsu vārds dokumentos
 Your session ended. Sign in again.	Jūsu sesija beidzās. Pierakstieties vēlreiz.
 Zip file	Zip fails
-and {n} more	un vēl {n}
-expired: new apps cannot be installed until it is renewed	beidzies: jaunas lietotnes nevar instalēt, kamēr tas nav atjaunots
-mail password at next sign-in	pasta parole nākamajā pierakstīšanās reizē
-mail password not updated	pasta parole nav atjaunināta
-mailbox not suspended yet	pastkaste vēl nav apturēta
-mailbox still suspended	pastkaste joprojām apturēta
-mailbox suspended	pastkaste apturēta
-never	nekad
-password	parole
-port {port}, SSL/TLS	ports {port}, SSL/TLS
-port {port}, SSL/TLS (or {starttls} with STARTTLS)	ports {port}, SSL/TLS (vai {starttls} ar STARTTLS)
-serial {serial}	sērijas numurs {serial}
 {app} is back on {version}.	{app} atkal ir uz {version}.
 {app} is still downloading	{app} vēl tiek lejupielādēta
 {app} versions	{app} versijas
@@ -525,8 +627,8 @@ serial {serial}	sērijas numurs {serial}
 {loaded} received	Saņemti {loaded}
 {loaded} received · {n} files, {size} before zipping	Saņemti {loaded} · {n} faili, {size} pirms arhivēšanas
 {name} was added with the mailbox {address}.	{name} pievienots ar pastkasti {address}.
-Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Ikviens pastkasti saņem pats: jaunas personas — kad tās tiek izveidotas (viņu lietotājvārds pasta domēnā), visi pārējie — nākamajā pierakstīšanās reizē vai pirmoreiz atverot MailCraft. Iestatiet e-pastu citur sadaļā Personas, lai kādu izslēgtu.
 {n} files	{n} faili
 {n} in progress	{n} norisē
 {n} items	{n} vienumi
 {n} selected	{n} atlasīti
+{when} by {who}	{when}, {who}

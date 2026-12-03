@@ -1,10 +1,7 @@
 # artcraftCloud shell, mt: English<TAB>translation. Keep {placeholders}.
 (your own registry keys)	(iċ-ċwievet tar-reġistru tiegħek stess)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Qabel kull aġġornament, titieħed kopja tad-database. L-aħħar 5 jinżammu fis-server, f'data/backups; il-fajls li n-nies ħażnu mhumiex parti minnha, għax l-aġġornamenti ma jibdluhomx.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Sid/repożitorju GitHub bil-fajls zip tar-rilaxx tas-soltu, jew URL https lejn manifest.
-API key	Ċavetta API
-API key (recommended)	Ċavetta API (rakkomandata)
-API key created and stored. The admin password was not kept.	Iċ-ċavetta API ġiet maħluqa u maħżuna. Il-password tal-amministratur ma nżammitx.
-ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL u t-tieni isem tal-host
 Account	Kont
 Accounts	Kontijiet
 Action	Azzjoni
@@ -16,35 +13,55 @@ Add a person	Żid persuna
 Add domain	Żid dominju
 Add people or groups	Żid nies jew gruppi
 Adding {app}	Qed jiżdied {app}
+Address for Finder and Linux	Indirizz għal Finder u Linux
 Address to confirm	Indirizz li għandu jiġi kkonfermat
 Admin	Amministratur
 Admin account	Kont tal-amministratur
 Admin account (fallback)	Kont tal-amministratur (riżerva)
 All	Kollha
 Allow the app to enter full screen.	Ħalli l-app tidħol fi skrin sħiħ.
-Allowed	Permess
+Allowed by the registry	Permess mir-reġistru
+Also put back the database from the backup taken before the update. Changes made since are lost.	Irrestawra wkoll id-database mill-backup li ttieħed qabel l-aġġornament. Il-bidliet li saru minn dakinhar jintilfu.
 Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Dejjem inkluż għal app bil-pont tal-host: editja u ssejvja l-fajl li nfetaħ, u oħloq fajl ġdid permezz tad-djalogu tas-salvataġġ tal-qoxra.
 An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Ċavetta API minn Stalwart hija rakkomandata: fl-amministrazzjoni ta’ Stalwart iftaħ Kont › Kredenzjali › Ċwievet API, oħloq waħda bil-permessi mfassla fuq Inherit, u waħħalha. Jew idħol darba bl-amministratur ta’ Stalwart u ħalli artcraftCloud jagħmel iċ-ċavetta. Bir-riċetta cloud-init dan diġà sar.
+and {n} more	u {n} oħra
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	L-app Fajls ta' Android m'għandhiex klijent WebDAV. Uża app tal-fajls li għandha wieħed: FolderSync, Solid Explorer jew WebDAV Provider, jew rclone f'Termux.
 Animations	Animazzjonijiet
 Anyone with the link	Kull min għandu l-link
 Anyone with the link can edit	Kull min għandu l-link jista’ jeditja
 Anyone with the link can view	Kull min għandu l-link jista’ jara
+API key	Ċavetta API
+API key (recommended)	Ċavetta API (rakkomandata)
+API key created and stored. The admin password was not kept.	Iċ-ċavetta API ġiet maħluqa u maħżuna. Il-password tal-amministratur ma nżammitx.
 App	App
 App id	ID tal-app
+App password revoked.	Il-password tal-app ġiet revokata.
+App passwords	Passwords tal-apps
 App registry	Reġistru tal-apps
 Appearance	Dehra
 Applies to	Japplika għal
+Applying auto-updates…	Applikazzjoni tal-aġġornamenti awtomatiċi…
 Apps	Apps
-Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.	L-apps ġejjin mir-reġistru tal-apps ta’ artcraftCloud, lista ffirmata ta’ apps u ta’ verżjonijiet li huma sikuri biex jaħdmu. Żid jew aġġorna app hawn; m’hemmx bżonn taġġorna dan is-server.
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	L-apps ġejjin mir-reġistru tal-apps ta' artcraftCloud, lista ffirmata ta' apps u tal-verżjonijiet li huma sikuri biex jaħdmu. Installa, ippermetti jew neħħi app hawnhekk. Il-verżjonijiet, l-aġġornament awtomatiku u Aġġorna jinsabu fil-paġna Aġġornamenti.
 Apps origin is {origin}.	L-oriġini tal-apps hija {origin}.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL u t-tieni isem tal-host
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	artcraftCloud jerġa' jibda b'{version} f'madwar minuta. Din il-paġna terġa' titgħabba meta jkun lura.
+artcraftCloud {version} is running.	artcraftCloud {version} qed jaħdem.
 Ask your administrator	Staqsi lill-amministratur tiegħek
 At least 10 characters. Your other sessions are signed out.	Mill-inqas 10 karattri. Is-sessjonijiet l-oħra tiegħek se jiġu mwaqqfa.
 Audit log	Reġistru tal-verifika
 Auto-update	Aġġornament awtomatiku
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	L-aġġornament awtomatiku huwa għal kull app u mhux attiv sakemm ma tixgħelhx. artcraftCloud innifsu jiġi aġġornat biss meta tagħfas Aġġorna kollox, mhux awtomatikament.
+Auto-updates finished.	L-aġġornamenti awtomatiċi spiċċaw.
 Autosave	Salvataġġ awtomatiku
 Autosaving…	Qed isalva awtomatikament…
 Available	Disponibbli
 Back to your files	Lura għall-fajls tiegħek
+Back up now	Agħmel backup issa
+Backed up.	Backup magħmul.
+Backing up the database…	Qed isir backup tad-database…
+Backups	Backups
 Blocked	Imblukkat
 Browser storage	Ħażna tal-browser
 Can edit	Jista’ jeditja
@@ -72,24 +89,30 @@ Collapse or expand	Ikkollassa jew espandi
 Collapse sidebar	Ikkollassa l-bar tal-ġenb
 Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Estensjonijiet separati bil-virgola li l-app għandha tiftaħ, pereżempju md,txt. Ma jittieħdux miż-zip.
 Comma-separated suffixes, for example md,txt.	Estensjonijiet separati bil-virgola, pereżempju md,txt.
+Computer	Kompjuter
 Confirm new password	Ikkonferma l-password il-ġdida
-Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Waħħal server tal-posta Stalwart. In-nies li l-indirizz tal-email tagħhom huwa fuq wieħed mid-dominji tiegħu jistgħu jingħataw kaxxa postali hemm. MailCraft jiftaħha mingħajr ma jitlob password, u apps oħra tal-posta jidħlu bl-indirizz u bil-password ta’ artcraftCloud.
 Connect a mail server first.	Waħħal server tal-posta l-ewwel.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Waħħal server tal-posta Stalwart. In-nies li l-indirizz tal-email tagħhom huwa fuq wieħed mid-dominji tiegħu jistgħu jingħataw kaxxa postali hemm. MailCraft jiftaħha mingħajr ma jitlob password, u apps oħra tal-posta jidħlu bl-indirizz u bil-password ta’ artcraftCloud.
+Connect to your computer	Qabbad mal-kompjuter tiegħek
 Connected.	Marbut.
 Continue anyway	Kompli xorta
+Copied	Ikkopjat
 Copied.	Ikkupjat.
 Copy	Ikkopja
 Copy built into this artcraftCloud	Kopja inkorporata f’dan l-artcraftCloud
 Copy here	Ikkopja hawn
+Copy rclone commands	Ikkopja l-kmandi rclone
 Copy {name}	Ikkopja {name}
 Could not find a free name.	Ma nstab l-ebda isem ħieles.
 Could not save file types.	Ma setgħux jiġu ssejvjati t-tipi tal-fajls.
 Could not save the settings: {error}	Ma setgħux jiġu ssejvjati s-settings: {error}
 Create	Oħloq
 Create a mailbox for this address on the mail server	Oħloq kaxxa postali għal dan l-indirizz fuq is-server tal-posta
+Create app password	Ħolqu password tal-app
 Create group	Oħloq grupp
 Create link	Oħloq link
 Create the mailbox {address} on the mail server	Oħloq il-kaxxa postali {address} fuq is-server tal-posta
+Created	Maħluqa
 Current password	Il-password attwali
 Danger zone	Żona perikoluża
 Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Periklu: app ordinarja ssideloadjata tista’ ċċempel l-API bis-sessjoni tiegħek u żżomm dejta fil-browser. Immarka l-konferma żejda hawn taħt.
@@ -122,6 +145,7 @@ Drag to move	Kaxkru biex tiċċaqlaq
 Drop to upload to My files	Ħalli biex tintbagħat lil Fajls tiegħi
 Drop to upload to {folder}	Ħalli biex tintbagħat lil {folder}
 Each app's default	Id-default ta’ kull app
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Kull password tintwera darba biss. Tinħażen bħala hash, bħall-password tad-dħul tiegħek, u tibqa' taħdem jekk tibdel dik il-password. Irrevokaha jekk jintilef kompjuter.
 Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Editja u ssejvja l-fajl li nfetaħ, u oħloq fajl ġdid permezz tad-djalogu tas-salvataġġ tal-qoxra (int tagħżel il-folder u l-isem).
 Email	Email
 Email (optional)	Email (mhux obbligatorju)
@@ -135,9 +159,12 @@ Enable	Attiva
 Enabled	Attivat
 Enter a GitHub owner/repo or an https manifest URL.	Daħħal sid/repożitorju GitHub jew URL https ta’ manifest.
 Every app in the registry is installed.	Kull app fir-reġistru hija installata.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Kulħadd jieħu kaxxa postali waħdu: in-nies ġodda meta jinħolqu (l-isem tal-utent tagħhom fid-dominju tal-posta), l-oħrajn kollha meta jidħlu l-ġejja jew l-ewwel darba li jiftħu MailCraft. Issettja email band’oħra taħt Nies biex teskludi xi ħadd.
 Everything in the trash is deleted for good. This cannot be undone.	Kull ma hemm fl-iskart jitħassar għal dejjem. Dan ma jistax jitreġġa’ lura.
+Everything is up to date.	Kollox huwa aġġornat.
 Expand	Espandi
 Expand sidebar	Espandi l-bar tal-ġenb
+expired: new apps cannot be installed until it is renewed	skada: apps ġodda ma jistgħux jiġu installati sakemm ma jiġdidx
 Expires	Jiskadi
 Fades and smooth scrolling in the apps.	Dehriet gradwali u scrolling bla xkiel fl-apps.
 Failed.	Falla.
@@ -149,6 +176,7 @@ File types…	Tipi ta’ fajls…
 Files	Fajls
 Filter by app	Iffiltra skont l-app
 Finished	Spiċċat
+Finished with problems: {error}	Spiċċa b'problemi: {error}
 Folder	Folder
 Folder name	Isem il-folder
 Folder {name}	Folder {name}
@@ -160,6 +188,7 @@ Full name (optional)	Isem sħiħ (mhux obbligatorju)
 Full screen	Skrin sħiħ
 GitHub releases	Rilaxxi ta’ GitHub
 Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Agħti indirizz tal-email lil persuna taħt Nies. Meta d-dominju tiegħu jkun fuq dan is-server, artcraftCloud joħloq il-kaxxa postali bil-password ta’ artcraftCloud tal-persuna, biex tkun tista’ tuża wkoll apps oħra tal-posta, u jibdilha kull meta l-persuna tibdel tagħha. MailCraft jidħol b’password separata tal-app li dan is-server iżomm issiġillata. Id-diżattivazzjoni ta’ persuna tissospendi l-kaxxa postali, u għalhekk l-ebda app tal-posta ma tista’ tidħol jew tibgħat sakemm il-persuna terġa’ tiġi attivata, filwaqt li l-posta mibgħuta lilha tibqa’ tasal; it-tneħħija ta’ kaxxa postali tiskonnettjaha sakemm ma tagħżilx li tħassarha.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: iftaħ il-bar tal-indirizz. Ipposta l-“Indirizz għal Finder u Linux” minn din il-paġna.
 Grants for {app}	Permessi għal {app}
 Grants…	Permessi…
 Group {group}	Grupp {group}
@@ -174,6 +203,8 @@ Host bridge	Pont tal-host
 How the modes compare	Kif jitqabblu l-modi
 I understand this app can act as the signed-in user and I still want regular isolation.	Nifhem li din l-app tista’ taġixxi bħala l-utent li daħal, u xorta rrid l-iżolament regolari.
 I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Nifhem li dan il-build mhuwiex fuq il-lista ta’ fiduċja ta’ artcraftCloud, u nafda fil-fajl li qed inżid.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	F'File Explorer, agħżel This PC ▸ Map network drive. Għall-folder, ipposta l-indirizz WebDAV minn din il-paġna.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	F'Finder, iftaħ Go ▸ Connect to Server, jew agħfas Command-K.
 In use	Qed jintuża
 Inches	Pulzieri
 Incoming (IMAP)	Dieħel (IMAP)
@@ -181,39 +212,53 @@ Incompatible	Mhux kompatibbli
 Initials	Inizjali
 Install	Installa
 Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Installa app li mhijiex fuq il-lista ta’ fiduċja ta’ artcraftCloud. Taħdem f’sandbox fuq dan is-sit u ma tistax tuża s-sessjoni li daħlet. Żid biss softwer li tafda.
-Install new allowed versions on its own (checked every 6 hours)	Installa weħidha verżjonijiet ġodda permessi (iċċekkjati kull 6 sigħat)
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Jinstalla weħidha l-verżjonijiet ġodda permessi. Jiġi ċċekkjat meta jibda s-server, kull 6 sigħat, u meta tagħfas Iċċekkja issa.
 Install unverified app	Installa app mhux ivverifikata
 Installed	Installat
 Installed by hand	Installat bl-idejn
+Installing artcraftCloud {version}	Qed jiġi installat artcraftCloud {version}
 Installing…	Qed jiġi installat…
 Interface language	Lingwa tal-interfaċċa
+iPhone and iPad	iPhone u iPad
 Isolation	Iżolament
 Isolation changed	L-iżolament inbidel
 Isolation for {app}	Iżolament għal {app}
 Isolation…	Iżolament…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Żomm artcraftCloud u l-apps tiegħu aġġornati f'pass wieħed. L-ewwel isir backup tad-database, u l-aħħar aġġornament jista' jitreġġa' lura.
 Language	Lingwa
 Last check	L-aħħar kontroll
+Last checked: {when}	Aħħar verifika: {when}
 Last fetched	L-aħħar li nġieb
+Last update	L-aħħar aġġornament
+Last used	Użat l-aħħar
+Latest	L-aħħar
 Light	Ċar
 Light, dark, or the same as your system.	Ċar, skur, jew l-istess bħas-sistema tiegħek.
 Link copied.	Link ikkupjat.
 Link created and copied.	Link maħluq u ikkupjat.
 Link permission	Permess tal-link
 Links	Links
+Linux	Linux
 Loading	Qed jitgħabba
 Low — no session, own origin	Baxx – ebda sessjoni, oriġini proprja
 Low — opaque origin	Baxx – oriġini opaka
 Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Ittri żgħar, numri u linji. Dan isir l-isem tal-folder taħt /apps.
+macOS	macOS
 Mail	Posta
 Mail host for other apps	Host tal-posta għal apps oħra
+mail password at next sign-in	password tal-posta meta tidħol il-ġejja
+mail password not updated	il-password tal-posta ma ġietx aġġornata
 Mail server	Server tal-posta
 Mail server saved.	Server tal-posta ssejvjat.
-MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft jiftaħ din il-kaxxa postali għalihom. Biex tibdel l-indirizz, l-ewwel skonnettja l-kaxxa postali.
 Mailbox	Kaxxa postali
 Mailbox deleted from the mail server.	Il-kaxxa postali tħassret mis-server tal-posta.
+mailbox not suspended yet	il-kaxxa postali għadha mhux sospiża
+mailbox still suspended	il-kaxxa postali għadha sospiża
+mailbox suspended	il-kaxxa postali hija sospiża
 Mailbox unlinked. It is still on the mail server.	Il-kaxxa postali ġiet skonnettjata. Għadha fuq is-server tal-posta.
 Mailbox {address} created.	Il-kaxxa postali {address} inħolqot.
 Mailboxes	Kaxxi postali
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft jiftaħ din il-kaxxa postali għalihom. Biex tibdel l-indirizz, l-ewwel skonnettja l-kaxxa postali.
 Make admin	Agħmlu amministratur
 Make it the default app for these file types, even if an official app already opens them	Agħmilha l-app default għal dawn it-tipi ta’ fajls, anki jekk app uffiċjali diġà tiftaħhom
 Make this the default app for these types if an official app already opens them	Agħmilha l-app default għal dawn it-tipi jekk app uffiċjali diġà tiftaħhom
@@ -237,6 +282,8 @@ Moved.	Mċaqlaq.
 My files	Fajls tiegħi
 Name	Isem
 Navigation	Navigazzjoni
+never	qatt
+Never	Qatt
 New document	Dokument ġdid
 New folder	Folder ġdid
 New group name	Isem tal-grupp il-ġdid
@@ -244,10 +291,12 @@ New name	Isem ġdid
 New password	Password ġdida
 New password for {username}	Password ġdida għal {username}
 New {app} document	Dokument ġdid ta’ {app}
+Newer	Aktar ġdid
 No	Le
 No app installs, updates or removals have been recorded yet.	Għadhom ma ġewx irreġistrati installazzjonijiet, aġġornamenti jew tneħħijiet ta’ apps.
 No app opens this kind of file by its name. Pick one, or download it.	L-ebda app ma tiftaħ dan it-tip ta’ fajl bl-isem tiegħu. Agħżel waħda, jew niżżlu.
 No app takes this from the drive yet.	L-ebda app għadha ma taċċetta dan mid-drive.
+No backups yet.	Għad m'hemmx backups.
 No files of that kind here.	M’hemm l-ebda fajls ta’ dak it-tip hawn.
 No folders inside.	M’hemm l-ebda folders ġewwa.
 No groups yet. Groups let you share with a team in one step.	Għad m’hemm l-ebda gruppi. Il-gruppi jippermettulek taqsam ma’ tim f’pass wieħed.
@@ -255,6 +304,7 @@ No installed app opens {name}.	L-ebda app installata ma tiftaħ {name}.
 No mail server is connected, so only the address is kept.	L-ebda server tal-posta mhu marbut, u għalhekk jinżamm biss l-indirizz.
 No matching files in this folder.	M’hemm l-ebda fajls li jaqblu f’dan il-folder.
 No registry	L-ebda reġistru
+No update has been made from this page yet.	Għad ma sar l-ebda aġġornament minn din il-paġna.
 None (default)	Xejn (default)
 None (zip only)	Xejn (zip biss)
 None — settings go through the bridge	Xejn – is-settings jgħaddu mill-pont
@@ -263,32 +313,43 @@ Not connected.	Mhux marbut.
 Not in the registry	Mhux fir-reġistru
 Not installed	Mhux installat
 Not installed yet	Għadu mhux installat
+Not listed yet	Għadu mhux elenkat
 Not verified	Mhux ivverifikat
 Nothing has been shared with you yet.	Għad ma ġie maqsum xejn miegħek.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Għad m’hemm xejn hawn. Ħalli fajls jew folders kullimkien f’din il-paġna, jew oħloq dokument hawn fuq.
 Now in the official registry	Issa fir-reġistru uffiċjali
 Off	Mitfi
+Older	Aktar qadim
 On	Mixgħul
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Bi rclone 1.66 jew aktar ġdid tista' żżid --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Amministraturi biss jimmaniġġjaw in-nies.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Jiġu installati biss ħruġ elenkat fir-reġistru ffirmat tal-apps: apps bil-firma u l-checksum tal-pubblikatur, artcraftCloud bħala l-immaġni uffiċjali bid-digest tagħha.
 Only the super admin manages apps.	Is-super amministratur biss jimmaniġġja l-apps.
 Only the super admin sets up mail.	Is-super amministratur biss jistabbilixxi l-posta.
+Only the super admin updates artcraftCloud.	Is-super amministratur biss jaġġorna artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Jistgħu jiġu installati biss verżjonijiet li r-reġistru tal-apps jippermetti. Kull waħda hija ċċekkjata mas-somma ta’ kontroll tar-reġistru u l-firma tal-pubblikatur.
 Only you.	Int biss.
+Open anyway	Iftaħ xorta
 Open Apps	Iftaħ Apps
 Open MailCraft	Iftaħ MailCraft
 Open People	Iftaħ Nies
-Open anyway	Iftaħ xorta
+Open setup	Iftaħ is-setup
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Iftaħ l-app Fajls, tektek il-menu ⋯, imbagħad Connect to Server (f'xi verżjonijiet dan jinsab taħt Browse).
 Open with	Iftaħ b’
 Open with…	Iftaħ b’…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Iftaħ il-fajls tiegħek bħala folder fuq dan il-kompjuter, jew żomm folder sinkronizzat fiż-żewġ direzzjonijiet. Uża password tal-app biex qatt ma jkollok tikteb il-password ta' artcraftCloud f'Finder jew f'app tas-sinkronizzazzjoni.
+Open your files in Finder, File Explorer, or a sync app.	Iftaħ il-fajls tiegħek f'Finder, f'File Explorer jew f'app tas-sinkronizzazzjoni.
 Open {app}	Iftaħ {app}
 Open {name} with	Iftaħ {name} b’
 Opened document	Dokument miftuħ
 Opening…	Qed jinfetaħ…
+Operating system	Sistema operattiva
 Other files on the drive	Fajls oħra fuq id-drive
 Other mail apps	Apps oħra tal-posta
 Outgoing (SMTP)	Ħiereġ (SMTP)
 Own origin (localStorage, IndexedDB, cookies on the apps host)	Oriġini proprja (localStorage, IndexedDB, cookies fuq il-host tal-apps)
 Password	Password
+password	password
 Password (10+ characters)	Password (10+ karattri)
 Password (at least 10 characters)	Password (mill-inqas 10 karattri)
 Password (optional)	Password (mhux obbligatorju)
@@ -298,16 +359,21 @@ Password changed for artcraftCloud, but not yet for your mailbox. See Other mail
 Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Il-password inbidlet, imma s-server tal-posta għadu ma ħaduhiex ({error}). Il-kaxxa postali tagħhom iżżomm il-password l-antika sakemm tirnexxi tentattiv ieħor ta’ artcraftCloud.
 Password changed. Their sessions were signed out.	Il-password inbidlet. Is-sessjonijiet tagħhom twaqqfu.
 Password changed. You were signed out everywhere else.	Il-password inbidlet. Int tlaqt minn kullimkien ieħor.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Ipposta {url} (jew {https} jekk il-Mac tiegħek jitlob https). Ikklikkja Connect.
+Paste {url} and sign in with the username {user} and an app password.	Ipposta {url} u idħol bl-isem tal-utent {user} u password tal-app.
 People	Nies
 People with access	Nies b’aċċess
 People you add find it under Shared.	In-nies li żżid isibuha taħt Maqsum.
 People you add see everything in this folder.	In-nies li żżid jaraw kollox f’dan il-folder.
 Permission	Permess
 Points	Jindika
+port {port}, SSL/TLS	port {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	port {port}, SSL/TLS (jew {starttls} b’STARTTLS)
 Preparing…	Qed jipprepara…
 Publish these at your DNS provider so mail reaches this server and is trusted by others.	Ippubblika dawn għand il-fornitur tad-DNS tiegħek sabiex il-posta tasal f’dan is-server u oħrajn jafdawh.
 Publisher	Pubblikatur
 Purpose	Skop
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync jikkopja fiż-żewġ direzzjonijiet. L-ewwel tħaddim jeħtieġ --resync. Wara, ħaddem it-tieni kmand (jew kompitu skedat) biex il-folder u l-cloud jibqgħu sinkronizzati. Jekk iż-żewġ naħat ibiddlu l-istess fajl, rclone iżomm it-tnejn u jsemmi wieħed b'suffiss ta' kunflitt.
 Read from and write to the clipboard while the app is open.	Aqra mill-clipboard u ikteb fiha waqt li l-app tkun miftuħa.
 Recommended	Rakkomandat
 Regular (same origin)	Regolari (l-istess oriġini)
@@ -321,12 +387,18 @@ Removed	Imneħħi
 Rename	Semmi mill-ġdid
 Rename {current}	Semmi {current} mill-ġdid
 Reset password	Irrisettja l-password
+Restarting…	Qed jerġa' jibda…
 Restore	Irrestawra
+Revoke	Revoka
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Tirrevoka l-password tal-app “{name}”? Dak il-kompjuter ma jibqax jikkonnettja sakemm iżżid waħda ġdida.
 Risk	Riskju
 Role	Rwol
+Roll back	Reġġa' lura
+Roll back the last update?	Treġġa' lura l-aħħar aġġornament?
 Roll back to {version}	Irritorna għal {version}
 Roll {app} back to {version}?	Tirritorna {app} għal {version}?
 Rolled back	Irritornat
+Rolling back the apps…	Qed jiġu mreġġgħa lura l-apps…
 Same as the browser	Bħall-browser
 Same as the system	Bħas-sistema
 Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	L-istess oriġini bħal app uffiċjali: ħażna sħiħa tal-browser (localStorage, IndexedDB, cookies). L-app tista’ taġixxi bħala l-utent li daħal. Riskju għoli – biss għal softwer li tafda għalkollox. It-tokens tal-kapaċità għadhom jinħarġu għall-fajl li nfetaħ.
@@ -337,6 +409,7 @@ Save a copy	Issejvja kopja
 Save and create mailbox	Issejvja u oħloq kaxxa postali
 Save as	Issejvja bħala
 Save changes to the drive a few seconds after you stop typing	Issejvja l-bidliet fid-drive ftit sekondi wara li tieqaf tiktep
+Save this password for {name}. It will not be shown again.	Ħares din il-password għal {name}. Ma tintwerax mill-ġdid.
 Saved copy of an earlier fetch	Kopja ssejvjata ta’ ġbir preċedenti
 Saved {candidate}.	Issejvjat {candidate}.
 Saved.	Issejvjat.
@@ -347,9 +420,12 @@ Select {name}	Agħżel {name}
 Selected items	Oġġetti magħżula
 Separate domain	Dominju separat
 Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Dominju separat mhux disponibbli sakemm ARTCRAFT_APPS_URL ma jiġix issettjat fuq it-tieni isem tal-host għall-istess server (pereżempju https://apps.your-domain). Fil-Helm, issettja appsUrl u ingress.appsHost, imbagħad erġa’ tgħabbi din il-paġna.
+serial {serial}	numru tas-serje {serial}
 Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Mogħti minn ARTCRAFT_APPS_URL, b’oriġini proprja reali u ħażna tal-browser li taħdem. Ma tistax tuża s-sessjoni li daħlet. Jeħtieġ it-tieni isem tal-host u ċertifikat.
 Server	Server
 Server address	Indirizz tas-server
+Server and this web interface	Is-server u din l-interfaċċa tal-web
+Set it up on your computer	Issettjaha fuq il-kompjuter tiegħek
 Set password	Issettja l-password
 Settings	Settings
 Settings changed	Is-settings inbidlu
@@ -365,6 +441,8 @@ Shown next to your comments.	Jidher maġenb il-kummenti tiegħek.
 Shown on comments, tracked changes and document properties.	Jidher fuq il-kummenti, il-bidliet segwiti u l-proprjetajiet tad-dokument.
 Sign in	Idħol
 Sign in with	Idħol b’
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Idħol bl-isem tal-utent {user} u password tal-app minn din il-paġna (mhux bil-password ta' artcraftCloud).
+Sign in with the username {user} and an app password.	Idħol bl-isem tal-utent {user} u password tal-app.
 Sign out	Oħroġ
 Signature	Firma
 Signed by the publisher	Iffirmat mill-pubblikatur
@@ -373,11 +451,12 @@ Size	Daqs
 Someone else changed this file.	Xi ħadd ieħor biddel dan il-fajl.
 Someone else changed this file. Save a copy to keep your version.	Xi ħadd ieħor biddel dan il-fajl. Issejvja kopja biex iżżomm il-verżjoni tiegħek.
 Source	Sors
-Source URL or owner/repo	URL tas-sors jew sid/repożitorju
 Source changed	Is-sors inbidel
 Source code	Kodiċi sors
 Source for {app}	Sors għal {app}
+Source URL or owner/repo	URL tas-sors jew sid/repożitorju
 Source…	Sors…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	L-amministratur proprju ta’ Stalwart, pereżempju admin@example.com. Mhuwiex il-login tiegħek ta’ artcraftCloud: huma żewġ kontijiet separati. Ir-riċetta cloud-init issejvjah f’/root/artcraft-mail-admin.txt.
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	L-indirizz web ta’ Stalwart kif jilħaqha dan is-server, pereżempju http://stalwart:8080 bil-profil mail tal-compose.
 Star	Immarka bil-kewkba
 Star {name}	Immarka {name} bil-kewkba
@@ -396,7 +475,6 @@ System	Sistema
 Test connection	Ittestja l-konnessjoni
 Testing…	Qed jittestja…
 That app	Dik l-app
-Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	L-amministratur proprju ta’ Stalwart, pereżempju admin@example.com. Mhuwiex il-login tiegħek ta’ artcraftCloud: huma żewġ kontijiet separati. Ir-riċetta cloud-init issejvjah f’/root/artcraft-mail-admin.txt.
 The account was created, but the mail server did not create the mailbox. Try again from Email.	Il-kont inħoloq, imma s-server tal-posta ma ħalaqx il-kaxxa postali. Erġa’ pprova minn Email.
 The account was disabled and its mailbox suspended.	Il-kont ġie diżattivat u l-kaxxa postali tiegħu sospiża.
 The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Il-kont ġie diżattivat, imma s-server tal-posta għadu ma sospendiex il-kaxxa postali ({error}). artcraftCloud jerġa’ jipprova kull ftit minuti.
@@ -412,6 +490,9 @@ The connection broke.	Il-konnessjoni nqatgħet.
 The current password is not right.	Il-password attwali mhijiex tajba.
 The drive and the apps that have this language use it.	Id-drive u l-apps li għandhom din il-lingwa jużawha.
 The drive is not translated into this language yet and shows English; the apps that have it use it.	Id-drive għadu mhux tradott f’din il-lingwa u juri bl-Ingliż; l-apps li għandhom din il-lingwa jużawha.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	Il-folder li timmonta f'Finder jew f'File Explorer huwa ħaj, imma mhuwiex backup u xi apps ma jħobbux jaħdmu fuq drive tan-netwerk. Għal kopja vera fiż-żewġ direzzjonijiet fuq dan il-kompjuter, uża rclone bisync, jew klijent tas-sinkronizzazzjoni bħal Cyberduck, Mountain Duck jew WinSCP.
+The last server update did not go through: {message}	L-aħħar aġġornament tas-server ma rnexxiex: {message}
+The last update was rolled back.	L-aħħar aġġornament ġie mreġġa' lura.
 The mail server does not serve this domain, so only the address is kept.	Is-server tal-posta ma jservix dan id-dominju, u għalhekk jinżamm biss l-indirizz.
 The mail server has no domains yet. Add the one your addresses end in.	Is-server tal-posta għad m’għandu l-ebda dominju. Żid dak li jispiċċaw bih l-indirizzi tiegħek.
 The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Is-server tal-posta għadu ma rrestawrax il-kaxxa postali: {error}. artcraftCloud jerġa’ jipprova kull ftit minuti.
@@ -419,8 +500,15 @@ The mail server has not suspended the mailbox yet: {error}. artcraftCloud retrie
 The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Il-kaxxa postali għadha għandha password iġġenerata. Issir il-password tagħhom ta’ artcraftCloud meta jidħlu jew ibiddlu l-password l-oħra; sa dak iż-żmien apps oħra tal-posta ma jistgħux jidħlu.
 The new password is the same as the current one.	Il-password il-ġdida hija l-istess bħal dik attwali.
 The new passwords do not match.	Il-passwords il-ġodda ma jaqblux.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	Il-password tintbagħat b'awtentikazzjoni Basic. Dan huwa tajjeb fuq HTTPS, li juża dan is-sit.
 The registry could not be fetched: {error}	Ir-reġistru ma setax jinġieb: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	Is-server huwa {url}, l-isem tal-utent huwa {user}, u l-password hija password tal-app minn din il-paġna.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	Imbagħad is-server jidher taħt Shared f'Fajls. Apps ta' partijiet terzi bħal Documents by Readdle jaħdmu wkoll, bl-istess indirizz.
+The signed app registry has blocked this version.	Ir-reġistru ffirmat tal-apps imblokka din il-verżjoni.
+The signed app registry lists this version as safe to run.	Ir-reġistru ffirmat tal-apps jelenka din il-verżjoni bħala sikura biex taħdem.
 The trash is empty.	L-iskart huwa vojt.
+The update finished.	L-aġġornament spiċċa.
+The update stopped: {error}	L-aġġornament waqaf: {error}
 Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	L-aħħar bidla fil-password tagħhom ma ħaditx s-server tal-posta. artcraftCloud jerġa’ jipprova kull ftit minuti u meta jidħlu l-ġejjieni.
 Theme	Tema
 These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Dawn il-limiti japplikaw flimkien mal-iżolament tal-oriġini. L-app xorta ma tistax tuża s-sessjoni li daħlet. L-aċċess għall-posta u l-kalendarju ma jistax jingħata.
@@ -434,14 +522,23 @@ This file is too large for this server.	Dan il-fajl huwa kbir wisq għal dan is-
 This file type is already used.	Dan it-tip ta’ fajl diġà qed jintuża.
 This link has a password	Dan il-link għandu password
 This link has expired.	Dan il-link skada.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Dan is-server jaħdem fuq Kubernetes, allura Aġġorna kollox jaġġorna l-apps biss. Agħmel backup, imbagħad ħaddem wieħed minn dawn:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Dan is-server ma ġiex issettjat bir-riċetta ta' artcraftCloud, allura Aġġorna kollox jaġġorna l-apps biss. Agħmel backup, imbagħad ħaddem:
 This server was started with ARTCRAFT_MAIL_URL={url}.	Dan is-server inbeda b’ARTCRAFT_MAIL_URL={url}.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	Dan is-sit mhuwiex fuq HTTPS. Windows File Explorer jibgħat password biss fuq HTTPS; uża rclone, Cyberduck jew RaiDrive, jew poġġi s-sit wara HTTPS.
+This version does not work with the running artcraftCloud.	Din il-verżjoni ma taħdimx ma' artcraftCloud li qed jaħdem.
+This version is not in the signed app registry.	Din il-verżjoni mhijiex fir-reġistru ffirmat tal-apps.
 Tick the box to confirm you understand this app is not on the trust list.	Immarka l-kaxxa biex tikkonferma li tifhem li din l-app mhijiex fuq il-lista ta’ fiduċja.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Immarka “Connect using different credentials”. Idħol bl-isem tal-utent ta' artcraftCloud tiegħek u password tal-app.
 Tick “continue anyway” below if you still want to install, then try again.	Immarka “Kompli xorta” hawn taħt jekk xorta trid tinstalla, imbagħad erġa’ pprova.
 Tick “continue anyway” below if you still want to save.	Immarka “Kompli xorta” hawn taħt jekk xorta trid tissejvja.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Immarka “Remember this password in my keychain” jekk tixtieq li tinħażen. Il-folder imbagħad jidher taħt Locations fil-bar tal-ġenb ta' Finder.
+To mount with davfs2:	Biex timmonta b'davfs2:
 Toggle sidebar	Ibdel il-bar tal-ġenb
 Too many tries. Wait a few minutes and try again.	Wisq tentattivi. Stenna ftit minuti u erġa’ pprova.
 Transfers	Trasferimenti
 Trash	Skart
+Two-way sync	Sinkronizzazzjoni fiż-żewġ direzzjonijiet
 Type	Tip
 Unknown	Mhux magħruf
 Unlink mailbox	Skonnettja l-kaxxa postali
@@ -453,16 +550,26 @@ Unstarred.	Il-kewkba tneħħiet.
 Unverified	Mhux ivverifikat
 Unverified app	App mhux ivverifikata
 Up one folder	Folder wieħed ’il fuq
+Up to date	Aġġornat
 Update	Aġġorna
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	Taġġorna artcraftCloud għal {version} u kull app issa? L-ewwel isir backup tad-database, u artcraftCloud jerġa' jibda waħdu (madwar minuta).
 Update available: {version}	Aġġornament disponibbli: {version}
+Update every app now? The database is backed up first.	Taġġorna kull app issa? L-ewwel isir backup tad-database.
+Update everything	Aġġorna kollox
+Update the apps	Aġġorna l-apps
 Updated	Aġġornat
+Updates	Aġġornamenti
+Updates available: {count}	Aġġornamenti disponibbli: {count}
 Updating {app}	Qed jiġi aġġornat {app}
+Updating {app}…	Qed jiġi aġġornat {app}…
+Updating…	Qed jiġi aġġornat…
 Upload	Ittella’
 Upload a zip or connect a source.	Ittella’ zip jew waħħal sors.
 Upload folder	Ittella’ folder
 Uploaded {n} files · {size}	Mittella’ {n} fajls · {size}
 Use it	Uża
 Use this login once to create an API key, and store only the key (recommended)	Uża dan il-login darba biex toħloq ċavetta API, u aħżen biss iċ-ċavetta (rakkomandat)
+Use Update everything	Uża Aġġorna kollox
 Used once to create the API key, then forgotten.	Jintuża darba biex jinħoloq iċ-ċavetta API, imbagħad jintesa.
 User	Utent
 Username	Isem l-utent
@@ -471,19 +578,26 @@ Value	Valur
 Verified	Ivverifikat
 Version	Verżjoni
 Version {version}	Verżjoni {version}
+Versions	Verżjonijiet
 Versions from the connected source. Updates stay off until you turn auto-update on.	Verżjonijiet mis-sors marbut. L-aġġornamenti jibqgħu mitfija sakemm ma tixgħelx l-aġġornament awtomatiku.
 Versions…	Verżjonijiet…
 View only — the file was not stored.	Għall-wiri biss – il-fajl ma ġiex issejvjat.
+WebDAV	WebDAV
+WebDAV address	Indirizz WebDAV
 What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Dak li n-nies jiktbu bħala server IMAP u SMTP f’apps oħra tal-posta. Ħallih vojt biex jintuża l-host MX tad-dominju tagħhom.
 What this app may do	X’tista’ tagħmel din l-app
 When	Meta
 Who	Min
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	Windows jibgħat din il-password biss fuq HTTPS. Is-servizz WebClient irid ikun qed jaħdem (services.msc ▸ WebClient). Jekk il-mapping ma jirnexxix, uża RaiDrive, Cyberduck jew rclone minflok; huma aktar affidabbli minn File Explorer.
 Yes — the app can act as the signed-in user	Iva – l-app tista’ taġixxi bħala l-utent li daħal
+You already have 10 app passwords. Revoke one to add another.	Diġà għandek 10 passwords tal-apps. Irrevoka waħda biex iżżid oħra.
 You can restore it from the trash later.	Tista’ tirrestawrah mill-iskart aktar tard.
 You can restore them from the trash later.	Tista’ tirrestawrahom mill-iskart aktar tard.
 You have not shared anything yet.	Għadek ma qsimt xejn.
 Your artcraftCloud password	Il-password tiegħek ta’ artcraftCloud
 Your browser is downloading this. Its download list shows the progress.	Il-browser tiegħek qed iniżżel dan. Il-lista tat-tniżżil tiegħu turi l-progress.
+Your connection	Il-konnessjoni tiegħek
 Your files	Fajls tiegħek
 Your files, in the Crafting Apps.	Fajls tiegħek, fil-Crafting Apps.
 Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	L-aħħar bidla fil-password tiegħek għadha ma wasslitx għas-server tal-posta ({error}). Apps oħra tal-posta għadhom jużaw il-password preċedenti tiegħek; artcraftCloud jerġa’ jipprova kull ftit minuti u meta tidħol il-ġejja.
@@ -493,18 +607,6 @@ Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phone
 Your name in documents	Ismek fid-dokumenti
 Your session ended. Sign in again.	Is-sessjoni tiegħek intemmet. Idħol mill-ġdid.
 Zip file	Fajl zip
-and {n} more	u {n} oħra
-expired: new apps cannot be installed until it is renewed	skada: apps ġodda ma jistgħux jiġu installati sakemm ma jiġdidx
-mail password at next sign-in	password tal-posta meta tidħol il-ġejja
-mail password not updated	il-password tal-posta ma ġietx aġġornata
-mailbox not suspended yet	il-kaxxa postali għadha mhux sospiża
-mailbox still suspended	il-kaxxa postali għadha sospiża
-mailbox suspended	il-kaxxa postali hija sospiża
-never	qatt
-password	password
-port {port}, SSL/TLS	port {port}, SSL/TLS
-port {port}, SSL/TLS (or {starttls} with STARTTLS)	port {port}, SSL/TLS (jew {starttls} b’STARTTLS)
-serial {serial}	numru tas-serje {serial}
 {app} is back on {version}.	{app} reġgħet lura fuq {version}.
 {app} is still downloading	{app} għadha qed tinżel
 {app} versions	Verżjonijiet ta’ {app}
@@ -525,8 +627,8 @@ serial {serial}	numru tas-serje {serial}
 {loaded} received	{loaded} riċevuti
 {loaded} received · {n} files, {size} before zipping	{loaded} riċevuti · {n} fajls, {size} qabel iż-zipping
 {name} was added with the mailbox {address}.	{name} żdied bil-kaxxa postali {address}.
-Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Kulħadd jieħu kaxxa postali waħdu: in-nies ġodda meta jinħolqu (l-isem tal-utent tagħhom fid-dominju tal-posta), l-oħrajn kollha meta jidħlu l-ġejja jew l-ewwel darba li jiftħu MailCraft. Issettja email band’oħra taħt Nies biex teskludi xi ħadd.
 {n} files	{n} fajls
 {n} in progress	{n} għaddejjin
 {n} items	{n} oġġetti
 {n} selected	{n} magħżula
+{when} by {who}	{when} minn {who}

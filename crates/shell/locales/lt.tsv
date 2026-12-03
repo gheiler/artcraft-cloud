@@ -1,10 +1,7 @@
 # artcraftCloud shell, lt: English<TAB>translation. Keep {placeholders}.
 (your own registry keys)	(jūsų paties registro raktai)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Prieš kiekvieną naujinimą sukuriama duomenų bazės kopija. Naujausios 5 laikomos serveryje, aplanke data/backups; žmonių saugomi failai į ją neįtraukiami, nes naujinimai jų nekeičia.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub savininkas/saugykla su įprastais leidimų zip failais arba manifesto https adresas.
-API key	API raktas
-API key (recommended)	API raktas (rekomenduojama)
-API key created and stored. The admin password was not kept.	API raktas sukurtas ir išsaugotas. Administratoriaus slaptažodis neišsaugotas.
-ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL ir antras pagrindinio kompiuterio pavadinimas
 Account	Paskyra
 Accounts	Paskyros
 Action	Veiksmas
@@ -16,35 +13,55 @@ Add a person	Pridėti asmenį
 Add domain	Pridėti domeną
 Add people or groups	Pridėti asmenis ar grupes
 Adding {app}	Pridedama {app}
+Address for Finder and Linux	Adresas „Finder“ ir „Linux“ naudotojams
 Address to confirm	Patvirtintinas adresas
 Admin	Administratorius
 Admin account	Administratoriaus paskyra
 Admin account (fallback)	Administratoriaus paskyra (atsarginė)
 All	Visi
 Allow the app to enter full screen.	Leisti programai pereiti į viso ekrano režimą.
-Allowed	Leidžiama
+Allowed by the registry	Registro leidžiama
+Also put back the database from the backup taken before the update. Changes made since are lost.	Taip pat atkurti duomenų bazę iš kopijos, sukurtos prieš naujinimą. Nuo to laiko padaryti pakeitimai bus prarasti.
 Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Visada įtraukta pagrindinio kompiuterio tilto programai: redaguoti ir išsaugoti atidarytą failą bei sukurti naują failą per apvalkalo įrašymo dialogą.
 An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Rekomenduojamas Stalwart API raktas: Stalwart administravime atidarykite Paskyra › Prisijungimo duomenys › API raktai, sukurkite raktą su leidimais Inherit ir įklijuokite jį. Arba kartą prisijunkite su Stalwart administratoriumi ir leiskite artcraftCloud sukurti raktą. Su cloud-init receptu tai jau padaryta.
+and {n} more	ir dar {n}
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	„Android“ programoje „Failai“ nėra WebDAV kliento. Naudok failų programą, kuri jį turi: „FolderSync“, „Solid Explorer“ arba „WebDAV Provider“, arba rclone „Termux“.
 Animations	Animacijos
 Anyone with the link	Bet kas, turintis nuorodą
 Anyone with the link can edit	Bet kas, turintis nuorodą, gali redaguoti
 Anyone with the link can view	Bet kas, turintis nuorodą, gali žiūrėti
+API key	API raktas
+API key (recommended)	API raktas (rekomenduojama)
+API key created and stored. The admin password was not kept.	API raktas sukurtas ir išsaugotas. Administratoriaus slaptažodis neišsaugotas.
 App	Programa
 App id	Programos ID
+App password revoked.	Programėlės slaptažodis atšauktas.
+App passwords	Programėlių slaptažodžiai
 App registry	Programų registras
 Appearance	Išvaizda
 Applies to	Taikoma
+Applying auto-updates…	Taikomi automatiniai naujinimai…
 Apps	Programos
-Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.	Programos gaunamos iš artcraftCloud programų registro – pasirašyto programų ir versijų, kurias saugu paleisti, sąrašo. Pridėkite arba atnaujinkite programą čia; šio serverio atnaujinti nereikia.
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Programėlės gaunamos iš „artcraftCloud“ programėlių registro – pasirašyto programėlių ir saugiai paleidžiamų versijų sąrašo. Čia įdiek, įjunk arba pašalink programėlę. Versijos, automatinis naujinimas ir Atnaujinti yra puslapyje Naujinimai.
 Apps origin is {origin}.	Programų kilmė yra {origin}.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL ir antras pagrindinio kompiuterio pavadinimas
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	„artcraftCloud“ maždaug po minutės persileis su {version}. Šis puslapis persikraus, kai jis grįš.
+artcraftCloud {version} is running.	„artcraftCloud“ {version} veikia.
 Ask your administrator	Kreipkitės į savo administratorių
 At least 10 characters. Your other sessions are signed out.	Bent 10 simbolių. Kitos jūsų sesijos bus atjungtos.
 Audit log	Audito žurnalas
 Auto-update	Automatinis atnaujinimas
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	Automatinis naujinimas nustatomas kiekvienai programėlei ir yra išjungtas, kol jį įjungsi. Pats „artcraftCloud“ atnaujinamas tik paspaudus Atnaujinti viską, ne automatiškai.
+Auto-updates finished.	Automatiniai naujinimai baigti.
 Autosave	Automatinis išsaugojimas
 Autosaving…	Automatiškai išsaugoma…
 Available	Prieinama
 Back to your files	Atgal į jūsų failus
+Back up now	Kurti atsarginę kopiją dabar
+Backed up.	Atsarginė kopija sukurta.
+Backing up the database…	Kuriama duomenų bazės atsarginė kopija…
+Backups	Atsarginės kopijos
 Blocked	Užblokuota
 Browser storage	Naršyklės saugykla
 Can edit	Gali redaguoti
@@ -72,24 +89,30 @@ Collapse or expand	Sutraukti arba išskleisti
 Collapse sidebar	Sutraukti šoninę juostą
 Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Kableliais atskirti plėtiniai, kuriuos programa turi atidaryti, pavyzdžiui, md,txt. Neimami iš zip.
 Comma-separated suffixes, for example md,txt.	Kableliais atskirti plėtiniai, pavyzdžiui, md,txt.
+Computer	Kompiuteris
 Confirm new password	Patvirtinkite naują slaptažodį
-Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Prijunkite Stalwart pašto serverį. Asmenys, kurių el. pašto adresas yra viename iš jo domenų, ten gali gauti pašto dėžutę. MailCraft ją atidaro neprašydama slaptažodžio, o kitos pašto programos prisijungia su adresu ir artcraftCloud slaptažodžiu.
 Connect a mail server first.	Pirmiausia prijunkite pašto serverį.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Prijunkite Stalwart pašto serverį. Asmenys, kurių el. pašto adresas yra viename iš jo domenų, ten gali gauti pašto dėžutę. MailCraft ją atidaro neprašydama slaptažodžio, o kitos pašto programos prisijungia su adresu ir artcraftCloud slaptažodžiu.
+Connect to your computer	Prisijunk prie savo kompiuterio
 Connected.	Prijungta.
 Continue anyway	Vis tiek tęsti
+Copied	Nukopijuota
 Copied.	Nukopijuota.
 Copy	Kopijuoti
 Copy built into this artcraftCloud	Į šią artcraftCloud įtraukta kopija
 Copy here	Kopijuoti čia
+Copy rclone commands	Kopijuoti rclone komandas
 Copy {name}	Kopijuoti {name}
 Could not find a free name.	Nepavyko rasti laisvo pavadinimo.
 Could not save file types.	Nepavyko išsaugoti failų tipų.
 Could not save the settings: {error}	Nepavyko išsaugoti nustatymų: {error}
 Create	Sukurti
 Create a mailbox for this address on the mail server	Sukurti šiam adresui pašto dėžutę pašto serveryje
+Create app password	Sukurti programėlės slaptažodį
 Create group	Sukurti grupę
 Create link	Sukurti nuorodą
 Create the mailbox {address} on the mail server	Sukurti pašto dėžutę {address} pašto serveryje
+Created	Sukurta
 Current password	Dabartinis slaptažodis
 Danger zone	Pavojaus zona
 Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Pavojus: įprasta šonu įkelta programa gali kviesti API su jūsų sesija ir laikyti duomenis naršyklėje. Pažymėkite papildomą patvirtinimą žemiau.
@@ -122,6 +145,7 @@ Drag to move	Vilkite, kad perkeltumėte
 Drop to upload to My files	Paleiskite, kad įkeltumėte į Mano failai
 Drop to upload to {folder}	Paleiskite, kad įkeltumėte į {folder}
 Each app's default	Kiekvienos programos numatytasis
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Kiekvienas slaptažodis rodomas tik vieną kartą. Jis saugomas kaip maiša, kaip ir tavo prisijungimo slaptažodis, ir toliau veikia, jei pakeisi tą slaptažodį. Atšauk jį, jei kompiuteris pamestas.
 Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Redaguoti ir išsaugoti atidarytą failą bei sukurti naują failą per apvalkalo įrašymo dialogą (aplanką ir pavadinimą pasirenkate jūs).
 Email	El. paštas
 Email (optional)	El. paštas (neprivaloma)
@@ -135,9 +159,12 @@ Enable	Įjungti
 Enabled	Įjungta
 Enter a GitHub owner/repo or an https manifest URL.	Įveskite GitHub savininką/saugyklą arba manifesto https adresą.
 Every app in the registry is installed.	Įdiegta kiekviena registro programa.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Kiekvienas pašto dėžutę gauna pats: nauji asmenys – juos sukūrus (jų naudotojo vardas pašto domene), visi kiti – kitą kartą prisijungus arba pirmą kartą atidarius MailCraft. Nustatykite el. paštą kitur skiltyje Asmenys, kad ką nors išimtumėte.
 Everything in the trash is deleted for good. This cannot be undone.	Viskas, kas yra šiukšlinėje, bus ištrinta visam laikui. To atšaukti negalima.
+Everything is up to date.	Viskas atnaujinta.
 Expand	Išskleisti
 Expand sidebar	Išskleisti šoninę juostą
+expired: new apps cannot be installed until it is renewed	nebegalioja: naujų programų negalima diegti, kol neatnaujinta
 Expires	Baigia galioti
 Fades and smooth scrolling in the apps.	Išblukimas ir sklandus slinkimas programose.
 Failed.	Nepavyko.
@@ -149,6 +176,7 @@ File types…	Failų tipai…
 Files	Failai
 Filter by app	Filtruoti pagal programą
 Finished	Baigta
+Finished with problems: {error}	Baigta su problemomis: {error}
 Folder	Aplankas
 Folder name	Aplanko pavadinimas
 Folder {name}	Aplankas {name}
@@ -160,6 +188,7 @@ Full name (optional)	Visas vardas (neprivaloma)
 Full screen	Visas ekranas
 GitHub releases	GitHub leidimai
 Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Priskirkite asmeniui el. pašto adresą skiltyje Asmenys. Kai jo domenas yra šiame serveryje, artcraftCloud sukuria pašto dėžutę su asmens artcraftCloud slaptažodžiu, kad jis galėtų naudoti ir kitas pašto programas, ir pakeičia jį kaskart, kai asmuo pakeičia savąjį. MailCraft prisijungia su atskiru programos slaptažodžiu, kurį šis serveris saugo užantspauduotą. Išjungus asmenį pašto dėžutė sustabdoma, todėl jokia pašto programa negali prisijungti ar siųsti, kol asmuo vėl neįjungiamas, o jam siunčiami laiškai vis tiek pasiekia; pašalinus pašto dėžutę ji atjungiama, nebent pasirinktumėte ją ištrinti.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: atidaryk adreso juostą. Įklijuok iš šio puslapio adresą, skirtą „Finder“ ir „Linux“.
 Grants for {app}	{app} leidimai
 Grants…	Leidimai…
 Group {group}	Grupė {group}
@@ -174,6 +203,8 @@ Host bridge	Pagrindinio kompiuterio tiltas
 How the modes compare	Kaip režimai skiriasi
 I understand this app can act as the signed-in user and I still want regular isolation.	Suprantu, kad ši programa gali veikti kaip prisijungęs naudotojas, ir vis tiek noriu įprastos izoliacijos.
 I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Suprantu, kad šis darinys nėra artcraftCloud patikimųjų sąraše, ir pasitikiu failu, kurį pridedu.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	„File Explorer“ pasirink This PC ▸ Map network drive. Aplankui įklijuok WebDAV adresą iš šio puslapio.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	„Finder“ atidaryk Go ▸ Connect to Server arba paspausk Command-K.
 In use	Naudojama
 Inches	Coliai
 Incoming (IMAP)	Gaunamieji (IMAP)
@@ -181,39 +212,53 @@ Incompatible	Nesuderinama
 Initials	Inicialai
 Install	Įdiegti
 Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Įdiekite programą, kurios nėra artcraftCloud patikimųjų sąraše. Ji veikia smėlio dėžėje šioje svetainėje ir negali naudoti prisijungusios sesijos. Pridėkite tik programinę įrangą, kuria pasitikite.
-Install new allowed versions on its own (checked every 6 hours)	Pačiai diegti naujas leidžiamas versijas (tikrinama kas 6 valandas)
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Naujas leidžiamas versijas įdiegia pati. Tikrinama paleidus serverį, kas 6 valandas ir paspaudus Tikrinti dabar.
 Install unverified app	Įdiegti nepatikrintą programą
 Installed	Įdiegta
 Installed by hand	Įdiegta rankiniu būdu
+Installing artcraftCloud {version}	Diegiama „artcraftCloud“ {version}
 Installing…	Diegiama…
 Interface language	Sąsajos kalba
+iPhone and iPad	iPhone ir iPad
 Isolation	Izoliacija
 Isolation changed	Izoliacija pakeista
 Isolation for {app}	{app} izoliacija
 Isolation…	Izoliacija…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Laikyk „artcraftCloud“ ir jo programėles atnaujintas vienu žingsniu. Pirmiausia sukuriama duomenų bazės atsarginė kopija, o paskutinį naujinimą galima atšaukti.
 Language	Kalba
 Last check	Paskutinis patikrinimas
+Last checked: {when}	Paskutinį kartą tikrinta: {when}
 Last fetched	Paskutinį kartą gauta
+Last update	Paskutinis naujinimas
+Last used	Paskutinį kartą naudota
+Latest	Naujausia
 Light	Šviesi
 Light, dark, or the same as your system.	Šviesi, tamsi arba tokia pati kaip jūsų sistemos.
 Link copied.	Nuoroda nukopijuota.
 Link created and copied.	Nuoroda sukurta ir nukopijuota.
 Link permission	Nuorodos leidimas
 Links	Nuorodos
+Linux	Linux
 Loading	Įkeliama
 Low — no session, own origin	Žemas – be sesijos, sava kilmė
 Low — opaque origin	Žemas – nepermatoma kilmė
 Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Mažosios raidės, skaitmenys ir brūkšneliai. Tai taps aplanko pavadinimu po /apps.
+macOS	macOS
 Mail	Paštas
 Mail host for other apps	Pašto pagrindinis kompiuteris kitoms programoms
+mail password at next sign-in	pašto slaptažodis kitą kartą prisijungus
+mail password not updated	pašto slaptažodis neatnaujintas
 Mail server	Pašto serveris
 Mail server saved.	Pašto serveris išsaugotas.
-MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft atidaro šią pašto dėžutę jiems. Jei norite pakeisti adresą, pirmiausia atjunkite pašto dėžutę.
 Mailbox	Pašto dėžutė
 Mailbox deleted from the mail server.	Pašto dėžutė ištrinta iš pašto serverio.
+mailbox not suspended yet	pašto dėžutė dar nesustabdyta
+mailbox still suspended	pašto dėžutė vis dar sustabdyta
+mailbox suspended	pašto dėžutė sustabdyta
 Mailbox unlinked. It is still on the mail server.	Pašto dėžutė atjungta. Ji vis dar yra pašto serveryje.
 Mailbox {address} created.	Pašto dėžutė {address} sukurta.
 Mailboxes	Pašto dėžutės
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft atidaro šią pašto dėžutę jiems. Jei norite pakeisti adresą, pirmiausia atjunkite pašto dėžutę.
 Make admin	Padaryti administratoriumi
 Make it the default app for these file types, even if an official app already opens them	Padaryti numatytąja programa šiems failų tipams, net jei juos jau atidaro oficiali programa
 Make this the default app for these types if an official app already opens them	Padaryti tai numatytąja programa šiems tipams, jei juos jau atidaro oficiali programa
@@ -237,6 +282,8 @@ Moved.	Perkelta.
 My files	Mano failai
 Name	Pavadinimas
 Navigation	Naršymas
+never	niekada
+Never	Niekada
 New document	Naujas dokumentas
 New folder	Naujas aplankas
 New group name	Naujos grupės pavadinimas
@@ -244,10 +291,12 @@ New name	Naujas pavadinimas
 New password	Naujas slaptažodis
 New password for {username}	Naujas slaptažodis naudotojui {username}
 New {app} document	Naujas {app} dokumentas
+Newer	Naujesnė
 No	Ne
 No app installs, updates or removals have been recorded yet.	Programų diegimų, atnaujinimų ar pašalinimų dar neužfiksuota.
 No app opens this kind of file by its name. Pick one, or download it.	Jokia programa neatidaro šio tipo failo pagal pavadinimą. Pasirinkite vieną arba atsisiųskite.
 No app takes this from the drive yet.	Jokia programa dar nepriima šito iš disko.
+No backups yet.	Atsarginių kopijų dar nėra.
 No files of that kind here.	Čia nėra tokio tipo failų.
 No folders inside.	Viduje nėra aplankų.
 No groups yet. Groups let you share with a team in one step.	Grupių dar nėra. Grupės leidžia bendrinti su komanda vienu žingsniu.
@@ -255,6 +304,7 @@ No installed app opens {name}.	Jokia įdiegta programa neatidaro {name}.
 No mail server is connected, so only the address is kept.	Pašto serveris neprijungtas, todėl saugomas tik adresas.
 No matching files in this folder.	Šiame aplanke nėra atitinkamų failų.
 No registry	Nėra registro
+No update has been made from this page yet.	Iš šio puslapio dar nepadaryta jokio naujinimo.
 None (default)	Nėra (numatytoji)
 None (zip only)	Nėra (tik zip)
 None — settings go through the bridge	Nėra – nustatymai eina per tiltą
@@ -263,32 +313,43 @@ Not connected.	Neprijungta.
 Not in the registry	Nėra registre
 Not installed	Neįdiegta
 Not installed yet	Dar neįdiegta
+Not listed yet	Dar nėra sąraše
 Not verified	Nepatikrinta
 Nothing has been shared with you yet.	Su jumis dar niekas nebendrinta.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Čia dar nieko nėra. Numeskite failus ar aplankus bet kur šiame puslapyje arba aukščiau sukurkite dokumentą.
 Now in the official registry	Dabar oficialiame registre
 Off	Išjungta
+Older	Senesnė
 On	Įjungta
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Su rclone 1.66 ar naujesne versija gali pridėti --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Asmenis tvarko tik administratoriai.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Diegiami tik pasirašytame programėlių registre išvardyti leidimai: programėlės su leidėjo parašu ir kontroline suma, „artcraftCloud“ kaip oficialus atvaizdas pagal savo digest.
 Only the super admin manages apps.	Programas tvarko tik vyriausiasis administratorius.
 Only the super admin sets up mail.	Paštą nustato tik vyriausiasis administratorius.
+Only the super admin updates artcraftCloud.	„artcraftCloud“ atnaujina tik vyriausiasis administratorius.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Galima įdiegti tik versijas, kurias leidžia programų registras. Kiekviena tikrinama pagal registro kontrolinę sumą ir leidėjo parašą.
 Only you.	Tik jūs.
+Open anyway	Vis tiek atidaryti
 Open Apps	Atidaryti Programas
 Open MailCraft	Atidaryti MailCraft
 Open People	Atidaryti Asmenis
-Open anyway	Vis tiek atidaryti
+Open setup	Atidaryti sąranką
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Atidaryk programą „Failai“, bakstelėk meniu ⋯, tada Connect to Server (kai kuriose versijose tai yra skiltyje Browse).
 Open with	Atidaryti naudojant
 Open with…	Atidaryti naudojant…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Atidaryk savo failus kaip aplanką šiame kompiuteryje arba laikyk aplanką sinchronizuotą abiem kryptimis. Naudok programėlės slaptažodį, kad niekada nereikėtų rašyti savo „artcraftCloud“ slaptažodžio į „Finder“ ar sinchronizavimo programą.
+Open your files in Finder, File Explorer, or a sync app.	Atidaryk savo failus „Finder“, „File Explorer“ arba sinchronizavimo programoje.
 Open {app}	Atidaryti {app}
 Open {name} with	Atidaryti {name} naudojant
 Opened document	Atidarytas dokumentas
 Opening…	Atidaroma…
+Operating system	Operacinė sistema
 Other files on the drive	Kiti failai diske
 Other mail apps	Kitos pašto programos
 Outgoing (SMTP)	Siunčiamieji (SMTP)
 Own origin (localStorage, IndexedDB, cookies on the apps host)	Sava kilmė (localStorage, IndexedDB, slapukai programų pagrindiniame kompiuteryje)
 Password	Slaptažodis
+password	slaptažodis
 Password (10+ characters)	Slaptažodis (10+ simbolių)
 Password (at least 10 characters)	Slaptažodis (bent 10 simbolių)
 Password (optional)	Slaptažodis (neprivaloma)
@@ -298,16 +359,21 @@ Password changed for artcraftCloud, but not yet for your mailbox. See Other mail
 Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Slaptažodis pakeistas, bet pašto serveris jo dar nepriėmė ({error}). Jų pašto dėžutė išlaiko seną slaptažodį, kol pavyks artcraftCloud pakartotinis bandymas.
 Password changed. Their sessions were signed out.	Slaptažodis pakeistas. Jų sesijos buvo atjungtos.
 Password changed. You were signed out everywhere else.	Slaptažodis pakeistas. Visur kitur buvote atjungti.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Įklijuok {url} (arba {https}, jei tavo „Mac“ prašo https). Spustelėk Connect.
+Paste {url} and sign in with the username {user} and an app password.	Įklijuok {url} ir prisijunk naudodamas naudotojo vardą {user} ir programėlės slaptažodį.
 People	Asmenys
 People with access	Asmenys, turintys prieigą
 People you add find it under Shared.	Pridėti asmenys tai ras skiltyje Bendrinama.
 People you add see everything in this folder.	Pridėti asmenys mato viską šiame aplanke.
 Permission	Leidimas
 Points	Nurodo į
+port {port}, SSL/TLS	prievadas {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	prievadas {port}, SSL/TLS (arba {starttls} su STARTTLS)
 Preparing…	Ruošiama…
 Publish these at your DNS provider so mail reaches this server and is trusted by others.	Paskelbkite juos savo DNS teikėjo sistemoje, kad paštas pasiektų šį serverį ir kiti juo pasitikėtų.
 Publisher	Leidėjas
 Purpose	Paskirtis
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopijuoja abiem kryptimis. Pirmą kartą reikia --resync. Po to vykdyk antrąją komandą (arba suplanuotą užduotį), kad aplankas ir debesis liktų sinchronizuoti. Jei abi pusės pakeičia tą patį failą, rclone išsaugo abu ir vieną pavadina su konflikto priesaga.
 Read from and write to the clipboard while the app is open.	Skaityti iš iškarpinės ir rašyti į ją, kol programa atidaryta.
 Recommended	Rekomenduojama
 Regular (same origin)	Įprasta (ta pati kilmė)
@@ -321,12 +387,18 @@ Removed	Pašalinta
 Rename	Pervardyti
 Rename {current}	Pervardyti {current}
 Reset password	Atstatyti slaptažodį
+Restarting…	Paleidžiama iš naujo…
 Restore	Atkurti
+Revoke	Atšaukti
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Atšaukti programėlės slaptažodį „{name}“? Tas kompiuteris nebegalės prisijungti, kol nepridėsi naujo.
 Risk	Rizika
 Role	Vaidmuo
+Roll back	Atšaukti naujinimą
+Roll back the last update?	Atšaukti paskutinį naujinimą?
 Roll back to {version}	Grąžinti į {version}
 Roll {app} back to {version}?	Grąžinti {app} į {version}?
 Rolled back	Grąžinta
+Rolling back the apps…	Atšaukiamos programėlės…
 Same as the browser	Kaip naršyklės
 Same as the system	Kaip sistemos
 Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Ta pati kilmė kaip oficialios programos: visa naršyklės saugykla (localStorage, IndexedDB, slapukai). Programa gali veikti kaip prisijungęs naudotojas. Didelė rizika – tik programinei įrangai, kuria visiškai pasitikite. Atidarytam failui vis tiek išduodami galių raktai.
@@ -337,6 +409,7 @@ Save a copy	Įrašyti kopiją
 Save and create mailbox	Įrašyti ir sukurti pašto dėžutę
 Save as	Įrašyti kaip
 Save changes to the drive a few seconds after you stop typing	Įrašyti pakeitimus į diską po kelių sekundžių, kai nustojate rašyti
+Save this password for {name}. It will not be shown again.	Išsaugok šį slaptažodį: {name}. Jis daugiau nebus rodomas.
 Saved copy of an earlier fetch	Ankstesnio gavimo įrašyta kopija
 Saved {candidate}.	Įrašyta {candidate}.
 Saved.	Įrašyta.
@@ -347,9 +420,12 @@ Select {name}	Pasirinkti {name}
 Selected items	Pasirinkti elementai
 Separate domain	Atskiras domenas
 Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Atskiras domenas nepasiekiamas, kol ARTCRAFT_APPS_URL nenustatytas į antrą to paties serverio pagrindinio kompiuterio pavadinimą (pavyzdžiui, https://apps.your-domain). Helm nustatykite appsUrl ir ingress.appsHost, tada iš naujo įkelkite šį puslapį.
+serial {serial}	serijos numeris {serial}
 Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Teikiama iš ARTCRAFT_APPS_URL, su sava tikra kilme ir veikiančia naršyklės saugykla. Negali naudoti prisijungusios sesijos. Reikia antro pagrindinio kompiuterio pavadinimo ir sertifikato.
 Server	Serveris
 Server address	Serverio adresas
+Server and this web interface	Serveris ir ši žiniatinklio sąsaja
+Set it up on your computer	Nustatyk jį savo kompiuteryje
 Set password	Nustatyti slaptažodį
 Settings	Nustatymai
 Settings changed	Nustatymai pakeisti
@@ -365,6 +441,8 @@ Shown next to your comments.	Rodoma šalia jūsų komentarų.
 Shown on comments, tracked changes and document properties.	Rodoma komentaruose, sekamuose pakeitimuose ir dokumento ypatybėse.
 Sign in	Prisijungti
 Sign in with	Prisijungti naudojant
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Prisijunk naudodamas naudotojo vardą {user} ir programėlės slaptažodį iš šio puslapio (ne savo „artcraftCloud“ slaptažodį).
+Sign in with the username {user} and an app password.	Prisijunk naudodamas naudotojo vardą {user} ir programėlės slaptažodį.
 Sign out	Atsijungti
 Signature	Parašas
 Signed by the publisher	Pasirašė leidėjas
@@ -373,11 +451,12 @@ Size	Dydis
 Someone else changed this file.	Kažkas kitas pakeitė šį failą.
 Someone else changed this file. Save a copy to keep your version.	Kažkas kitas pakeitė šį failą. Įrašykite kopiją, kad išsaugotumėte savo versiją.
 Source	Šaltinis
-Source URL or owner/repo	Šaltinio URL arba savininkas/saugykla
 Source changed	Šaltinis pasikeitė
 Source code	Šaltinio kodas
 Source for {app}	{app} šaltinis
+Source URL or owner/repo	Šaltinio URL arba savininkas/saugykla
 Source…	Šaltinis…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Paties Stalwart administratorius, pvz., admin@example.com. Tai nėra jūsų artcraftCloud prisijungimas: tai dvi atskiros paskyros. Cloud-init receptas jį įrašo į /root/artcraft-mail-admin.txt.
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Stalwart interneto adresas, kaip jį pasiekia šis serveris, pvz., http://stalwart:8080 su compose profiliu mail.
 Star	Pažymėti žvaigždute
 Star {name}	Pažymėti žvaigždute {name}
@@ -396,7 +475,6 @@ System	Sistema
 Test connection	Tikrinti ryšį
 Testing…	Tikrinama…
 That app	Ta programa
-Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Paties Stalwart administratorius, pvz., admin@example.com. Tai nėra jūsų artcraftCloud prisijungimas: tai dvi atskiros paskyros. Cloud-init receptas jį įrašo į /root/artcraft-mail-admin.txt.
 The account was created, but the mail server did not create the mailbox. Try again from Email.	Paskyra sukurta, bet pašto serveris nesukūrė pašto dėžutės. Bandykite dar kartą skiltyje El. paštas.
 The account was disabled and its mailbox suspended.	Paskyra išjungta, o jos pašto dėžutė sustabdyta.
 The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Paskyra išjungta, bet pašto serveris dar nesustabdė pašto dėžutės ({error}). artcraftCloud bando dar kartą kas kelias minutes.
@@ -412,6 +490,9 @@ The connection broke.	Ryšys nutrūko.
 The current password is not right.	Dabartinis slaptažodis neteisingas.
 The drive and the apps that have this language use it.	Jį naudoja diskas ir programos, turinčios šią kalbą.
 The drive is not translated into this language yet and shows English; the apps that have it use it.	Diskas dar neišverstas į šią kalbą ir rodomas angliškai; programos, turinčios ją, ją naudoja.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	Aplankas, kurį prijungi „Finder“ ar „File Explorer“, yra tiesioginis, bet tai nėra atsarginė kopija, o kai kurios programos nemėgsta dirbti tinklo diske. Tikrai dvikrypčiai kopijai šiame kompiuteryje naudok rclone bisync arba sinchronizavimo klientą, pvz., „Cyberduck“, „Mountain Duck“ ar „WinSCP“.
+The last server update did not go through: {message}	Paskutinis serverio naujinimas nepavyko: {message}
+The last update was rolled back.	Paskutinis naujinimas buvo atšauktas.
 The mail server does not serve this domain, so only the address is kept.	Pašto serveris neaptarnauja šio domeno, todėl saugomas tik adresas.
 The mail server has no domains yet. Add the one your addresses end in.	Pašto serveryje dar nėra domenų. Pridėkite tą, kuriuo baigiasi jūsų adresai.
 The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Pašto serveris dar neatkūrė pašto dėžutės: {error}. artcraftCloud bando dar kartą kas kelias minutes.
@@ -419,8 +500,15 @@ The mail server has not suspended the mailbox yet: {error}. artcraftCloud retrie
 The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Pašto dėžutė vis dar turi sugeneruotą slaptažodį. Jis taps jų artcraftCloud slaptažodžiu kitą kartą prisijungus arba pakeitus slaptažodį; iki tol kitos pašto programos prisijungti negali.
 The new password is the same as the current one.	Naujas slaptažodis toks pat kaip dabartinis.
 The new passwords do not match.	Nauji slaptažodžiai nesutampa.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	Slaptažodis siunčiamas su Basic autentifikavimu. Tai tinka per HTTPS, kurį naudoja ši svetainė.
 The registry could not be fetched: {error}	Nepavyko gauti registro: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	Serveris yra {url}, naudotojo vardas yra {user}, o slaptažodis yra programėlės slaptažodis iš šio puslapio.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	Tada serveris rodomas programoje „Failai“ skiltyje Shared. Veikia ir trečiųjų šalių programos, pvz., „Documents by Readdle“, su tuo pačiu adresu.
+The signed app registry has blocked this version.	Pasirašytas programėlių registras užblokavo šią versiją.
+The signed app registry lists this version as safe to run.	Pasirašytas programėlių registras nurodo šią versiją kaip saugią paleisti.
 The trash is empty.	Šiukšlinė tuščia.
+The update finished.	Naujinimas baigtas.
+The update stopped: {error}	Naujinimas sustojo: {error}
 Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Jų paskutinis slaptažodžio pakeitimas nepasiekė pašto serverio. artcraftCloud bando dar kartą kas kelias minutes ir jiems kitą kartą prisijungus.
 Theme	Tema
 These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Šie apribojimai taikomi be kilmės izoliacijos. Programa vis tiek negali naudoti prisijungusios sesijos. Prieigos prie pašto ir kalendoriaus suteikti negalima.
@@ -434,14 +522,23 @@ This file is too large for this server.	Šis failas per didelis šiam serveriui.
 This file type is already used.	Šis failo tipas jau naudojamas.
 This link has a password	Ši nuoroda turi slaptažodį
 This link has expired.	Šios nuorodos galiojimas baigėsi.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Šis serveris veikia su „Kubernetes“, todėl Atnaujinti viską atnaujina tik programėles. Sukurk atsarginę kopiją, tada paleisk vieną iš šių:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Šis serveris nebuvo nustatytas su „artcraftCloud“ receptu, todėl Atnaujinti viską atnaujina tik programėles. Sukurk atsarginę kopiją, tada paleisk:
 This server was started with ARTCRAFT_MAIL_URL={url}.	Šis serveris paleistas su ARTCRAFT_MAIL_URL={url}.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	Ši svetainė nenaudoja HTTPS. „Windows File Explorer“ siunčia slaptažodį tik per HTTPS; naudok rclone, „Cyberduck“ ar „RaiDrive“ arba pastatyk svetainę už HTTPS.
+This version does not work with the running artcraftCloud.	Ši versija neveikia su veikiančiu „artcraftCloud“.
+This version is not in the signed app registry.	Šios versijos nėra pasirašytame programėlių registre.
 Tick the box to confirm you understand this app is not on the trust list.	Pažymėkite langelį, kad patvirtintumėte, jog suprantate, kad šios programos nėra patikimųjų sąraše.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Pažymėk „Connect using different credentials“. Prisijunk naudodamas savo „artcraftCloud“ naudotojo vardą ir programėlės slaptažodį.
 Tick “continue anyway” below if you still want to install, then try again.	Pažymėkite žemiau „Vis tiek tęsti“, jei vis tiek norite įdiegti, ir bandykite dar kartą.
 Tick “continue anyway” below if you still want to save.	Pažymėkite žemiau „Vis tiek tęsti“, jei vis tiek norite įrašyti.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Pažymėk „Remember this password in my keychain“, jei nori jį išsaugoti. Aplankas tada rodomas „Finder“ šoninėje juostoje skiltyje Locations.
+To mount with davfs2:	Prijungti su davfs2:
 Toggle sidebar	Perjungti šoninę juostą
 Too many tries. Wait a few minutes and try again.	Per daug bandymų. Palaukite kelias minutes ir bandykite dar kartą.
 Transfers	Perdavimai
 Trash	Šiukšlinė
+Two-way sync	Dvikryptis sinchronizavimas
 Type	Tipas
 Unknown	Nežinoma
 Unlink mailbox	Atjungti pašto dėžutę
@@ -453,16 +550,26 @@ Unstarred.	Žvaigždutė pašalinta.
 Unverified	Nepatikrinta
 Unverified app	Nepatikrinta programa
 Up one folder	Vienu aplanku aukštyn
+Up to date	Atnaujinta
 Update	Atnaujinti
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	Ar dabar atnaujinti „artcraftCloud“ iki {version} ir visas programėles? Pirmiausia sukuriama duomenų bazės atsarginė kopija, o „artcraftCloud“ pats persileidžia (maždaug minutę).
 Update available: {version}	Yra naujinys: {version}
+Update every app now? The database is backed up first.	Ar dabar atnaujinti visas programėles? Pirmiausia sukuriama duomenų bazės atsarginė kopija.
+Update everything	Atnaujinti viską
+Update the apps	Atnaujinti programėles
 Updated	Atnaujinta
+Updates	Naujinimai
+Updates available: {count}	Galimi naujinimai: {count}
 Updating {app}	Atnaujinama {app}
+Updating {app}…	Atnaujinama {app}…
+Updating…	Atnaujinama…
 Upload	Įkelti
 Upload a zip or connect a source.	Įkelkite zip arba prijunkite šaltinį.
 Upload folder	Įkelti aplanką
 Uploaded {n} files · {size}	Įkelta failų: {n} · {size}
 Use it	Naudoti
 Use this login once to create an API key, and store only the key (recommended)	Naudokite šį prisijungimą vieną kartą API raktui sukurti ir išsaugokite tik raktą (rekomenduojama)
+Use Update everything	Naudok Atnaujinti viską
 Used once to create the API key, then forgotten.	Naudojama vieną kartą API raktui sukurti, tada pamirštama.
 User	Naudotojas
 Username	Naudotojo vardas
@@ -471,19 +578,26 @@ Value	Reikšmė
 Verified	Patikrinta
 Version	Versija
 Version {version}	Versija {version}
+Versions	Versijos
 Versions from the connected source. Updates stay off until you turn auto-update on.	Versijos iš prijungto šaltinio. Naujiniai lieka išjungti, kol neįjungsite automatinio atnaujinimo.
 Versions…	Versijos…
 View only — the file was not stored.	Tik peržiūrai – failas neįrašytas.
+WebDAV	WebDAV
+WebDAV address	WebDAV adresas
 What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Ką žmonės įveda kaip IMAP ir SMTP serverį kitose pašto programose. Palikite tuščią, kad būtų naudojamas jų domeno MX pagrindinis kompiuteris.
 What this app may do	Ką ši programa gali daryti
 When	Kada
 Who	Kas
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	„Windows“ šį slaptažodį siunčia tik per HTTPS. Turi veikti paslauga „WebClient“ (services.msc ▸ WebClient). Jei susiejimas nepavyksta, vietoj to naudok „RaiDrive“, „Cyberduck“ ar rclone; jie patikimesni nei „File Explorer“.
 Yes — the app can act as the signed-in user	Taip – programa gali veikti kaip prisijungęs naudotojas
+You already have 10 app passwords. Revoke one to add another.	Jau turi 10 programėlių slaptažodžių. Atšauk vieną, kad pridėtum naują.
 You can restore it from the trash later.	Vėliau galėsite atkurti iš šiukšlinės.
 You can restore them from the trash later.	Vėliau galėsite atkurti iš šiukšlinės.
 You have not shared anything yet.	Dar nieko nebendrinote.
 Your artcraftCloud password	Jūsų artcraftCloud slaptažodis
 Your browser is downloading this. Its download list shows the progress.	Jūsų naršyklė tai atsisiunčia. Jos atsisiuntimų sąraše rodoma eiga.
+Your connection	Tavo ryšys
 Your files	Jūsų failai
 Your files, in the Crafting Apps.	Jūsų failai Crafting Apps programose.
 Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Jūsų paskutinis slaptažodžio pakeitimas dar nepasiekė pašto serverio ({error}). Kitos pašto programos vis dar naudoja jūsų ankstesnį slaptažodį; artcraftCloud bando dar kartą kas kelias minutes ir jums kitą kartą prisijungus.
@@ -493,18 +607,6 @@ Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phone
 Your name in documents	Jūsų vardas dokumentuose
 Your session ended. Sign in again.	Jūsų sesija baigėsi. Prisijunkite iš naujo.
 Zip file	Zip failas
-and {n} more	ir dar {n}
-expired: new apps cannot be installed until it is renewed	nebegalioja: naujų programų negalima diegti, kol neatnaujinta
-mail password at next sign-in	pašto slaptažodis kitą kartą prisijungus
-mail password not updated	pašto slaptažodis neatnaujintas
-mailbox not suspended yet	pašto dėžutė dar nesustabdyta
-mailbox still suspended	pašto dėžutė vis dar sustabdyta
-mailbox suspended	pašto dėžutė sustabdyta
-never	niekada
-password	slaptažodis
-port {port}, SSL/TLS	prievadas {port}, SSL/TLS
-port {port}, SSL/TLS (or {starttls} with STARTTLS)	prievadas {port}, SSL/TLS (arba {starttls} su STARTTLS)
-serial {serial}	serijos numeris {serial}
 {app} is back on {version}.	{app} vėl yra {version}.
 {app} is still downloading	{app} vis dar atsisiunčiama
 {app} versions	{app} versijos
@@ -525,8 +627,8 @@ serial {serial}	serijos numeris {serial}
 {loaded} received	Gauta: {loaded}
 {loaded} received · {n} files, {size} before zipping	Gauta: {loaded} · failų: {n}, {size} prieš suspaudžiant
 {name} was added with the mailbox {address}.	{name} pridėtas su pašto dėžute {address}.
-Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Kiekvienas pašto dėžutę gauna pats: nauji asmenys – juos sukūrus (jų naudotojo vardas pašto domene), visi kiti – kitą kartą prisijungus arba pirmą kartą atidarius MailCraft. Nustatykite el. paštą kitur skiltyje Asmenys, kad ką nors išimtumėte.
 {n} files	Failų: {n}
 {n} in progress	Vykdoma: {n}
 {n} items	Elementų: {n}
 {n} selected	Pasirinkta: {n}
+{when} by {who}	{when}, {who}

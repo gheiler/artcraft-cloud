@@ -1,10 +1,7 @@
 # artcraftCloud shell, ro: English<TAB>translation. Keep {placeholders}.
 (your own registry keys)	(propriile chei de registru)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Înainte de fiecare actualizare se face o copie a bazei de date. Cele mai noi 5 sunt păstrate pe server, în data/backups; fișierele stocate de oameni nu fac parte din ea, pentru că actualizările nu le modifică.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Un proprietar/depozit GitHub cu zip-urile obișnuite de versiuni sau un URL https către un manifest.
-API key	Cheie API
-API key (recommended)	Cheie API (recomandat)
-API key created and stored. The admin password was not kept.	Cheia API a fost creată și salvată. Parola administratorului nu a fost păstrată.
-ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL și un al doilea nume de gazdă
 Account	Cont
 Accounts	Conturi
 Action	Acțiune
@@ -16,35 +13,55 @@ Add a person	Adaugă o persoană
 Add domain	Adaugă domeniu
 Add people or groups	Adaugă persoane sau grupuri
 Adding {app}	Se adaugă {app}
+Address for Finder and Linux	Adresă pentru Finder și Linux
 Address to confirm	Adresa de confirmat
 Admin	Administrator
 Admin account	Cont de administrator
 Admin account (fallback)	Cont de administrator (de rezervă)
 All	Toate
 Allow the app to enter full screen.	Permite aplicației să treacă în ecran complet.
-Allowed	Permis
+Allowed by the registry	Permisă de registru
+Also put back the database from the backup taken before the update. Changes made since are lost.	Restaurează și baza de date din copia făcută înainte de actualizare. Modificările de atunci se pierd.
 Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Mereu inclus pentru o aplicație cu punte de gazdă: editarea și salvarea fișierului deschis și crearea unui fișier nou prin dialogul de salvare al shell-ului.
 An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Se recomandă o cheie API de la Stalwart: în administrarea Stalwart deschideți Cont › Date de autentificare › Chei API, creați una cu permisiunile setate pe Inherit și lipiți-o. Sau conectați-vă o dată cu administratorul Stalwart și lăsați artcraftCloud să creeze cheia. Cu rețeta cloud-init acest lucru este deja făcut.
+and {n} more	și încă {n}
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	Aplicația Fișiere din Android nu are client WebDAV. Folosește o aplicație de fișiere care are: FolderSync, Solid Explorer sau WebDAV Provider, ori rclone în Termux.
 Animations	Animații
 Anyone with the link	Oricine are linkul
 Anyone with the link can edit	Oricine are linkul poate edita
 Anyone with the link can view	Oricine are linkul poate vizualiza
+API key	Cheie API
+API key (recommended)	Cheie API (recomandat)
+API key created and stored. The admin password was not kept.	Cheia API a fost creată și salvată. Parola administratorului nu a fost păstrată.
 App	Aplicație
 App id	ID aplicație
+App password revoked.	Parola aplicației a fost revocată.
+App passwords	Parole de aplicație
 App registry	Registrul de aplicații
 Appearance	Aspect
 Applies to	Se aplică la
+Applying auto-updates…	Se aplică actualizările automate…
 Apps	Aplicații
-Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.	Aplicațiile provin din registrul de aplicații artcraftCloud, o listă semnată de aplicații și de versiuni sigure de rulat. Adăugați sau actualizați o aplicație aici; nu este nevoie să actualizați acest server.
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Aplicațiile vin din registrul de aplicații artcraftCloud, o listă semnată de aplicații și de versiuni care pot fi rulate în siguranță. Instalează, activează sau elimină o aplicație aici. Versiunile, actualizarea automată și Actualizează sunt pe pagina Actualizări.
 Apps origin is {origin}.	Originea aplicațiilor este {origin}.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL și un al doilea nume de gazdă
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	artcraftCloud repornește cu {version} în aproximativ un minut. Această pagină se reîncarcă când revine.
+artcraftCloud {version} is running.	artcraftCloud {version} rulează.
 Ask your administrator	Întrebați administratorul
 At least 10 characters. Your other sessions are signed out.	Cel puțin 10 caractere. Celelalte sesiuni ale dvs. sunt deconectate.
 Audit log	Jurnal de audit
 Auto-update	Actualizare automată
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	Actualizarea automată este pe aplicație și este dezactivată până o activezi. artcraftCloud în sine se actualizează doar când apeși Actualizează tot, nu automat.
+Auto-updates finished.	Actualizările automate s-au încheiat.
 Autosave	Salvare automată
 Autosaving…	Se salvează automat…
 Available	Disponibil
 Back to your files	Înapoi la fișierele dvs.
+Back up now	Fă o copie acum
+Backed up.	Copie făcută.
+Backing up the database…	Se face copia bazei de date…
+Backups	Copii de rezervă
 Blocked	Blocat
 Browser storage	Stocarea browserului
 Can edit	Poate edita
@@ -72,24 +89,30 @@ Collapse or expand	Restrânge sau extinde
 Collapse sidebar	Restrânge bara laterală
 Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Extensii separate prin virgulă pe care aplicația trebuie să le deschidă, de exemplu md,txt. Nu sunt preluate din zip.
 Comma-separated suffixes, for example md,txt.	Extensii separate prin virgulă, de exemplu md,txt.
+Computer	Computer
 Confirm new password	Confirmați parola nouă
-Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Conectați un server de e-mail Stalwart. Persoanele a căror adresă de e-mail se află pe unul dintre domeniile sale pot primi acolo o căsuță poștală. MailCraft o deschide fără a cere parola, iar alte aplicații de e-mail se autentifică cu adresa și parola artcraftCloud.
 Connect a mail server first.	Conectați mai întâi un server de e-mail.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Conectați un server de e-mail Stalwart. Persoanele a căror adresă de e-mail se află pe unul dintre domeniile sale pot primi acolo o căsuță poștală. MailCraft o deschide fără a cere parola, iar alte aplicații de e-mail se autentifică cu adresa și parola artcraftCloud.
+Connect to your computer	Conectează-te la computerul tău
 Connected.	Conectat.
 Continue anyway	Continuă oricum
+Copied	Copiat
 Copied.	Copiat.
 Copy	Copiază
 Copy built into this artcraftCloud	Copie încorporată în acest artcraftCloud
 Copy here	Copiază aici
+Copy rclone commands	Copiază comenzile rclone
 Copy {name}	Copiază {name}
 Could not find a free name.	Nu s-a putut găsi un nume liber.
 Could not save file types.	Nu s-au putut salva tipurile de fișiere.
 Could not save the settings: {error}	Nu s-au putut salva setările: {error}
 Create	Creează
 Create a mailbox for this address on the mail server	Creează o căsuță poștală pentru această adresă pe serverul de e-mail
+Create app password	Creează o parolă de aplicație
 Create group	Creează grup
 Create link	Creează link
 Create the mailbox {address} on the mail server	Creează căsuța poștală {address} pe serverul de e-mail
+Created	Creată
 Current password	Parola curentă
 Danger zone	Zonă periculoasă
 Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Pericol: o aplicație obișnuită încărcată din afară poate apela API-ul cu sesiunea dvs. și poate păstra date în browser. Bifați confirmarea suplimentară de mai jos.
@@ -122,6 +145,7 @@ Drag to move	Trageți pentru a muta
 Drop to upload to My files	Eliberați pentru a încărca în Fișierele mele
 Drop to upload to {folder}	Eliberați pentru a încărca în {folder}
 Each app's default	Valoarea implicită a fiecărei aplicații
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Fiecare parolă este afișată o singură dată. Este stocată ca hash, ca parola ta de autentificare, și continuă să funcționeze dacă schimbi acea parolă. Revoc-o dacă un computer se pierde.
 Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Editarea și salvarea fișierului deschis și crearea unui fișier nou prin dialogul de salvare al shell-ului (alegeți dosarul și numele).
 Email	E-mail
 Email (optional)	E-mail (opțional)
@@ -135,9 +159,12 @@ Enable	Activează
 Enabled	Activat
 Enter a GitHub owner/repo or an https manifest URL.	Introduceți un proprietar/depozit GitHub sau un URL https de manifest.
 Every app in the registry is installed.	Fiecare aplicație din registru este instalată.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Fiecare primește singur o căsuță poștală: persoanele noi când sunt create (numele lor de utilizator pe domeniul de e-mail), toți ceilalți la următoarea autentificare sau la prima deschidere a MailCraft. Setați un e-mail în altă parte, în Persoane, pentru a exclude pe cineva.
 Everything in the trash is deleted for good. This cannot be undone.	Tot ce este în coș este șters definitiv. Această acțiune nu poate fi anulată.
+Everything is up to date.	Totul este la zi.
 Expand	Extinde
 Expand sidebar	Extinde bara laterală
+expired: new apps cannot be installed until it is renewed	expirat: aplicații noi nu pot fi instalate până nu este reînnoit
 Expires	Expiră
 Fades and smooth scrolling in the apps.	Estompări și derulare fluidă în aplicații.
 Failed.	Eșuat.
@@ -149,6 +176,7 @@ File types…	Tipuri de fișiere…
 Files	Fișiere
 Filter by app	Filtrează după aplicație
 Finished	Terminat
+Finished with problems: {error}	Încheiat cu probleme: {error}
 Folder	Dosar
 Folder name	Numele dosarului
 Folder {name}	Dosarul {name}
@@ -160,6 +188,7 @@ Full name (optional)	Nume complet (opțional)
 Full screen	Ecran complet
 GitHub releases	Versiuni GitHub
 Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Dați unei persoane o adresă de e-mail în Persoane. Când domeniul ei se află pe acest server, artcraftCloud creează căsuța poștală cu parola persoanei din artcraftCloud, astfel încât să poată folosi și alte aplicații de e-mail, și o schimbă ori de câte ori persoana își schimbă parola. MailCraft intră cu o parolă de aplicație separată, pe care acest server o păstrează sigilată. Dezactivarea unei persoane suspendă căsuța poștală, deci nicio aplicație de e-mail nu se poate autentifica sau trimite până când persoana este activată din nou, în timp ce e-mailurile trimise către ea continuă să sosească; eliminarea unei căsuțe poștale o deconectează, cu excepția cazului în care alegeți să o ștergeți.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: deschide bara de adrese. Lipește „Adresă pentru Finder și Linux” din această pagină.
 Grants for {app}	Permisiuni pentru {app}
 Grants…	Permisiuni…
 Group {group}	Grupul {group}
@@ -174,6 +203,8 @@ Host bridge	Punte de gazdă
 How the modes compare	Cum se compară modurile
 I understand this app can act as the signed-in user and I still want regular isolation.	Înțeleg că această aplicație poate acționa ca utilizatorul autentificat și totuși vreau izolarea obișnuită.
 I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Înțeleg că această versiune nu este pe lista de încredere artcraftCloud și am încredere în fișierul pe care îl adaug.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	În File Explorer, alege This PC ▸ Map network drive. Pentru folder, lipește adresa WebDAV din această pagină.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	În Finder, deschide Go ▸ Connect to Server sau apasă Command-K.
 In use	În uz
 Inches	Inci
 Incoming (IMAP)	Primire (IMAP)
@@ -181,39 +212,53 @@ Incompatible	Incompatibil
 Initials	Inițiale
 Install	Instalează
 Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Instalați o aplicație care nu este pe lista de încredere artcraftCloud. Rulează într-un sandbox pe acest site și nu poate folosi sesiunea autentificată. Adăugați doar software în care aveți încredere.
-Install new allowed versions on its own (checked every 6 hours)	Instalează singură noile versiuni permise (verificare la fiecare 6 ore)
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Instalează singură noile versiuni permise. Verificată la pornirea serverului, la fiecare 6 ore și când apeși Verifică acum.
 Install unverified app	Instalează aplicație neverificată
 Installed	Instalat
 Installed by hand	Instalat manual
+Installing artcraftCloud {version}	Se instalează artcraftCloud {version}
 Installing…	Se instalează…
 Interface language	Limba interfeței
+iPhone and iPad	iPhone și iPad
 Isolation	Izolare
 Isolation changed	Izolarea a fost schimbată
 Isolation for {app}	Izolarea pentru {app}
 Isolation…	Izolare…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Ține artcraftCloud și aplicațiile lui la zi dintr-un singur pas. Mai întâi se face o copie a bazei de date, iar ultima actualizare poate fi anulată.
 Language	Limbă
 Last check	Ultima verificare
+Last checked: {when}	Ultima verificare: {when}
 Last fetched	Ultima preluare
+Last update	Ultima actualizare
+Last used	Ultima utilizare
+Latest	Cea mai nouă
 Light	Luminos
 Light, dark, or the same as your system.	Luminos, întunecat sau la fel ca sistemul dvs.
 Link copied.	Link copiat.
 Link created and copied.	Link creat și copiat.
 Link permission	Permisiunea linkului
 Links	Linkuri
+Linux	Linux
 Loading	Se încarcă
 Low — no session, own origin	Scăzut – fără sesiune, origine proprie
 Low — opaque origin	Scăzut – origine opacă
 Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Litere mici, cifre și cratime. Devine numele dosarului din /apps.
+macOS	macOS
 Mail	E-mail
 Mail host for other apps	Gazdă de e-mail pentru alte aplicații
+mail password at next sign-in	parola de e-mail la următoarea autentificare
+mail password not updated	parola de e-mail nu a fost actualizată
 Mail server	Server de e-mail
 Mail server saved.	Serverul de e-mail a fost salvat.
-MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft deschide această căsuță poștală pentru ei. Pentru a schimba adresa, deconectați mai întâi căsuța poștală.
 Mailbox	Căsuță poștală
 Mailbox deleted from the mail server.	Căsuța poștală a fost ștearsă de pe serverul de e-mail.
+mailbox not suspended yet	căsuța poștală încă nesuspendată
+mailbox still suspended	căsuța poștală încă suspendată
+mailbox suspended	căsuța poștală suspendată
 Mailbox unlinked. It is still on the mail server.	Căsuța poștală a fost deconectată. Se află încă pe serverul de e-mail.
 Mailbox {address} created.	Căsuța poștală {address} a fost creată.
 Mailboxes	Căsuțe poștale
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft deschide această căsuță poștală pentru ei. Pentru a schimba adresa, deconectați mai întâi căsuța poștală.
 Make admin	Fă administrator
 Make it the default app for these file types, even if an official app already opens them	Fă-o aplicația implicită pentru aceste tipuri de fișiere, chiar dacă o aplicație oficială le deschide deja
 Make this the default app for these types if an official app already opens them	Fă din aceasta aplicația implicită pentru aceste tipuri dacă o aplicație oficială le deschide deja
@@ -237,6 +282,8 @@ Moved.	Mutat.
 My files	Fișierele mele
 Name	Nume
 Navigation	Navigare
+never	niciodată
+Never	Niciodată
 New document	Document nou
 New folder	Dosar nou
 New group name	Numele noului grup
@@ -244,10 +291,12 @@ New name	Nume nou
 New password	Parolă nouă
 New password for {username}	Parolă nouă pentru {username}
 New {app} document	Document nou {app}
+Newer	Mai nouă
 No	Nu
 No app installs, updates or removals have been recorded yet.	Nu a fost înregistrată încă nicio instalare, actualizare sau eliminare de aplicații.
 No app opens this kind of file by its name. Pick one, or download it.	Nicio aplicație nu deschide acest tip de fișier după nume. Alegeți una sau descărcați-l.
 No app takes this from the drive yet.	Nicio aplicație nu preia încă acest lucru de pe unitate.
+No backups yet.	Încă nu există copii.
 No files of that kind here.	Nu există aici fișiere de acest fel.
 No folders inside.	Niciun dosar înăuntru.
 No groups yet. Groups let you share with a team in one step.	Nu există încă grupuri. Grupurile vă permit să partajați cu o echipă dintr-un singur pas.
@@ -255,6 +304,7 @@ No installed app opens {name}.	Nicio aplicație instalată nu deschide {name}.
 No mail server is connected, so only the address is kept.	Niciun server de e-mail nu este conectat, așa că se păstrează doar adresa.
 No matching files in this folder.	Niciun fișier potrivit în acest dosar.
 No registry	Fără registru
+No update has been made from this page yet.	Nu s-a făcut încă nicio actualizare din această pagină.
 None (default)	Niciuna (implicit)
 None (zip only)	Niciuna (doar zip)
 None — settings go through the bridge	Niciuna – setările trec prin punte
@@ -263,32 +313,43 @@ Not connected.	Neconectat.
 Not in the registry	Nu este în registru
 Not installed	Neinstalat
 Not installed yet	Încă neinstalat
+Not listed yet	Încă nelistată
 Not verified	Neverificat
 Nothing has been shared with you yet.	Nimic nu a fost partajat încă cu dvs.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Nimic aici încă. Trageți fișiere sau dosare oriunde pe această pagină sau creați un document mai sus.
 Now in the official registry	Acum în registrul oficial
 Off	Dezactivat
+Older	Mai veche
 On	Activat
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Cu rclone 1.66 sau mai nou poți adăuga --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Doar administratorii gestionează persoanele.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Se instalează doar versiunile listate în registrul semnat de aplicații: aplicații cu semnătura și suma de control a editorului, artcraftCloud ca imagine oficială după digest-ul său.
 Only the super admin manages apps.	Doar superadministratorul gestionează aplicațiile.
 Only the super admin sets up mail.	Doar superadministratorul configurează e-mailul.
+Only the super admin updates artcraftCloud.	Doar superadministratorul actualizează artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Pot fi instalate doar versiunile pe care le permite registrul de aplicații. Fiecare este verificată față de suma de control a registrului și semnătura editorului.
 Only you.	Doar dvs.
+Open anyway	Deschide oricum
 Open Apps	Deschide Aplicații
 Open MailCraft	Deschide MailCraft
 Open People	Deschide Persoane
-Open anyway	Deschide oricum
+Open setup	Deschide configurarea
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Deschide aplicația Fișiere, atinge meniul ⋯, apoi Connect to Server (în unele versiuni este la Browse).
 Open with	Deschide cu
 Open with…	Deschide cu…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Deschide-ți fișierele ca folder pe acest computer sau ține un folder sincronizat în ambele sensuri. Folosește o parolă de aplicație ca să nu scrii niciodată parola artcraftCloud în Finder sau într-o aplicație de sincronizare.
+Open your files in Finder, File Explorer, or a sync app.	Deschide-ți fișierele în Finder, în File Explorer sau într-o aplicație de sincronizare.
 Open {app}	Deschide {app}
 Open {name} with	Deschide {name} cu
 Opened document	Document deschis
 Opening…	Se deschide…
+Operating system	Sistem de operare
 Other files on the drive	Alte fișiere de pe unitate
 Other mail apps	Alte aplicații de e-mail
 Outgoing (SMTP)	Trimitere (SMTP)
 Own origin (localStorage, IndexedDB, cookies on the apps host)	Origine proprie (localStorage, IndexedDB, cookie-uri pe gazda aplicațiilor)
 Password	Parolă
+password	parolă
 Password (10+ characters)	Parolă (10+ caractere)
 Password (at least 10 characters)	Parolă (cel puțin 10 caractere)
 Password (optional)	Parolă (opțional)
@@ -298,16 +359,21 @@ Password changed for artcraftCloud, but not yet for your mailbox. See Other mail
 Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Parola a fost schimbată, dar serverul de e-mail nu a preluat-o încă ({error}). Căsuța lor poștală păstrează vechea parolă până când reușește o nouă încercare a artcraftCloud.
 Password changed. Their sessions were signed out.	Parola a fost schimbată. Sesiunile lor au fost deconectate.
 Password changed. You were signed out everywhere else.	Parola a fost schimbată. Ați fost deconectat peste tot în altă parte.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Lipește {url} (sau {https}, dacă Mac-ul tău cere https). Fă clic pe Connect.
+Paste {url} and sign in with the username {user} and an app password.	Lipește {url} și autentifică-te cu numele de utilizator {user} și o parolă de aplicație.
 People	Persoane
 People with access	Persoane cu acces
 People you add find it under Shared.	Persoanele pe care le adăugați îl găsesc la Partajate.
 People you add see everything in this folder.	Persoanele pe care le adăugați văd tot ce este în acest dosar.
 Permission	Permisiune
 Points	Indică spre
+port {port}, SSL/TLS	portul {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	portul {port}, SSL/TLS (sau {starttls} cu STARTTLS)
 Preparing…	Se pregătește…
 Publish these at your DNS provider so mail reaches this server and is trusted by others.	Publicați-le la furnizorul dvs. DNS pentru ca e-mailurile să ajungă la acest server și să fie de încredere pentru ceilalți.
 Publisher	Editor
 Purpose	Scop
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync copiază în ambele sensuri. Prima rulare are nevoie de --resync. După aceea, rulează a doua comandă (sau o sarcină programată) ca să ții folderul și norul sincronizate. Dacă ambele părți modifică același fișier, rclone le păstrează pe amândouă și numește unul cu un sufix de conflict.
 Read from and write to the clipboard while the app is open.	Citește din clipboard și scrie în el cât timp aplicația este deschisă.
 Recommended	Recomandat
 Regular (same origin)	Obișnuit (aceeași origine)
@@ -321,12 +387,18 @@ Removed	Eliminat
 Rename	Redenumește
 Rename {current}	Redenumește {current}
 Reset password	Resetează parola
+Restarting…	Se repornește…
 Restore	Restaurează
+Revoke	Revocă
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Revoci parola de aplicație „{name}”? Acel computer nu se va mai conecta până nu adaugi una nouă.
 Risk	Risc
 Role	Rol
+Roll back	Revenire la versiunea anterioară
+Roll back the last update?	Revii la versiunea de dinainte de ultima actualizare?
 Roll back to {version}	Revino la {version}
 Roll {app} back to {version}?	Reveniți cu {app} la {version}?
 Rolled back	S-a revenit
+Rolling back the apps…	Se revine la aplicațiile anterioare…
 Same as the browser	La fel ca browserul
 Same as the system	La fel ca sistemul
 Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Aceeași origine ca o aplicație oficială: stocare completă în browser (localStorage, IndexedDB, cookie-uri). Aplicația poate acționa ca utilizatorul autentificat. Risc ridicat – doar pentru software în care aveți încredere deplină. Pentru fișierul deschis se emit în continuare jetoane de capacitate.
@@ -337,6 +409,7 @@ Save a copy	Salvează o copie
 Save and create mailbox	Salvează și creează căsuța poștală
 Save as	Salvează ca
 Save changes to the drive a few seconds after you stop typing	Salvează modificările pe unitate la câteva secunde după ce nu mai tastați
+Save this password for {name}. It will not be shown again.	Salvează această parolă pentru {name}. Nu va mai fi afișată.
 Saved copy of an earlier fetch	Copie salvată a unei preluări anterioare
 Saved {candidate}.	{candidate} salvat.
 Saved.	Salvat.
@@ -347,9 +420,12 @@ Select {name}	Selectează {name}
 Selected items	Elemente selectate
 Separate domain	Domeniu separat
 Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Domeniul separat nu este disponibil până când ARTCRAFT_APPS_URL nu este setat la un al doilea nume de gazdă pentru același server (de exemplu https://apps.your-domain). În Helm setați appsUrl și ingress.appsHost, apoi reîncărcați această pagină.
+serial {serial}	număr de serie {serial}
 Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Servit de la ARTCRAFT_APPS_URL, cu origine reală proprie și stocare funcțională în browser. Nu poate folosi sesiunea autentificată. Necesită un al doilea nume de gazdă și un certificat.
 Server	Server
 Server address	Adresa serverului
+Server and this web interface	Serverul și această interfață web
+Set it up on your computer	Configurează-l pe computerul tău
 Set password	Setează parola
 Settings	Setări
 Settings changed	Setările au fost schimbate
@@ -365,6 +441,8 @@ Shown next to your comments.	Afișat lângă comentariile dvs.
 Shown on comments, tracked changes and document properties.	Afișat la comentarii, modificări urmărite și proprietățile documentului.
 Sign in	Autentificare
 Sign in with	Autentificare cu
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Autentifică-te cu numele de utilizator {user} și o parolă de aplicație din această pagină (nu parola ta artcraftCloud).
+Sign in with the username {user} and an app password.	Autentifică-te cu numele de utilizator {user} și o parolă de aplicație.
 Sign out	Deconectare
 Signature	Semnătură
 Signed by the publisher	Semnat de editor
@@ -373,11 +451,12 @@ Size	Dimensiune
 Someone else changed this file.	Altcineva a modificat acest fișier.
 Someone else changed this file. Save a copy to keep your version.	Altcineva a modificat acest fișier. Salvați o copie pentru a vă păstra versiunea.
 Source	Sursă
-Source URL or owner/repo	URL sursă sau proprietar/depozit
 Source changed	Sursa s-a schimbat
 Source code	Cod sursă
 Source for {app}	Sursa pentru {app}
+Source URL or owner/repo	URL sursă sau proprietar/depozit
 Source…	Sursă…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Administratorul propriu al Stalwart, de ex. admin@example.com. Nu este autentificarea dvs. artcraftCloud: cele două conturi sunt separate. Rețeta cloud-init îl salvează în /root/artcraft-mail-admin.txt.
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Adresa web a Stalwart așa cum o accesează acest server, de ex. http://stalwart:8080 cu profilul mail din compose.
 Star	Marchează cu stea
 Star {name}	Marchează {name} cu stea
@@ -396,7 +475,6 @@ System	Sistem
 Test connection	Testează conexiunea
 Testing…	Se testează…
 That app	Acea aplicație
-Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Administratorul propriu al Stalwart, de ex. admin@example.com. Nu este autentificarea dvs. artcraftCloud: cele două conturi sunt separate. Rețeta cloud-init îl salvează în /root/artcraft-mail-admin.txt.
 The account was created, but the mail server did not create the mailbox. Try again from Email.	Contul a fost creat, dar serverul de e-mail nu a creat căsuța poștală. Încercați din nou din E-mail.
 The account was disabled and its mailbox suspended.	Contul a fost dezactivat, iar căsuța lui poștală suspendată.
 The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Contul a fost dezactivat, dar serverul de e-mail nu a suspendat încă căsuța poștală ({error}). artcraftCloud reîncearcă la fiecare câteva minute.
@@ -412,6 +490,9 @@ The connection broke.	Conexiunea s-a întrerupt.
 The current password is not right.	Parola curentă nu este corectă.
 The drive and the apps that have this language use it.	Unitatea și aplicațiile care au această limbă o folosesc.
 The drive is not translated into this language yet and shows English; the apps that have it use it.	Unitatea nu este încă tradusă în această limbă și afișează engleza; aplicațiile care o au o folosesc.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	Folderul pe care îl montezi în Finder sau File Explorer este în timp real, dar nu este o copie de rezervă, iar unor aplicații nu le place să lucreze pe o unitate de rețea. Pentru o copie reală în ambele sensuri pe acest computer, folosește rclone bisync sau un client de sincronizare precum Cyberduck, Mountain Duck sau WinSCP.
+The last server update did not go through: {message}	Ultima actualizare a serverului nu a reușit: {message}
+The last update was rolled back.	Ultima actualizare a fost anulată.
 The mail server does not serve this domain, so only the address is kept.	Serverul de e-mail nu deservește acest domeniu, așa că se păstrează doar adresa.
 The mail server has no domains yet. Add the one your addresses end in.	Serverul de e-mail nu are încă domenii. Adăugați-l pe cel cu care se termină adresele dvs.
 The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Serverul de e-mail nu a restaurat încă căsuța poștală: {error}. artcraftCloud reîncearcă la fiecare câteva minute.
@@ -419,8 +500,15 @@ The mail server has not suspended the mailbox yet: {error}. artcraftCloud retrie
 The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Căsuța poștală are încă o parolă generată. Devine parola lor artcraftCloud la următoarea autentificare sau schimbare de parolă; până atunci alte aplicații de e-mail nu se pot autentifica.
 The new password is the same as the current one.	Parola nouă este aceeași cu cea curentă.
 The new passwords do not match.	Parolele noi nu se potrivesc.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	Parola este trimisă cu autentificare Basic. Este în regulă pe HTTPS, pe care îl folosește acest site.
 The registry could not be fetched: {error}	Registrul nu a putut fi preluat: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	Serverul este {url}, numele de utilizator este {user}, iar parola este o parolă de aplicație din această pagină.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	Serverul apare apoi la Shared în Fișiere. Funcționează și aplicații terțe precum Documents by Readdle, cu aceeași adresă.
+The signed app registry has blocked this version.	Registrul semnat de aplicații a blocat această versiune.
+The signed app registry lists this version as safe to run.	Registrul semnat de aplicații listează această versiune ca sigură de rulat.
 The trash is empty.	Coșul este gol.
+The update finished.	Actualizarea s-a încheiat.
+The update stopped: {error}	Actualizarea s-a oprit: {error}
 Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Ultima lor schimbare de parolă nu a ajuns la serverul de e-mail. artcraftCloud reîncearcă la fiecare câteva minute și la următoarea lor autentificare.
 Theme	Temă
 These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Aceste limite se aplică suplimentar peste izolarea originii. Aplicația tot nu poate folosi sesiunea autentificată. Accesul la e-mail și calendar nu poate fi acordat.
@@ -434,14 +522,23 @@ This file is too large for this server.	Acest fișier este prea mare pentru aces
 This file type is already used.	Acest tip de fișier este deja folosit.
 This link has a password	Acest link are o parolă
 This link has expired.	Acest link a expirat.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Acest server rulează pe Kubernetes, așa că Actualizează tot actualizează doar aplicațiile. Fă o copie, apoi rulează una dintre acestea:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Acest server nu a fost configurat cu rețeta artcraftCloud, așa că Actualizează tot actualizează doar aplicațiile. Fă o copie, apoi rulează:
 This server was started with ARTCRAFT_MAIL_URL={url}.	Acest server a fost pornit cu ARTCRAFT_MAIL_URL={url}.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	Acest site nu este pe HTTPS. Windows File Explorer trimite o parolă doar prin HTTPS; folosește rclone, Cyberduck sau RaiDrive, sau pune site-ul în spatele HTTPS.
+This version does not work with the running artcraftCloud.	Această versiune nu funcționează cu artcraftCloud-ul care rulează.
+This version is not in the signed app registry.	Această versiune nu este în registrul semnat de aplicații.
 Tick the box to confirm you understand this app is not on the trust list.	Bifați caseta pentru a confirma că înțelegeți că această aplicație nu este pe lista de încredere.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Bifează „Connect using different credentials”. Autentifică-te cu numele tău de utilizator artcraftCloud și o parolă de aplicație.
 Tick “continue anyway” below if you still want to install, then try again.	Bifați „Continuă oricum” mai jos dacă tot doriți să instalați, apoi încercați din nou.
 Tick “continue anyway” below if you still want to save.	Bifați „Continuă oricum” mai jos dacă tot doriți să salvați.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Bifează „Remember this password in my keychain” dacă vrei să fie salvată. Folderul apare apoi la Locations în bara laterală din Finder.
+To mount with davfs2:	Pentru montare cu davfs2:
 Toggle sidebar	Comută bara laterală
 Too many tries. Wait a few minutes and try again.	Prea multe încercări. Așteptați câteva minute și încercați din nou.
 Transfers	Transferuri
 Trash	Coș
+Two-way sync	Sincronizare în ambele sensuri
 Type	Tip
 Unknown	Necunoscut
 Unlink mailbox	Deconectează căsuța poștală
@@ -453,16 +550,26 @@ Unstarred.	Steaua a fost eliminată.
 Unverified	Neverificat
 Unverified app	Aplicație neverificată
 Up one folder	Un dosar mai sus
+Up to date	La zi
 Update	Actualizează
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	Actualizezi acum artcraftCloud la {version} și toate aplicațiile? Mai întâi se face o copie a bazei de date, iar artcraftCloud repornește singur (aproximativ un minut).
 Update available: {version}	Actualizare disponibilă: {version}
+Update every app now? The database is backed up first.	Actualizezi acum toate aplicațiile? Mai întâi se face o copie a bazei de date.
+Update everything	Actualizează tot
+Update the apps	Actualizează aplicațiile
 Updated	Actualizat
+Updates	Actualizări
+Updates available: {count}	Actualizări disponibile: {count}
 Updating {app}	Se actualizează {app}
+Updating {app}…	Se actualizează {app}…
+Updating…	Se actualizează…
 Upload	Încarcă
 Upload a zip or connect a source.	Încărcați un zip sau conectați o sursă.
 Upload folder	Încarcă dosar
 Uploaded {n} files · {size}	Au fost încărcate {n} fișiere · {size}
 Use it	Folosește-l
 Use this login once to create an API key, and store only the key (recommended)	Folosiți această autentificare o singură dată pentru a crea o cheie API și păstrați doar cheia (recomandat)
+Use Update everything	Folosește Actualizează tot
 Used once to create the API key, then forgotten.	Folosită o singură dată pentru a crea cheia API, apoi uitată.
 User	Utilizator
 Username	Nume de utilizator
@@ -471,19 +578,26 @@ Value	Valoare
 Verified	Verificat
 Version	Versiune
 Version {version}	Versiunea {version}
+Versions	Versiuni
 Versions from the connected source. Updates stay off until you turn auto-update on.	Versiuni din sursa conectată. Actualizările rămân dezactivate până când activați actualizarea automată.
 Versions…	Versiuni…
 View only — the file was not stored.	Doar vizualizare – fișierul nu a fost salvat.
+WebDAV	WebDAV
+WebDAV address	Adresă WebDAV
 What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Ce introduc oamenii ca server IMAP și SMTP în alte aplicații de e-mail. Lăsați gol pentru a folosi gazda MX a domeniului lor.
 What this app may do	Ce are voie să facă această aplicație
 When	Când
 Who	Cine
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	Windows trimite această parolă doar prin HTTPS. Serviciul WebClient trebuie să ruleze (services.msc ▸ WebClient). Dacă maparea eșuează, folosește în schimb RaiDrive, Cyberduck sau rclone; sunt mai fiabile decât File Explorer.
 Yes — the app can act as the signed-in user	Da – aplicația poate acționa ca utilizatorul autentificat
+You already have 10 app passwords. Revoke one to add another.	Ai deja 10 parole de aplicație. Revocă una ca să adaugi alta.
 You can restore it from the trash later.	Îl puteți restaura din coș mai târziu.
 You can restore them from the trash later.	Le puteți restaura din coș mai târziu.
 You have not shared anything yet.	Nu ați partajat încă nimic.
 Your artcraftCloud password	Parola dvs. artcraftCloud
 Your browser is downloading this. Its download list shows the progress.	Browserul dvs. descarcă acest fișier. Lista lui de descărcări arată progresul.
+Your connection	Conexiunea ta
 Your files	Fișierele dvs.
 Your files, in the Crafting Apps.	Fișierele dvs., în Crafting Apps.
 Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Ultima dvs. schimbare de parolă nu a ajuns încă la serverul de e-mail ({error}). Celelalte aplicații de e-mail folosesc încă parola dvs. anterioară; artcraftCloud reîncearcă la fiecare câteva minute și la următoarea dvs. autentificare.
@@ -493,18 +607,6 @@ Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phone
 Your name in documents	Numele dvs. în documente
 Your session ended. Sign in again.	Sesiunea dvs. s-a încheiat. Autentificați-vă din nou.
 Zip file	Fișier zip
-and {n} more	și încă {n}
-expired: new apps cannot be installed until it is renewed	expirat: aplicații noi nu pot fi instalate până nu este reînnoit
-mail password at next sign-in	parola de e-mail la următoarea autentificare
-mail password not updated	parola de e-mail nu a fost actualizată
-mailbox not suspended yet	căsuța poștală încă nesuspendată
-mailbox still suspended	căsuța poștală încă suspendată
-mailbox suspended	căsuța poștală suspendată
-never	niciodată
-password	parolă
-port {port}, SSL/TLS	portul {port}, SSL/TLS
-port {port}, SSL/TLS (or {starttls} with STARTTLS)	portul {port}, SSL/TLS (sau {starttls} cu STARTTLS)
-serial {serial}	număr de serie {serial}
 {app} is back on {version}.	{app} a revenit la {version}.
 {app} is still downloading	{app} încă se descarcă
 {app} versions	Versiunile {app}
@@ -525,8 +627,8 @@ serial {serial}	număr de serie {serial}
 {loaded} received	{loaded} primiți
 {loaded} received · {n} files, {size} before zipping	{loaded} primiți · {n} fișiere, {size} înainte de arhivare
 {name} was added with the mailbox {address}.	{name} a fost adăugat cu căsuța poștală {address}.
-Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Fiecare primește singur o căsuță poștală: persoanele noi când sunt create (numele lor de utilizator pe domeniul de e-mail), toți ceilalți la următoarea autentificare sau la prima deschidere a MailCraft. Setați un e-mail în altă parte, în Persoane, pentru a exclude pe cineva.
 {n} files	{n} fișiere
 {n} in progress	{n} în curs
 {n} items	{n} elemente
 {n} selected	{n} selectate
+{when} by {who}	{when}, de {who}

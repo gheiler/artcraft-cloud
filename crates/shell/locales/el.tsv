@@ -1,10 +1,7 @@
 # artcraftCloud shell, el: English<TAB>translation. Keep {placeholders}.
 (your own registry keys)	(τα δικά σας κλειδιά μητρώου)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Πριν από κάθε ενημέρωση λαμβάνεται αντίγραφο της βάσης δεδομένων. Τα 5 νεότερα φυλάσσονται στον διακομιστή, στο data/backups· τα αρχεία που έχουν αποθηκεύσει οι χρήστες δεν περιλαμβάνονται, επειδή οι ενημερώσεις δεν τα αλλάζουν.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Ένα GitHub owner/repo με τα συνηθισμένα zip των εκδόσεων ή μια διεύθυνση https προς ένα manifest.
-API key	Κλειδί API
-API key (recommended)	Κλειδί API (προτείνεται)
-API key created and stored. The admin password was not kept.	Το κλειδί API δημιουργήθηκε και αποθηκεύτηκε. Ο κωδικός του διαχειριστή δεν διατηρήθηκε.
-ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL και δεύτερο όνομα υπολογιστή
 Account	Λογαριασμός
 Accounts	Λογαριασμοί
 Action	Ενέργεια
@@ -16,35 +13,55 @@ Add a person	Προσθήκη ατόμου
 Add domain	Προσθήκη τομέα
 Add people or groups	Προσθήκη ατόμων ή ομάδων
 Adding {app}	Προσθήκη της εφαρμογής {app}
+Address for Finder and Linux	Διεύθυνση για Finder και Linux
 Address to confirm	Διεύθυνση προς επιβεβαίωση
 Admin	Διαχειριστής
 Admin account	Λογαριασμός διαχειριστή
 Admin account (fallback)	Λογαριασμός διαχειριστή (εφεδρικός)
 All	Όλα
 Allow the app to enter full screen.	Επιτρέψτε στην εφαρμογή να μπει σε πλήρη οθόνη.
-Allowed	Επιτρέπεται
+Allowed by the registry	Επιτρέπεται από το μητρώο
+Also put back the database from the backup taken before the update. Changes made since are lost.	Επαναφέρετε επίσης τη βάση δεδομένων από το αντίγραφο που λήφθηκε πριν από την ενημέρωση. Οι αλλαγές από τότε χάνονται.
 Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Πάντα ενεργό για εφαρμογή με γέφυρα υπολογιστή: επεξεργασία και αποθήκευση του αρχείου που ανοίχτηκε και δημιουργία νέου αρχείου μέσω του παραθύρου αποθήκευσης του κελύφους.
 An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Συνιστάται ένα κλειδί API από το Stalwart: στη διαχείριση του Stalwart ανοίξτε Λογαριασμός › Διαπιστευτήρια › Κλειδιά API, δημιουργήστε ένα με δικαιώματα Inherit και επικολλήστε το. Ή συνδεθείτε μία φορά με τον διαχειριστή του Stalwart και αφήστε το artcraftCloud να δημιουργήσει το κλειδί. Με τη συνταγή cloud-init αυτό έχει ήδη γίνει.
+and {n} more	και {n} ακόμη
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	Η εφαρμογή Αρχεία του Android δεν έχει πελάτη WebDAV. Χρησιμοποίησε μια εφαρμογή αρχείων που έχει: FolderSync, Solid Explorer ή WebDAV Provider, ή rclone στο Termux.
 Animations	Κινούμενα σχέδια
 Anyone with the link	Οποιοσδήποτε έχει τον σύνδεσμο
 Anyone with the link can edit	Οποιοσδήποτε έχει τον σύνδεσμο μπορεί να επεξεργαστεί
 Anyone with the link can view	Οποιοσδήποτε έχει τον σύνδεσμο μπορεί να δει
+API key	Κλειδί API
+API key (recommended)	Κλειδί API (προτείνεται)
+API key created and stored. The admin password was not kept.	Το κλειδί API δημιουργήθηκε και αποθηκεύτηκε. Ο κωδικός του διαχειριστή δεν διατηρήθηκε.
 App	Εφαρμογή
 App id	Αναγνωριστικό εφαρμογής
+App password revoked.	Ο κωδικός εφαρμογής ανακλήθηκε.
+App passwords	Κωδικοί εφαρμογών
 App registry	Μητρώο εφαρμογών
 Appearance	Εμφάνιση
 Applies to	Ισχύει για
+Applying auto-updates…	Εφαρμογή αυτόματων ενημερώσεων…
 Apps	Εφαρμογές
-Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.	Οι εφαρμογές προέρχονται από το μητρώο εφαρμογών του artcraftCloud, μια υπογεγραμμένη λίστα εφαρμογών και εκδόσεων που είναι ασφαλές να εκτελούνται. Προσθέστε ή ενημερώστε μια εφαρμογή εδώ· δεν χρειάζεται να ενημερώσετε αυτόν τον διακομιστή.
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Οι εφαρμογές προέρχονται από το μητρώο εφαρμογών του artcraftCloud, μια υπογεγραμμένη λίστα εφαρμογών και εκδόσεων που είναι ασφαλές να εκτελούνται. Εγκατέστησε, ενεργοποίησε ή αφαίρεσε μια εφαρμογή εδώ. Οι εκδόσεις, η αυτόματη ενημέρωση και η Ενημέρωση βρίσκονται στη σελίδα Ενημερώσεις.
 Apps origin is {origin}.	Η προέλευση των εφαρμογών είναι {origin}.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL και δεύτερο όνομα υπολογιστή
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	Το artcraftCloud επανεκκινεί με την έκδοση {version} σε περίπου ένα λεπτό. Η σελίδα φορτώνει ξανά όταν επιστρέψει.
+artcraftCloud {version} is running.	Το artcraftCloud {version} τρέχει.
 Ask your administrator	Ρωτήστε τον διαχειριστή σας
 At least 10 characters. Your other sessions are signed out.	Τουλάχιστον 10 χαρακτήρες. Οι άλλες συνεδρίες σας θα αποσυνδεθούν.
 Audit log	Αρχείο καταγραφής ελέγχου
 Auto-update	Αυτόματη ενημέρωση
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	Η αυτόματη ενημέρωση ισχύει ανά εφαρμογή και είναι απενεργοποιημένη μέχρι να την ενεργοποιήσεις. Το ίδιο το artcraftCloud ενημερώνεται μόνο όταν πατήσεις Ενημέρωση όλων, όχι αυτόματα.
+Auto-updates finished.	Οι αυτόματες ενημερώσεις ολοκληρώθηκαν.
 Autosave	Αυτόματη αποθήκευση
 Autosaving…	Αυτόματη αποθήκευση…
 Available	Διαθέσιμο
 Back to your files	Πίσω στα αρχεία σας
+Back up now	Δημιουργία αντιγράφου τώρα
+Backed up.	Το αντίγραφο δημιουργήθηκε.
+Backing up the database…	Δημιουργία αντιγράφου της βάσης δεδομένων…
+Backups	Αντίγραφα ασφαλείας
 Blocked	Αποκλεισμένο
 Browser storage	Αποθηκευτικός χώρος προγράμματος περιήγησης
 Can edit	Μπορεί να επεξεργαστεί
@@ -72,24 +89,30 @@ Collapse or expand	Σύμπτυξη ή ανάπτυξη
 Collapse sidebar	Σύμπτυξη πλαϊνής στήλης
 Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Επεκτάσεις χωρισμένες με κόμμα που πρέπει να ανοίγει η εφαρμογή, π.χ. md,txt. Δεν λαμβάνονται από το zip.
 Comma-separated suffixes, for example md,txt.	Επεκτάσεις χωρισμένες με κόμμα, π.χ. md,txt.
+Computer	Υπολογιστής
 Confirm new password	Επιβεβαίωση νέου κωδικού
-Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Συνδέστε έναν διακομιστή αλληλογραφίας Stalwart. Τα άτομα με διεύθυνση email σε έναν από τους τομείς του μπορούν να αποκτήσουν εκεί γραμματοκιβώτιο. Το MailCraft το ανοίγει χωρίς να ζητήσει κωδικό και οι άλλες εφαρμογές αλληλογραφίας συνδέονται με τη διεύθυνση και τον κωδικό του artcraftCloud.
 Connect a mail server first.	Συνδέστε πρώτα έναν διακομιστή αλληλογραφίας.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Συνδέστε έναν διακομιστή αλληλογραφίας Stalwart. Τα άτομα με διεύθυνση email σε έναν από τους τομείς του μπορούν να αποκτήσουν εκεί γραμματοκιβώτιο. Το MailCraft το ανοίγει χωρίς να ζητήσει κωδικό και οι άλλες εφαρμογές αλληλογραφίας συνδέονται με τη διεύθυνση και τον κωδικό του artcraftCloud.
+Connect to your computer	Σύνδεση με τον υπολογιστή σου
 Connected.	Συνδέθηκε.
 Continue anyway	Συνέχεια παρ’ όλα αυτά
+Copied	Αντιγράφηκε
 Copied.	Αντιγράφηκε.
 Copy	Αντιγραφή
 Copy built into this artcraftCloud	Αντίγραφο ενσωματωμένο σε αυτό το artcraftCloud
 Copy here	Αντιγραφή εδώ
+Copy rclone commands	Αντιγραφή εντολών rclone
 Copy {name}	Αντιγραφή του {name}
 Could not find a free name.	Δεν βρέθηκε ελεύθερο όνομα.
 Could not save file types.	Δεν ήταν δυνατή η αποθήκευση των τύπων αρχείων.
 Could not save the settings: {error}	Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων: {error}
 Create	Δημιουργία
 Create a mailbox for this address on the mail server	Δημιουργία γραμματοκιβωτίου για αυτήν τη διεύθυνση στον διακομιστή αλληλογραφίας
+Create app password	Δημιουργία κωδικού εφαρμογής
 Create group	Δημιουργία ομάδας
 Create link	Δημιουργία συνδέσμου
 Create the mailbox {address} on the mail server	Δημιουργία του γραμματοκιβωτίου {address} στον διακομιστή αλληλογραφίας
+Created	Δημιουργήθηκε
 Current password	Τρέχων κωδικός
 Danger zone	Επικίνδυνη ζώνη
 Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Κίνδυνος: μια κανονική εφαρμογή εκτός καταλόγου μπορεί να καλεί το API με τη συνεδρία σας και να κρατά δεδομένα στο πρόγραμμα περιήγησης. Επιλέξτε την πρόσθετη επιβεβαίωση παρακάτω.
@@ -122,6 +145,7 @@ Drag to move	Σύρετε για μετακίνηση
 Drop to upload to My files	Αφήστε για μεταφόρτωση στα Αρχεία μου
 Drop to upload to {folder}	Αφήστε για μεταφόρτωση στο {folder}
 Each app's default	Προεπιλογή κάθε εφαρμογής
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Κάθε κωδικός εμφανίζεται μόνο μία φορά. Αποθηκεύεται ως hash, όπως ο κωδικός σύνδεσής σου, και συνεχίζει να λειτουργεί αν αλλάξεις εκείνον τον κωδικό. Ανάκλησέ τον αν χαθεί ένας υπολογιστής.
 Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Επεξεργασία και αποθήκευση του αρχείου που ανοίχτηκε και δημιουργία νέου αρχείου μέσω του παραθύρου αποθήκευσης του κελύφους (εσείς επιλέγετε φάκελο και όνομα).
 Email	Email
 Email (optional)	Email (προαιρετικό)
@@ -135,9 +159,12 @@ Enable	Ενεργοποίηση
 Enabled	Ενεργοποιημένο
 Enter a GitHub owner/repo or an https manifest URL.	Εισαγάγετε ένα GitHub owner/repo ή μια διεύθυνση https manifest.
 Every app in the registry is installed.	Έχει εγκατασταθεί κάθε εφαρμογή του μητρώου.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Όλοι αποκτούν γραμματοκιβώτιο αυτόματα: τα νέα άτομα όταν δημιουργούνται (το όνομα χρήστη τους στον τομέα αλληλογραφίας), όλοι οι άλλοι στην επόμενη σύνδεσή τους ή την πρώτη φορά που θα ανοίξουν το MailCraft. Ορίστε email αλλού στα Άτομα για να εξαιρέσετε κάποιον.
 Everything in the trash is deleted for good. This cannot be undone.	Ό,τι υπάρχει στον κάδο διαγράφεται οριστικά. Αυτό δεν αναιρείται.
+Everything is up to date.	Όλα είναι ενημερωμένα.
 Expand	Ανάπτυξη
 Expand sidebar	Ανάπτυξη πλαϊνής στήλης
+expired: new apps cannot be installed until it is renewed	έληξε: δεν μπορούν να εγκατασταθούν νέες εφαρμογές μέχρι να ανανεωθεί
 Expires	Λήγει
 Fades and smooth scrolling in the apps.	Σταδιακές εμφανίσεις και ομαλή κύλιση στις εφαρμογές.
 Failed.	Απέτυχε.
@@ -149,6 +176,7 @@ File types…	Τύποι αρχείων…
 Files	Αρχεία
 Filter by app	Φιλτράρισμα ανά εφαρμογή
 Finished	Ολοκληρώθηκε
+Finished with problems: {error}	Ολοκληρώθηκε με προβλήματα: {error}
 Folder	Φάκελος
 Folder name	Όνομα φακέλου
 Folder {name}	Φάκελος {name}
@@ -160,6 +188,7 @@ Full name (optional)	Πλήρες όνομα (προαιρετικό)
 Full screen	Πλήρης οθόνη
 GitHub releases	Εκδόσεις GitHub
 Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Δώστε σε ένα άτομο διεύθυνση email στην ενότητα Άτομα. Όταν ο τομέας της βρίσκεται σε αυτόν τον διακομιστή, το artcraftCloud δημιουργεί το γραμματοκιβώτιο με τον κωδικό του ατόμου στο artcraftCloud, ώστε να μπορεί να χρησιμοποιεί και άλλες εφαρμογές αλληλογραφίας, και τον αλλάζει όποτε το άτομο αλλάζει τον δικό του. Το MailCraft μπαίνει με έναν ξεχωριστό κωδικό εφαρμογής που αυτός ο διακομιστής φυλάσσει σφραγισμένο. Η απενεργοποίηση ενός ατόμου αναστέλλει το γραμματοκιβώτιο, οπότε καμία εφαρμογή αλληλογραφίας δεν μπορεί να συνδεθεί ή να στείλει μέχρι να ενεργοποιηθεί ξανά, ενώ η αλληλογραφία που του στέλνεται συνεχίζει να φτάνει· η αφαίρεση ενός γραμματοκιβωτίου το αποσυνδέει, εκτός αν επιλέξετε να το διαγράψετε.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: άνοιξε τη γραμμή διευθύνσεων. Επικόλλησε τη «Διεύθυνση για Finder και Linux» από αυτή τη σελίδα.
 Grants for {app}	Δικαιώματα για το {app}
 Grants…	Δικαιώματα…
 Group {group}	Ομάδα {group}
@@ -174,6 +203,8 @@ Host bridge	Γέφυρα υπολογιστή
 How the modes compare	Πώς συγκρίνονται οι λειτουργίες
 I understand this app can act as the signed-in user and I still want regular isolation.	Καταλαβαίνω ότι αυτή η εφαρμογή μπορεί να ενεργεί ως ο συνδεδεμένος χρήστης και εξακολουθώ να θέλω κανονική απομόνωση.
 I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Καταλαβαίνω ότι αυτή η έκδοση δεν είναι στη λίστα εμπιστοσύνης του artcraftCloud και εμπιστεύομαι το αρχείο που προσθέτω.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	Στο File Explorer, επίλεξε This PC ▸ Map network drive. Για τον φάκελο, επικόλλησε τη διεύθυνση WebDAV από αυτή τη σελίδα.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	Στο Finder, άνοιξε Go ▸ Connect to Server ή πάτησε Command-K.
 In use	Σε χρήση
 Inches	Ίντσες
 Incoming (IMAP)	Εισερχόμενα (IMAP)
@@ -181,39 +212,53 @@ Incompatible	Μη συμβατό
 Initials	Αρχικά
 Install	Εγκατάσταση
 Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Εγκαταστήστε μια εφαρμογή που δεν είναι στη λίστα εμπιστοσύνης του artcraftCloud. Εκτελείται σε sandbox σε αυτόν τον ιστότοπο και δεν μπορεί να χρησιμοποιήσει τη συνδεδεμένη συνεδρία. Προσθέτετε μόνο λογισμικό που εμπιστεύεστε.
-Install new allowed versions on its own (checked every 6 hours)	Αυτόματη εγκατάσταση νέων επιτρεπόμενων εκδόσεων (έλεγχος ανά 6 ώρες)
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Εγκαθιστά μόνο του τις νέες επιτρεπόμενες εκδόσεις. Ελέγχεται κατά την εκκίνηση του διακομιστή, κάθε 6 ώρες και όταν πατήσεις Έλεγχος τώρα.
 Install unverified app	Εγκατάσταση μη επαληθευμένης εφαρμογής
 Installed	Εγκατεστημένο
 Installed by hand	Εγκαταστάθηκε χειροκίνητα
+Installing artcraftCloud {version}	Εγκατάσταση του artcraftCloud {version}
 Installing…	Εγκατάσταση…
 Interface language	Γλώσσα διεπαφής
+iPhone and iPad	iPhone και iPad
 Isolation	Απομόνωση
 Isolation changed	Η απομόνωση άλλαξε
 Isolation for {app}	Απομόνωση για το {app}
 Isolation…	Απομόνωση…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Κράτα το artcraftCloud και τις εφαρμογές του ενημερωμένα με ένα βήμα. Πρώτα δημιουργείται αντίγραφο της βάσης δεδομένων και η τελευταία ενημέρωση μπορεί να αναιρεθεί.
 Language	Γλώσσα
 Last check	Τελευταίος έλεγχος
+Last checked: {when}	Τελευταίος έλεγχος: {when}
 Last fetched	Τελευταία λήψη
+Last update	Τελευταία ενημέρωση
+Last used	Τελευταία χρήση
+Latest	Τελευταία
 Light	Ανοιχτό
 Light, dark, or the same as your system.	Ανοιχτό, σκούρο ή ίδιο με το σύστημά σας.
 Link copied.	Ο σύνδεσμος αντιγράφηκε.
 Link created and copied.	Ο σύνδεσμος δημιουργήθηκε και αντιγράφηκε.
 Link permission	Δικαίωμα συνδέσμου
 Links	Σύνδεσμοι
+Linux	Linux
 Loading	Φόρτωση
 Low — no session, own origin	Χαμηλός – χωρίς συνεδρία, δική του προέλευση
 Low — opaque origin	Χαμηλός – αδιαφανής προέλευση
 Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Πεζά γράμματα, αριθμοί και παύλες. Γίνεται το όνομα του φακέλου κάτω από το /apps.
+macOS	macOS
 Mail	Αλληλογραφία
 Mail host for other apps	Διακομιστής αλληλογραφίας για άλλες εφαρμογές
+mail password at next sign-in	κωδικός αλληλογραφίας στην επόμενη σύνδεση
+mail password not updated	ο κωδικός αλληλογραφίας δεν ενημερώθηκε
 Mail server	Διακομιστής αλληλογραφίας
 Mail server saved.	Ο διακομιστής αλληλογραφίας αποθηκεύτηκε.
-MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	Το MailCraft ανοίγει αυτό το γραμματοκιβώτιο για αυτούς. Για να αλλάξετε τη διεύθυνση, αποσυνδέστε πρώτα το γραμματοκιβώτιο.
 Mailbox	Γραμματοκιβώτιο
 Mailbox deleted from the mail server.	Το γραμματοκιβώτιο διαγράφηκε από τον διακομιστή αλληλογραφίας.
+mailbox not suspended yet	το γραμματοκιβώτιο δεν έχει ανασταλεί ακόμη
+mailbox still suspended	το γραμματοκιβώτιο εξακολουθεί να είναι σε αναστολή
+mailbox suspended	το γραμματοκιβώτιο είναι σε αναστολή
 Mailbox unlinked. It is still on the mail server.	Το γραμματοκιβώτιο αποσυνδέθηκε. Βρίσκεται ακόμη στον διακομιστή αλληλογραφίας.
 Mailbox {address} created.	Το γραμματοκιβώτιο {address} δημιουργήθηκε.
 Mailboxes	Γραμματοκιβώτια
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	Το MailCraft ανοίγει αυτό το γραμματοκιβώτιο για αυτούς. Για να αλλάξετε τη διεύθυνση, αποσυνδέστε πρώτα το γραμματοκιβώτιο.
 Make admin	Ορισμός ως διαχειριστή
 Make it the default app for these file types, even if an official app already opens them	Ορισμός ως προεπιλεγμένης εφαρμογής για αυτούς τους τύπους αρχείων, ακόμη κι αν τους ανοίγει ήδη επίσημη εφαρμογή
 Make this the default app for these types if an official app already opens them	Ορισμός ως προεπιλεγμένης εφαρμογής για αυτούς τους τύπους αν τους ανοίγει ήδη επίσημη εφαρμογή
@@ -237,6 +282,8 @@ Moved.	Μετακινήθηκε.
 My files	Τα αρχεία μου
 Name	Όνομα
 Navigation	Πλοήγηση
+never	ποτέ
+Never	Ποτέ
 New document	Νέο έγγραφο
 New folder	Νέος φάκελος
 New group name	Όνομα νέας ομάδας
@@ -244,10 +291,12 @@ New name	Νέο όνομα
 New password	Νέος κωδικός
 New password for {username}	Νέος κωδικός για τον χρήστη {username}
 New {app} document	Νέο έγγραφο {app}
+Newer	Νεότερη
 No	Όχι
 No app installs, updates or removals have been recorded yet.	Δεν έχει καταγραφεί ακόμη καμία εγκατάσταση, ενημέρωση ή αφαίρεση εφαρμογών.
 No app opens this kind of file by its name. Pick one, or download it.	Καμία εφαρμογή δεν ανοίγει αυτό το είδος αρχείου με βάση το όνομά του. Επιλέξτε μία ή κατεβάστε το.
 No app takes this from the drive yet.	Καμία εφαρμογή δεν παραλαμβάνει ακόμη αυτό από τον δίσκο.
+No backups yet.	Δεν υπάρχουν ακόμη αντίγραφα.
 No files of that kind here.	Δεν υπάρχουν αρχεία αυτού του είδους εδώ.
 No folders inside.	Δεν υπάρχουν φάκελοι μέσα.
 No groups yet. Groups let you share with a team in one step.	Δεν υπάρχουν ακόμη ομάδες. Οι ομάδες σάς επιτρέπουν να μοιράζεστε με μια ομάδα εργασίας σε ένα βήμα.
@@ -255,6 +304,7 @@ No installed app opens {name}.	Καμία εγκατεστημένη εφαρμ�
 No mail server is connected, so only the address is kept.	Δεν έχει συνδεθεί διακομιστής αλληλογραφίας, οπότε κρατιέται μόνο η διεύθυνση.
 No matching files in this folder.	Δεν υπάρχουν αντίστοιχα αρχεία σε αυτόν τον φάκελο.
 No registry	Κανένα μητρώο
+No update has been made from this page yet.	Δεν έχει γίνει ακόμη ενημέρωση από αυτή τη σελίδα.
 None (default)	Καμία (προεπιλογή)
 None (zip only)	Καμία (μόνο zip)
 None — settings go through the bridge	Καμία – οι ρυθμίσεις περνούν από τη γέφυρα
@@ -263,32 +313,43 @@ Not connected.	Δεν είναι συνδεδεμένο.
 Not in the registry	Δεν υπάρχει στο μητρώο
 Not installed	Δεν είναι εγκατεστημένο
 Not installed yet	Δεν έχει εγκατασταθεί ακόμη
+Not listed yet	Δεν έχει καταχωριστεί ακόμη
 Not verified	Μη επαληθευμένο
 Nothing has been shared with you yet.	Δεν έχει μοιραστεί ακόμη τίποτα μαζί σας.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Δεν υπάρχει τίποτα εδώ ακόμη. Αφήστε αρχεία ή φακέλους οπουδήποτε σε αυτήν τη σελίδα ή δημιουργήστε ένα έγγραφο παραπάνω.
 Now in the official registry	Τώρα στο επίσημο μητρώο
 Off	Ανενεργό
+Older	Παλαιότερη
 On	Ενεργό
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Με rclone 1.66 ή νεότερο μπορείς να προσθέσεις --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Μόνο οι διαχειριστές διαχειρίζονται τα άτομα.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Εγκαθίστανται μόνο εκδόσεις που περιλαμβάνονται στο υπογεγραμμένο μητρώο εφαρμογών: εφαρμογές με την υπογραφή και το άθροισμα ελέγχου του εκδότη, το artcraftCloud ως επίσημη εικόνα με βάση το digest της.
 Only the super admin manages apps.	Μόνο ο υπερδιαχειριστής διαχειρίζεται τις εφαρμογές.
 Only the super admin sets up mail.	Μόνο ο υπερδιαχειριστής ρυθμίζει την αλληλογραφία.
+Only the super admin updates artcraftCloud.	Μόνο ο κύριος διαχειριστής ενημερώνει το artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Μπορούν να εγκατασταθούν μόνο εκδόσεις που επιτρέπει το μητρώο εφαρμογών. Καθεμία ελέγχεται με βάση το άθροισμα ελέγχου του μητρώου και την υπογραφή του εκδότη.
 Only you.	Μόνο εσείς.
+Open anyway	Άνοιγμα παρ’ όλα αυτά
 Open Apps	Άνοιγμα Εφαρμογών
 Open MailCraft	Άνοιγμα του MailCraft
 Open People	Άνοιγμα Ατόμων
-Open anyway	Άνοιγμα παρ’ όλα αυτά
+Open setup	Άνοιγμα ρύθμισης
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Άνοιξε την εφαρμογή Αρχεία, πάτησε το μενού ⋯ και μετά Connect to Server (σε ορισμένες εκδόσεις βρίσκεται στο Browse).
 Open with	Άνοιγμα με
 Open with…	Άνοιγμα με…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Άνοιξε τα αρχεία σου ως φάκελο σε αυτόν τον υπολογιστή ή κράτα έναν φάκελο συγχρονισμένο και προς τις δύο κατευθύνσεις. Χρησιμοποίησε κωδικό εφαρμογής ώστε να μην πληκτρολογείς ποτέ τον κωδικό σου του artcraftCloud στο Finder ή σε εφαρμογή συγχρονισμού.
+Open your files in Finder, File Explorer, or a sync app.	Άνοιξε τα αρχεία σου στο Finder, στο File Explorer ή σε εφαρμογή συγχρονισμού.
 Open {app}	Άνοιγμα του {app}
 Open {name} with	Άνοιγμα του {name} με
 Opened document	Ανοιγμένο έγγραφο
 Opening…	Άνοιγμα…
+Operating system	Λειτουργικό σύστημα
 Other files on the drive	Άλλα αρχεία στον δίσκο
 Other mail apps	Άλλες εφαρμογές αλληλογραφίας
 Outgoing (SMTP)	Εξερχόμενα (SMTP)
 Own origin (localStorage, IndexedDB, cookies on the apps host)	Δική του προέλευση (localStorage, IndexedDB, cookies στον υπολογιστή των εφαρμογών)
 Password	Κωδικός
+password	κωδικός
 Password (10+ characters)	Κωδικός (10+ χαρακτήρες)
 Password (at least 10 characters)	Κωδικός (τουλάχιστον 10 χαρακτήρες)
 Password (optional)	Κωδικός (προαιρετικό)
@@ -298,16 +359,21 @@ Password changed for artcraftCloud, but not yet for your mailbox. See Other mail
 Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Ο κωδικός άλλαξε, αλλά ο διακομιστής αλληλογραφίας δεν τον δέχτηκε ακόμη ({error}). Το γραμματοκιβώτιό τους κρατά τον παλιό κωδικό μέχρι να πετύχει η νέα προσπάθεια του artcraftCloud.
 Password changed. Their sessions were signed out.	Ο κωδικός άλλαξε. Οι συνεδρίες τους αποσυνδέθηκαν.
 Password changed. You were signed out everywhere else.	Ο κωδικός άλλαξε. Αποσυνδεθήκατε από παντού αλλού.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Επικόλλησε {url} (ή {https} αν το Mac σου ζητά https). Κάνε κλικ στο Connect.
+Paste {url} and sign in with the username {user} and an app password.	Επικόλλησε {url} και συνδέσου με το όνομα χρήστη {user} και έναν κωδικό εφαρμογής.
 People	Άτομα
 People with access	Άτομα με πρόσβαση
 People you add find it under Shared.	Τα άτομα που προσθέτετε το βρίσκουν στα Κοινόχρηστα.
 People you add see everything in this folder.	Τα άτομα που προσθέτετε βλέπουν τα πάντα σε αυτόν τον φάκελο.
 Permission	Δικαίωμα
 Points	Δείχνει σε
+port {port}, SSL/TLS	θύρα {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	θύρα {port}, SSL/TLS (ή {starttls} με STARTTLS)
 Preparing…	Προετοιμασία…
 Publish these at your DNS provider so mail reaches this server and is trusted by others.	Δημοσιεύστε τα στον πάροχο DNS σας ώστε η αλληλογραφία να φτάνει σε αυτόν τον διακομιστή και να τον εμπιστεύονται οι άλλοι.
 Publisher	Εκδότης
 Purpose	Σκοπός
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	Το rclone bisync αντιγράφει και προς τις δύο κατευθύνσεις. Η πρώτη εκτέλεση χρειάζεται --resync. Μετά, εκτέλεσε τη δεύτερη εντολή (ή μια προγραμματισμένη εργασία) για να μένουν συγχρονισμένοι ο φάκελος και το σύννεφο. Αν και οι δύο πλευρές αλλάξουν το ίδιο αρχείο, το rclone κρατά και τα δύο και ονομάζει το ένα με επίθημα σύγκρουσης.
 Read from and write to the clipboard while the app is open.	Ανάγνωση από και εγγραφή στο πρόχειρο όσο η εφαρμογή είναι ανοιχτή.
 Recommended	Συνιστάται
 Regular (same origin)	Κανονική (ίδια προέλευση)
@@ -321,12 +387,18 @@ Removed	Αφαιρέθηκε
 Rename	Μετονομασία
 Rename {current}	Μετονομασία του {current}
 Reset password	Επαναφορά κωδικού
+Restarting…	Επανεκκίνηση…
 Restore	Επαναφορά
+Revoke	Ανάκληση
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Να ανακληθεί ο κωδικός εφαρμογής «{name}»; Ο υπολογιστής αυτός δεν θα συνδέεται πλέον μέχρι να προσθέσεις νέο.
 Risk	Κίνδυνος
 Role	Ρόλος
+Roll back	Επαναφορά
+Roll back the last update?	Να αναιρεθεί η τελευταία ενημέρωση;
 Roll back to {version}	Επαναφορά στην έκδοση {version}
 Roll {app} back to {version}?	Επαναφορά του {app} στην έκδοση {version};
 Rolled back	Έγινε επαναφορά
+Rolling back the apps…	Επαναφορά των εφαρμογών…
 Same as the browser	Όπως το πρόγραμμα περιήγησης
 Same as the system	Όπως το σύστημα
 Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Ίδια προέλευση με μια επίσημη εφαρμογή: πλήρης αποθηκευτικός χώρος προγράμματος περιήγησης (localStorage, IndexedDB, cookies). Η εφαρμογή μπορεί να ενεργεί ως ο συνδεδεμένος χρήστης. Υψηλός κίνδυνος – μόνο για λογισμικό που εμπιστεύεστε πλήρως. Εξακολουθούν να εκδίδονται διακριτικά δυνατοτήτων για το ανοιγμένο αρχείο.
@@ -337,6 +409,7 @@ Save a copy	Αποθήκευση αντιγράφου
 Save and create mailbox	Αποθήκευση και δημιουργία γραμματοκιβωτίου
 Save as	Αποθήκευση ως
 Save changes to the drive a few seconds after you stop typing	Αποθήκευση αλλαγών στον δίσκο λίγα δευτερόλεπτα αφού σταματήσετε να πληκτρολογείτε
+Save this password for {name}. It will not be shown again.	Αποθήκευσε αυτόν τον κωδικό για {name}. Δεν θα εμφανιστεί ξανά.
 Saved copy of an earlier fetch	Αποθηκευμένο αντίγραφο προηγούμενης λήψης
 Saved {candidate}.	Αποθηκεύτηκε το {candidate}.
 Saved.	Αποθηκεύτηκε.
@@ -347,9 +420,12 @@ Select {name}	Επιλογή του {name}
 Selected items	Επιλεγμένα στοιχεία
 Separate domain	Ξεχωριστός τομέας
 Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Ο ξεχωριστός τομέας δεν είναι διαθέσιμος μέχρι να οριστεί το ARTCRAFT_APPS_URL σε δεύτερο όνομα υπολογιστή για τον ίδιο διακομιστή (για παράδειγμα https://apps.your-domain). Στο Helm ορίστε appsUrl και ingress.appsHost και μετά φορτώστε ξανά αυτήν τη σελίδα.
+serial {serial}	σειριακός αριθμός {serial}
 Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Σερβίρεται από το ARTCRAFT_APPS_URL, με δική του πραγματική προέλευση και λειτουργικό αποθηκευτικό χώρο προγράμματος περιήγησης. Δεν μπορεί να χρησιμοποιήσει τη συνδεδεμένη συνεδρία. Χρειάζεται δεύτερο όνομα υπολογιστή και πιστοποιητικό.
 Server	Διακομιστής
 Server address	Διεύθυνση διακομιστή
+Server and this web interface	Ο διακομιστής και αυτή η διεπαφή ιστού
+Set it up on your computer	Ρύθμισέ το στον υπολογιστή σου
 Set password	Ορισμός κωδικού
 Settings	Ρυθμίσεις
 Settings changed	Οι ρυθμίσεις άλλαξαν
@@ -365,6 +441,8 @@ Shown next to your comments.	Εμφανίζεται δίπλα στα σχόλι
 Shown on comments, tracked changes and document properties.	Εμφανίζεται στα σχόλια, στις παρακολουθούμενες αλλαγές και στις ιδιότητες του εγγράφου.
 Sign in	Σύνδεση
 Sign in with	Σύνδεση με
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Συνδέσου με το όνομα χρήστη {user} και έναν κωδικό εφαρμογής από αυτή τη σελίδα (όχι τον κωδικό σου του artcraftCloud).
+Sign in with the username {user} and an app password.	Συνδέσου με το όνομα χρήστη {user} και έναν κωδικό εφαρμογής.
 Sign out	Αποσύνδεση
 Signature	Υπογραφή
 Signed by the publisher	Υπογεγραμμένο από τον εκδότη
@@ -373,11 +451,12 @@ Size	Μέγεθος
 Someone else changed this file.	Κάποιος άλλος άλλαξε αυτό το αρχείο.
 Someone else changed this file. Save a copy to keep your version.	Κάποιος άλλος άλλαξε αυτό το αρχείο. Αποθηκεύστε ένα αντίγραφο για να κρατήσετε την έκδοσή σας.
 Source	Πηγή
-Source URL or owner/repo	URL πηγής ή owner/repo
 Source changed	Η πηγή άλλαξε
 Source code	Πηγαίος κώδικας
 Source for {app}	Πηγή για το {app}
+Source URL or owner/repo	URL πηγής ή owner/repo
 Source…	Πηγή…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Ο δικός διαχειριστής του Stalwart, π.χ. admin@example.com. Δεν είναι η σύνδεσή σας στο artcraftCloud: οι δύο λογαριασμοί είναι χωριστοί. Η συνταγή cloud-init το αποθηκεύει στο /root/artcraft-mail-admin.txt.
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Η διεύθυνση web του Stalwart όπως την προσεγγίζει αυτός ο διακομιστής, π.χ. http://stalwart:8080 με το προφίλ mail του compose.
 Star	Αστέρι
 Star {name}	Προσθήκη αστεριού στο {name}
@@ -396,7 +475,6 @@ System	Σύστημα
 Test connection	Δοκιμή σύνδεσης
 Testing…	Δοκιμή…
 That app	Αυτή η εφαρμογή
-Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Ο δικός διαχειριστής του Stalwart, π.χ. admin@example.com. Δεν είναι η σύνδεσή σας στο artcraftCloud: οι δύο λογαριασμοί είναι χωριστοί. Η συνταγή cloud-init το αποθηκεύει στο /root/artcraft-mail-admin.txt.
 The account was created, but the mail server did not create the mailbox. Try again from Email.	Ο λογαριασμός δημιουργήθηκε, αλλά ο διακομιστής αλληλογραφίας δεν δημιούργησε το γραμματοκιβώτιο. Δοκιμάστε ξανά από το Email.
 The account was disabled and its mailbox suspended.	Ο λογαριασμός απενεργοποιήθηκε και το γραμματοκιβώτιό του ανεστάλη.
 The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Ο λογαριασμός απενεργοποιήθηκε, αλλά ο διακομιστής αλληλογραφίας δεν έχει αναστείλει ακόμη το γραμματοκιβώτιο ({error}). Το artcraftCloud ξαναδοκιμάζει κάθε λίγα λεπτά.
@@ -412,6 +490,9 @@ The connection broke.	Η σύνδεση διακόπηκε.
 The current password is not right.	Ο τρέχων κωδικός δεν είναι σωστός.
 The drive and the apps that have this language use it.	Τη χρησιμοποιούν ο δίσκος και οι εφαρμογές που έχουν αυτήν τη γλώσσα.
 The drive is not translated into this language yet and shows English; the apps that have it use it.	Ο δίσκος δεν έχει ακόμη μεταφραστεί σε αυτήν τη γλώσσα και εμφανίζει αγγλικά· οι εφαρμογές που την έχουν τη χρησιμοποιούν.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	Ο φάκελος που προσαρτάς στο Finder ή στο File Explorer είναι ζωντανός, αλλά δεν είναι αντίγραφο ασφαλείας και ορισμένες εφαρμογές δεν συμπαθούν την εργασία σε δίσκο δικτύου. Για πραγματικό αντίγραφο διπλής κατεύθυνσης σε αυτόν τον υπολογιστή, χρησιμοποίησε rclone bisync ή πελάτη συγχρονισμού όπως Cyberduck, Mountain Duck ή WinSCP.
+The last server update did not go through: {message}	Η τελευταία ενημέρωση του διακομιστή δεν ολοκληρώθηκε: {message}
+The last update was rolled back.	Η τελευταία ενημέρωση αναιρέθηκε.
 The mail server does not serve this domain, so only the address is kept.	Ο διακομιστής αλληλογραφίας δεν εξυπηρετεί αυτόν τον τομέα, οπότε κρατιέται μόνο η διεύθυνση.
 The mail server has no domains yet. Add the one your addresses end in.	Ο διακομιστής αλληλογραφίας δεν έχει ακόμη τομείς. Προσθέστε αυτόν στον οποίο τελειώνουν οι διευθύνσεις σας.
 The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Ο διακομιστής αλληλογραφίας δεν έχει επαναφέρει ακόμη το γραμματοκιβώτιο: {error}. Το artcraftCloud ξαναδοκιμάζει κάθε λίγα λεπτά.
@@ -419,8 +500,15 @@ The mail server has not suspended the mailbox yet: {error}. artcraftCloud retrie
 The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Το γραμματοκιβώτιο έχει ακόμη έναν δημιουργημένο κωδικό. Γίνεται ο κωδικός τους στο artcraftCloud στην επόμενη σύνδεση ή αλλαγή κωδικού· μέχρι τότε οι άλλες εφαρμογές αλληλογραφίας δεν μπορούν να συνδεθούν.
 The new password is the same as the current one.	Ο νέος κωδικός είναι ίδιος με τον τρέχοντα.
 The new passwords do not match.	Οι νέοι κωδικοί δεν ταιριάζουν.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	Ο κωδικός αποστέλλεται με Basic authentication. Αυτό είναι σε εντάξει σε HTTPS, που χρησιμοποιεί αυτός ο ιστότοπος.
 The registry could not be fetched: {error}	Δεν ήταν δυνατή η λήψη του μητρώου: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	Ο διακομιστής είναι {url}, το όνομα χρήστη είναι {user} και ο κωδικός είναι ένας κωδικός εφαρμογής από αυτή τη σελίδα.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	Ο διακομιστής εμφανίζεται έπειτα στο Shared στα Αρχεία. Λειτουργούν επίσης εφαρμογές τρίτων όπως το Documents by Readdle, με την ίδια διεύθυνση.
+The signed app registry has blocked this version.	Το υπογεγραμμένο μητρώο εφαρμογών έχει αποκλείσει αυτή την έκδοση.
+The signed app registry lists this version as safe to run.	Το υπογεγραμμένο μητρώο εφαρμογών καταχωρίζει αυτή την έκδοση ως ασφαλή για εκτέλεση.
 The trash is empty.	Ο κάδος είναι άδειος.
+The update finished.	Η ενημέρωση ολοκληρώθηκε.
+The update stopped: {error}	Η ενημέρωση σταμάτησε: {error}
 Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Η τελευταία αλλαγή κωδικού τους δεν έφτασε στον διακομιστή αλληλογραφίας. Το artcraftCloud ξαναδοκιμάζει κάθε λίγα λεπτά και στην επόμενη σύνδεσή τους.
 Theme	Θέμα
 These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Αυτοί οι περιορισμοί ισχύουν επιπλέον της απομόνωσης προέλευσης. Η εφαρμογή εξακολουθεί να μην μπορεί να χρησιμοποιήσει τη συνδεδεμένη συνεδρία. Δεν μπορεί να χορηγηθεί πρόσβαση σε αλληλογραφία και ημερολόγιο.
@@ -434,14 +522,23 @@ This file is too large for this server.	Αυτό το αρχείο είναι π
 This file type is already used.	Αυτός ο τύπος αρχείου χρησιμοποιείται ήδη.
 This link has a password	Αυτός ο σύνδεσμος έχει κωδικό
 This link has expired.	Αυτός ο σύνδεσμος έχει λήξει.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Ο διακομιστής αυτός τρέχει σε Kubernetes, οπότε η Ενημέρωση όλων ενημερώνει μόνο τις εφαρμογές. Δημιούργησε αντίγραφο και μετά εκτέλεσε ένα από αυτά:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Ο διακομιστής αυτός δεν στήθηκε με τη συνταγή του artcraftCloud, οπότε η Ενημέρωση όλων ενημερώνει μόνο τις εφαρμογές. Δημιούργησε αντίγραφο και μετά εκτέλεσε:
 This server was started with ARTCRAFT_MAIL_URL={url}.	Αυτός ο διακομιστής ξεκίνησε με ARTCRAFT_MAIL_URL={url}.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	Ο ιστότοπος αυτός δεν είναι σε HTTPS. Το Windows File Explorer στέλνει κωδικό μόνο μέσω HTTPS· χρησιμοποίησε rclone, Cyberduck ή RaiDrive ή βάλε τον ιστότοπο πίσω από HTTPS.
+This version does not work with the running artcraftCloud.	Αυτή η έκδοση δεν λειτουργεί με το artcraftCloud που τρέχει.
+This version is not in the signed app registry.	Αυτή η έκδοση δεν υπάρχει στο υπογεγραμμένο μητρώο εφαρμογών.
 Tick the box to confirm you understand this app is not on the trust list.	Επιλέξτε το πλαίσιο για να επιβεβαιώσετε ότι καταλαβαίνετε πως αυτή η εφαρμογή δεν είναι στη λίστα εμπιστοσύνης.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Τσέκαρε το «Connect using different credentials». Συνδέσου με το όνομα χρήστη του artcraftCloud και έναν κωδικό εφαρμογής.
 Tick “continue anyway” below if you still want to install, then try again.	Επιλέξτε «Συνέχεια παρ’ όλα αυτά» παρακάτω αν θέλετε να εγκαταστήσετε ούτως ή άλλως και δοκιμάστε ξανά.
 Tick “continue anyway” below if you still want to save.	Επιλέξτε «Συνέχεια παρ’ όλα αυτά» παρακάτω αν θέλετε να αποθηκεύσετε ούτως ή άλλως.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Τσέκαρε το «Remember this password in my keychain» αν θέλεις να αποθηκευτεί. Ο φάκελος εμφανίζεται τότε στο Locations στην πλευρική στήλη του Finder.
+To mount with davfs2:	Για προσάρτηση με davfs2:
 Toggle sidebar	Εναλλαγή πλαϊνής στήλης
 Too many tries. Wait a few minutes and try again.	Πάρα πολλές προσπάθειες. Περιμένετε λίγα λεπτά και δοκιμάστε ξανά.
 Transfers	Μεταφορές
 Trash	Κάδος
+Two-way sync	Συγχρονισμός διπλής κατεύθυνσης
 Type	Τύπος
 Unknown	Άγνωστο
 Unlink mailbox	Αποσύνδεση γραμματοκιβωτίου
@@ -453,16 +550,26 @@ Unstarred.	Αφαιρέθηκε το αστέρι.
 Unverified	Μη επαληθευμένο
 Unverified app	Μη επαληθευμένη εφαρμογή
 Up one folder	Ένα επίπεδο πάνω
+Up to date	Ενημερωμένο
 Update	Ενημέρωση
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	Να ενημερωθεί το artcraftCloud στο {version} και κάθε εφαρμογή τώρα; Πρώτα δημιουργείται αντίγραφο της βάσης δεδομένων και το artcraftCloud επανεκκινεί μόνο του (περίπου ένα λεπτό).
 Update available: {version}	Διαθέσιμη ενημέρωση: {version}
+Update every app now? The database is backed up first.	Να ενημερωθούν όλες οι εφαρμογές τώρα; Πρώτα δημιουργείται αντίγραφο της βάσης δεδομένων.
+Update everything	Ενημέρωση όλων
+Update the apps	Ενημέρωση εφαρμογών
 Updated	Ενημερώθηκε
+Updates	Ενημερώσεις
+Updates available: {count}	Διαθέσιμες ενημερώσεις: {count}
 Updating {app}	Ενημέρωση του {app}
+Updating {app}…	Ενημέρωση του {app}…
+Updating…	Ενημέρωση…
 Upload	Μεταφόρτωση
 Upload a zip or connect a source.	Μεταφορτώστε ένα zip ή συνδέστε μια πηγή.
 Upload folder	Μεταφόρτωση φακέλου
 Uploaded {n} files · {size}	Μεταφορτώθηκαν {n} αρχεία · {size}
 Use it	Χρήση
 Use this login once to create an API key, and store only the key (recommended)	Χρησιμοποιήστε αυτήν τη σύνδεση μία φορά για να δημιουργήσετε κλειδί API και αποθηκεύστε μόνο το κλειδί (προτείνεται)
+Use Update everything	Χρησιμοποίησε την Ενημέρωση όλων
 Used once to create the API key, then forgotten.	Χρησιμοποιείται μία φορά για τη δημιουργία του κλειδιού API και μετά ξεχνιέται.
 User	Χρήστης
 Username	Όνομα χρήστη
@@ -471,19 +578,26 @@ Value	Τιμή
 Verified	Επαληθευμένο
 Version	Έκδοση
 Version {version}	Έκδοση {version}
+Versions	Εκδόσεις
 Versions from the connected source. Updates stay off until you turn auto-update on.	Εκδόσεις από τη συνδεδεμένη πηγή. Οι ενημερώσεις παραμένουν απενεργοποιημένες μέχρι να ενεργοποιήσετε την αυτόματη ενημέρωση.
 Versions…	Εκδόσεις…
 View only — the file was not stored.	Μόνο προβολή – το αρχείο δεν αποθηκεύτηκε.
+WebDAV	WebDAV
+WebDAV address	Διεύθυνση WebDAV
 What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Τι εισάγουν τα άτομα ως διακομιστή IMAP και SMTP σε άλλες εφαρμογές αλληλογραφίας. Αφήστε κενό για να χρησιμοποιηθεί ο υπολογιστής MX του τομέα τους.
 What this app may do	Τι επιτρέπεται να κάνει αυτή η εφαρμογή
 When	Πότε
 Who	Ποιος
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	Τα Windows στέλνουν αυτόν τον κωδικό μόνο μέσω HTTPS. Η υπηρεσία WebClient πρέπει να τρέχει (services.msc ▸ WebClient). Αν η αντιστοίχιση αποτύχει, χρησιμοποίησε αντί γι' αυτό RaiDrive, Cyberduck ή rclone· είναι πιο αξιόπιστα από το File Explorer.
 Yes — the app can act as the signed-in user	Ναι – η εφαρμογή μπορεί να ενεργεί ως ο συνδεδεμένος χρήστης
+You already have 10 app passwords. Revoke one to add another.	Έχεις ήδη 10 κωδικούς εφαρμογών. Ανάκαλεσε έναν για να προσθέσεις άλλον.
 You can restore it from the trash later.	Μπορείτε να το επαναφέρετε αργότερα από τον κάδο.
 You can restore them from the trash later.	Μπορείτε να τα επαναφέρετε αργότερα από τον κάδο.
 You have not shared anything yet.	Δεν έχετε μοιραστεί ακόμη τίποτα.
 Your artcraftCloud password	Ο κωδικός σας στο artcraftCloud
 Your browser is downloading this. Its download list shows the progress.	Το πρόγραμμα περιήγησής σας το κατεβάζει. Η λίστα λήψεών του δείχνει την πρόοδο.
+Your connection	Η σύνδεσή σου
 Your files	Τα αρχεία σας
 Your files, in the Crafting Apps.	Τα αρχεία σας, στις Crafting Apps.
 Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Η τελευταία αλλαγή του κωδικού σας δεν έχει φτάσει ακόμη στον διακομιστή αλληλογραφίας ({error}). Οι άλλες εφαρμογές αλληλογραφίας χρησιμοποιούν ακόμη τον προηγούμενο κωδικό σας· το artcraftCloud ξαναδοκιμάζει κάθε λίγα λεπτά και στην επόμενη σύνδεσή σας.
@@ -493,18 +607,6 @@ Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phone
 Your name in documents	Το όνομά σας στα έγγραφα
 Your session ended. Sign in again.	Η συνεδρία σας έληξε. Συνδεθείτε ξανά.
 Zip file	Αρχείο zip
-and {n} more	και {n} ακόμη
-expired: new apps cannot be installed until it is renewed	έληξε: δεν μπορούν να εγκατασταθούν νέες εφαρμογές μέχρι να ανανεωθεί
-mail password at next sign-in	κωδικός αλληλογραφίας στην επόμενη σύνδεση
-mail password not updated	ο κωδικός αλληλογραφίας δεν ενημερώθηκε
-mailbox not suspended yet	το γραμματοκιβώτιο δεν έχει ανασταλεί ακόμη
-mailbox still suspended	το γραμματοκιβώτιο εξακολουθεί να είναι σε αναστολή
-mailbox suspended	το γραμματοκιβώτιο είναι σε αναστολή
-never	ποτέ
-password	κωδικός
-port {port}, SSL/TLS	θύρα {port}, SSL/TLS
-port {port}, SSL/TLS (or {starttls} with STARTTLS)	θύρα {port}, SSL/TLS (ή {starttls} με STARTTLS)
-serial {serial}	σειριακός αριθμός {serial}
 {app} is back on {version}.	Το {app} επανήλθε στην έκδοση {version}.
 {app} is still downloading	Το {app} κατεβαίνει ακόμη
 {app} versions	Εκδόσεις του {app}
@@ -525,8 +627,8 @@ serial {serial}	σειριακός αριθμός {serial}
 {loaded} received	Ελήφθησαν {loaded}
 {loaded} received · {n} files, {size} before zipping	Ελήφθησαν {loaded} · {n} αρχεία, {size} πριν τη συμπίεση
 {name} was added with the mailbox {address}.	Το {name} προστέθηκε με το γραμματοκιβώτιο {address}.
-Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Όλοι αποκτούν γραμματοκιβώτιο αυτόματα: τα νέα άτομα όταν δημιουργούνται (το όνομα χρήστη τους στον τομέα αλληλογραφίας), όλοι οι άλλοι στην επόμενη σύνδεσή τους ή την πρώτη φορά που θα ανοίξουν το MailCraft. Ορίστε email αλλού στα Άτομα για να εξαιρέσετε κάποιον.
 {n} files	{n} αρχεία
 {n} in progress	{n} σε εξέλιξη
 {n} items	{n} στοιχεία
 {n} selected	{n} επιλεγμένα
+{when} by {who}	{when} από {who}

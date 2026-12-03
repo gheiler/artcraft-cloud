@@ -1,10 +1,7 @@
 # artcraftCloud shell, et: English<TAB>translation. Keep {placeholders}.
 (your own registry keys)	(sinu enda registrivõtmed)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Enne iga värskendust tehakse andmebaasist koopia. Uusimad 5 hoitakse serveris kaustas data/backups; inimeste salvestatud failid sinna ei kuulu, sest värskendused neid ei muuda.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHubi omanik/hoidla tavaliste väljalaske-zip-failidega või manifesti https-aadress.
-API key	API-võti
-API key (recommended)	API-võti (soovitatav)
-API key created and stored. The admin password was not kept.	API-võti loodi ja salvestati. Administraatori parooli ei säilitatud.
-ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL ja teine hostinimi
 Account	Konto
 Accounts	Kontod
 Action	Toiming
@@ -16,35 +13,55 @@ Add a person	Lisa inimene
 Add domain	Lisa domeen
 Add people or groups	Lisa inimesi või rühmi
 Adding {app}	Rakenduse {app} lisamine
+Address for Finder and Linux	Aadress Finderi ja Linuxi jaoks
 Address to confirm	Kinnitatav aadress
 Admin	Administraator
 Admin account	Administraatori konto
 Admin account (fallback)	Administraatori konto (varu)
 All	Kõik
 Allow the app to enter full screen.	Luba rakendusel minna täisekraanile.
-Allowed	Lubatud
+Allowed by the registry	Registri poolt lubatud
+Also put back the database from the backup taken before the update. Changes made since are lost.	Taasta ka andmebaas enne värskendust tehtud varukoopiast. Sellest ajast tehtud muudatused lähevad kaotsi.
 Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Alati kaasatud hostisilla rakenduse puhul: avatud faili muutmine ja salvestamine ning uue faili loomine kesta salvestusdialoogi kaudu.
 An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Soovitatav on Stalwarti API-võti: ava Stalwarti haldusliideses Konto › Mandaadid › API-võtmed, loo võti õigustega Inherit ja kleebi see siia. Või logi korra sisse Stalwarti administraatoriga ja lase artcraftCloudil võti luua. Cloud-init retseptiga on see juba tehtud.
+and {n} more	ja veel {n}
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	Androidi rakendusel Failid pole WebDAV-klienti. Kasuta failirakendust, millel see on: FolderSync, Solid Explorer või WebDAV Provider, või rclone'i Termuxis.
 Animations	Animatsioonid
 Anyone with the link	Kõik, kellel on link
 Anyone with the link can edit	Kõik, kellel on link, saavad muuta
 Anyone with the link can view	Kõik, kellel on link, saavad vaadata
+API key	API-võti
+API key (recommended)	API-võti (soovitatav)
+API key created and stored. The admin password was not kept.	API-võti loodi ja salvestati. Administraatori parooli ei säilitatud.
 App	Rakendus
 App id	Rakenduse ID
+App password revoked.	Rakenduse parool on tühistatud.
+App passwords	Rakenduse paroolid
 App registry	Rakenduste register
 Appearance	Välimus
 Applies to	Kehtib
+Applying auto-updates…	Automaatsete värskenduste rakendamine…
 Apps	Rakendused
-Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.	Rakendused tulevad artcraftCloudi rakenduste registrist – allkirjastatud loendist rakendustest ja versioonidest, mida on ohutu käivitada. Lisa või uuenda rakendust siin; seda serverit pole vaja uuendada.
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Rakendused pärinevad artcraftCloudi rakenduste registrist, mis on allkirjastatud loend rakendustest ja versioonidest, mida on ohutu käivitada. Siin saad rakenduse paigaldada, sisse lülitada või eemaldada. Versioonid, automaatne värskendamine ja Värskenda on lehel Värskendused.
 Apps origin is {origin}.	Rakenduste päritolu on {origin}.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL ja teine hostinimi
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	artcraftCloud taaskäivitub versiooniga {version} umbes minuti pärast. See leht laaditakse uuesti, kui ta on tagasi.
+artcraftCloud {version} is running.	artcraftCloud {version} töötab.
 Ask your administrator	Küsi oma administraatorilt
 At least 10 characters. Your other sessions are signed out.	Vähemalt 10 märki. Sinu muud seansid logitakse välja.
 Audit log	Auditilogi
 Auto-update	Automaatne uuendamine
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	Automaatne värskendamine on rakenduse põhine ja väljas, kuni sa selle sisse lülitad. artcraftCloudi ennast värskendatakse ainult siis, kui vajutad nuppu Värskenda kõik, mitte automaatselt.
+Auto-updates finished.	Automaatsed värskendused lõpetatud.
 Autosave	Automaatne salvestamine
 Autosaving…	Salvestan automaatselt…
 Available	Saadaval
 Back to your files	Tagasi su failide juurde
+Back up now	Varunda kohe
+Backed up.	Varundatud.
+Backing up the database…	Andmebaasi varundamine…
+Backups	Varukoopiad
 Blocked	Blokeeritud
 Browser storage	Brauseri salvestusruum
 Can edit	Saab muuta
@@ -72,24 +89,30 @@ Collapse or expand	Ahenda või laienda
 Collapse sidebar	Ahenda külgriba
 Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Komadega eraldatud laiendid, mida rakendus peab avama, nt md,txt. Neid ei võeta zipist.
 Comma-separated suffixes, for example md,txt.	Komadega eraldatud laiendid, nt md,txt.
+Computer	Arvuti
 Confirm new password	Kinnita uus parool
-Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Ühenda Stalwarti meiliserver. Inimesed, kelle e-posti aadress on ühes selle domeenis, saavad seal postkasti. MailCraft avab selle ilma parooli küsimata ja teised meilirakendused logivad sisse aadressi ja artcraftCloudi parooliga.
 Connect a mail server first.	Ühenda esmalt meiliserver.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Ühenda Stalwarti meiliserver. Inimesed, kelle e-posti aadress on ühes selle domeenis, saavad seal postkasti. MailCraft avab selle ilma parooli küsimata ja teised meilirakendused logivad sisse aadressi ja artcraftCloudi parooliga.
+Connect to your computer	Ühenda oma arvutiga
 Connected.	Ühendatud.
 Continue anyway	Jätka ikkagi
+Copied	Kopeeritud
 Copied.	Kopeeritud.
 Copy	Kopeeri
 Copy built into this artcraftCloud	Selle artcraftCloudi sisse ehitatud koopia
 Copy here	Kopeeri siia
+Copy rclone commands	Kopeeri rclone'i käsud
 Copy {name}	Kopeeri {name}
 Could not find a free name.	Vaba nime ei leitud.
 Could not save file types.	Failitüüpe ei saanud salvestada.
 Could not save the settings: {error}	Seadeid ei saanud salvestada: {error}
 Create	Loo
 Create a mailbox for this address on the mail server	Loo sellele aadressile meiliserveris postkast
+Create app password	Loo rakenduse parool
 Create group	Loo rühm
 Create link	Loo link
 Create the mailbox {address} on the mail server	Loo meiliserveris postkast {address}
+Created	Loodud
 Current password	Praegune parool
 Danger zone	Ohutsoon
 Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Oht: tavaline kõrvalt laaditud rakendus võib kutsuda API-t sinu seansiga ja hoida andmeid brauseris. Märgi allpool lisakinnitus.
@@ -122,6 +145,7 @@ Drag to move	Lohista teisaldamiseks
 Drop to upload to My files	Lase lahti, et üles laadida kausta Minu failid
 Drop to upload to {folder}	Lase lahti, et üles laadida kausta {folder}
 Each app's default	Iga rakenduse vaikeväärtus
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Iga parool kuvatakse ainult ühe korra. See salvestatakse räsina, nagu sinu sisselogimisparool, ja töötab edasi, kui muudad seda parooli. Tühista see, kui arvuti kaob.
 Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Avatud faili muutmine ja salvestamine ning uue faili loomine kesta salvestusdialoogi kaudu (kausta ja nime valid sina).
 Email	E-post
 Email (optional)	E-post (valikuline)
@@ -135,9 +159,12 @@ Enable	Luba
 Enabled	Lubatud
 Enter a GitHub owner/repo or an https manifest URL.	Sisesta GitHubi omanik/hoidla või manifesti https-aadress.
 Every app in the registry is installed.	Kõik registri rakendused on paigaldatud.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Igaüks saab postkasti ise: uued inimesed nende loomisel (nende kasutajanimi meilidomeenis), kõik teised järgmisel sisselogimisel või MailCrafti esmakordsel avamisel. Määra e-post mujal jaotises Inimesed, et keegi välja jätta.
 Everything in the trash is deleted for good. This cannot be undone.	Kõik prügikastis olev kustutatakse jäädavalt. Seda ei saa tagasi võtta.
+Everything is up to date.	Kõik on ajakohane.
 Expand	Laienda
 Expand sidebar	Laienda külgriba
+expired: new apps cannot be installed until it is renewed	aegunud: uusi rakendusi ei saa paigaldada, kuni see pole uuendatud
 Expires	Aegub
 Fades and smooth scrolling in the apps.	Hajumised ja sujuv kerimine rakendustes.
 Failed.	Ebaõnnestus.
@@ -149,6 +176,7 @@ File types…	Failitüübid…
 Files	Failid
 Filter by app	Filtreeri rakenduse järgi
 Finished	Lõpetatud
+Finished with problems: {error}	Lõpetatud probleemidega: {error}
 Folder	Kaust
 Folder name	Kausta nimi
 Folder {name}	Kaust {name}
@@ -160,6 +188,7 @@ Full name (optional)	Täisnimi (valikuline)
 Full screen	Täisekraan
 GitHub releases	GitHubi väljalasked
 Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Anna inimesele jaotises Inimesed e-posti aadress. Kui selle domeen on sellel serveril, loob artcraftCloud postkasti inimese artcraftCloudi parooliga, et ta saaks kasutada ka teisi meilirakendusi, ja muudab seda alati, kui inimene enda oma muudab. MailCraft pääseb sisse eraldi rakenduseparooliga, mida see server hoiab pitseeritult. Inimese keelamine peatab postkasti, nii et ükski meilirakendus ei saa sisse logida ega saata, kuni inimene uuesti lubatakse, kuid talle saadetud meilid jõuavad ikka kohale; postkasti eemaldamine ühendab selle lahti, kui sa ei vali selle kustutamist.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: ava aadressiriba. Kleebi sellelt lehelt „Aadress Finderi ja Linuxi jaoks“.
 Grants for {app}	Rakenduse {app} load
 Grants…	Load…
 Group {group}	Rühm {group}
@@ -174,6 +203,8 @@ Host bridge	Hostisild
 How the modes compare	Režiimide võrdlus
 I understand this app can act as the signed-in user and I still want regular isolation.	Saan aru, et see rakendus võib tegutseda sisselogitud kasutajana, ja soovin siiski tavalist isolatsiooni.
 I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Saan aru, et see versioon pole artcraftCloudi usaldusloendis, ja usaldan faili, mida lisan.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	Vali File Exploreris This PC ▸ Map network drive. Kausta jaoks kleebi sellelt lehelt WebDAV-i aadress.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	Ava Finderis Go ▸ Connect to Server või vajuta Command-K.
 In use	Kasutusel
 Inches	Tollid
 Incoming (IMAP)	Sissetulev (IMAP)
@@ -181,39 +212,53 @@ Incompatible	Ühildumatu
 Initials	Initsiaalid
 Install	Paigalda
 Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Paigalda rakendus, mis pole artcraftCloudi usaldusloendis. See töötab sellel saidil liivakastis ega saa kasutada sisselogitud seanssi. Lisa ainult tarkvara, mida usaldad.
-Install new allowed versions on its own (checked every 6 hours)	Paigalda uued lubatud versioonid ise (kontroll iga 6 tunni järel)
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Paigaldab uued lubatud versioonid ise. Kontrollitakse serveri käivitumisel, iga 6 tunni järel ja siis, kui vajutad nuppu Kontrolli kohe.
 Install unverified app	Paigalda kontrollimata rakendus
 Installed	Paigaldatud
 Installed by hand	Käsitsi paigaldatud
+Installing artcraftCloud {version}	artcraftCloudi {version} paigaldamine
 Installing…	Paigaldan…
 Interface language	Liidese keel
+iPhone and iPad	iPhone ja iPad
 Isolation	Isolatsioon
 Isolation changed	Isolatsiooni muudeti
 Isolation for {app}	Rakenduse {app} isolatsioon
 Isolation…	Isolatsioon…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Hoia artcraftCloud ja selle rakendused ajakohasena ühe sammuga. Andmebaas varundatakse esmalt ja viimase värskenduse saab tagasi võtta.
 Language	Keel
 Last check	Viimane kontroll
+Last checked: {when}	Viimati kontrollitud: {when}
 Last fetched	Viimati laaditud
+Last update	Viimane värskendus
+Last used	Viimati kasutatud
+Latest	Uusim
 Light	Hele
 Light, dark, or the same as your system.	Hele, tume või süsteemiga sama.
 Link copied.	Link kopeeritud.
 Link created and copied.	Link loodud ja kopeeritud.
 Link permission	Lingi õigus
 Links	Lingid
+Linux	Linux
 Loading	Laadimine
 Low — no session, own origin	Madal – seanssi pole, oma päritolu
 Low — opaque origin	Madal – läbipaistmatu päritolu
 Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Väiketähed, numbrid ja sidekriipsud. Sellest saab kausta nimi aadressi /apps all.
+macOS	macOS
 Mail	Meil
 Mail host for other apps	Meilihost teistele rakendustele
+mail password at next sign-in	meiliparool järgmisel sisselogimisel
+mail password not updated	meiliparooli ei uuendatud
 Mail server	Meiliserver
 Mail server saved.	Meiliserver salvestatud.
-MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft avab selle postkasti nende jaoks. Aadressi muutmiseks eralda postkast esmalt lahti.
 Mailbox	Postkast
 Mailbox deleted from the mail server.	Postkast kustutati meiliserverist.
+mailbox not suspended yet	postkasti pole veel peatatud
+mailbox still suspended	postkast on endiselt peatatud
+mailbox suspended	postkast on peatatud
 Mailbox unlinked. It is still on the mail server.	Postkast eraldati. See on endiselt meiliserveris.
 Mailbox {address} created.	Postkast {address} loodud.
 Mailboxes	Postkastid
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft avab selle postkasti nende jaoks. Aadressi muutmiseks eralda postkast esmalt lahti.
 Make admin	Tee administraatoriks
 Make it the default app for these file types, even if an official app already opens them	Tee see nende failitüüpide vaikerakenduseks, ka siis, kui ametlik rakendus neid juba avab
 Make this the default app for these types if an official app already opens them	Tee see nende tüüpide vaikerakenduseks, kui ametlik rakendus neid juba avab
@@ -237,6 +282,8 @@ Moved.	Teisaldatud.
 My files	Minu failid
 Name	Nimi
 Navigation	Navigeerimine
+never	mitte kunagi
+Never	Mitte kunagi
 New document	Uus dokument
 New folder	Uus kaust
 New group name	Uue rühma nimi
@@ -244,10 +291,12 @@ New name	Uus nimi
 New password	Uus parool
 New password for {username}	Uus parool kasutajale {username}
 New {app} document	Uus {app} dokument
+Newer	Uuem
 No	Ei
 No app installs, updates or removals have been recorded yet.	Rakenduste paigaldamisi, uuendamisi ega eemaldamisi pole veel registreeritud.
 No app opens this kind of file by its name. Pick one, or download it.	Ükski rakendus ei ava seda tüüpi faili nime järgi. Vali üks või laadi fail alla.
 No app takes this from the drive yet.	Ükski rakendus ei võta seda veel kettalt vastu.
+No backups yet.	Varukoopiaid veel pole.
 No files of that kind here.	Siin pole sedalaadi faile.
 No folders inside.	Sees pole kaustu.
 No groups yet. Groups let you share with a team in one step.	Rühmi veel pole. Rühmadega saab jagada tiimiga ühe sammuga.
@@ -255,6 +304,7 @@ No installed app opens {name}.	Ükski paigaldatud rakendus ei ava faili {name}.
 No mail server is connected, so only the address is kept.	Meiliserverit pole ühendatud, seega säilitatakse ainult aadress.
 No matching files in this folder.	Selles kaustas pole sobivaid faile.
 No registry	Registrit pole
+No update has been made from this page yet.	Sellelt lehelt pole veel ühtegi värskendust tehtud.
 None (default)	Puudub (vaikimisi)
 None (zip only)	Puudub (ainult zip)
 None — settings go through the bridge	Puudub – seaded liiguvad silla kaudu
@@ -263,32 +313,43 @@ Not connected.	Pole ühendatud.
 Not in the registry	Pole registris
 Not installed	Pole paigaldatud
 Not installed yet	Pole veel paigaldatud
+Not listed yet	Veel nimekirjas pole
 Not verified	Kontrollimata
 Nothing has been shared with you yet.	Sinuga pole veel midagi jagatud.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Siin pole veel midagi. Lase failid või kaustad lahti kuhu tahes sellel lehel või loo ülal dokument.
 Now in the official registry	Nüüd ametlikus registris
 Off	Väljas
+Older	Vanem
 On	Sees
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	rclone'i versioonis 1.66 või uuemas saad lisada --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Inimesi haldavad ainult administraatorid.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Paigaldatakse ainult allkirjastatud rakenduste registris loetletud väljaanded: rakendused väljaandja allkirja ja kontrollsummaga, artcraftCloud ametliku pildina oma digesti järgi.
 Only the super admin manages apps.	Rakendusi haldab ainult superadministraator.
 Only the super admin sets up mail.	Meili seadistab ainult superadministraator.
+Only the super admin updates artcraftCloud.	artcraftCloudi värskendab ainult peaadministraator.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Paigaldada saab ainult versioone, mida rakenduste register lubab. Igaüht kontrollitakse registri kontrollsumma ja avaldaja allkirja vastu.
 Only you.	Ainult sina.
+Open anyway	Ava ikkagi
 Open Apps	Ava Rakendused
 Open MailCraft	Ava MailCraft
 Open People	Ava Inimesed
-Open anyway	Ava ikkagi
+Open setup	Ava seadistus
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Ava rakendus Failid, puuduta menüüd ⋯ ja vali Connect to Server (mõnes versioonis on see jaotises Browse).
 Open with	Ava rakendusega
 Open with…	Ava rakendusega…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Ava oma failid kaustana sellel arvutil või hoia kaust mõlemas suunas sünkroonis. Kasuta rakenduse parooli, et sa ei peaks oma artcraftCloudi parooli kunagi Finderisse ega sünkroonimisrakendusse sisestama.
+Open your files in Finder, File Explorer, or a sync app.	Ava oma failid Finderis, File Exploreris või sünkroonimisrakenduses.
 Open {app}	Ava {app}
 Open {name} with	Ava {name} rakendusega
 Opened document	Avatud dokument
 Opening…	Avan…
+Operating system	Operatsioonisüsteem
 Other files on the drive	Muud failid kettal
 Other mail apps	Muud meilirakendused
 Outgoing (SMTP)	Väljaminev (SMTP)
 Own origin (localStorage, IndexedDB, cookies on the apps host)	Oma päritolu (localStorage, IndexedDB, küpsised rakenduste hostis)
 Password	Parool
+password	parool
 Password (10+ characters)	Parool (10+ märki)
 Password (at least 10 characters)	Parool (vähemalt 10 märki)
 Password (optional)	Parool (valikuline)
@@ -298,16 +359,21 @@ Password changed for artcraftCloud, but not yet for your mailbox. See Other mail
 Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Parool muudeti, kuid meiliserver ei võtnud seda veel vastu ({error}). Nende postkast jääb vana parooli peale, kuni artcraftCloudi uus katse õnnestub.
 Password changed. Their sessions were signed out.	Parool muudeti. Nende seansid logiti välja.
 Password changed. You were signed out everywhere else.	Parool muudeti. Sind logiti mujal välja.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Kleebi {url} (või {https}, kui sinu Mac küsib https-i). Klõpsa Connect.
+Paste {url} and sign in with the username {user} and an app password.	Kleebi {url} ja logi sisse kasutajanime {user} ja rakenduse parooliga.
 People	Inimesed
 People with access	Juurdepääsuga inimesed
 People you add find it under Shared.	Sinu lisatud inimesed leiavad selle jaotisest Jagatud.
 People you add see everything in this folder.	Sinu lisatud inimesed näevad kõike selles kaustas.
 Permission	Luba
 Points	Viitab
+port {port}, SSL/TLS	port {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	port {port}, SSL/TLS (või {starttls} STARTTLS-iga)
 Preparing…	Ettevalmistus…
 Publish these at your DNS provider so mail reaches this server and is trusted by others.	Avalda need oma DNS-teenuse pakkujal, et meilid jõuaksid sellesse serverisse ja teised usaldaksid seda.
 Publisher	Avaldaja
 Purpose	Otstarve
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopeerib mõlemas suunas. Esimesel korral on vaja --resync. Pärast seda käivita teine käsk (või ajastatud tegevus), et kaust ja pilv püsiksid sünkroonis. Kui mõlemad pooled muudavad sama faili, jätab rclone mõlemad alles ja annab ühele konfliktiliite.
 Read from and write to the clipboard while the app is open.	Loe lõikelauast ja kirjuta sinna, kui rakendus on avatud.
 Recommended	Soovitatav
 Regular (same origin)	Tavaline (sama päritolu)
@@ -321,12 +387,18 @@ Removed	Eemaldatud
 Rename	Nimeta ümber
 Rename {current}	Nimeta ümber {current}
 Reset password	Lähtesta parool
+Restarting…	Taaskäivitamine…
 Restore	Taasta
+Revoke	Tühista
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Kas tühistada rakenduse parool „{name}“? See arvuti ei saa enam ühenduda, kuni lisad uue.
 Risk	Risk
 Role	Roll
+Roll back	Võta tagasi
+Roll back the last update?	Kas võtta viimane värskendus tagasi?
 Roll back to {version}	Pööra tagasi versioonile {version}
 Roll {app} back to {version}?	Pöörata {app} tagasi versioonile {version}?
 Rolled back	Tagasi pööratud
+Rolling back the apps…	Rakenduste tagasivõtmine…
 Same as the browser	Sama mis brauseril
 Same as the system	Sama mis süsteemil
 Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Sama päritolu mis ametlikul rakendusel: täielik brauseri salvestusruum (localStorage, IndexedDB, küpsised). Rakendus võib tegutseda sisselogitud kasutajana. Kõrge risk – ainult tarkvarale, mida täielikult usaldad. Avatud faili jaoks väljastatakse endiselt võimesümboleid.
@@ -337,6 +409,7 @@ Save a copy	Salvesta koopia
 Save and create mailbox	Salvesta ja loo postkast
 Save as	Salvesta nimega
 Save changes to the drive a few seconds after you stop typing	Salvesta muudatused kettale mõni sekund pärast kirjutamise lõpetamist
+Save this password for {name}. It will not be shown again.	Salvesta see parool: {name}. Seda ei näidata uuesti.
 Saved copy of an earlier fetch	Eelmise laadimise salvestatud koopia
 Saved {candidate}.	{candidate} salvestatud.
 Saved.	Salvestatud.
@@ -347,9 +420,12 @@ Select {name}	Vali {name}
 Selected items	Valitud üksused
 Separate domain	Eraldi domeen
 Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Eraldi domeen pole saadaval, kuni ARTCRAFT_APPS_URL pole seatud sama serveri teisele hostinimele (nt https://apps.your-domain). Helmis sea appsUrl ja ingress.appsHost ning laadi see leht uuesti.
+serial {serial}	seerianumber {serial}
 Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Serveeritakse aadressilt ARTCRAFT_APPS_URL, oma tõelise päritolu ja toimiva brauseri salvestusruumiga. Ei saa kasutada sisselogitud seanssi. Vajab teist hostinime ja sertifikaati.
 Server	Server
 Server address	Serveri aadress
+Server and this web interface	Server ja see veebiliides
+Set it up on your computer	Seadista see oma arvutis
 Set password	Sea parool
 Settings	Seaded
 Settings changed	Seaded muudetud
@@ -365,6 +441,8 @@ Shown next to your comments.	Kuvatakse sinu kommentaaride kõrval.
 Shown on comments, tracked changes and document properties.	Kuvatakse kommentaaridel, jälgitud muudatustel ja dokumendi omadustes.
 Sign in	Logi sisse
 Sign in with	Logi sisse kasutades
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Logi sisse kasutajanime {user} ja sellelt lehelt pärit rakenduse parooliga (mitte oma artcraftCloudi parooliga).
+Sign in with the username {user} and an app password.	Logi sisse kasutajanime {user} ja rakenduse parooliga.
 Sign out	Logi välja
 Signature	Allkiri
 Signed by the publisher	Allkirjastanud avaldaja
@@ -373,11 +451,12 @@ Size	Suurus
 Someone else changed this file.	Keegi teine muutis seda faili.
 Someone else changed this file. Save a copy to keep your version.	Keegi teine muutis seda faili. Salvesta koopia, et oma versioon alles hoida.
 Source	Allikas
-Source URL or owner/repo	Allika URL või omanik/hoidla
 Source changed	Allikas muutus
 Source code	Lähtekood
 Source for {app}	Rakenduse {app} allikas
+Source URL or owner/repo	Allika URL või omanik/hoidla
 Source…	Allikas…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Stalwarti enda administraator, nt admin@example.com. See pole sinu artcraftCloudi sisselogimine: need on kaks eraldi kontot. Cloud-init retsept salvestab selle faili /root/artcraft-mail-admin.txt.
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Stalwarti veebiaadress, nagu see server seda kätte saab, nt http://stalwart:8080 compose'i profiiliga mail.
 Star	Märgi tähega
 Star {name}	Märgi tähega {name}
@@ -396,7 +475,6 @@ System	Süsteem
 Test connection	Testi ühendust
 Testing…	Testin…
 That app	See rakendus
-Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Stalwarti enda administraator, nt admin@example.com. See pole sinu artcraftCloudi sisselogimine: need on kaks eraldi kontot. Cloud-init retsept salvestab selle faili /root/artcraft-mail-admin.txt.
 The account was created, but the mail server did not create the mailbox. Try again from Email.	Konto loodi, kuid meiliserver ei loonud postkasti. Proovi uuesti jaotisest E-post.
 The account was disabled and its mailbox suspended.	Konto keelati ja selle postkast peatati.
 The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Konto keelati, kuid meiliserver pole postkasti veel peatanud ({error}). artcraftCloud proovib uuesti iga mõne minuti järel.
@@ -412,6 +490,9 @@ The connection broke.	Ühendus katkes.
 The current password is not right.	Praegune parool pole õige.
 The drive and the apps that have this language use it.	Seda kasutavad ketas ja rakendused, millel see keel on.
 The drive is not translated into this language yet and shows English; the apps that have it use it.	Ketas pole veel sellesse keelde tõlgitud ja näitab inglise keelt; rakendused, millel see keel on, kasutavad seda.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	Kaust, mille ühendad Finderis või File Exploreris, on reaalajas, kuid see ei ole varukoopia ja mõni rakendus ei taha võrgukettal töötada. Päris kahesuunalise koopia jaoks sellel arvutil kasuta rclone bisync'i või sünkroonimiskliendit nagu Cyberduck, Mountain Duck või WinSCP.
+The last server update did not go through: {message}	Viimane serveri värskendus ei õnnestunud: {message}
+The last update was rolled back.	Viimane värskendus võeti tagasi.
 The mail server does not serve this domain, so only the address is kept.	Meiliserver ei teenusta seda domeeni, seega säilitatakse ainult aadress.
 The mail server has no domains yet. Add the one your addresses end in.	Meiliserveris pole veel domeene. Lisa see, millega su aadressid lõpevad.
 The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Meiliserver pole postkasti veel taastanud: {error}. artcraftCloud proovib uuesti iga mõne minuti järel.
@@ -419,8 +500,15 @@ The mail server has not suspended the mailbox yet: {error}. artcraftCloud retrie
 The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Postkastil on endiselt loodud parool. Sellest saab nende artcraftCloudi parool järgmisel sisselogimisel või parooli muutmisel; seni ei saa teised meilirakendused sisse logida.
 The new password is the same as the current one.	Uus parool on sama mis praegune.
 The new passwords do not match.	Uued paroolid ei kattu.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	Parool saadetakse Basic-autentimisega. See sobib HTTPS-i kaudu, mida see sait kasutab.
 The registry could not be fetched: {error}	Registrit ei saanud laadida: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	Server on {url}, kasutajanimi on {user} ja parool on sellelt lehelt pärit rakenduse parool.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	Seejärel ilmub server rakenduses Failid jaotisse Shared. Töötavad ka kolmandate osapoolte rakendused, näiteks Documents by Readdle, sama aadressiga.
+The signed app registry has blocked this version.	Allkirjastatud rakenduste register on selle versiooni blokeerinud.
+The signed app registry lists this version as safe to run.	Allkirjastatud rakenduste register loetleb selle versiooni käivitamiseks ohutuna.
 The trash is empty.	Prügikast on tühi.
+The update finished.	Värskendus lõpetatud.
+The update stopped: {error}	Värskendus peatus: {error}
 Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Nende viimane paroolimuudatus ei jõudnud meiliserverisse. artcraftCloud proovib uuesti iga mõne minuti järel ja nende järgmisel sisselogimisel.
 Theme	Teema
 These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Need piirangud kehtivad lisaks päritolu isolatsioonile. Rakendus ei saa siiski kasutada sisselogitud seanssi. Meili ja kalendri juurdepääsu ei saa anda.
@@ -434,14 +522,23 @@ This file is too large for this server.	See fail on sellele serverile liiga suur
 This file type is already used.	Seda failitüüpi kasutatakse juba.
 This link has a password	Sellel lingil on parool
 This link has expired.	See link on aegunud.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	See server töötab Kubernetesel, seega Värskenda kõik värskendab ainult rakendusi. Tee varukoopia ja käivita siis üks neist:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Seda serverit ei seadistatud artcraftCloudi retseptiga, seega Värskenda kõik värskendab ainult rakendusi. Tee varukoopia ja käivita siis:
 This server was started with ARTCRAFT_MAIL_URL={url}.	See server käivitati väärtusega ARTCRAFT_MAIL_URL={url}.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	See sait ei kasuta HTTPS-i. Windowsi File Explorer saadab parooli ainult HTTPS-i kaudu; kasuta rclone'i, Cyberducki või RaiDrive'i või pane sait HTTPS-i taha.
+This version does not work with the running artcraftCloud.	See versioon ei tööta praegu töötava artcraftCloudiga.
+This version is not in the signed app registry.	Seda versiooni pole allkirjastatud rakenduste registris.
 Tick the box to confirm you understand this app is not on the trust list.	Märgi ruut, et kinnitada, et saad aru, et see rakendus pole usaldusloendis.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Märgi „Connect using different credentials“. Logi sisse oma artcraftCloudi kasutajanime ja rakenduse parooliga.
 Tick “continue anyway” below if you still want to install, then try again.	Märgi allpool „Jätka ikkagi“, kui soovid siiski paigaldada, ja proovi uuesti.
 Tick “continue anyway” below if you still want to save.	Märgi allpool „Jätka ikkagi“, kui soovid siiski salvestada.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Märgi „Remember this password in my keychain“, kui soovid selle salvestada. Kaust ilmub siis Finderi külgribal jaotisse Locations.
+To mount with davfs2:	Ühendamine davfs2-ga:
 Toggle sidebar	Lülita külgriba
 Too many tries. Wait a few minutes and try again.	Liiga palju katseid. Oota mõni minut ja proovi uuesti.
 Transfers	Ülekanded
 Trash	Prügikast
+Two-way sync	Kahesuunaline sünkroonimine
 Type	Tüüp
 Unknown	Teadmata
 Unlink mailbox	Eralda postkast
@@ -453,16 +550,26 @@ Unstarred.	Täht eemaldatud.
 Unverified	Kontrollimata
 Unverified app	Kontrollimata rakendus
 Up one folder	Üks kaust üles
+Up to date	Ajakohane
 Update	Uuenda
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	Kas värskendada artcraftCloud versioonile {version} ja kõik rakendused kohe? Andmebaas varundatakse esmalt ja artcraftCloud taaskäivitub ise (umbes minut).
 Update available: {version}	Uuendus saadaval: {version}
+Update every app now? The database is backed up first.	Kas värskendada kõik rakendused kohe? Andmebaas varundatakse esmalt.
+Update everything	Värskenda kõik
+Update the apps	Värskenda rakendused
 Updated	Uuendatud
+Updates	Värskendused
+Updates available: {count}	Saadaolevad värskendused: {count}
 Updating {app}	Rakenduse {app} uuendamine
+Updating {app}…	{app} värskendamine…
+Updating…	Värskendamine…
 Upload	Laadi üles
 Upload a zip or connect a source.	Laadi üles zip või ühenda allikas.
 Upload folder	Laadi kaust üles
 Uploaded {n} files · {size}	Üles laaditi {n} faili · {size}
 Use it	Kasuta seda
 Use this login once to create an API key, and store only the key (recommended)	Kasuta seda sisselogimist üks kord API-võtme loomiseks ja salvesta ainult võti (soovitatav)
+Use Update everything	Kasuta nuppu Värskenda kõik
 Used once to create the API key, then forgotten.	Kasutatakse üks kord API-võtme loomiseks ja unustatakse seejärel.
 User	Kasutaja
 Username	Kasutajanimi
@@ -471,19 +578,26 @@ Value	Väärtus
 Verified	Kontrollitud
 Version	Versioon
 Version {version}	Versioon {version}
+Versions	Versioonid
 Versions from the connected source. Updates stay off until you turn auto-update on.	Versioonid ühendatud allikast. Uuendused jäävad välja lülitatuks, kuni lülitad automaatse uuendamise sisse.
 Versions…	Versioonid…
 View only — the file was not stored.	Ainult vaatamiseks – faili ei salvestatud.
+WebDAV	WebDAV
+WebDAV address	WebDAV-i aadress
 What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Mida inimesed sisestavad teistes meilirakendustes IMAP- ja SMTP-serveriks. Jäta tühjaks, et kasutada nende domeeni MX-hosti.
 What this app may do	Mida see rakendus tohib
 When	Millal
 Who	Kes
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	Windows saadab selle parooli ainult HTTPS-i kaudu. Teenus WebClient peab töötama (services.msc ▸ WebClient). Kui ühendamine ebaõnnestub, kasuta selle asemel RaiDrive'i, Cyberducki või rclone'i; need on töökindlamad kui File Explorer.
 Yes — the app can act as the signed-in user	Jah – rakendus võib tegutseda sisselogitud kasutajana
+You already have 10 app passwords. Revoke one to add another.	Sul on juba 10 rakenduse parooli. Tühista üks, et lisada uus.
 You can restore it from the trash later.	Saad selle hiljem prügikastist taastada.
 You can restore them from the trash later.	Saad need hiljem prügikastist taastada.
 You have not shared anything yet.	Sa pole veel midagi jaganud.
 Your artcraftCloud password	Sinu artcraftCloudi parool
 Your browser is downloading this. Its download list shows the progress.	Sinu brauser laeb seda alla. Selle allalaadimisloend näitab edenemist.
+Your connection	Sinu ühendus
 Your files	Sinu failid
 Your files, in the Crafting Apps.	Sinu failid Crafting Appsis.
 Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Sinu viimane paroolimuudatus pole veel meiliserverisse jõudnud ({error}). Teised meilirakendused kasutavad endiselt sinu eelmist parooli; artcraftCloud proovib uuesti iga mõne minuti järel ja sinu järgmisel sisselogimisel.
@@ -493,18 +607,6 @@ Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phone
 Your name in documents	Sinu nimi dokumentides
 Your session ended. Sign in again.	Sinu seanss lõppes. Logi uuesti sisse.
 Zip file	Zip-fail
-and {n} more	ja veel {n}
-expired: new apps cannot be installed until it is renewed	aegunud: uusi rakendusi ei saa paigaldada, kuni see pole uuendatud
-mail password at next sign-in	meiliparool järgmisel sisselogimisel
-mail password not updated	meiliparooli ei uuendatud
-mailbox not suspended yet	postkasti pole veel peatatud
-mailbox still suspended	postkast on endiselt peatatud
-mailbox suspended	postkast on peatatud
-never	mitte kunagi
-password	parool
-port {port}, SSL/TLS	port {port}, SSL/TLS
-port {port}, SSL/TLS (or {starttls} with STARTTLS)	port {port}, SSL/TLS (või {starttls} STARTTLS-iga)
-serial {serial}	seerianumber {serial}
 {app} is back on {version}.	{app} on tagasi versioonil {version}.
 {app} is still downloading	{app} alles laaditakse alla
 {app} versions	{app} versioonid
@@ -525,8 +627,8 @@ serial {serial}	seerianumber {serial}
 {loaded} received	{loaded} vastu võetud
 {loaded} received · {n} files, {size} before zipping	{loaded} vastu võetud · {n} faili, {size} enne zippimist
 {name} was added with the mailbox {address}.	{name} lisati postkastiga {address}.
-Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Igaüks saab postkasti ise: uued inimesed nende loomisel (nende kasutajanimi meilidomeenis), kõik teised järgmisel sisselogimisel või MailCrafti esmakordsel avamisel. Määra e-post mujal jaotises Inimesed, et keegi välja jätta.
 {n} files	{n} faili
 {n} in progress	{n} pooleli
 {n} items	{n} üksust
 {n} selected	{n} valitud
+{when} by {who}	{when}, {who}
