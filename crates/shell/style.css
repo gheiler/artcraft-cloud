@@ -290,7 +290,7 @@ select.field { padding-right: var(--space-8); }
 .file-table th { text-align: left; font-weight: var(--weight-regular); color: var(--text-2); font-size: var(--text-12); padding: var(--space-8); border-bottom: 1px solid var(--line); }
 .file-table td { padding: var(--space-4) var(--space-8); border-bottom: 1px solid var(--surface-2); height: 48px; }
 .file-table tr.row:hover td { background: var(--surface-3); }
-.file-table .name-col { width: 100%; white-space: normal; }
+.file-table .name-col { white-space: normal; }
 .file-name {
   display: flex; align-items: center; gap: var(--space-12); width: 100%; min-width: 0;
   border: 0; background: none; padding: var(--space-4); border-radius: var(--radius-8); cursor: pointer; text-align: left;
