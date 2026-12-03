@@ -17,6 +17,7 @@ mod settings;
 mod transfer;
 mod transfer_ui;
 mod ui;
+mod updates;
 
 use crate::i18n::t;
 use catalog::app_by_id;
@@ -334,6 +335,7 @@ fn Workspace() -> impl IntoView {
                     <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin))>
                         {nav(t("Mail"), Icon::Mail, Route::Mail)}
                         {nav(t("Apps"), Icon::Apps, Route::Apps)}
+                        {nav(t("Updates"), Icon::Update, Route::Updates)}
                     </Show>
                 </nav>
                 <div class="sidebar-who">
@@ -370,7 +372,13 @@ fn Workspace() -> impl IntoView {
                 <Show when=move || matches!(ui.route.get(), Route::Settings) fallback=move || view! {
                     <Show when=move || matches!(ui.route.get(), Route::People) fallback=move || view! {
                         <Show when=move || matches!(ui.route.get(), Route::Mail) fallback=move || view! {
-                            <Show when=move || matches!(ui.route.get(), Route::Apps) fallback=|| view! { <Drive /> }>
+                            <Show when=move || matches!(ui.route.get(), Route::Apps) fallback=move || view! {
+                                <Show when=move || matches!(ui.route.get(), Route::Updates) fallback=|| view! { <Drive /> }>
+                                    <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin)) fallback=|| view! { <p class="empty">{t("Only the super admin updates artcraftCloud.")}</p> }>
+                                        <updates::UpdatesPage />
+                                    </Show>
+                                </Show>
+                            }>
                                 <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin)) fallback=|| view! { <p class="empty">{t("Only the super admin manages apps.")}</p> }>
                                     <apps_admin::AppsPage />
                                 </Show>

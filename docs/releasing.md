@@ -25,7 +25,10 @@ bump the version releases nothing.
 3. artcraftcloud.com: its CD's `recipe-ref` job opens a pull request pointing
    `scripts/cloud-init.ref` at the new tag once the image is on ghcr. Merge that PR and the
    wizard hands out exactly that recipe.
+4. In a PR, list the release in the signed registry so the Updates page offers it to running servers:
+   `artcraft-cloud registry add-cloud-version <version> --recommend` ([updates.md](updates.md)).
 
-Existing servers keep the image their `.env` names (`ARTCRAFT_IMAGE`). To update one: set
+Existing servers keep the image their `.env` names (`ARTCRAFT_IMAGE`). The super admin updates one
+from the Updates page, which backs up the database first ([updates.md](updates.md)). By hand: set
 `ARTCRAFT_IMAGE=ghcr.io/gheiler/artcraft-cloud:<version>` in `/opt/artcraft/.env` and run
 `bash /opt/artcraft/install.sh`.

@@ -867,6 +867,15 @@ impl Db {
         })
     }
 
+    /// A consistent copy of the whole database at `path` (which must not exist), while it is in use.
+    pub fn backup_into(&self, path: &Path) -> Result<(), Error> {
+        let target = path.to_str().ok_or_else(|| Error::Invalid("backup path is not UTF-8".into()))?.to_string();
+        self.with(|c| {
+            c.execute("VACUUM INTO ?1", [target])?;
+            Ok(())
+        })
+    }
+
     pub fn ping(&self) -> Result<(), Error> {
         self.with(|c| {
             c.query_row("SELECT 1", [], |_| Ok(()))?;
@@ -881,16 +890,25 @@ impl Db {
                 "INSERT INTO app_audit (at, actor, action, app, version, sha256, source, detail) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
                 params![now_secs(), actor, action, app, version, sha256, source, detail],
             )?;
-            // Keep the log bounded; the Apps page shows the last events.
+            // Keep the log bounded; the Apps page pages through it (25 at a time).
             c.execute("DELETE FROM app_audit WHERE id < (SELECT MAX(id) FROM app_audit) - 500", [])?;
             Ok(())
         })
     }
 
+    /// How many audit rows the Apps page shows at once.
+    pub const APP_AUDIT_PAGE: i64 = 25;
+
     pub fn list_app_audit(&self, limit: i64) -> Result<Vec<artcraft_cloud_types::AuditEvent>, Error> {
+        Ok(self.list_app_audit_page(limit, None, None)?.0)
+    }
+
+    /// One page of the audit log, newest first. `before` is older than this id; `after` is newer.
+    /// The two flags say whether another page exists in that direction.
+    pub fn list_app_audit_page(&self, limit: i64, before: Option<i64>, after: Option<i64>) -> Result<(Vec<artcraft_cloud_types::AuditEvent>, bool, bool), Error> {
+        let limit = limit.clamp(1, 100);
         self.with(|c| {
-            let mut stmt = c.prepare("SELECT id, at, actor, action, app, version, sha256, source, detail FROM app_audit ORDER BY id DESC LIMIT ?1")?;
-            let rows = stmt.query_map(params![limit], |row| {
+            let map = |row: &rusqlite::Row<'_>| {
                 Ok(artcraft_cloud_types::AuditEvent {
                     id: row.get(0)?,
                     at: row.get(1)?,
@@ -902,8 +920,28 @@ impl Db {
                     source: row.get(7)?,
                     detail: row.get(8)?,
                 })
-            })?;
-            rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
+            };
+            let sql = "SELECT id, at, actor, action, app, version, sha256, source, detail FROM app_audit";
+            let events: Vec<artcraft_cloud_types::AuditEvent> = if let Some(after) = after.filter(|id| *id > 0) {
+                let mut stmt = c.prepare(&format!("{sql} WHERE id > ?1 ORDER BY id ASC LIMIT ?2"))?;
+                let rows: Vec<_> = stmt.query_map(params![after, limit], map)?.collect::<Result<Vec<_>, _>>()?;
+                rows.into_iter().rev().collect()
+            } else if let Some(before) = before.filter(|id| *id > 0) {
+                let mut stmt = c.prepare(&format!("{sql} WHERE id < ?1 ORDER BY id DESC LIMIT ?2"))?;
+                let rows: Vec<_> = stmt.query_map(params![before, limit], map)?.collect::<Result<Vec<_>, _>>()?;
+                rows
+            } else {
+                let mut stmt = c.prepare(&format!("{sql} ORDER BY id DESC LIMIT ?1"))?;
+                let rows: Vec<_> = stmt.query_map(params![limit], map)?.collect::<Result<Vec<_>, _>>()?;
+                rows
+            };
+            let older = events.last().is_some_and(|e| {
+                c.query_row("SELECT EXISTS(SELECT 1 FROM app_audit WHERE id < ?1)", params![e.id], |r| r.get(0)).unwrap_or(false)
+            });
+            let newer = events.first().is_some_and(|e| {
+                c.query_row("SELECT EXISTS(SELECT 1 FROM app_audit WHERE id > ?1)", params![e.id], |r| r.get(0)).unwrap_or(false)
+            });
+            Ok((events, older, newer))
         })
     }
 
@@ -1264,6 +1302,28 @@ mod migration_tests {
         assert!(db.calendar_remote_credential(1, "acc_other").unwrap().is_none());
         db.delete_calendar_remote_credential(1, "acc_one").unwrap();
         assert!(db.calendar_remote_credential(1, "acc_one").unwrap().is_none());
+    }
+
+    #[test]
+    fn app_audit_is_paged_newest_first() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = Db::open(&dir.path().join("db.sqlite")).unwrap();
+        for i in 1..=30 {
+            db.append_app_audit("admin", "install", "demo", Some(&format!("0.{i}.0")), None, None, None).unwrap();
+        }
+        let (page, older, newer) = db.list_app_audit_page(Db::APP_AUDIT_PAGE, None, None).unwrap();
+        assert_eq!(page.len(), 25);
+        assert!(older && !newer, "the first page is the newest 25");
+        assert!(page.windows(2).all(|w| w[0].id > w[1].id), "newest first");
+        let oldest = page.last().unwrap().id;
+        let newest = page.first().unwrap().id;
+        let (older_page, has_older, has_newer) = db.list_app_audit_page(Db::APP_AUDIT_PAGE, Some(oldest), None).unwrap();
+        assert_eq!(older_page.len(), 5);
+        assert!(!has_older && has_newer);
+        assert!(older_page.iter().all(|e| e.id < oldest));
+        let (back, older2, newer2) = db.list_app_audit_page(Db::APP_AUDIT_PAGE, None, Some(older_page.first().unwrap().id)).unwrap();
+        assert_eq!(back.first().unwrap().id, newest);
+        assert!(older2 && !newer2);
     }
 }
 

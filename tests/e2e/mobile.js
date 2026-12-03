@@ -31,7 +31,7 @@ const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!o
   const overflow = page => page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth,
     wide: [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > window.innerWidth + 1 && getComputedStyle(e).position !== 'fixed' && !e.closest('.sidebar'); }).slice(0, 4).map(e => e.tagName + '.' + e.className) }));
   const goto = async (page, path) => { await page.evaluate(p => { history.pushState(null, '', p); dispatchEvent(new PopStateEvent('popstate')); }, path); await sleep(900); };
-  const pages = [['/', 'files'], ['/shared', 'shared'], ['/trash', 'trash'], ['/settings', 'settings'], ['/people', 'people'], ['/mail', 'mail'], ['/admin/apps', 'apps']];
+  const pages = [['/', 'files'], ['/shared', 'shared'], ['/trash', 'trash'], ['/settings', 'settings'], ['/people', 'people'], ['/mail', 'mail'], ['/admin/apps', 'apps'], ['/admin/updates', 'updates']];
   for (const [w, h, scheme, mobile] of [[390, 844, 'dark', true], [390, 844, 'light', true], [768, 1024, 'light', false], [1440, 900, 'light', false]]) {
     const page = await open(w, h, scheme, mobile);
     console.log(`--- ${w} ${scheme}`);

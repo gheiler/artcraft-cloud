@@ -88,7 +88,8 @@ Docker, opens 22/80/443 in ufw, runs artcraftCloud behind Caddy (automatic Let's
 saves the admin login to `/root/artcraft-admin-password.txt`. Set `ARTCRAFT_MAIL=1` to also start
 Stalwart, connected for you, with a mailbox for everyone ([docs/mail.md](docs/mail.md)).
 `deploy/cloud-init/check.sh` dry-runs it. The recipe pulls the image of its own release
-([docs/releasing.md](docs/releasing.md)).
+([docs/releasing.md](docs/releasing.md)). Later, the super admin's **Updates** page backs up the
+database and updates artcraftCloud and every app in one step, with rollback ([docs/updates.md](docs/updates.md)).
 
 ## Apps
 
@@ -270,6 +271,7 @@ switch on the next request; no restart. No GitHub API calls are made, so no toke
 | `ARTCRAFT_MAIL_URL` | | Stalwart address offered on the Mail page (`http://stalwart:8080` in compose); see [docs/mail.md](docs/mail.md) |
 | `ARTCRAFT_CALENDAR_ALLOW_PRIVATE` | | `1` lets `/api/calendar/remote` reach private/loopback addresses in a local lab ([docs/calendar.md](docs/calendar.md)) |
 | `ARTCRAFT_SHELL_DIR` | `/opt/artcraft-cloud/shell` (image) | The built drive UI |
+| `ARTCRAFT_DEPLOY` | | `kubernetes` (set by the Helm chart): the Updates page updates the apps and shows `helm`/`kubectl` for the server ([docs/updates.md](docs/updates.md)) |
 | `ARTCRAFT_OIDC_ISSUER` | | Reserved: the server refuses to start while OIDC is not implemented, rather than fall back to passwords silently |
 
 Accounts and mail from the command line: `artcraft-cloud user create --username ana --password '…' [--admin]`,

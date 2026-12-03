@@ -1,6 +1,7 @@
 # artcraftCloud shell, es: English<TAB>translation. Keep {placeholders}.
 (your own registry keys)	(claves de registro propias)
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Un propietario/repo de GitHub con los zips de versión habituales, o una URL https a un manifiesto.
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Antes de cada actualización se hace una copia de la base de datos. Las 5 más recientes se guardan en el servidor, en data/backups; los archivos guardados no se incluyen, porque las actualizaciones no los cambian.
 API key	Clave de API
 API key (recommended)	Clave de API (recomendado)
 API key created and stored. The admin password was not kept.	Clave de API creada y guardada. La contraseña de administrador no se conservó.
@@ -22,7 +23,8 @@ Admin account	Cuenta de administrador
 Admin account (fallback)	Cuenta de administrador (alternativa)
 All	Todos
 Allow the app to enter full screen.	Permitir que la app pase a pantalla completa.
-Allowed	Permitida
+Allowed by the registry	Permitida por el registro
+Also put back the database from the backup taken before the update. Changes made since are lost.	Restaurar también la base de datos de la copia hecha antes de la actualización. Se pierden los cambios hechos desde entonces.
 Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Siempre incluido para una app con puente al host: editar y guardar el archivo abierto, y crear un archivo nuevo mediante el diálogo de guardar del entorno.
 An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Se recomienda una clave de API de Stalwart: en la administración de Stalwart abre Cuenta › Credenciales › Claves de API, crea una con los permisos en Heredar (Inherit) y pégala. O inicia sesión una vez con el administrador de Stalwart y deja que artcraftCloud cree la clave. Con la receta de cloud-init esto ya está hecho.
 Animations	Animaciones
@@ -34,17 +36,24 @@ App id	ID de la app
 App registry	Registro de apps
 Appearance	Apariencia
 Applies to	Se aplica a
+Applying auto-updates…	Aplicando actualizaciones automáticas…
 Apps	Apps
-Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Add or update an app here; there is no need to update this server.	Las apps vienen del registro de apps de artcraftCloud, una lista firmada de apps y de las versiones seguras. Añade o actualiza una app aquí; no hace falta actualizar este servidor.
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Las apps vienen de la lista de apps firmada de artcraftCloud, con las versiones que es seguro ejecutar. Instala, activa o quita una app aquí. Las versiones, la actualización automática y Actualizar están en la página Actualizaciones.
 Apps origin is {origin}.	El origen de las apps es {origin}.
 Ask your administrator	Pregunta a tu administrador
 At least 10 characters. Your other sessions are signed out.	Al menos 10 caracteres. Se cerrarán tus otras sesiones.
 Audit log	Registro de auditoría
 Auto-update	Actualizar automáticamente
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	La actualización automática es por app y está apagada hasta que la actives. artcraftCloud solo se actualiza al pulsar Actualizar todo, no automáticamente.
+Auto-updates finished.	Las actualizaciones automáticas han terminado.
 Autosave	Guardado automático
 Autosaving…	Guardando automáticamente…
 Available	Disponibles
 Back to your files	Volver a tus archivos
+Back up now	Hacer copia ahora
+Backed up.	Copia hecha.
+Backing up the database…	Haciendo copia de la base de datos…
+Backups	Copias de seguridad
 Blocked	Bloqueada
 Browser storage	Almacenamiento del navegador
 Can edit	Puede editar
@@ -135,7 +144,9 @@ Enable	Activar
 Enabled	Activada
 Enter a GitHub owner/repo or an https manifest URL.	Introduce un propietario/repo de GitHub o una URL https de manifiesto.
 Every app in the registry is installed.	Todas las apps del registro están instaladas.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Cada persona recibe su buzón sola: las nuevas al crearlas (su nombre de usuario en el dominio de correo) y las demás en su próximo inicio de sesión o la primera vez que abren MailCraft. Para excluir a alguien, ponle en Personas un correo de otro dominio.
 Everything in the trash is deleted for good. This cannot be undone.	Todo lo que hay en la papelera se eliminará definitivamente. No se puede deshacer.
+Everything is up to date.	Todo está al día.
 Expand	Expandir
 Expand sidebar	Expandir la barra lateral
 Expires	Caduca
@@ -149,6 +160,7 @@ File types…	Tipos de archivo…
 Files	Archivos
 Filter by app	Filtrar por aplicación
 Finished	Terminado
+Finished with problems: {error}	Terminado con problemas: {error}
 Folder	Carpeta
 Folder name	Nombre de la carpeta
 Folder {name}	Carpeta {name}
@@ -181,19 +193,24 @@ Incompatible	Incompatible
 Initials	Iniciales
 Install	Instalar
 Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Instala una app que no está en la lista de confianza de artcraftCloud. Se ejecuta en un entorno aislado en este sitio y no puede usar la sesión iniciada. Añade solo software en el que confíes.
-Install new allowed versions on its own (checked every 6 hours)	Instalar solas las nuevas versiones permitidas (se comprueba cada 6 horas)
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Instalar solas las nuevas versiones permitidas. Se comprueba al arrancar, cada 6 horas y al pulsar Comprobar ahora.
 Install unverified app	Instalar app no verificada
 Installed	Instaladas
 Installed by hand	Instalada a mano
+Installing artcraftCloud {version}	Instalando artcraftCloud {version}
 Installing…	Instalando…
 Interface language	Idioma de la interfaz
 Isolation	Aislamiento
 Isolation changed	Aislamiento cambiado
 Isolation for {app}	Aislamiento de {app}
 Isolation…	Aislamiento…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Mantén artcraftCloud y sus apps al día en un solo paso. Primero se hace una copia de la base de datos, y la última actualización se puede deshacer.
 Language	Idioma
 Last check	Última comprobación
+Last checked: {when}	Última comprobación: {when}
 Last fetched	Última obtención
+Last update	Última actualización
+Latest	Última
 Light	Claro
 Light, dark, or the same as your system.	Claro, oscuro o igual que tu sistema.
 Link copied.	Enlace copiado.
@@ -244,10 +261,12 @@ New name	Nuevo nombre
 New password	Nueva contraseña
 New password for {username}	Nueva contraseña para {username}
 New {app} document	Nuevo documento de {app}
+Newer	Más recientes
 No	No
 No app installs, updates or removals have been recorded yet.	Aún no se han registrado instalaciones, actualizaciones ni eliminaciones de apps.
 No app opens this kind of file by its name. Pick one, or download it.	Ninguna aplicación abre este tipo de archivo por su nombre. Elige una o descárgalo.
 No app takes this from the drive yet.	Ninguna aplicación toma esto del drive todavía.
+No backups yet.	Aún no hay copias.
 No files of that kind here.	No hay archivos de ese tipo aquí.
 No folders inside.	No hay carpetas dentro.
 No groups yet. Groups let you share with a team in one step.	Aún no hay grupos. Los grupos permiten compartir con un equipo en un solo paso.
@@ -255,6 +274,7 @@ No installed app opens {name}.	Ninguna aplicación instalada abre {name}.
 No mail server is connected, so only the address is kept.	No hay ningún servidor de correo conectado, así que solo se guarda la dirección.
 No matching files in this folder.	No hay archivos coincidentes en esta carpeta.
 No registry	Sin registro
+No update has been made from this page yet.	Aún no se ha hecho ninguna actualización desde esta página.
 None (default)	Ninguna (predeterminado)
 None (zip only)	Ninguna (solo zip)
 None — settings go through the bridge	Ninguno — la configuración pasa por el puente
@@ -263,15 +283,19 @@ Not connected.	No conectado.
 Not in the registry	No está en el registro
 Not installed	No instalada
 Not installed yet	Aún no instalada
+Not listed yet	Aún no listado
 Not verified	No verificada
 Nothing has been shared with you yet.	Todavía no se ha compartido nada contigo.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Aún no hay nada. Suelta archivos o carpetas en cualquier parte de esta página, o crea un documento arriba.
 Now in the official registry	Ya está en el registro oficial
 Off	Desactivadas
+Older	Anteriores
 On	Activadas
 Only admins manage people.	Solo los administradores gestionan a las personas.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Solo se instalan versiones de la lista de apps firmada: apps con la firma y la suma de comprobación del editor, y artcraftCloud como imagen oficial por su digest.
 Only the super admin manages apps.	Solo el superadministrador gestiona las apps.
 Only the super admin sets up mail.	Solo el superadministrador configura el correo.
+Only the super admin updates artcraftCloud.	Solo el superadministrador actualiza artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Solo se pueden instalar las versiones que permite el registro de apps. Cada una se comprueba con la suma de verificación del registro y la firma del editor.
 Only you.	Solo tú.
 Open Apps	Abrir Apps
@@ -321,12 +345,16 @@ Removed	Eliminada
 Rename	Cambiar nombre
 Rename {current}	Cambiar el nombre de {current}
 Reset password	Restablecer contraseña
+Restarting…	Reiniciando…
 Restore	Restaurar
 Risk	Riesgo
 Role	Rol
+Roll back	Deshacer
+Roll back the last update?	¿Deshacer la última actualización?
 Roll back to {version}	Volver a {version}
 Roll {app} back to {version}?	¿Volver {app} a {version}?
 Rolled back	Revertida
+Rolling back the apps…	Restaurando las apps…
 Same as the browser	Igual que el navegador
 Same as the system	Igual que el sistema
 Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Mismo origen que una app oficial: almacenamiento completo del navegador (localStorage, IndexedDB, cookies). La app puede actuar como el usuario con sesión iniciada. Riesgo alto — solo para software en el que confíes plenamente. Siguen emitiéndose tokens de capacidad para el archivo abierto.
@@ -350,6 +378,7 @@ Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostna
 Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Se sirve desde ARTCRAFT_APPS_URL, con su propio origen real y almacenamiento del navegador operativo. No puede usar la sesión iniciada. Necesita un segundo nombre de host y un certificado.
 Server	Servidor
 Server address	Dirección del servidor
+Server and this web interface	El servidor y esta interfaz web
 Set password	Establecer contraseña
 Settings	Configuración
 Settings changed	Configuración cambiada
@@ -378,6 +407,7 @@ Source changed	Origen cambiado
 Source code	Código fuente
 Source for {app}	Origen de {app}
 Source…	Origen…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	El administrador propio de Stalwart, p. ej. admin@example.com. No es tu inicio de sesión de artcraftCloud: son dos cuentas distintas. La receta de cloud-init lo guarda en /root/artcraft-mail-admin.txt.
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	La dirección web de Stalwart tal como la alcanza este servidor, p. ej. http://stalwart:8080 con el perfil mail de compose.
 Star	Destacar
 Star {name}	Destacar {name}
@@ -396,7 +426,6 @@ System	Sistema
 Test connection	Probar la conexión
 Testing…	Probando…
 That app	Esa aplicación
-Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	El administrador propio de Stalwart, p. ej. admin@example.com. No es tu inicio de sesión de artcraftCloud: son dos cuentas distintas. La receta de cloud-init lo guarda en /root/artcraft-mail-admin.txt.
 The account was created, but the mail server did not create the mailbox. Try again from Email.	Se creó la cuenta, pero el servidor de correo no creó el buzón. Inténtalo de nuevo desde Correo.
 The account was disabled and its mailbox suspended.	La cuenta se desactivó y su buzón quedó suspendido.
 The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	La cuenta se desactivó, pero el servidor de correo aún no suspendió el buzón ({error}). artcraftCloud lo reintenta cada pocos minutos.
@@ -412,6 +441,8 @@ The connection broke.	Se cortó la conexión.
 The current password is not right.	La contraseña actual no es correcta.
 The drive and the apps that have this language use it.	El drive y las aplicaciones que tienen este idioma lo usan.
 The drive is not translated into this language yet and shows English; the apps that have it use it.	El drive aún no está traducido a este idioma y se muestra en inglés; las aplicaciones que lo tienen lo usan.
+The last server update did not go through: {message}	La última actualización del servidor no se completó: {message}
+The last update was rolled back.	Se deshizo la última actualización.
 The mail server does not serve this domain, so only the address is kept.	El servidor de correo no atiende este dominio, así que solo se guarda la dirección.
 The mail server has no domains yet. Add the one your addresses end in.	El servidor de correo aún no tiene dominios. Añade aquel en el que terminan tus direcciones.
 The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	El servidor de correo aún no restableció el buzón: {error}. artcraftCloud lo reintenta cada pocos minutos.
@@ -420,7 +451,11 @@ The mailbox still has a generated password. It becomes their artcraftCloud passw
 The new password is the same as the current one.	La nueva contraseña es igual a la actual.
 The new passwords do not match.	Las nuevas contraseñas no coinciden.
 The registry could not be fetched: {error}	No se pudo obtener el registro: {error}
+The signed app registry has blocked this version.	La lista de apps firmada ha bloqueado esta versión.
+The signed app registry lists this version as safe to run.	La lista de apps firmada incluye esta versión como segura para ejecutar.
 The trash is empty.	La papelera está vacía.
+The update finished.	La actualización ha terminado.
+The update stopped: {error}	La actualización se detuvo: {error}
 Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Su último cambio de contraseña no llegó al servidor de correo. artcraftCloud lo reintenta cada pocos minutos y en su próximo inicio de sesión.
 Theme	Tema
 These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Estos límites se aplican además del aislamiento de origen. La app sigue sin poder usar la sesión iniciada. No se puede conceder acceso al correo ni al calendario.
@@ -434,7 +469,11 @@ This file is too large for this server.	Este archivo es demasiado grande para es
 This file type is already used.	Este tipo de archivo ya está en uso.
 This link has a password	Este enlace tiene contraseña
 This link has expired.	Este enlace ha caducado.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Este servidor funciona en Kubernetes, así que Actualizar todo solo actualiza las apps. Haz una copia y luego ejecuta uno de estos:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Este servidor no se configuró con la receta de artcraftCloud, así que Actualizar todo solo actualiza las apps. Haz una copia y luego ejecuta:
 This server was started with ARTCRAFT_MAIL_URL={url}.	Este servidor se inició con ARTCRAFT_MAIL_URL={url}.
+This version does not work with the running artcraftCloud.	Esta versión no funciona con el artcraftCloud en marcha.
+This version is not in the signed app registry.	Esta versión no está en la lista de apps firmada.
 Tick the box to confirm you understand this app is not on the trust list.	Marca la casilla para confirmar que entiendes que esta app no está en la lista de confianza.
 Tick “continue anyway” below if you still want to install, then try again.	Marca “Continuar de todos modos” abajo si aún quieres instalar, y vuelve a intentarlo.
 Tick “continue anyway” below if you still want to save.	Marca “Continuar de todos modos” abajo si aún quieres guardar.
@@ -456,14 +495,24 @@ Unstarred.	Estrella quitada.
 Unverified	No verificada
 Unverified app	App no verificada
 Up one folder	Subir una carpeta
+Up to date	Al día
 Update	Actualizar
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	¿Actualizar ahora artcraftCloud a {version} y todas las apps? Primero se hace una copia de la base de datos, y artcraftCloud se reinicia solo (alrededor de un minuto).
 Update available: {version}	Actualización disponible: {version}
+Update every app now? The database is backed up first.	¿Actualizar ahora todas las apps? Primero se hace una copia de la base de datos.
+Update everything	Actualizar todo
+Update the apps	Actualizar las apps
 Updated	Actualizada
+Updates	Actualizaciones
+Updates available: {count}	Actualizaciones disponibles: {count}
 Updating {app}	Actualizando {app}
+Updating {app}…	Actualizando {app}…
+Updating…	Actualizando…
 Upload	Subir
 Upload a zip or connect a source.	Sube un zip o conecta un origen.
 Upload folder	Subir carpeta
 Uploaded {n} files · {size}	{n} archivos subidos · {size}
+Use Update everything	Usa Actualizar todo
 Use it	Usarla
 Use this login once to create an API key, and store only the key (recommended)	Usar este inicio de sesión una vez para crear una clave de API y guardar solo la clave (recomendado)
 Used once to create the API key, then forgotten.	Se usa una vez para crear la clave de API y luego se olvida.
@@ -474,6 +523,7 @@ Value	Valor
 Verified	Verificada
 Version	Versión
 Version {version}	Versión {version}
+Versions	Versiones
 Versions from the connected source. Updates stay off until you turn auto-update on.	Versiones del origen conectado. Las actualizaciones siguen desactivadas hasta que actives la actualización automática.
 Versions…	Versiones…
 View only — the file was not stored.	Solo lectura: el archivo no se guardó.
@@ -497,6 +547,8 @@ Your name in documents	Tu nombre en los documentos
 Your session ended. Sign in again.	Tu sesión terminó. Inicia sesión de nuevo.
 Zip file	Archivo zip
 and {n} more	y {n} más
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	artcraftCloud se reinicia con {version} en alrededor de un minuto. Esta página se recarga cuando vuelva.
+artcraftCloud {version} is running.	artcraftCloud {version} está en marcha.
 expired: new apps cannot be installed until it is renewed	caducado: no se pueden instalar apps nuevas hasta que se renueve
 mail password at next sign-in	contraseña de correo en el próximo inicio
 mail password not updated	contraseña de correo sin actualizar
@@ -528,8 +580,8 @@ serial {serial}	serie {serial}
 {loaded} received	{loaded} recibidos
 {loaded} received · {n} files, {size} before zipping	{loaded} recibidos · {n} archivos, {size} antes de comprimir
 {name} was added with the mailbox {address}.	Se añadió a {name} con el buzón {address}.
-Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Cada persona recibe su buzón sola: las nuevas al crearlas (su nombre de usuario en el dominio de correo) y las demás en su próximo inicio de sesión o la primera vez que abren MailCraft. Para excluir a alguien, ponle en Personas un correo de otro dominio.
 {n} files	{n} archivos
 {n} in progress	{n} en curso
 {n} items	{n} elementos
 {n} selected	{n} seleccionados
+{when} by {who}	{when} por {who}
