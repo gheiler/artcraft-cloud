@@ -8,6 +8,7 @@
 //! | `/recent`, `/starred` | Recently changed files, starred items |
 //! | `/trash`, `/people` | Trash, People (admins) |
 //! | `/admin/apps` | Apps (super admin) |
+//! | `/admin/updates` | Updates (super admin) |
 //! | `/settings` | Settings |
 //! | `/s/<token>` | A public link |
 //! | `/open/<path>` (`?app=<id>`) | A file of mine, full screen |
@@ -24,6 +25,7 @@ pub enum Route {
     Trash,
     People,
     Apps,
+    Updates,
     Mail,
     Settings,
     Public(String),
@@ -75,6 +77,7 @@ impl Route {
             Some("trash") => Route::Trash,
             Some("people") => Route::People,
             Some("admin") if segments.get(1).map(String::as_str) == Some("apps") => Route::Apps,
+            Some("admin") if segments.get(1).map(String::as_str) == Some("updates") => Route::Updates,
             Some("mail") => Route::Mail,
             Some("settings") => Route::Settings,
             Some("s") => Route::Public(segments.get(1).cloned().unwrap_or_default()),
@@ -112,6 +115,7 @@ impl Route {
             Route::Trash => "/trash".into(),
             Route::People => "/people".into(),
             Route::Apps => "/admin/apps".into(),
+            Route::Updates => "/admin/updates".into(),
             Route::Mail => "/mail".into(),
             Route::Settings => "/settings".into(),
             Route::Public(token) => format!("/s/{token}"),

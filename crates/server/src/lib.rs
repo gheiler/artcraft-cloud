@@ -21,6 +21,7 @@ mod static_files;
 mod store;
 mod stalwart;
 mod throttle;
+pub mod updates;
 mod vault;
 mod webdav;
 
