@@ -35,6 +35,8 @@ pub enum Icon {
     Mail,
     Key,
     Apps,
+    Menu,
+    More,
 }
 
 fn paths(icon: Icon) -> &'static str {
@@ -44,6 +46,10 @@ fn paths(icon: Icon) -> &'static str {
         }
         Icon::Apps => {
             r#"<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M17 14v6M14 17h6"/>"#
+        }
+        Icon::Menu => r#"<path d="M4 6h16M4 12h16M4 18h16"/>"#,
+        Icon::More => {
+            r#"<circle cx="12" cy="5.5" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="12" cy="18.5" r="1.25"/>"#
         }
         Icon::Key => {
             r#"<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m17 6 3 3"/><path d="m15 8 2 2"/>"#

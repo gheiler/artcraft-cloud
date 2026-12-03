@@ -436,16 +436,88 @@ select.field { padding-right: var(--space-8); }
   background: radial-gradient(1200px 600px at 20% 0%, var(--primary-faint), transparent), var(--page); }
 .login-card { width: min(380px, 100%); gap: var(--space-16); padding: var(--space-28); border-radius: var(--radius-20); box-shadow: var(--glass-1-shadow); }
 
-@media (max-width: 760px) {
+/* Phone layout (768 px and narrower; keep MOBILE_QUERY in src/ui.rs in step). The menu becomes a
+ * drawer opened from a top bar, and rows keep their actions behind one "more" menu. */
+.scrim, .mobile-bar { display: none; }
+@media (max-width: 768px) {
   .drive { padding: var(--space-16); }
-  .sidebar { width: var(--sidebar-collapsed); }
-  .sidebar .nav-label { display: none; }
+  .field { font-size: var(--text-16); }
+  .mobile-bar {
+    display: flex; align-items: center; gap: var(--space-8); position: sticky; top: 0; z-index: 15;
+    height: 48px; padding: 0 var(--space-8); background: var(--background-1); border-bottom: 1px solid var(--line);
+  }
+  .mobile-bar .icon-button { width: 40px; height: 40px; }
+  .shell.doc-open .mobile-bar { display: none; }
+  .sidebar, .shell.collapsed .sidebar {
+    position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; height: 100dvh; width: min(280px, 85vw);
+    padding-inline: var(--space-12); transform: translateX(-100%); visibility: hidden;
+    transition: transform .18s ease, visibility 0s linear .18s;
+  }
+  .shell.nav-open .sidebar { transform: none; visibility: visible; box-shadow: var(--glass-2-shadow); transition: transform .18s ease; }
+  .scrim {
+    display: block; position: fixed; inset: 0; z-index: 35; background: rgba(0, 0, 0, .45);
+    opacity: 0; pointer-events: none; transition: opacity .18s ease;
+  }
+  .shell.nav-open .scrim { opacity: 1; pointer-events: auto; }
+  /* The drawer always shows labels: undo the collapsed, icon-only sidebar. */
+  .shell.collapsed .nav-label { display: inline; }
+  .shell.collapsed .who-name { display: grid; }
+  .shell.collapsed .sidebar-head { flex-direction: row; }
+  .shell.collapsed .nav { justify-content: flex-start; padding: 0 var(--space-8); }
+  .shell.collapsed .sidebar-who, .sidebar-who { flex-direction: row; }
+  .sidebar-head { justify-content: space-between; }
+  .nav { height: 44px; }
   .file-table th:nth-child(2), .file-table td:nth-child(2) { display: none; }
-  .sidebar-who { flex-direction: column;}
-  .sidebar-head { justify-content: center; }
-  .sidebar-head .icon-button { display: none; } 
-  .new-cards { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .toolbar { gap: var(--space-8); }
+  .crumbs { font-size: var(--text-18); line-height: var(--leading-18); }
+
+  /* App cards: one compact line each, two to a row. */
+  .new-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+  .new-card { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-8); padding: var(--space-8); border-radius: var(--radius-12); }
+  .new-card .card-icon { width: 28px; height: 28px; margin: 0; border-radius: var(--radius-8); }
+  .new-card .card-blurb { display: none; }
+  .new-card .card-title { font-size: var(--text-12); line-height: var(--leading-12); overflow-wrap: anywhere; }
+
+  /* "Files by app" chips: the icon alone; the name stays as label and tooltip. */
+  .chips { gap: var(--space-8); }
+  .chip { height: 36px; min-width: 36px; justify-content: center; padding: 0 var(--space-8); }
+  .chip-icon { width: 20px; height: 20px; }
+  .chip-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* People: the add form, one full-width field per line; accounts as cards. */
+  .person-form { flex-direction: column; align-items: stretch; gap: var(--space-16); }
+  .person-form .form-field, .person-form .form-field.narrow { flex: none; width: 100%; }
+  .person-form .field-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; color: var(--black-80); font-weight: var(--weight-semibold); }
+  .person-form .field, .person-form .field.narrow { width: 100%; height: 44px; }
+  .person-form .button { width: 100%; justify-content: center; height: 44px; }
+  .files-head .form-row { width: 100%; }
+  .files-head .form-row .field { flex: 1 1 100%; height: 44px; }
+  .files-head .form-row .button { height: 44px; flex: 1 1 100%; justify-content: center; }
+  .file-table.accounts-table thead { display: none; }
+  .file-table.accounts-table tbody tr.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); padding: var(--space-12) 0; border-bottom: 1px solid var(--surface-2); }
+  .file-table.accounts-table tbody tr.row td { display: block; height: auto; padding: 0; border: 0; min-width: 0; }
+  .file-table.accounts-table tbody tr.row td.role-cell, .file-table.accounts-table tbody tr.row td.status-cell { display: block; }
+  .file-table.accounts-table tbody tr.row td.name-col { flex: 1 1 100%; max-width: none; }
+  .file-table.accounts-table tbody tr.row td.row-actions { flex: 1 1 100%; width: auto; display: flex; flex-wrap: wrap; gap: var(--space-8); padding-top: var(--space-4); }
+  .file-table.accounts-table tbody tr.row td.row-actions > * { margin: 0; flex: 1 1 auto; justify-content: center; height: 40px; }
+
+  /* Sandbox isolation table: one block per row, each value under the mode it belongs to. */
+  .isolation-picker .isolation-compare, .isolation-picker .isolation-compare tbody, .isolation-picker .isolation-compare tr, .isolation-picker .isolation-compare th, .isolation-picker .isolation-compare td { display: block; width: 100%; }
+  .isolation-picker .isolation-compare thead { display: none; }
+  .isolation-picker .isolation-compare caption { display: block; width: 100%; }
+  .isolation-picker .isolation-compare tbody tr { padding: var(--space-8) 0; border-bottom: 1px solid var(--border, rgba(0,0,0,.12)); }
+  .isolation-picker .isolation-compare tbody th { border: 0; padding-bottom: var(--space-4); white-space: normal; }
+  .isolation-picker .isolation-compare td { border: 0; padding: 2px var(--space-3, 8px); overflow-wrap: anywhere; }
+  .isolation-picker .isolation-compare td::before { content: attr(data-label) ": "; font-weight: var(--weight-semibold); }
 }
+
+/* People form labels: read by screen readers everywhere, shown on a phone. */
+.form-field { display: grid; gap: var(--space-4); flex: 1 1 160px; min-width: 0; }
+.form-field.narrow { flex: none; }
+.form-field .field { width: 100%; }
+.form-field .field.narrow { width: auto; }
+.field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.grant-list { min-width: 0; }
 
 /* Settings */
 .settings-page { max-width: 820px; }
