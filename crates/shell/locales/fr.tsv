@@ -56,6 +56,7 @@ Browser storage	Stockage du navigateur
 Can edit	Peut modifier
 Can view	Peut consulter
 Cancel	Annuler
+Cancelled	Annulé
 Centimeters	Centimètres
 Change password	Changer le mot de passe
 Changing {app}	Modification de {app}
@@ -68,6 +69,8 @@ Checksum from the registry	Somme de contrôle du registre
 Choose a file	Choisir un fichier
 Choose a folder, then name the file. The app cannot see the rest of your drive.	Choisissez un dossier, puis nommez le fichier. L’app ne voit pas le reste de votre espace de fichiers.
 Choose how this app is kept apart from the rest of artcraftCloud. You can change this later. Sandboxed iframe is the default.	Choisissez comment cette app est séparée du reste d’artcraftCloud. Vous pourrez le modifier plus tard. L’iframe en bac à sable est la valeur par défaut.
+Clear	Effacer
+Clear selection	Effacer la sélection
 Clipboard	Presse-papiers
 Close	Fermer
 Collapse	Réduire
@@ -97,6 +100,7 @@ Current password	Mot de passe actuel
 Danger zone	Zone de danger
 Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Danger : une app chargée hors registre en mode normal peut appeler l’API avec votre session et conserver des données dans le navigateur. Cochez la confirmation supplémentaire ci-dessous.
 Dark	Sombre
+Delete	Supprimer
 Delete forever	Supprimer définitivement
 Delete forever?	Supprimer définitivement ?
 Delete group	Supprimer le groupe
@@ -117,9 +121,12 @@ Domains	Domaines
 Done.	Terminé.
 Download	Télécharger
 Download {name}	Télécharger {name}
+Downloaded · {size}	Téléchargé · {size}
 Downloading…	Téléchargement…
 Downloading… {percent}%	Téléchargement… {percent} %
 Drag to move	Faire glisser pour déplacer
+Drop to upload to My files	Déposez pour importer dans Mes fichiers
+Drop to upload to {folder}	Déposez pour importer dans {folder}
 Each app's default	Valeur par défaut de chaque application
 Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Modifier et enregistrer le fichier ouvert, et créer un nouveau fichier via la boîte de dialogue d’enregistrement de l’interface (vous choisissez le dossier et le nom).
 Email	E-mail
@@ -148,9 +155,12 @@ File types for {app}	Types de fichier pour {app}
 File types…	Types de fichier…
 Files	Fichiers
 Filter by app	Filtrer par application
+Finished	Terminé
 Finished with problems: {error}	Terminé avec des problèmes : {error}
 Folder	Dossier
 Folder name	Nom du dossier
+Folder {name}	Dossier {name}
+Folders keep their structure.	Les dossiers gardent leur structure.
 For rulers, margins and sizes.	Pour les règles, les marges et les tailles.
 From this device…	Depuis cet appareil…
 Full (localStorage, IndexedDB, cookies)	Complet (localStorage, IndexedDB, cookies)
@@ -231,7 +241,11 @@ Move here	Déplacer ici
 Move to trash	Mettre à la corbeille
 Move {name}	Déplacer {name}
 Move {name} to the trash?	Mettre {name} à la corbeille ?
+Move {n} items	Déplacer {n} éléments
+Move {n} items to the trash?	Mettre {n} éléments à la corbeille ?
 Moved to the trash.	Mis à la corbeille.
+Moved {n} items to the trash.	{n} éléments mis à la corbeille.
+Moved {n} items.	{n} éléments déplacés.
 Moved.	Déplacé.
 My files	Mes fichiers
 Name	Nom
@@ -267,7 +281,7 @@ Not installed yet	Pas encore installée
 Not listed yet	Pas encore listé
 Not verified	Non vérifiée
 Nothing has been shared with you yet.	Rien n'a encore été partagé avec vous.
-Nothing here yet. Drop files on this page or create a document above.	Rien pour l'instant. Déposez des fichiers sur cette page ou créez un document ci-dessus.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Rien pour l'instant. Déposez des fichiers ou des dossiers n'importe où sur cette page, ou créez un document ci-dessus.
 Now in the official registry	Désormais dans le registre officiel
 Off	Désactivées
 On	Activées
@@ -308,6 +322,7 @@ People you add find it under Shared.	Les personnes ajoutées le trouvent dans Pa
 People you add see everything in this folder.	Les personnes ajoutées voient tout le contenu de ce dossier.
 Permission	Autorisation
 Points	Points
+Preparing…	Préparation…
 Publish these at your DNS provider so mail reaches this server and is trusted by others.	Publiez-les chez votre fournisseur DNS pour que le courrier arrive sur ce serveur et soit reconnu par les autres.
 Publisher	Éditeur
 Purpose	Rôle
@@ -318,6 +333,7 @@ Remove	Retirer
 Remove access	Retirer l'accès
 Remove from group	Retirer du groupe
 Remove source	Retirer la source
+Remove star	Retirer l'étoile
 Remove {app} from this server? Documents stay in the drive; it is not installed again until you add it.	Retirer {app} de ce serveur ? Les documents restent dans le stockage ; elle n’est réinstallée que si vous l’ajoutez.
 Removed	Supprimée
 Rename	Renommer
@@ -348,6 +364,9 @@ Saved {candidate}.	{candidate} enregistré.
 Saved.	Enregistré.
 Saved. Each app uses it the next time it opens.	Enregistré. Chaque application l'utilisera à sa prochaine ouverture.
 Security	Sécurité
+Select all	Tout sélectionner
+Select {name}	Sélectionner {name}
+Selected items	Éléments sélectionnés
 Separate domain	Domaine distinct
 Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Le domaine distinct n’est pas disponible tant que ARTCRAFT_APPS_URL n’est pas défini sur un second nom d’hôte pour ce même serveur (par exemple https://apps.votre-domaine). Dans Helm, définissez appsUrl et ingress.appsHost, puis rechargez cette page.
 Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Servie depuis ARTCRAFT_APPS_URL, avec sa propre origine réelle et un stockage du navigateur fonctionnel. Ne peut pas utiliser la session ouverte. Nécessite un second nom d’hôte et un certificat.
@@ -383,6 +402,10 @@ Source code	Code source
 Source for {app}	Source de {app}
 Source…	Source…
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	L'adresse web de Stalwart telle que ce serveur la joint, par ex. http://stalwart:8080 avec le profil compose mail.
+Star	Ajouter une étoile
+Star {name}	Ajouter une étoile à {name}
+Starred {n} items.	{n} éléments marqués d'une étoile.
+Starred.	Étoile ajoutée.
 Starting…	Démarrage…
 Status	Statut
 Stop sharing	Arrêter le partage
@@ -408,6 +431,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	L’app ouvre et enregistre le document que vous avez choisi, et ne peut créer un nouveau fichier que là où vous l’indiquez dans la boîte de dialogue d’enregistrement. Elle n’accède pas au reste de votre espace, sauf si vous l’autorisez aussi ci-dessous.
 The app registry is up to date.	Le registre d’apps est à jour.
 The app sent a save with no bytes.	L'application a envoyé un enregistrement vide.
+The connection broke.	La connexion a été interrompue.
 The current password is not right.	Le mot de passe actuel est incorrect.
 The drive and the apps that have this language use it.	Le drive et les applications qui disposent de cette langue l'utilisent.
 The drive is not translated into this language yet and shows English; the apps that have it use it.	Le drive n'est pas encore traduit dans cette langue et s'affiche en anglais ; les applications qui en disposent l'utilisent.
@@ -433,6 +457,7 @@ This app is not allowed to open other files.	Cette app n’est pas autorisée à
 This app is not allowed to save files.	Cette app n’est pas autorisée à enregistrer des fichiers.
 This cannot be undone.	Cette action est irréversible.
 This deletes {address} and all of its mail on the mail server. It cannot be undone. Type the address to confirm.	Cela supprime {address} et tous ses messages sur le serveur. Action irréversible. Saisissez l'adresse pour confirmer.
+This file is too large for this server.	Ce fichier est trop volumineux pour ce serveur.
 This file type is already used.	Ce type de fichier est déjà utilisé.
 This link has a password	Ce lien est protégé par un mot de passe
 This link has expired.	Ce lien a expiré.
@@ -444,12 +469,16 @@ Tick “continue anyway” below if you still want to install, then try again.	C
 Tick “continue anyway” below if you still want to save.	Cochez « Continuer quand même » ci-dessous si vous voulez tout de même enregistrer.
 Toggle sidebar	Afficher ou masquer la barre latérale
 Too many tries. Wait a few minutes and try again.	Trop de tentatives. Patientez quelques minutes et réessayez.
+Transfers	Transferts
 Trash	Corbeille
 Type	Type
 Unknown	Inconnu
 Unlink mailbox	Dissocier la boîte
 Unlock	Déverrouiller
 Unsaved changes	Modifications non enregistrées
+Unstar	Retirer l'étoile
+Unstarred {n} items.	Étoile retirée de {n} éléments.
+Unstarred.	Étoile retirée.
 Unverified	Non vérifiée
 Unverified app	App non vérifiée
 Up one folder	Dossier parent
@@ -468,6 +497,8 @@ Updating {app}…	Mise à jour de {app}…
 Updating…	Mise à jour…
 Upload	Importer
 Upload a zip or connect a source.	Téléversez un zip ou connectez une source.
+Upload folder	Importer un dossier
+Uploaded {n} files · {size}	{n} fichiers importés · {size}
 Use it	L'utiliser
 Use this login once to create an API key, and store only the key (recommended)	Utiliser cet identifiant une seule fois pour créer une clé d'API, et n'enregistrer que la clé (recommandé)
 Used once to create the API key, then forgotten.	Utilisé une seule fois pour créer la clé d'API, puis oublié.
@@ -488,8 +519,10 @@ When	Quand
 Who	Qui
 Yes — the app can act as the signed-in user	Oui — l’app peut agir en tant qu’utilisateur connecté
 You can restore it from the trash later.	Vous pourrez le restaurer depuis la corbeille.
+You can restore them from the trash later.	Vous pourrez les restaurer depuis la corbeille plus tard.
 You have not shared anything yet.	Vous n'avez encore rien partagé.
 Your artcraftCloud password	Votre mot de passe artcraftCloud
+Your browser is downloading this. Its download list shows the progress.	Votre navigateur le télécharge. Sa liste de téléchargements montre la progression.
 Your files	Vos fichiers
 Your files, in the Crafting Apps.	Vos fichiers, dans les Crafting Apps.
 Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Votre dernière modification de mot de passe n'a pas encore atteint le serveur de messagerie ({error}). Les autres applications utilisent encore votre ancien mot de passe ; artcraftCloud réessaie toutes les quelques minutes et à votre prochaine connexion.
@@ -497,7 +530,9 @@ Your latest changes to this document have not been saved to the drive.	Vos derni
 Your mailbox gets your artcraftCloud password the next time you sign in or change it. Until then other mail apps cannot sign in; MailCraft works already.	Votre boîte recevra votre mot de passe artcraftCloud à votre prochaine connexion ou modification. D'ici là, les autres applications ne peuvent pas se connecter ; MailCraft fonctionne déjà.
 Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phones) with your email address and your artcraftCloud password.	Votre boîte fonctionne dans toute application IMAP (Thunderbird, Apple Mail, Outlook, téléphones) avec votre adresse e-mail et votre mot de passe artcraftCloud.
 Your name in documents	Votre nom dans les documents
+Your session ended. Sign in again.	Votre session a pris fin. Reconnectez-vous.
 Zip file	Fichier zip
+and {n} more	et {n} autres
 artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	artcraftCloud redémarre avec {version} dans environ une minute. Cette page se recharge à son retour.
 artcraftCloud {version} is running.	artcraftCloud {version} est en service.
 expired: new apps cannot be installed until it is renewed	expiré : aucune nouvelle app ne peut être installée avant son renouvellement
@@ -524,6 +559,16 @@ serial {serial}	série {serial}
 {count} DNS records	{count} enregistrements DNS
 {count} optional records (autoconfig, SRV, MTA-STS…)	{count} enregistrements facultatifs (autoconfig, SRV, MTA-STS…)
 {domain} added. Publish its DNS records below.	{domain} ajouté. Publiez ses enregistrements DNS ci-dessous.
+{done} done, {failed} failed: {name}: {error}	{done} réussis, {failed} échoués : {name} : {error}
+{done} of {total} files · {loaded} of {size} · {percent}%	{done} sur {total} fichiers · {loaded} sur {size} · {percent} %
+{done} of {total} uploaded	{done} sur {total} importés
+{loaded} of {size} · {percent}%	{loaded} sur {size} · {percent} %
+{loaded} received	{loaded} reçus
+{loaded} received · {n} files, {size} before zipping	{loaded} reçus · {n} fichiers, {size} avant compression
 {name} was added with the mailbox {address}.	{name} a été ajouté avec la boîte {address}.
 Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Chacun reçoit sa boîte aux lettres tout seul : les nouvelles personnes à leur création (leur nom d'utilisateur sur le domaine de messagerie), les autres à leur prochaine connexion ou à la première ouverture de MailCraft. Pour exclure quelqu'un, donnez-lui dans Personnes une adresse sur un autre domaine.
+{n} files	{n} fichiers
+{n} in progress	{n} en cours
+{n} items	{n} éléments
+{n} selected	{n} sélectionnés
 {when} by {who}	{when} par {who}

@@ -2,7 +2,9 @@ mod api;
 mod apps_admin;
 mod catalog;
 mod drive;
+mod dropzone;
 mod editor;
+mod files;
 mod i18n;
 mod icons;
 mod mail;
@@ -12,6 +14,8 @@ mod picker;
 mod preferences;
 mod route;
 mod settings;
+mod transfer;
+mod transfer_ui;
 mod ui;
 mod updates;
 
@@ -49,6 +53,9 @@ pub fn App() -> impl IntoView {
     settings::install();
     install_history();
     install_escape();
+    files::init();
+    transfer::install();
+    dropzone::install();
     ui.route.set(location_route());
 
     wasm_bindgen_futures::spawn_local(async move {
@@ -135,6 +142,7 @@ pub fn App() -> impl IntoView {
                 </Show>
             </Show>
             <Modals />
+            <transfer_ui::TransferLayer />
             <Show when=move || !ui.toast.get().is_empty()>
                 <div class="toast" role="status">
                     <span>{move || ui.toast.get()}</span>

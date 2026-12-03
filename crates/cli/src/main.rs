@@ -365,7 +365,21 @@ enum RegistryCmd {
         #[command(flatten)]
         common: RegistryFile,
     },
-    /// Bump the serial and the expiry date and sign (the monthly CI run).
+    /// List and recommend each app's latest GitHub release when it is newer than what is listed
+    /// (same checks as add-version); releases that fail them are reported and skipped.
+    Bump {
+        /// Only these apps (default: all).
+        apps: Vec<String>,
+        /// Only say what would change.
+        #[arg(long)]
+        dry_run: bool,
+        /// Also write the outcome as Markdown here (for the pull request).
+        #[arg(long)]
+        report: Option<std::path::PathBuf>,
+        #[command(flatten)]
+        common: RegistryFile,
+    },
+    /// Bump the serial and the expiry date and sign (the weekly CI run).
     Renew {
         #[command(flatten)]
         common: RegistryFile,
@@ -511,6 +525,13 @@ async fn registry_cmd(cmd: RegistryCmd) -> Result<(), String> {
             maintain::set_keys(&common.file, &app, &ed25519_key, &openpgp_key, common.key_file.as_deref())
         }
         RegistryCmd::Recommend { app, version, common } => maintain::recommend(&common.file, &app, version.as_deref(), common.key_file.as_deref()),
+        RegistryCmd::Bump { apps, dry_run, report, common } => {
+            let outcome = maintain::bump(&common.file, &apps, dry_run, common.key_file.as_deref()).await?;
+            if let Some(path) = report {
+                std::fs::write(&path, maintain::bump_markdown(&outcome)).map_err(|err| format!("{}: {err}", path.display()))?;
+            }
+            Ok(())
+        }
         RegistryCmd::Renew { common } => maintain::renew(&common.file, common.key_file.as_deref()),
         RegistryCmd::Sign { common } => maintain::sign_file(&common.file, common.key_file.as_deref(), true),
         RegistryCmd::Verify { file, keys, against, unsigned_ok } => maintain::verify(&file, &keys, against.as_deref(), unsigned_ok),
