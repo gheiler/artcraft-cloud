@@ -5,6 +5,7 @@ pub(crate) mod mail;
 mod session;
 mod shares;
 mod transfer;
+pub(crate) mod updates;
 pub(crate) mod users;
 
 use axum::extract::{Request, State};
@@ -95,6 +96,11 @@ pub fn router(state: AppState) -> Router {
         .route("/api/admin/apps/{id}/rollback", post(apps::admin_rollback))
         .route("/api/admin/apps/{id}/settings", axum::routing::put(apps::admin_settings))
         .route("/api/admin/apps/{id}/dismiss", post(apps::admin_dismiss))
+        .route("/api/admin/updates", get(updates::get))
+        .route("/api/admin/updates/check", post(updates::check))
+        .route("/api/admin/updates/backup", post(updates::backup))
+        .route("/api/admin/updates/apply", post(updates::apply))
+        .route("/api/admin/updates/rollback", post(updates::rollback))
         .route("/apps", get(serve_app_index))
         .route("/apps/", get(serve_app_index))
         .route("/apps/{*path}", get(serve_app))

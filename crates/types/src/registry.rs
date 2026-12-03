@@ -24,6 +24,60 @@ pub struct Registry {
     /// installed while the only one at hand has expired.
     pub expires: i64,
     pub apps: Vec<RegistryApp>,
+    /// Releases of artcraftCloud itself (the server image), for the Updates page. Older servers
+    /// ignore it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cloud: Option<RegistryCloud>,
+}
+
+/// The only image the Updates page ever installs. A registry signed with custom keys cannot point
+/// servers at another one.
+pub const CLOUD_IMAGE: &str = "ghcr.io/gheiler/artcraft-cloud";
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct RegistryCloud {
+    /// Always [`CLOUD_IMAGE`].
+    pub image: String,
+    /// The version Update installs; else the newest allowed one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub recommended: Option<String>,
+    pub versions: Vec<CloudVersion>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct CloudVersion {
+    pub version: String,
+    /// The image digest (`sha256:<64 hex>`) published for `v<version>`; it is pulled by digest.
+    pub digest: String,
+    #[serde(default)]
+    pub status: VersionStatus,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+}
+
+impl RegistryCloud {
+    pub fn version(&self, version: &str) -> Option<&CloudVersion> {
+        self.versions.iter().find(|v| v.version == version)
+    }
+
+    /// What Update installs: the recommended version when it is allowed, else the newest allowed.
+    pub fn target(&self) -> Option<&CloudVersion> {
+        self.recommended
+            .as_deref()
+            .and_then(|r| self.version(r))
+            .filter(|v| v.status == VersionStatus::Ok)
+            .or_else(|| self.versions.iter().filter(|v| v.status == VersionStatus::Ok).max_by(|a, b| compare_versions(&a.version, &b.version)))
+    }
+
+    /// `ghcr.io/gheiler/artcraft-cloud:<version>@sha256:…`: the tag for people, the digest for docker.
+    pub fn reference(&self, v: &CloudVersion) -> String {
+        format!("{CLOUD_IMAGE}:{}@{}", v.version, v.digest)
+    }
+}
+
+/// `sha256:` and 64 lower-case hex.
+pub fn valid_digest(d: &str) -> bool {
+    d.strip_prefix("sha256:").is_some_and(|h| h.len() == 64 && h.chars().all(|c| c.is_ascii_digit() || ('a'..='f').contains(&c)))
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -221,6 +275,28 @@ impl Registry {
             if let Some(rec) = &app.recommended {
                 if !versions.contains(rec.as_str()) {
                     return Err(format!("{}: recommended {rec} is not listed", app.id));
+                }
+            }
+        }
+        if let Some(cloud) = &self.cloud {
+            if cloud.image != CLOUD_IMAGE {
+                return Err(format!("cloud: the image must be {CLOUD_IMAGE}"));
+            }
+            let mut versions = std::collections::BTreeSet::new();
+            for v in &cloud.versions {
+                if !valid_version(&v.version) || !versions.insert(v.version.as_str()) {
+                    return Err(format!("cloud {}: bad or repeated version", v.version));
+                }
+                if !valid_digest(&v.digest) {
+                    return Err(format!("cloud {}: the digest must be sha256:<64 hex>", v.version));
+                }
+                if v.status != VersionStatus::Ok && v.reason.as_deref().is_none_or(|r| r.trim().is_empty()) {
+                    return Err(format!("cloud {}: a blocked version needs a reason", v.version));
+                }
+            }
+            if let Some(rec) = &cloud.recommended {
+                if !versions.contains(rec.as_str()) {
+                    return Err(format!("cloud: recommended {rec} is not listed"));
                 }
             }
         }
@@ -440,7 +516,7 @@ mod tests {
 
     #[test]
     fn validation_catches_mistakes() {
-        let mut reg = Registry { schema: REGISTRY_SCHEMA, serial: 1, issued: 1, expires: 2, apps: vec![app(vec![version("1.0.0")])] };
+        let mut reg = Registry { schema: REGISTRY_SCHEMA, serial: 1, issued: 1, expires: 2, apps: vec![app(vec![version("1.0.0")])], cloud: None };
         reg.validate().unwrap();
         reg.apps[0].versions[0].signed = "ed25519".into();
         assert!(reg.validate().is_err(), "ed25519 without keys");
@@ -465,5 +541,25 @@ mod tests {
         reg.apps.pop();
         reg.schema = 2;
         assert!(reg.validate().is_err());
+    }
+
+    #[test]
+    fn cloud_releases_name_only_the_official_image_by_digest() {
+        let digest = format!("sha256:{}", "a".repeat(64));
+        let mut reg = Registry { schema: REGISTRY_SCHEMA, serial: 1, issued: 1, expires: 2, apps: vec![], cloud: None };
+        let v = |version: &str, status: VersionStatus| CloudVersion { version: version.into(), digest: digest.clone(), status, reason: (status != VersionStatus::Ok).then(|| "broken".into()) };
+        reg.cloud = Some(RegistryCloud { image: CLOUD_IMAGE.into(), recommended: None, versions: vec![v("0.2.0", VersionStatus::Ok), v("0.3.0", VersionStatus::Ok), v("0.4.0", VersionStatus::Blocked)] });
+        reg.validate().unwrap();
+        let cloud = reg.cloud.as_ref().unwrap();
+        assert_eq!(cloud.target().unwrap().version, "0.3.0", "newest allowed");
+        assert_eq!(cloud.reference(cloud.target().unwrap()), format!("ghcr.io/gheiler/artcraft-cloud:0.3.0@{digest}"));
+        reg.cloud.as_mut().unwrap().recommended = Some("0.2.0".into());
+        assert_eq!(reg.cloud.as_ref().unwrap().target().unwrap().version, "0.2.0");
+        reg.cloud.as_mut().unwrap().image = "docker.io/evil/artcraft-cloud".into();
+        assert!(reg.validate().is_err(), "another image");
+        reg.cloud.as_mut().unwrap().image = CLOUD_IMAGE.into();
+        reg.cloud.as_mut().unwrap().versions[0].digest = "latest".into();
+        assert!(reg.validate().is_err(), "a tag is not a digest");
+        assert!(!valid_digest(&format!("sha256:{}", "A".repeat(64))));
     }
 }
