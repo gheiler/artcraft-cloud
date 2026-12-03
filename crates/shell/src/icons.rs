@@ -36,6 +36,7 @@ pub enum Icon {
     Key,
     Apps,
     Update,
+    Computer,
 }
 
 fn paths(icon: Icon) -> &'static str {
@@ -112,6 +113,9 @@ fn paths(icon: Icon) -> &'static str {
         Icon::Chevron => r#"<path d="m9 6 6 6-6 6"/>"#,
         Icon::Settings => {
             r#"<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>"#
+        }
+        Icon::Computer => {
+            r#"<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>"#
         }
     }
 }
