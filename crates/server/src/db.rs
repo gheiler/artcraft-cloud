@@ -773,6 +773,57 @@ impl Db {
         })
     }
 
+    /// Star or unstar `path` (a file or a folder of this person's drive).
+    pub fn set_star(&self, owner: i64, path: &str, on: bool) -> Result<(), Error> {
+        self.with(|c| {
+            if on {
+                c.execute(
+                    "INSERT OR IGNORE INTO file_stars (owner_id, path, starred_at) VALUES (?1, ?2, ?3)",
+                    params![owner, path, now_secs()],
+                )?;
+            } else {
+                c.execute("DELETE FROM file_stars WHERE owner_id = ?1 AND path = ?2", params![owner, path])?;
+            }
+            Ok(())
+        })
+    }
+
+    /// The starred paths directly inside `dir` (`""` is the top).
+    pub fn starred_in(&self, owner: i64, dir: &str) -> Result<Vec<String>, Error> {
+        self.with(|c| {
+            let prefix = if dir.is_empty() { String::new() } else { format!("{dir}/") };
+            let mut stmt = c.prepare(
+                "SELECT path FROM file_stars WHERE owner_id = ?1 AND substr(path, 1, length(?2)) = ?2",
+            )?;
+            let rows = stmt.query_map(params![owner, prefix], |row| row.get::<_, String>(0))?;
+            let all = rows.collect::<Result<Vec<_>, _>>()?;
+            Ok(all.into_iter().filter(|path| !path[prefix.len()..].contains('/')).collect())
+        })
+    }
+
+    /// Forget the stars of `path` and of everything inside it (it moved to the trash).
+    pub fn delete_star_tree(&self, owner: i64, path: &str) -> Result<(), Error> {
+        self.with(|c| {
+            c.execute(
+                "DELETE FROM file_stars WHERE owner_id = ?1 AND (path = ?2 OR substr(path, 1, length(?2) + 1) = ?2 || '/')",
+                params![owner, path],
+            )?;
+            Ok(())
+        })
+    }
+
+    /// Stars follow a rename or move of `from` (and everything inside it) to `to`.
+    pub fn rewrite_star_prefix(&self, owner: i64, from: &str, to: &str) -> Result<(), Error> {
+        self.with(|c| {
+            c.execute(
+                "UPDATE file_stars SET path = ?1 || substr(path, length(?2) + 1)
+                 WHERE owner_id = ?3 AND (path = ?2 OR substr(path, 1, length(?2) + 1) = ?2 || '/')",
+                params![to, from, owner],
+            )?;
+            Ok(())
+        })
+    }
+
     pub fn rewrite_share_prefix(&self, owner: i64, from: &str, to: &str) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
@@ -987,6 +1038,12 @@ CREATE TABLE IF NOT EXISTS file_meta (
     etag TEXT NOT NULL,
     rev INTEGER NOT NULL,
     is_dir INTEGER NOT NULL,
+    PRIMARY KEY (owner_id, path)
+);
+CREATE TABLE IF NOT EXISTS file_stars (
+    owner_id INTEGER NOT NULL,
+    path TEXT NOT NULL,
+    starred_at INTEGER NOT NULL,
     PRIMARY KEY (owner_id, path)
 );
 CREATE TABLE IF NOT EXISTS trash (

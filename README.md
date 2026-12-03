@@ -8,8 +8,10 @@ save straight into it.
 ![artcraftCloud drive and app launcher](docs/screenshots/drive.png)
 
 - **One Rust binary** (axum + SQLite), files stored as plain folders on disk, about **8–12 MB of RAM** idle.
-- **A drive in Rust/wasm** (Leptos, no JavaScript framework): folders, upload, download, rename,
-  move, copy, trash, sharing, and an app launcher.
+- **A drive in Rust/wasm** (Leptos, no JavaScript framework): folders, upload (drag and drop
+  anywhere, whole folders, progress, cancel), multi-select with bulk actions, folders and selections
+  downloaded as a streamed zip, rename, move, copy, star, trash, sharing, and an app launcher
+  ([details](docs/files.md)).
 - **Multi-user**: argon2id passwords, cookie sessions, admins who create and disable accounts, and one
   super admin who alone makes or removes admins.
 - **Sharing**: with other users or groups (view or edit), a *Shared* view, and public links (view or
