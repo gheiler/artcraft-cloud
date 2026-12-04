@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Atzīmējiet tālāk
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Atzīmē „Remember this password in my keychain”, ja vēlies to saglabāt. Mape tad parādās Finder sānjoslā sadaļā Locations.
 To mount with davfs2:	Lai pievienotu ar davfs2:
 Toggle sidebar	Pārslēgt sānjoslu
+Open menu	Atvērt izvēlni
+Close menu	Aizvērt izvēlni
+More actions for {name}	Vairāk darbību vienumam {name}
 Too many tries. Wait a few minutes and try again.	Pārāk daudz mēģinājumu. Uzgaidiet dažas minūtes un mēģiniet vēlreiz.
 Transfers	Pārsūtīšanas
 Trash	Atkritne

@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Επιλέξτε «�
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Τσέκαρε το «Remember this password in my keychain» αν θέλεις να αποθηκευτεί. Ο φάκελος εμφανίζεται τότε στο Locations στην πλευρική στήλη του Finder.
 To mount with davfs2:	Για προσάρτηση με davfs2:
 Toggle sidebar	Εναλλαγή πλαϊνής στήλης
+Open menu	Άνοιγμα μενού
+Close menu	Κλείσιμο μενού
+More actions for {name}	Περισσότερες ενέργειες για {name}
 Too many tries. Wait a few minutes and try again.	Πάρα πολλές προσπάθειες. Περιμένετε λίγα λεπτά και δοκιμάστε ξανά.
 Transfers	Μεταφορές
 Trash	Κάδος

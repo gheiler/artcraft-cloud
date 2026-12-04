@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Märgi allpool „J�
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Märgi „Remember this password in my keychain“, kui soovid selle salvestada. Kaust ilmub siis Finderi külgribal jaotisse Locations.
 To mount with davfs2:	Ühendamine davfs2-ga:
 Toggle sidebar	Lülita külgriba
+Open menu	Ava menüü
+Close menu	Sulge menüü
+More actions for {name}	Veel toiminguid {name} jaoks
 Too many tries. Wait a few minutes and try again.	Liiga palju katseid. Oota mõni minut ja proovi uuesti.
 Transfers	Ülekanded
 Trash	Prügikast

@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Pažymėkite žemiau
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Pažymėk „Remember this password in my keychain“, jei nori jį išsaugoti. Aplankas tada rodomas „Finder“ šoninėje juostoje skiltyje Locations.
 To mount with davfs2:	Prijungti su davfs2:
 Toggle sidebar	Perjungti šoninę juostą
+Open menu	Atidaryti meniu
+Close menu	Uždaryti meniu
+More actions for {name}	Daugiau veiksmų elementui {name}
 Too many tries. Wait a few minutes and try again.	Per daug bandymų. Palaukite kelias minutes ir bandykite dar kartą.
 Transfers	Perdavimai
 Trash	Šiukšlinė

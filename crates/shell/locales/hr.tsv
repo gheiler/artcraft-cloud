@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Označite „Svejedn
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Označi „Remember this password in my keychain” ako želiš da se spremi. Mapa se tada pojavljuje pod Locations u bočnoj traci Findera.
 To mount with davfs2:	Za montiranje s davfs2:
 Toggle sidebar	Prikaži/sakrij bočnu traku
+Open menu	Otvori izbornik
+Close menu	Zatvori izbornik
+More actions for {name}	Više radnji za {name}
 Too many tries. Wait a few minutes and try again.	Previše pokušaja. Pričekajte nekoliko minuta i pokušajte ponovno.
 Transfers	Prijenosi
 Trash	Smeće

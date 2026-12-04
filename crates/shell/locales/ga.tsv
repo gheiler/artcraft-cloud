@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Cuir tic i “Lean a
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Tic “Remember this password in my keychain” más mian leat é a shábháil. Ansin taispeánann an fillteán faoi Locations sa bharra taoibh de Finder.
 To mount with davfs2:	Chun suiteáil le davfs2:
 Toggle sidebar	Scoránaigh an barra taoibh
+Open menu	Oscail an roghchlár
+Close menu	Dún an roghchlár
+More actions for {name}	Tuilleadh gníomhartha le haghaidh {name}
 Too many tries. Wait a few minutes and try again.	An iomarca iarrachtaí. Fan cúpla nóiméad agus bain triail eile as.
 Transfers	Aistrithe
 Trash	Bruscar
