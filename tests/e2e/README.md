@@ -32,6 +32,11 @@ cancel, selection, bulk star/move/delete, zip downloads and phone layout. Start 
 above), then `FIXTURES=/path/to/fixtures node files.js`: `fixtures/` holds `tree/` (`a.txt`, `sub/b.txt`,
 `sub/deep/c.bin`, an empty `empty/`), `big.bin` (tens of MB), `one.txt` and `two.txt`.
 
+## library.js
+
+Recent, Starred, the trash page (30-day note, restore, delete forever, empty), the storage meter and a WebDAV
+delete landing in the trash. Needs an empty drive for the user and `ARTCRAFT_TRASH_DAYS` unset; no fixtures.
+
 ## mail.js
 
 Mail against a real Stalwart (see [docs/mail.md](../../docs/mail.md#testing-against-a-real-stalwart)):

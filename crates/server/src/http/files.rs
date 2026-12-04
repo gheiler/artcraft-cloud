@@ -222,7 +222,8 @@ pub async fn delete_path(State(state): State<AppState>, AuthUser(user): AuthUser
 
 pub async fn list_trash(State(state): State<AppState>, AuthUser(user): AuthUser) -> Result<Json<Vec<TrashEntry>>, ApiError> {
     let rows = state.db.list_trash(user.id).map_err(ApiError::from)?;
-    Ok(Json(rows.into_iter().map(trash_entry).collect()))
+    let days = state.config.trash_days;
+    Ok(Json(rows.into_iter().map(|row| trash_entry(row, days)).collect()))
 }
 
 pub async fn restore_trash(State(state): State<AppState>, AuthUser(user): AuthUser, Path(id): Path<String>) -> Result<Json<FileEntry>, ApiError> {
@@ -266,8 +267,9 @@ fn write_result(entry: &FileEntry) -> WriteResult {
     WriteResult { path: entry.path.clone(), etag: entry.etag.clone(), size: entry.size, is_dir: entry.is_dir, rev: entry.rev }
 }
 
-fn trash_entry(row: crate::db::TrashRow) -> TrashEntry {
+fn trash_entry(row: crate::db::TrashRow, days: u32) -> TrashEntry {
     TrashEntry {
+        expires_at: if days == 0 { 0 } else { row.deleted_at.saturating_add(days as i64 * 86_400) },
         id: row.id,
         name: row.name,
         original_path: row.original_path,

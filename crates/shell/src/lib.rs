@@ -1,6 +1,7 @@
 mod api;
 mod apps_admin;
 mod catalog;
+mod connect;
 mod drive;
 mod dropzone;
 mod editor;
@@ -13,6 +14,7 @@ mod people;
 mod picker;
 mod preferences;
 mod route;
+mod storage;
 mod settings;
 mod transfer;
 mod transfer_ui;
@@ -55,6 +57,7 @@ pub fn App() -> impl IntoView {
     install_escape();
     install_viewport(ui);
     files::init();
+    storage::init();
     transfer::install();
     dropzone::install();
     ui.route.set(location_route());
@@ -326,6 +329,8 @@ fn Workspace() -> impl IntoView {
                 </div>
                 <nav>
                     {nav(t("My files"), Icon::Folder, Route::Files(String::new()))}
+                    {nav(t("Recent"), Icon::Clock, Route::Recent)}
+                    {nav(t("Starred"), Icon::Star, Route::Starred)}
                     {nav(t("Shared"), Icon::Shared, Route::Shared)}
                     {nav(t("Trash"), Icon::Trash, Route::Trash)}
                     {nav(t("Settings"), Icon::Settings, Route::Settings)}
@@ -338,12 +343,14 @@ fn Workspace() -> impl IntoView {
                         {nav(t("Updates"), Icon::Update, Route::Updates)}
                     </Show>
                 </nav>
+                <storage::StorageMeter />
                 <div class="sidebar-who">
                     <span class="avatar">{move || modal::initials(&ui.user.get().map(|u| u.display_name).unwrap_or_default())}</span>
                     <span class="nav-label who-name">
                         <strong>{move || ui.user.get().map(|u| u.display_name).unwrap_or_default()}</strong>
                         <span class="muted">{move || ui.user.get().map(|u| if u.super_admin { t("Super admin") } else if u.role == "admin" { t("Admin") } else { t("Member") }).unwrap_or_default()}</span>
                     </span>
+                    <button type="button" class="icon-button" title=t("Connect to your computer") aria-label=t("Connect to your computer") on:click=move |_| ui.go(Route::Connect)>{icon(Icon::Computer)}</button>
                     <button type="button" class="icon-button" title=t("Sign out") aria-label=t("Sign out") on:click=move |_| {
                         wasm_bindgen_futures::spawn_local(async move {
                             let _ = api::logout().await;
@@ -370,6 +377,7 @@ fn Workspace() -> impl IntoView {
             <Show when=move || !ui.route.get().is_doc()>
                 <apps_admin::AppAlerts />
                 <Show when=move || matches!(ui.route.get(), Route::Settings) fallback=move || view! {
+                    <Show when=move || matches!(ui.route.get(), Route::Connect) fallback=move || view! {
                     <Show when=move || matches!(ui.route.get(), Route::People) fallback=move || view! {
                         <Show when=move || matches!(ui.route.get(), Route::Mail) fallback=move || view! {
                             <Show when=move || matches!(ui.route.get(), Route::Apps) fallback=move || view! {
@@ -392,6 +400,9 @@ fn Workspace() -> impl IntoView {
                         <Show when=move || ui.is_admin() fallback=|| view! { <p class="empty">{t("Only admins manage people.")}</p> }>
                             <People />
                         </Show>
+                    </Show>
+                    }>
+                        <connect::ConnectPage />
                     </Show>
                 }>
                     <preferences::Settings />

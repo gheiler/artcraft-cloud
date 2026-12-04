@@ -4,9 +4,11 @@ mod files;
 pub(crate) mod mail;
 mod session;
 mod shares;
+mod library;
 mod transfer;
 pub(crate) mod updates;
 pub(crate) mod users;
+mod webdav;
 
 use axum::extract::{Request, State};
 use axum::http::{header, HeaderValue, Method, StatusCode};
@@ -59,6 +61,8 @@ pub fn router(state: AppState) -> Router {
         .route("/api/groups/{id}/members/{username}", axum::routing::delete(users::remove_member))
         .route("/api/settings/{app}", get(users::get_settings).put(users::put_settings))
         .route("/api/preferences", get(users::get_preferences).put(users::put_preferences))
+        .route("/api/webdav/passwords", get(webdav::list).post(webdav::create))
+        .route("/api/webdav/passwords/{id}", axum::routing::delete(webdav::revoke))
         .route("/api/files/kind", get(files::file_kind))
         .route("/api/files", get(files::list_files))
         .route("/api/files/content", get(files::read_file).put(files::write_file).head(files::head_file))
@@ -71,6 +75,9 @@ pub fn router(state: AppState) -> Router {
         .route("/api/files/delete", post(files::delete_path))
         .route("/api/files/bulk", post(transfer::bulk))
         .route("/api/files/zip", get(transfer::zip))
+        .route("/api/files/recent", get(library::recent))
+        .route("/api/files/starred", get(library::starred))
+        .route("/api/files/usage", get(library::usage))
         .route("/api/trash", get(files::list_trash).delete(files::empty_trash))
         .route("/api/trash/{id}/restore", post(files::restore_trash))
         .route("/api/trash/{id}", axum::routing::delete(files::purge_trash))

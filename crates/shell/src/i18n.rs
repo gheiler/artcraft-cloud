@@ -14,11 +14,30 @@ use std::collections::HashMap;
 
 /// Languages the shell is translated into, besides English.
 pub const SHELL_LANGUAGES: &[(&str, &str)] = &[
+    ("bg", include_str!("../locales/bg.tsv")),
+    ("cs", include_str!("../locales/cs.tsv")),
+    ("da", include_str!("../locales/da.tsv")),
     ("de", include_str!("../locales/de.tsv")),
+    ("el", include_str!("../locales/el.tsv")),
     ("es", include_str!("../locales/es.tsv")),
+    ("et", include_str!("../locales/et.tsv")),
+    ("fi", include_str!("../locales/fi.tsv")),
     ("fr", include_str!("../locales/fr.tsv")),
+    ("ga", include_str!("../locales/ga.tsv")),
+    ("hr", include_str!("../locales/hr.tsv")),
+    ("hu", include_str!("../locales/hu.tsv")),
     ("it", include_str!("../locales/it.tsv")),
+    ("lt", include_str!("../locales/lt.tsv")),
+    ("lv", include_str!("../locales/lv.tsv")),
+    ("mt", include_str!("../locales/mt.tsv")),
+    ("nl", include_str!("../locales/nl.tsv")),
+    ("pl", include_str!("../locales/pl.tsv")),
+    ("pt", include_str!("../locales/pt.tsv")),
     ("pt-br", include_str!("../locales/pt-br.tsv")),
+    ("ro", include_str!("../locales/ro.tsv")),
+    ("sk", include_str!("../locales/sk.tsv")),
+    ("sl", include_str!("../locales/sl.tsv")),
+    ("sv", include_str!("../locales/sv.tsv")),
 ];
 
 thread_local! {
@@ -37,7 +56,7 @@ pub fn parse(catalog: &'static str) -> HashMap<&'static str, &'static str> {
 }
 
 /// The shell language for a preference (`auto` or a code) and the browser's languages:
-/// the exact code, else its base language (`pt-pt` → none, `de-at` → `de`), else English.
+/// the exact code, else its base language (`pt-pt` → `pt`, `de-at` → `de`), else English.
 pub fn resolve(preference: &str, browser: &[String]) -> &'static str {
     let find = |tag: &str| -> Option<&'static str> {
         let tag = tag.trim().to_ascii_lowercase().replace('_', "-");
@@ -183,6 +202,20 @@ mod tests {
     }
 
     #[test]
+    fn every_official_eu_language_is_there() {
+        for code in [
+            "bg", "hr", "cs", "da", "nl", "et", "fi", "fr", "de", "el", "hu", "ga", "it", "lv", "lt", "mt", "pl", "pt", "ro", "sk", "sl",
+            "es", "sv",
+        ] {
+            assert!(SHELL_LANGUAGES.iter().any(|(c, _)| *c == code), "{code} has no shell catalog");
+            assert!(
+                artcraft_cloud_types::prefs::language_by_code(code).is_some(),
+                "{code} is missing from the language picker"
+            );
+        }
+    }
+
+    #[test]
     fn languages_resolve_with_english_fallback() {
         let browser = |tags: &[&str]| tags.iter().map(|t| t.to_string()).collect::<Vec<_>>();
         assert_eq!(resolve("auto", &browser(&["de-AT", "en"])), "de");
@@ -196,6 +229,11 @@ mod tests {
             "a chosen language the shell lacks shows English"
         );
         assert_eq!(resolve("es", &[]), "es");
+        assert_eq!(resolve("auto", &browser(&["pt-PT"])), "pt");
+        assert_eq!(resolve("auto", &browser(&["pt-BR", "pt"])), "pt-br");
+        assert_eq!(resolve("auto", &browser(&["sv-FI"])), "sv");
+        assert_eq!(resolve("ga", &[]), "ga");
+        assert_eq!(resolve("mt", &browser(&["de"])), "mt");
         set_language("de");
         assert_eq!(language(), "de");
         assert_eq!(t("My files"), "Meine Dateien");
