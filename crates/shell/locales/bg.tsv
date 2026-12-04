@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Отметнете �
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Отбележете „Remember this password in my keychain“, ако искате да се запази. Тогава папката се появява под Locations в страничната лента на Finder.
 To mount with davfs2:	За монтиране с davfs2:
 Toggle sidebar	Превключване на страничната лента
+Open menu	Отваряне на менюто
+Close menu	Затваряне на менюто
+More actions for {name}	Още действия за {name}
 Too many tries. Wait a few minutes and try again.	Твърде много опити. Изчакайте няколко минути и опитайте отново.
 Transfers	Прехвърляния
 Trash	Кошче

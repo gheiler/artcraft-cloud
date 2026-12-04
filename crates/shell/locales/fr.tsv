@@ -536,6 +536,9 @@ Tick “continue anyway” below if you still want to save.	Cochez « Continuer 
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Cochez « Enregistrer ce mot de passe dans mon trousseau » si vous voulez le mémoriser. Le dossier apparaît alors sous Emplacements dans la barre latérale du Finder.
 To mount with davfs2:	Pour monter avec davfs2 :
 Toggle sidebar	Afficher ou masquer la barre latérale
+Open menu	Ouvrir le menu
+Close menu	Fermer le menu
+More actions for {name}	Plus d’actions pour {name}
 Too many tries. Wait a few minutes and try again.	Trop de tentatives. Patientez quelques minutes et réessayez.
 Transfers	Transferts
 Trash	Corbeille

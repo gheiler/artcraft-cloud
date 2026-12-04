@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Bifați „Continuă
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Bifează „Remember this password in my keychain” dacă vrei să fie salvată. Folderul apare apoi la Locations în bara laterală din Finder.
 To mount with davfs2:	Pentru montare cu davfs2:
 Toggle sidebar	Comută bara laterală
+Open menu	Deschideți meniul
+Close menu	Închideți meniul
+More actions for {name}	Mai multe acțiuni pentru {name}
 Too many tries. Wait a few minutes and try again.	Prea multe încercări. Așteptați câteva minute și încercați din nou.
 Transfers	Transferuri
 Trash	Coș

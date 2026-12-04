@@ -536,6 +536,9 @@ Tick “continue anyway” below if you still want to save.	Marque “Continuar 
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Marque «Lembrar esta senha no meu chaveiro» se quiser salvá-la. A pasta aparece então em Locais na barra lateral do Finder.
 To mount with davfs2:	Para montar com davfs2:
 Toggle sidebar	Mostrar ou ocultar a barra lateral
+Open menu	Abrir o menu
+Close menu	Fechar o menu
+More actions for {name}	Mais ações para {name}
 Too many tries. Wait a few minutes and try again.	Tentativas demais. Aguarde alguns minutos e tente novamente.
 Transfers	Transferências
 Trash	Lixeira

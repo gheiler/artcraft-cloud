@@ -30,7 +30,7 @@ use leptos::prelude::*;
 use modal::Modals;
 use people::People;
 use route::Route;
-use ui::{ui, Modal, Ui};
+use ui::{ui, Modal, Ui, MOBILE_QUERY};
 use wasm_bindgen::{closure::Closure, JsCast};
 
 fn location_route() -> Route {
@@ -55,6 +55,7 @@ pub fn App() -> impl IntoView {
     settings::install();
     install_history();
     install_escape();
+    install_viewport(ui);
     files::init();
     storage::init();
     transfer::install();
@@ -81,6 +82,13 @@ pub fn App() -> impl IntoView {
             catalog::adopt(ui, list);
         }
         checked.set(true);
+    });
+
+    // A new page closes the drawer and any open row menu.
+    Effect::new(move |_| {
+        ui.route.track();
+        ui.nav_open.set(false);
+        ui.row_menu.set(None);
     });
 
     // Documents follow the address: opening a file, a reload or a pasted link all land here.
@@ -138,7 +146,7 @@ pub fn App() -> impl IntoView {
     });
 
     view! {
-        <div class="shell" class:collapsed=move || ui.sidebar_collapsed.get() class:doc-open=move || ui.editor.open.get()>
+        <div class="shell" class:collapsed=move || ui.sidebar_collapsed.get() class:doc-open=move || ui.editor.open.get() class:nav-open=move || ui.nav_open.get()>
             <Show when=move || checked.get() fallback=|| view! { <div class="boot"><span class="spinner"></span></div> }>
                 <Show when=move || ui.user.get().is_none() && !matches!(ui.route.get(), Route::Public(_)) fallback=move || view! { <Workspace /> }>
                     <Login />
@@ -191,6 +199,25 @@ fn install_history() {
     on_pop.forget();
 }
 
+/// Follow the phone breakpoint: `ui.mobile` tracks it, and leaving it closes the drawer and menus.
+fn install_viewport(ui: Ui) {
+    let Some(list) = web_sys::window().and_then(|w| w.match_media(MOBILE_QUERY).ok().flatten())
+    else {
+        return;
+    };
+    ui.mobile.set(list.matches());
+    let on_change = Closure::<dyn FnMut(web_sys::MediaQueryListEvent)>::new(
+        move |event: web_sys::MediaQueryListEvent| {
+            let _ = ui.mobile.try_set(event.matches());
+            let _ = ui.nav_open.try_set(false);
+            let _ = ui.row_menu.try_set(None);
+        },
+    );
+    let _ =
+        list.add_event_listener_with_callback("change", on_change.as_ref().unchecked_ref());
+    on_change.forget();
+}
+
 /// Escape closes the open dialog wherever the focus is.
 fn install_escape() {
     let Some(window) = web_sys::window() else {
@@ -208,6 +235,8 @@ fn install_escape() {
                     ui.close_modal();
                 }
                 Some(_) => ui.close_modal(),
+                None if ui.row_menu.get_untracked().is_some() => ui.row_menu.set(None),
+                None if ui.nav_open.get_untracked() => ui.nav_open.set(false),
                 None => {}
             }
         });
@@ -276,7 +305,10 @@ fn Workspace() -> impl IntoView {
                         (a, b) => a == b,
                     }
                 }
-                on:click=move |_| ui.go(target.clone())>
+                on:click=move |_| {
+                    ui.nav_open.set(false);
+                    ui.go(target.clone());
+                }>
                 {icon(glyph)}<span class="nav-label">{label}</span>
             </button>
         }
@@ -284,11 +316,16 @@ fn Workspace() -> impl IntoView {
     let signed_in = move || ui.user.get().is_some();
     view! {
         <Show when=signed_in>
-            <aside class="sidebar" aria-label=t("Navigation")>
+            <div class="scrim" aria-hidden="true" on:click=move |_| ui.nav_open.set(false)></div>
+            <aside class="sidebar" id="sidebar" aria-label=t("Navigation")>
                 <div class="sidebar-head">
                     <div class="brand">{logo_mark()}<span class="nav-label">"artcraft"<b>"Cloud"</b></span></div>
-                    <button type="button" class="icon-button" title=move || if ui.sidebar_collapsed.get() { t("Expand sidebar") } else { t("Collapse sidebar") }
-                        aria-label=t("Toggle sidebar") on:click=move |_| ui.toggle_sidebar()>{icon(Icon::Sidebar)}</button>
+                    <button type="button" class="icon-button"
+                        title=move || if ui.mobile.get() { t("Close menu") } else if ui.sidebar_collapsed.get() { t("Expand sidebar") } else { t("Collapse sidebar") }
+                        aria-label=move || if ui.mobile.get() { t("Close menu") } else { t("Toggle sidebar") }
+                        on:click=move |_| if ui.mobile.get_untracked() { ui.nav_open.set(false) } else { ui.toggle_sidebar() }>
+                        {move || if ui.mobile.get() { icon(Icon::Close).into_any() } else { icon(Icon::Sidebar).into_any() }}
+                    </button>
                 </div>
                 <nav>
                     {nav(t("My files"), Icon::Folder, Route::Files(String::new()))}
@@ -327,6 +364,16 @@ fn Workspace() -> impl IntoView {
             </aside>
         </Show>
         <main class="content">
+            <Show when=signed_in>
+                <header class="mobile-bar">
+                    <button type="button" class="icon-button" aria-controls="sidebar"
+                        aria-expanded=move || ui.nav_open.get().to_string()
+                        title=move || if ui.nav_open.get() { t("Close menu") } else { t("Open menu") }
+                        aria-label=move || if ui.nav_open.get() { t("Close menu") } else { t("Open menu") }
+                        on:click=move |_| ui.nav_open.update(|open| *open = !*open)>{icon(Icon::Menu)}</button>
+                    <div class="brand">{logo_mark()}<span>"artcraft"<b>"Cloud"</b></span></div>
+                </header>
+            </Show>
             <Show when=move || !ui.route.get().is_doc()>
                 <apps_admin::AppAlerts />
                 <Show when=move || matches!(ui.route.get(), Route::Settings) fallback=move || view! {

@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Bocka i ”Fortsätt
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Kryssa i ”Remember this password in my keychain” om du vill att det ska sparas. Mappen visas då under Locations i Finders sidofält.
 To mount with davfs2:	Så här monterar du med davfs2:
 Toggle sidebar	Visa eller dölj sidofältet
+Open menu	Öppna menyn
+Close menu	Stäng menyn
+More actions for {name}	Fler åtgärder för {name}
 Too many tries. Wait a few minutes and try again.	För många försök. Vänta några minuter och försök igen.
 Transfers	Överföringar
 Trash	Papperskorg

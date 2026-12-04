@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Immarka “Kompli xo
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Immarka “Remember this password in my keychain” jekk tixtieq li tinħażen. Il-folder imbagħad jidher taħt Locations fil-bar tal-ġenb ta' Finder.
 To mount with davfs2:	Biex timmonta b'davfs2:
 Toggle sidebar	Ibdel il-bar tal-ġenb
+Open menu	Iftaħ il-menu
+Close menu	Agħlaq il-menu
+More actions for {name}	Iktar azzjonijiet għal {name}
 Too many tries. Wait a few minutes and try again.	Wisq tentattivi. Stenna ftit minuti u erġa’ pprova.
 Transfers	Trasferimenti
 Trash	Skart

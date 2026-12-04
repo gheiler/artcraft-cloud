@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Vink hieronder „To
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Vink “Remember this password in my keychain” aan als je het wilt bewaren. De map verschijnt dan onder Locations in de zijbalk van Finder.
 To mount with davfs2:	Koppelen met davfs2:
 Toggle sidebar	Zijbalk tonen/verbergen
+Open menu	Menu openen
+Close menu	Menu sluiten
+More actions for {name}	Meer acties voor {name}
 Too many tries. Wait a few minutes and try again.	Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.
 Transfers	Overdrachten
 Trash	Prullenbak

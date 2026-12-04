@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Pokud přesto chcete
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Zaškrtni „Remember this password in my keychain“, pokud chceš heslo uložit. Složka se pak zobrazí pod Locations v postranním panelu Finderu.
 To mount with davfs2:	Připojení pomocí davfs2:
 Toggle sidebar	Přepnout postranní panel
+Open menu	Otevřít nabídku
+Close menu	Zavřít nabídku
+More actions for {name}	Další akce pro {name}
 Too many tries. Wait a few minutes and try again.	Příliš mnoho pokusů. Počkejte několik minut a zkuste to znovu.
 Transfers	Přenosy
 Trash	Koš

@@ -536,6 +536,9 @@ Tick “continue anyway” below if you still want to save.	Aktivieren Sie unten
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	„Dieses Passwort im Schlüsselbund merken“ ankreuzen, wenn es gespeichert werden soll. Der Ordner erscheint dann unter Orte in der Finder-Seitenleiste.
 To mount with davfs2:	Einbinden mit davfs2:
 Toggle sidebar	Seitenleiste ein-/ausblenden
+Open menu	Menü öffnen
+Close menu	Menü schließen
+More actions for {name}	Weitere Aktionen für {name}
 Too many tries. Wait a few minutes and try again.	Zu viele Versuche. Warten Sie ein paar Minuten und versuchen Sie es erneut.
 Transfers	Übertragungen
 Trash	Papierkorb

@@ -57,7 +57,7 @@ pub fn People() -> impl IntoView {
             <header class="toolbar"><nav class="crumbs"><span class="crumb">{t("People")}</span></nav></header>
             <section class="card">
                 <h2>{t("Add a person")}</h2>
-                <form class="form-row" on:submit=move |ev| {
+                <form class="form-row person-form" on:submit=move |ev| {
                     ev.prevent_default();
                     let body = serde_json::json!({
                         "username": username.get_untracked(),
@@ -87,15 +87,20 @@ pub fn People() -> impl IntoView {
                         }
                     });
                 }>
-                    <input class="field" placeholder=t("Username") autocomplete="off" prop:value=move || username.get() on:input=move |ev| username.set(event_target_value(&ev)) />
-                    <input class="field" placeholder=t("Full name (optional)") autocomplete="off" prop:value=move || display.get() on:input=move |ev| display.set(event_target_value(&ev)) />
-                    <input class="field" type="email" placeholder=t("Email (optional)") autocomplete="off" prop:value=move || email.get() on:input=move |ev| email.set(event_target_value(&ev)) />
-                    <input class="field" placeholder=t("Password (10+ characters)") type="password" autocomplete="new-password" prop:value=move || password.get() on:input=move |ev| password.set(event_target_value(&ev)) />
+                    <label class="form-field"><span class="field-label">{t("Username")}</span>
+                        <input class="field" placeholder=t("Username") autocomplete="off" autocapitalize="none" spellcheck="false" prop:value=move || username.get() on:input=move |ev| username.set(event_target_value(&ev)) /></label>
+                    <label class="form-field"><span class="field-label">{t("Full name (optional)")}</span>
+                        <input class="field" placeholder=t("Full name (optional)") autocomplete="off" prop:value=move || display.get() on:input=move |ev| display.set(event_target_value(&ev)) /></label>
+                    <label class="form-field"><span class="field-label">{t("Email (optional)")}</span>
+                        <input class="field" type="email" placeholder=t("Email (optional)") autocomplete="off" prop:value=move || email.get() on:input=move |ev| email.set(event_target_value(&ev)) /></label>
+                    <label class="form-field"><span class="field-label">{t("Password (10+ characters)")}</span>
+                        <input class="field" placeholder=t("Password (10+ characters)") type="password" autocomplete="new-password" prop:value=move || password.get() on:input=move |ev| password.set(event_target_value(&ev)) /></label>
                     <Show when=is_super>
-                        <select class="field narrow" aria-label=t("Role") prop:value=move || role.get() on:change=move |ev| role.set(event_target_value(&ev))>
-                            <option value="user">{t("User")}</option>
-                            <option value="admin">{t("Admin")}</option>
-                        </select>
+                        <label class="form-field narrow"><span class="field-label">{t("Role")}</span>
+                            <select class="field narrow" aria-label=t("Role") prop:value=move || role.get() on:change=move |ev| role.set(event_target_value(&ev))>
+                                <option value="user">{t("User")}</option>
+                                <option value="admin">{t("Admin")}</option>
+                            </select></label>
                     </Show>
                     <button type="submit" class="button primary" disabled=move || username.get().trim().is_empty() || password.get().len() < 10>{icon(Icon::Plus)}<span>{t("Add")}</span></button>
                 </form>
@@ -108,7 +113,7 @@ pub fn People() -> impl IntoView {
             </section>
             <section class="card">
                 <h2>{t("Accounts")}</h2>
-                <table class="file-table">
+                <table class="file-table accounts-table">
                     <thead><tr><th class="name-col">{t("Name")}</th><th>{t("Role")}</th><th>{t("Status")}</th><th class="actions-col"><span class="sr-only">{t("Actions")}</span></th></tr></thead>
                     <tbody>
                         <For each=move || users.get() key=|u| (u.id, u.role.clone(), u.disabled, u.email.clone(), u.mailbox, u.mail_sync.clone(), u.mail_suspended, u.mail_access_error.clone()) let(user)>
@@ -124,8 +129,8 @@ pub fn People() -> impl IntoView {
                                         }}
                                     </span></span>
                                 </span></td>
-                                <td>{if user.super_admin { view! { <span class="badge primary">{icon(Icon::Shield)}{t("Super admin")}</span> }.into_any() } else if user.role == "admin" { view! { <span class="badge">{t("Admin")}</span> }.into_any() } else { view! { <span class="muted">{t("User")}</span> }.into_any() }}</td>
-                                <td>{if user.disabled { view! { <span class="badge danger">{t("Disabled")}</span> }.into_any() } else { view! { <span class="muted">{t("Active")}</span> }.into_any() }}
+                                <td class="role-cell">{if user.super_admin { view! { <span class="badge primary">{icon(Icon::Shield)}{t("Super admin")}</span> }.into_any() } else if user.role == "admin" { view! { <span class="badge">{t("Admin")}</span> }.into_any() } else { view! { <span class="muted">{t("User")}</span> }.into_any() }}</td>
+                                <td class="status-cell">{if user.disabled { view! { <span class="badge danger">{t("Disabled")}</span> }.into_any() } else { view! { <span class="muted">{t("Active")}</span> }.into_any() }}
                                     {(user.mailbox && user.disabled && user.mail_suspended).then(|| view! { <span class="mail-sync mail-state" title=t("They cannot sign in to the mailbox from any app (IMAP, SMTP, MailCraft) and cannot send mail. Mail sent to them is still delivered. Enabling the person restores it.")>{icon(Icon::Mail)}{t("mailbox suspended")}</span> })}
                                     {(user.mailbox && user.disabled && !user.mail_suspended).then(|| view! { <span class="mail-sync bad mail-state" title=tf("The mail server has not suspended the mailbox yet: {error}. artcraftCloud retries every few minutes.", &[("error", &user.mail_access_error.clone().unwrap_or_default())])>{t("mailbox not suspended yet")}</span> })}
                                     {(user.mailbox && !user.disabled && user.mail_suspended).then(|| view! { <span class="mail-sync bad mail-state" title=tf("The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.", &[("error", &user.mail_access_error.clone().unwrap_or_default())])>{t("mailbox still suspended")}</span> })}
