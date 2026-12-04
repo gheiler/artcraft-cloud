@@ -10,9 +10,8 @@ save straight into it.
 - **One Rust binary** (axum + SQLite), files stored as plain folders on disk, about **8–12 MB of RAM** idle.
 - **A drive in Rust/wasm** (Leptos, no JavaScript framework): folders, upload (drag and drop
   anywhere, whole folders, progress, cancel), multi-select with bulk actions, folders and selections
-  downloaded as a streamed zip, rename, move, copy, star, trash, sharing, and an app launcher
-  ([details](docs/files.md)). Optionally kept in an S3-compatible bucket instead of the disk
-  ([docs/storage.md](docs/storage.md)).
+  downloaded as a streamed zip, rename, move, copy, star, a trash that empties itself after 30 days,
+  Recent and Starred views, storage used, sharing, and an app launcher ([details](docs/files.md)).
 - **Multi-user**: argon2id passwords, cookie sessions, admins who create and disable accounts, and one
   super admin who alone makes or removes admins.
 - **Sharing**: with other users or groups (view or edit), a *Shared* view, and public links (view or
@@ -183,11 +182,14 @@ on the server (`GET`/`PUT /api/preferences`), so it follows you between browsers
 
 - **Theme**: System, Light or Dark. The shell switches at once (SnowUI-Dark tokens from the SnowUI
   Figma file's dark mode; *System* follows `prefers-color-scheme`).
-- **Interface language**: *Same as the browser* or one of 44 languages, the union of what the apps
+- **Interface language**: *Same as the browser* or one of 49 languages, the union of what the apps
   ship (WordCraft 29, PdfCraft 36, GridCraft 19, CADCraft 19, LightCraft 18, CalendarCraft 6). Each app only gets a
-  language it has; the page shows which. The shell itself is translated into **English, German,
-  Spanish, French, Italian and Brazilian Portuguese** (`crates/shell/locales/*.tsv`, English source
-  text as the key, English fallback); for another language it shows English. A change reloads the page.
+  language it has; the page shows which. The shell itself is translated into **all 24 official EU
+  languages** (Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German,
+  Greek, Hungarian, Irish, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian,
+  Slovak, Slovenian, Spanish, Swedish) plus Brazilian Portuguese (`crates/shell/locales/*.tsv`,
+  English source text as the key, English fallback: a string added later and not yet translated shows
+  in English); for another language it shows English. A change reloads the page.
 - **Name and initials** for comments, tracked changes and document properties (empty = your account
   name and its initials).
 - **Measurement units**: each app's default, inches, centimeters, millimeters or points.
@@ -265,6 +267,7 @@ switch on the next request; no restart. No GitHub API calls are made, so no toke
 | `ARTCRAFT_STORAGE` / `ARTCRAFT_STORAGE_DIR` | `local` / under `ARTCRAFT_DATA` | `s3` keeps `files/`, `trash/` and `tmp/` in a folder that must be an rclone/FUSE mount of an S3 bucket (the server refuses to start otherwise); see [docs/storage.md](docs/storage.md) |
 | `ARTCRAFT_SESSION_HOURS` | `336` | |
 | `ARTCRAFT_MAX_UPLOAD_MB` | `512` | |
+| `ARTCRAFT_TRASH_DAYS` | `30` | Days a deleted item stays in the trash before it is removed for good; `0` keeps it until someone deletes it ([docs/files.md](docs/files.md#trash)) |
 | `ARTCRAFT_SKIP_APP_SYNC` | | `1` skips the first-start download of the default apps |
 | `ARTCRAFT_REGISTRY_URL` | this repository's `registry/apps.json` on `main` | A mirror of the app registry; `<url>.sig` is fetched beside it ([docs/registry.md](docs/registry.md)) |
 | `ARTCRAFT_REGISTRY_KEYS` | the built-in keys | Comma-separated ed25519 public keys (base64) for a registry you sign yourself; replaces the built-in keys |

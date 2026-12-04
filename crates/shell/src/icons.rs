@@ -16,6 +16,7 @@ pub enum Icon {
     File,
     Upload,
     Star,
+    Clock,
     Back,
     Home,
     Sidebar,
@@ -35,6 +36,8 @@ pub enum Icon {
     Mail,
     Key,
     Apps,
+    Menu,
+    More,
     Update,
     Computer,
 }
@@ -46,6 +49,10 @@ fn paths(icon: Icon) -> &'static str {
         }
         Icon::Apps => {
             r#"<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M17 14v6M14 17h6"/>"#
+        }
+        Icon::Menu => r#"<path d="M4 6h16M4 12h16M4 18h16"/>"#,
+        Icon::More => {
+            r#"<circle cx="12" cy="5.5" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="12" cy="18.5" r="1.25"/>"#
         }
         Icon::Key => {
             r#"<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m17 6 3 3"/><path d="m15 8 2 2"/>"#
@@ -79,6 +86,7 @@ fn paths(icon: Icon) -> &'static str {
         Icon::Star => {
             r#"<path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9Z"/>"#
         }
+        Icon::Clock => r#"<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>"#,
         Icon::Back => r#"<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>"#,
         Icon::Home => r#"<path d="m3 11 9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>"#,
         Icon::Sidebar => r#"<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>"#,

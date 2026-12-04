@@ -39,8 +39,38 @@
   handed to the browser as a plain link so they never sit in page memory (its own download list
   then shows the progress).
 
+## Trash
+
+- Everything that is deleted goes to the trash first: the Delete button and bulk Delete, a folder
+  moved over a name, and **WebDAV `DELETE`** (and a WebDAV `MOVE`/`COPY` that overwrites a file
+  moves the replaced file to the trash). Nothing a sync client deletes is gone for good at once.
+  The item keeps its path, so **Restore** puts it back where it was; if that name was taken in the
+  meantime it comes back beside it as `name (1)`.
+- The trash page says when each item goes (`Deleted for good in 29 days`). A background job removes
+  what has been there longer than `ARTCRAFT_TRASH_DAYS` (default 30; `0` never): one minute after the
+  server starts (so a server that was off catches up) and then every hour.
+  **Delete forever** and **Empty trash** remove at once.
+- Deleting a file also removes its stars and shares; restoring does not bring them back.
+- `GET /api/trash` carries `expires_at` for each item (0 when the trash is kept for ever).
+
+## Recent, Starred and storage
+
+- **Recent** (`/recent`, `GET /api/files/recent?limit=`) is the newest files of the account by
+  modification time, folders not included, with the folder each lives in. It reads the folder on the
+  disk, so a file changed by WebDAV or by hand shows up too. Up to 200 are listed (60 in the page).
+- **Starred** (`/starred`, `GET /api/files/starred`) lists every starred file and folder across
+  folders. A star whose item was removed from outside is dropped when it is listed.
+- Rows in both pages have the same buttons as in My files (open, star, share, rename, move, copy,
+  delete) and the same bulk bar. Download groups the ticked items by folder, one zip per folder.
+- **Storage** (`GET /api/files/usage`): bytes and counts in the account's files, the bytes in its
+  trash (which also take room), and the free space of the disk the data lives on. The sidebar shows
+  them (under the title on a phone). There are no per-user limits yet: the bar is files plus trash
+  out of that plus the free space.
+
 ## Tests
 
 `cargo test -p artcraft-cloud-server` covers folder uploads, parallel uploads into one new folder,
 bulk actions, stars, per-user isolation and the streamed zip (round trip, zip64, cancelled client).
 `tests/e2e/files.js` drives the real shell in Chrome (see its header for the fixtures).
+The trash window and cleanup, restore with a taken name, Recent, Starred, usage, per-user isolation and
+WebDAV deletes are in `library_tests.rs`; `tests/e2e/library.js` drives them in Chrome.

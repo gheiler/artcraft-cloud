@@ -122,6 +122,11 @@ Delete group	Elimina gruppo
 Delete link	Elimina link
 Delete mailbox and mail	Elimina casella e posta
 Delete mailbox…	Elimina casella…
+Delete {name} forever	Elimina {name} definitivamente
+Deleted for good in {n} days	Eliminato definitivamente tra {n} giorni
+Deleted for good today	Eliminato definitivamente oggi
+Deleted for good tomorrow	Eliminato definitivamente domani
+Deleted {date}	Eliminato il {date}
 Description	Descrizione
 Details	Dettagli
 Disable	Disattiva
@@ -225,6 +230,8 @@ Isolation	Isolamento
 Isolation changed	Isolamento modificato
 Isolation for {app}	Isolamento di {app}
 Isolation…	Isolamento…
+Items stay here for {days} days, then they are deleted for good.	Gli elementi restano qui per {days} giorni, poi vengono eliminati definitivamente.
+Items stay here until you delete them.	Gli elementi restano qui finché non li elimini.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Mantieni artcraftCloud e le sue app aggiornati in un solo passaggio. Prima viene fatto un backup del database, e l'ultimo aggiornamento si può annullare.
 Language	Lingua
 Last check	Ultimo controllo
@@ -293,6 +300,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Nessuna ap
 No app takes this from the drive yet.	Nessuna app lo prende ancora dal drive.
 No backups yet.	Nessun backup per ora.
 No files of that kind here.	Nessun file di questo tipo qui.
+No files yet. The ones you add or change show up here.	Ancora nessun file. Quelli che aggiungi o modifichi compaiono qui.
 No folders inside.	Nessuna cartella all'interno.
 No groups yet. Groups let you share with a team in one step.	Ancora nessun gruppo. I gruppi permettono di condividere con un team in un solo passaggio.
 No installed app opens {name}.	Nessuna app installata apre {name}.
@@ -312,6 +320,7 @@ Not listed yet	Non ancora elencato
 Not verified	Non verificata
 Nothing has been shared with you yet.	Nessuno ha ancora condiviso nulla con te.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Ancora niente qui. Trascina file o cartelle in un punto qualsiasi di questa pagina, o crea un documento qui sopra.
+Nothing is starred yet. Star a file or folder to find it here.	Ancora niente con la stella. Aggiungi una stella a un file o una cartella per trovarli qui.
 Now in the official registry	Ora nel registro ufficiale
 Off	Disattivate
 Older	Precedenti
@@ -367,6 +376,7 @@ Publisher	Editore
 Purpose	Scopo
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync copia in entrambe le direzioni. La prima esecuzione richiede --resync. Poi esegua il secondo comando (o un’attività pianificata) per tenere allineati cartella e cloud. Se entrambi i lati modificano lo stesso file, rclone li tiene entrambi e aggiunge a uno un suffisso di conflitto.
 Read from and write to the clipboard while the app is open.	Leggi e scrivi negli appunti mentre l’app è aperta.
+Recent	Recenti
 Recommended	Consigliata
 Regular (same origin)	Regolare (stessa origine)
 Remove	Rimuovi
@@ -381,6 +391,8 @@ Rename {current}	Rinomina {current}
 Reset password	Reimposta password
 Restarting…	Riavvio…
 Restore	Ripristina
+Restore {name}	Ripristina {name}
+Restored to {path}.	Ripristinato in {path}.
 Revoke	Revoca
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Revocare la password dell’app «{name}»? Quel computer non si collegherà più finché non ne aggiunge una nuova.
 Risk	Rischio
@@ -428,6 +440,7 @@ Shared by me	Condivisi da me
 Shared files	File condivisi
 Shared link	Link condiviso
 Shared with me	Condivisi con me
+Show in folder	Mostra nella cartella
 Shown next to your comments.	Mostrate accanto ai tuoi commenti.
 Shown on comments, tracked changes and document properties.	Mostrato su commenti, revisioni e proprietà del documento.
 Sign in	Accedi
@@ -451,12 +464,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	L'indirizzo web di Stalwart come lo raggiunge questo server, ad es. http://stalwart:8080 con il profilo compose mail.
 Star	Aggiungi la stella
 Star {name}	Aggiungi una stella a {name}
+Starred	Con stella
 Starred {n} items.	{n} elementi con la stella.
 Starred.	Stella aggiunta.
 Starting…	Avvio…
 Status	Stato
 Stop sharing	Interrompi condivisione
-Storage	Archiviazione
+Storage	Spazio
 Stored encrypted and never shown. Leave empty to keep it.	Salvato cifrato e mai mostrato. Lascia vuoto per mantenerlo.
 Stored encrypted on this server and never shown again.	Salvato cifrato su questo server e mai più mostrato.
 Suggested	Suggerita
@@ -528,6 +542,9 @@ Tick “continue anyway” below if you still want to save.	Seleziona “Continu
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Spunti «Memorizza questa password nel mio portachiavi» se vuole salvarla. La cartella compare poi in Posizioni nella barra laterale del Finder.
 To mount with davfs2:	Per montare con davfs2:
 Toggle sidebar	Mostra o nascondi la barra laterale
+Open menu	Apri il menu
+Close menu	Chiudi il menu
+More actions for {name}	Altre azioni per {name}
 Too many tries. Wait a few minutes and try again.	Troppi tentativi. Attendi qualche minuto e riprova.
 Transfers	Trasferimenti
 Trash	Cestino
@@ -638,4 +655,7 @@ serial {serial}	seriale {serial}
 {n} in progress	{n} in corso
 {n} items	{n} elementi
 {n} selected	{n} selezionati
+{size} free on this server	{size} liberi su questo server
+{size} in the trash	{size} nel cestino
+{size} used	{size} usati
 {when} by {who}	{when} da {who}

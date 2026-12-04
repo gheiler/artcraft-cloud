@@ -1046,27 +1046,27 @@ fn IsolationPicker(
                 <tbody>
                     <tr>
                         <th>{t("Browser storage")}</th>
-                        <td>{t("None — settings go through the bridge")}</td>
-                        <td>{t("Full (localStorage, IndexedDB, cookies)")}</td>
-                        <td>{t("Own origin (localStorage, IndexedDB, cookies on the apps host)")}</td>
+                        <td data-label={t("Sandboxed iframe")}>{t("None — settings go through the bridge")}</td>
+                        <td data-label={t("Regular (same origin)")}>{t("Full (localStorage, IndexedDB, cookies)")}</td>
+                        <td data-label={t("Separate domain")}>{t("Own origin (localStorage, IndexedDB, cookies on the apps host)")}</td>
                     </tr>
                     <tr>
                         <th>{t("Signed-in session")}</th>
-                        <td>{t("No")}</td>
-                        <td>{t("Yes — the app can act as the signed-in user")}</td>
-                        <td>{t("No")}</td>
+                        <td data-label={t("Sandboxed iframe")}>{t("No")}</td>
+                        <td data-label={t("Regular (same origin)")}>{t("Yes — the app can act as the signed-in user")}</td>
+                        <td data-label={t("Separate domain")}>{t("No")}</td>
                     </tr>
                     <tr>
                         <th>{t("Setup")}</th>
-                        <td>{t("None (default)")}</td>
-                        <td>{t("None, plus the extra confirmation")}</td>
-                        <td>{t("ARTCRAFT_APPS_URL and a second hostname")}</td>
+                        <td data-label={t("Sandboxed iframe")}>{t("None (default)")}</td>
+                        <td data-label={t("Regular (same origin)")}>{t("None, plus the extra confirmation")}</td>
+                        <td data-label={t("Separate domain")}>{t("ARTCRAFT_APPS_URL and a second hostname")}</td>
                     </tr>
                     <tr>
                         <th>{t("Risk")}</th>
-                        <td>{t("Low — opaque origin")}</td>
-                        <td>{t("High — treat this like giving the app your login")}</td>
-                        <td>{t("Low — no session, own origin")}</td>
+                        <td data-label={t("Sandboxed iframe")}>{t("Low — opaque origin")}</td>
+                        <td data-label={t("Regular (same origin)")}>{t("High — treat this like giving the app your login")}</td>
+                        <td data-label={t("Separate domain")}>{t("Low — no session, own origin")}</td>
                     </tr>
                 </tbody>
             </table>

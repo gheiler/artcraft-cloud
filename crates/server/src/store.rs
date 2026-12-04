@@ -279,10 +279,14 @@ impl Store {
             let parent = root.join(rel.parent().to_path());
             fs::create_dir_all(&parent)?;
         }
+        // The name may have been taken again since (a file saved over it, or the same name
+        // uploaded): the item comes back beside it as `name (1)` rather than not at all.
+        let rel = if contained_parent(&root, &rel)?.exists() {
+            rel.parent().join_name(&self.free_name(owner, &rel.parent(), &row.name)?)?
+        } else {
+            rel
+        };
         let dest = contained_parent(&root, &rel)?;
-        if dest.exists() {
-            return Err(Error::Exists);
-        }
         let src = self.trash_root.join(owner.to_string()).join(id).join(&row.name);
         fs::rename(&src, &dest)?;
         let _ = fs::remove_dir_all(self.trash_root.join(owner.to_string()).join(id));

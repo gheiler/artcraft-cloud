@@ -87,6 +87,12 @@ pub struct Ui {
     /// The open document was reached from the drive (so Back returns there in history).
     pub from_drive: RwSignal<bool>,
     pub sidebar_collapsed: RwSignal<bool>,
+    /// A phone-sized window (at most `MOBILE_QUERY`): the menu is a drawer and rows share one menu.
+    pub mobile: RwSignal<bool>,
+    /// The drawer menu is open (only on a phone).
+    pub nav_open: RwSignal<bool>,
+    /// The path whose overflow menu is open (only on a phone).
+    pub row_menu: RwSignal<Option<String>>,
     /// The user's Settings (theme, language, name in documents…).
     pub prefs: RwSignal<Preferences>,
     pub editor: Editor,
@@ -104,6 +110,9 @@ impl Ui {
             tick: RwSignal::new(0),
             from_drive: RwSignal::new(false),
             sidebar_collapsed: RwSignal::new(local_flag(SIDEBAR_KEY)),
+            mobile: RwSignal::new(media_matches(MOBILE_QUERY)),
+            nav_open: RwSignal::new(false),
+            row_menu: RwSignal::new(None),
             prefs: RwSignal::new(Preferences::default()),
             editor: Editor::new(),
         }
@@ -165,6 +174,15 @@ pub fn set_global(ui: Ui) {
 pub fn ui() -> Ui {
     UI.with(|slot| slot.get())
         .expect("App sets the shared state first")
+}
+
+/// Keep in step with the phone breakpoint in style.css.
+pub const MOBILE_QUERY: &str = "(max-width: 768px)";
+
+pub fn media_matches(query: &str) -> bool {
+    web_sys::window()
+        .and_then(|w| w.match_media(query).ok().flatten())
+        .is_some_and(|m| m.matches())
 }
 
 const SIDEBAR_KEY: &str = "artcraft-cloud:sidebar-collapsed";
