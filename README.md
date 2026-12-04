@@ -182,11 +182,14 @@ on the server (`GET`/`PUT /api/preferences`), so it follows you between browsers
 
 - **Theme**: System, Light or Dark. The shell switches at once (SnowUI-Dark tokens from the SnowUI
   Figma file's dark mode; *System* follows `prefers-color-scheme`).
-- **Interface language**: *Same as the browser* or one of 44 languages, the union of what the apps
+- **Interface language**: *Same as the browser* or one of 49 languages, the union of what the apps
   ship (WordCraft 29, PdfCraft 36, GridCraft 19, CADCraft 19, LightCraft 18, CalendarCraft 6). Each app only gets a
-  language it has; the page shows which. The shell itself is translated into **English, German,
-  Spanish, French, Italian and Brazilian Portuguese** (`crates/shell/locales/*.tsv`, English source
-  text as the key, English fallback); for another language it shows English. A change reloads the page.
+  language it has; the page shows which. The shell itself is translated into **all 24 official EU
+  languages** (Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German,
+  Greek, Hungarian, Irish, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian,
+  Slovak, Slovenian, Spanish, Swedish) plus Brazilian Portuguese (`crates/shell/locales/*.tsv`,
+  English source text as the key, English fallback: a string added later and not yet translated shows
+  in English); for another language it shows English. A change reloads the page.
 - **Name and initials** for comments, tracked changes and document properties (empty = your account
   name and its initials).
 - **Measurement units**: each app's default, inches, centimeters, millimeters or points.

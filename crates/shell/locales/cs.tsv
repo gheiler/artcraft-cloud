@@ -1,0 +1,634 @@
+# artcraftCloud shell, cs: English<TAB>translation. Keep {placeholders}.
+(your own registry keys)	(vlastní klíče registru)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Před každou aktualizací se pořídí kopie databáze. Nejnovějších 5 se uchovává na serveru v data/backups; soubory, které lidé uložili, v ní nejsou, protože je aktualizace nemění.
+A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub vlastník/repozitář s obvyklými zip soubory vydání, nebo https adresa manifestu.
+Account	Účet
+Accounts	Účty
+Action	Akce
+Actions	Akce
+Active	Aktivní
+Add	Přidat
+Add a member	Přidat člena
+Add a person	Přidat osobu
+Add domain	Přidat doménu
+Add people or groups	Přidat osoby nebo skupiny
+Adding {app}	Přidávání aplikace {app}
+Address for Finder and Linux	Adresa pro Finder a Linux
+Address to confirm	Adresa k potvrzení
+Admin	Správce
+Admin account	Účet správce
+Admin account (fallback)	Účet správce (záložní)
+All	Vše
+Allow the app to enter full screen.	Povolit aplikaci přejít na celou obrazovku.
+Allowed by the registry	Povoleno registrem
+Also put back the database from the backup taken before the update. Changes made since are lost.	Obnovit také databázi ze zálohy pořízené před aktualizací. Změny od té doby se ztratí.
+Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Vždy zahrnuto pro aplikaci s hostitelským mostem: úprava a uložení otevřeného souboru a vytvoření nového souboru přes dialog uložení shellu.
+An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Doporučuje se klíč API ze Stalwartu: v administraci Stalwartu otevřete Účet › Přihlašovací údaje › Klíče API, vytvořte klíč s oprávněními nastavenými na Inherit a vložte ho. Nebo se jednou přihlaste jako správce Stalwartu a nechte artcraftCloud klíč vytvořit. S receptem cloud-init je to už hotovo.
+and {n} more	a dalších: {n}
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	Aplikace Soubory v Androidu nemá klienta WebDAV. Použij aplikaci pro soubory, která ho má: FolderSync, Solid Explorer nebo WebDAV Provider, případně rclone v Termuxu.
+Animations	Animace
+Anyone with the link	Kdokoli s odkazem
+Anyone with the link can edit	Kdokoli s odkazem může upravovat
+Anyone with the link can view	Kdokoli s odkazem může zobrazit
+API key	Klíč API
+API key (recommended)	Klíč API (doporučeno)
+API key created and stored. The admin password was not kept.	Klíč API byl vytvořen a uložen. Heslo správce se neuchovalo.
+App	Aplikace
+App id	ID aplikace
+App password revoked.	Heslo aplikace bylo zrušeno.
+App passwords	Hesla aplikací
+App registry	Registr aplikací
+Appearance	Vzhled
+Applies to	Platí pro
+Applying auto-updates…	Používají se automatické aktualizace…
+Apps	Aplikace
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Aplikace pocházejí z registru aplikací artcraftCloud, podepsaného seznamu aplikací a verzí, které je bezpečné spouštět. Tady aplikaci nainstaluješ, zapneš nebo odebereš. Verze, automatická aktualizace a Aktualizovat jsou na stránce Aktualizace.
+Apps origin is {origin}.	Původ aplikací je {origin}.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL a druhý název hostitele
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	artcraftCloud se za asi minutu restartuje s verzí {version}. Tato stránka se po návratu znovu načte.
+artcraftCloud {version} is running.	artcraftCloud {version} běží.
+Ask your administrator	Zeptejte se svého správce
+At least 10 characters. Your other sessions are signed out.	Alespoň 10 znaků. Vaše ostatní relace budou odhlášeny.
+Audit log	Auditní protokol
+Auto-update	Automatická aktualizace
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	Automatická aktualizace je pro každou aplikaci zvlášť a je vypnutá, dokud ji nezapneš. Samotný artcraftCloud se aktualizuje jen po stisknutí Aktualizovat vše, ne automaticky.
+Auto-updates finished.	Automatické aktualizace dokončeny.
+Autosave	Automatické ukládání
+Autosaving…	Automatické ukládání…
+Available	Dostupné
+Back to your files	Zpět na vaše soubory
+Back up now	Zálohovat nyní
+Backed up.	Zálohováno.
+Backing up the database…	Zálohuje se databáze…
+Backups	Zálohy
+Blocked	Zablokováno
+Browser storage	Úložiště prohlížeče
+Can edit	Může upravovat
+Can view	Může zobrazit
+Cancel	Zrušit
+Cancelled	Zrušeno
+Centimeters	Centimetry
+Change password	Změnit heslo
+Changing {app}	Změna aplikace {app}
+Check for versions	Zkontrolovat verze
+Check now	Zkontrolovat nyní
+Checking signatures and checksums…	Kontrola podpisů a kontrolních součtů…
+Checking…	Kontrola…
+Checksum from the app's source	Kontrolní součet ze zdroje aplikace
+Checksum from the registry	Kontrolní součet z registru
+Choose a file	Vyberte soubor
+Choose a folder, then name the file. The app cannot see the rest of your drive.	Vyberte složku a pojmenujte soubor. Aplikace nevidí zbytek vašeho disku.
+Choose how this app is kept apart from the rest of artcraftCloud. You can change this later. Sandboxed iframe is the default.	Vyberte, jak se tato aplikace oddělí od zbytku artcraftCloudu. Později to můžete změnit. Výchozí je izolovaný iframe.
+Clear	Vymazat
+Clear selection	Zrušit výběr
+Clipboard	Schránka
+Close	Zavřít
+Collapse	Sbalit
+Collapse or expand	Sbalit nebo rozbalit
+Collapse sidebar	Sbalit postranní panel
+Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Přípony oddělené čárkami, které má aplikace otevírat, například md,txt. Neberou se ze zipu.
+Comma-separated suffixes, for example md,txt.	Přípony oddělené čárkami, například md,txt.
+Computer	Počítač
+Confirm new password	Potvrďte nové heslo
+Connect a mail server first.	Nejprve připojte poštovní server.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Připojte poštovní server Stalwart. Lidé, jejichž e-mailová adresa patří do některé z jeho domén, tam mohou dostat schránku. MailCraft ji otevře bez dotazu na heslo a ostatní poštovní aplikace se přihlásí adresou a heslem artcraftCloudu.
+Connect to your computer	Připoj se ke svému počítači
+Connected.	Připojeno.
+Continue anyway	Přesto pokračovat
+Copied	Zkopírováno
+Copied.	Zkopírováno.
+Copy	Kopírovat
+Copy built into this artcraftCloud	Kopie zabudovaná do tohoto artcraftCloudu
+Copy here	Kopírovat sem
+Copy rclone commands	Kopírovat příkazy rclone
+Copy {name}	Kopírovat {name}
+Could not find a free name.	Nepodařilo se najít volný název.
+Could not save file types.	Typy souborů se nepodařilo uložit.
+Could not save the settings: {error}	Nastavení se nepodařilo uložit: {error}
+Create	Vytvořit
+Create a mailbox for this address on the mail server	Vytvořit schránku pro tuto adresu na poštovním serveru
+Create app password	Vytvořit heslo aplikace
+Create group	Vytvořit skupinu
+Create link	Vytvořit odkaz
+Create the mailbox {address} on the mail server	Vytvořit schránku {address} na poštovním serveru
+Created	Vytvořeno
+Current password	Současné heslo
+Danger zone	Nebezpečná zóna
+Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Pozor: běžná aplikace nainstalovaná zvenčí může volat API s vaší relací a ukládat data v prohlížeči. Zaškrtněte níže další potvrzení.
+Dark	Tmavý
+Delete	Smazat
+Delete forever	Smazat navždy
+Delete forever?	Smazat navždy?
+Delete group	Smazat skupinu
+Delete link	Smazat odkaz
+Delete mailbox and mail	Smazat schránku a poštu
+Delete mailbox…	Smazat schránku…
+Description	Popis
+Details	Podrobnosti
+Disable	Zakázat
+Disabled	Zakázáno
+Discard changes	Zahodit změny
+Discard unsaved changes?	Zahodit neuložené změny?
+Disconnect	Odpojit
+Disconnected. Mailboxes stay on the mail server; people keep their email addresses.	Odpojeno. Schránky zůstávají na poštovním serveru; lidé si ponechají své e-mailové adresy.
+Dismiss	Zavřít
+Documents	Dokumenty
+Domains	Domény
+Done.	Hotovo.
+Download	Stáhnout
+Download {name}	Stáhnout {name}
+Downloaded · {size}	Staženo · {size}
+Downloading…	Stahování…
+Downloading… {percent}%	Stahování… {percent} %
+Drag to move	Přetažením přesunete
+Drop to upload to My files	Pusťte pro nahrání do Mých souborů
+Drop to upload to {folder}	Pusťte pro nahrání do {folder}
+Each app's default	Výchozí pro každou aplikaci
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Každé heslo se zobrazí jen jednou. Ukládá se jako hash, stejně jako tvé přihlašovací heslo, a funguje dál, i když toto heslo změníš. Zruš ho, pokud se počítač ztratí.
+Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Úprava a uložení otevřeného souboru a vytvoření nového souboru přes dialog uložení shellu (složku a název vybíráte vy).
+Email	E-mail
+Email (optional)	E-mail (volitelné)
+Email address	E-mailová adresa
+Email address only	Pouze e-mailová adresa
+Email for {username}	E-mail pro {username}
+Email saved.	E-mail uložen.
+Empty the trash?	Vysypat koš?
+Empty trash	Vysypat koš
+Enable	Povolit
+Enabled	Povoleno
+Enter a GitHub owner/repo or an https manifest URL.	Zadejte GitHub vlastníka/repozitář nebo https adresu manifestu.
+Every app in the registry is installed.	Je nainstalována každá aplikace z registru.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Každý dostane schránku sám: noví lidé při vytvoření (jejich uživatelské jméno v poštovní doméně), všichni ostatní při dalším přihlášení nebo při prvním otevření MailCraftu. Nastavte e-mail jinde v části Lidé, pokud chcete někoho vyřadit.
+Everything in the trash is deleted for good. This cannot be undone.	Vše v koši bude trvale smazáno. Nelze to vrátit zpět.
+Everything is up to date.	Vše je aktuální.
+Expand	Rozbalit
+Expand sidebar	Rozbalit postranní panel
+expired: new apps cannot be installed until it is renewed	vypršelo: nové aplikace nelze instalovat, dokud se nepodaří obnovit
+Expires	Vyprší
+Fades and smooth scrolling in the apps.	Prolínání a plynulé posouvání v aplikacích.
+Failed.	Selhalo.
+Fetched from the registry	Staženo z registru
+File name	Název souboru
+File types	Typy souborů
+File types for {app}	Typy souborů pro {app}
+File types…	Typy souborů…
+Files	Soubory
+Filter by app	Filtrovat podle aplikace
+Finished	Dokončeno
+Finished with problems: {error}	Dokončeno s problémy: {error}
+Folder	Složka
+Folder name	Název složky
+Folder {name}	Složka {name}
+Folders keep their structure.	Složky si zachovají svou strukturu.
+For rulers, margins and sizes.	Pro pravítka, okraje a velikosti.
+From this device…	Z tohoto zařízení…
+Full (localStorage, IndexedDB, cookies)	Plné (localStorage, IndexedDB, cookies)
+Full name (optional)	Celé jméno (volitelné)
+Full screen	Celá obrazovka
+GitHub releases	Vydání na GitHubu
+Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Přidělte člověku e-mailovou adresu v části Lidé. Je-li její doména na tomto serveru, artcraftCloud vytvoří schránku s heslem dané osoby do artcraftCloudu, takže může používat i jiné poštovní aplikace, a změní ho vždy, když osoba změní své. MailCraft se přihlašuje samostatným heslem aplikace, které tento server uchovává zapečetěné. Zakázání osoby pozastaví schránku, takže se žádná poštovní aplikace nemůže přihlásit ani odesílat, dokud osobu znovu nepovolíte, zatímco pošta pro ni stále dochází; odebrání schránky ji odpojí, pokud se nerozhodnete ji smazat.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: otevři adresní řádek. Vlož „Adresu pro Finder a Linux“ z této stránky.
+Grants for {app}	Oprávnění pro {app}
+Grants…	Oprávnění…
+Group {group}	Skupina {group}
+Group · 1 member	Skupina · 1 člen
+Group · {count} members	Skupina · členů: {count}
+Groups	Skupiny
+Handed off from the previous app.	Předáno z předchozí aplikace.
+Has a mailbox on the mail server	Má schránku na poštovním serveru
+Hide	Skrýt
+High — treat this like giving the app your login	Vysoké – berte to, jako byste aplikaci dávali své přihlášení
+Host bridge	Hostitelský most
+How the modes compare	Srovnání režimů
+I understand this app can act as the signed-in user and I still want regular isolation.	Rozumím, že tato aplikace může jednat jako přihlášený uživatel, a přesto chci běžnou izolaci.
+I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Rozumím, že tato verze není na seznamu důvěryhodných artcraftCloudu, a důvěřuji souboru, který přidávám.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	V File Exploreru zvol This PC ▸ Map network drive. Jako složku vlož adresu WebDAV z této stránky.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	Ve Finderu otevři Go ▸ Connect to Server nebo stiskni Command-K.
+In use	Používá se
+Inches	Palce
+Incoming (IMAP)	Příchozí (IMAP)
+Incompatible	Nekompatibilní
+Initials	Iniciály
+Install	Nainstalovat
+Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Nainstalujte aplikaci, která není na seznamu důvěryhodných artcraftCloudu. Běží v izolovaném prostoru (sandboxu) na tomto webu a nemůže používat přihlášenou relaci. Přidávejte jen software, kterému důvěřujete.
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Nové povolené verze nainstaluje samo. Kontroluje se při startu serveru, každých 6 hodin a po stisknutí Zkontrolovat nyní.
+Install unverified app	Nainstalovat neověřenou aplikaci
+Installed	Nainstalováno
+Installed by hand	Nainstalováno ručně
+Installing artcraftCloud {version}	Instaluje se artcraftCloud {version}
+Installing…	Instalace…
+Interface language	Jazyk rozhraní
+iPhone and iPad	iPhone a iPad
+Isolation	Izolace
+Isolation changed	Izolace změněna
+Isolation for {app}	Izolace pro {app}
+Isolation…	Izolace…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Udržuj artcraftCloud a jeho aplikace aktuální jediným krokem. Databáze se nejdřív zálohuje a poslední aktualizaci lze vrátit zpět.
+Language	Jazyk
+Last check	Poslední kontrola
+Last checked: {when}	Naposledy zkontrolováno: {when}
+Last fetched	Naposledy staženo
+Last update	Poslední aktualizace
+Last used	Naposledy použito
+Latest	Nejnovější
+Light	Světlý
+Light, dark, or the same as your system.	Světlý, tmavý, nebo podle systému.
+Link copied.	Odkaz zkopírován.
+Link created and copied.	Odkaz vytvořen a zkopírován.
+Link permission	Oprávnění odkazu
+Links	Odkazy
+Linux	Linux
+Loading	Načítání
+Low — no session, own origin	Nízké – bez relace, vlastní původ
+Low — opaque origin	Nízké – neprůhledný původ
+Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Malá písmena, číslice a pomlčky. Stane se názvem složky pod /apps.
+macOS	macOS
+Mail	Pošta
+Mail host for other apps	Poštovní hostitel pro jiné aplikace
+mail password at next sign-in	heslo k poště při dalším přihlášení
+mail password not updated	heslo k poště nebylo aktualizováno
+Mail server	Poštovní server
+Mail server saved.	Poštovní server uložen.
+Mailbox	Schránka
+Mailbox deleted from the mail server.	Schránka byla smazána z poštovního serveru.
+mailbox not suspended yet	schránka zatím není pozastavena
+mailbox still suspended	schránka je stále pozastavena
+mailbox suspended	schránka je pozastavena
+Mailbox unlinked. It is still on the mail server.	Schránka odpojena. Stále je na poštovním serveru.
+Mailbox {address} created.	Schránka {address} vytvořena.
+Mailboxes	Schránky
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft jim tuto schránku otevře. Chcete-li změnit adresu, nejprve schránku odpojte.
+Make admin	Nastavit jako správce
+Make it the default app for these file types, even if an official app already opens them	Nastavit jako výchozí aplikaci pro tyto typy souborů, i když je už otevírá oficiální aplikace
+Make this the default app for these types if an official app already opens them	Nastavit jako výchozí aplikaci pro tyto typy, pokud je už otevírá oficiální aplikace
+Make user	Nastavit jako uživatele
+Manifest URL	Adresa manifestu
+Measurement units	Jednotky měření
+Member	Člen
+Millimeters	Milimetry
+Modified	Změněno
+Move	Přesunout
+Move here	Přesunout sem
+Move to trash	Přesunout do koše
+Move {name}	Přesunout {name}
+Move {name} to the trash?	Přesunout {name} do koše?
+Move {n} items	Přesunout položky: {n}
+Move {n} items to the trash?	Přesunout položky do koše: {n}?
+Moved to the trash.	Přesunuto do koše.
+Moved {n} items to the trash.	Položek přesunutých do koše: {n}.
+Moved {n} items.	Položek přesunuto: {n}.
+Moved.	Přesunuto.
+My files	Moje soubory
+Name	Název
+Navigation	Navigace
+never	nikdy
+Never	Nikdy
+New document	Nový dokument
+New folder	Nová složka
+New group name	Název nové skupiny
+New name	Nový název
+New password	Nové heslo
+New password for {username}	Nové heslo pro {username}
+New {app} document	Nový dokument v aplikaci {app}
+Newer	Novější
+No	Ne
+No app installs, updates or removals have been recorded yet.	Zatím nebyla zaznamenána žádná instalace, aktualizace ani odebrání aplikací.
+No app opens this kind of file by its name. Pick one, or download it.	Žádná aplikace tento druh souboru podle názvu neotevře. Vyberte některou, nebo soubor stáhněte.
+No app takes this from the drive yet.	Žádná aplikace zatím tohle z disku nepřebírá.
+No backups yet.	Zatím žádné zálohy.
+No files of that kind here.	Nejsou tu žádné soubory tohoto druhu.
+No folders inside.	Uvnitř nejsou žádné složky.
+No groups yet. Groups let you share with a team in one step.	Zatím žádné skupiny. Skupiny umožňují sdílet s týmem jedním krokem.
+No installed app opens {name}.	Žádná nainstalovaná aplikace neotevře {name}.
+No mail server is connected, so only the address is kept.	Není připojen žádný poštovní server, uchová se tedy jen adresa.
+No matching files in this folder.	V této složce nejsou žádné odpovídající soubory.
+No registry	Žádný registr
+No update has been made from this page yet.	Z této stránky zatím nebyla provedena žádná aktualizace.
+None (default)	Žádná (výchozí)
+None (zip only)	Žádná (jen zip)
+None — settings go through the bridge	Žádná – nastavení jdou přes most
+None, plus the extra confirmation	Žádná, plus další potvrzení
+Not connected.	Nepřipojeno.
+Not in the registry	Není v registru
+Not installed	Není nainstalováno
+Not installed yet	Zatím nenainstalováno
+Not listed yet	Zatím není na seznamu
+Not verified	Neověřeno
+Nothing has been shared with you yet.	Zatím s vámi nikdo nic nesdílel.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Zatím tu nic není. Pusťte soubory nebo složky kamkoli na tuto stránku, nebo výše vytvořte dokument.
+Now in the official registry	Nyní v oficiálním registru
+Off	Vypnuto
+Older	Starší
+On	Zapnuto
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	S rclone 1.66 nebo novějším můžeš přidat --create-empty-src-dirs --compare size,modtime --resilient.
+Only admins manage people.	Lidi spravují jen správci.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Instalují se jen verze uvedené v podepsaném registru aplikací: aplikace s podpisem a kontrolním součtem vydavatele, artcraftCloud jako oficiální obraz podle svého digestu.
+Only the super admin manages apps.	Aplikace spravuje jen hlavní správce.
+Only the super admin sets up mail.	Poštu nastavuje jen hlavní správce.
+Only the super admin updates artcraftCloud.	artcraftCloud aktualizuje jen hlavní správce.
+Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Lze instalovat jen verze, které registr aplikací povoluje. Každá se kontroluje podle kontrolního součtu registru a podpisu vydavatele.
+Only you.	Jen vy.
+Open anyway	Přesto otevřít
+Open Apps	Otevřít Aplikace
+Open MailCraft	Otevřít MailCraft
+Open People	Otevřít Lidi
+Open setup	Otevřít nastavení
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Otevři aplikaci Soubory, klepni na nabídku ⋯ a pak na Connect to Server (v některých verzích je pod Browse).
+Open with	Otevřít v aplikaci
+Open with…	Otevřít v aplikaci…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Otevři své soubory jako složku na tomto počítači, nebo udržuj složku synchronizovanou oběma směry. Použij heslo aplikace, abys nikdy nemusel zadávat heslo k artcraftCloud do Finderu ani synchronizační aplikace.
+Open your files in Finder, File Explorer, or a sync app.	Otevři své soubory ve Finderu, File Exploreru nebo synchronizační aplikaci.
+Open {app}	Otevřít {app}
+Open {name} with	Otevřít {name} v aplikaci
+Opened document	Otevřený dokument
+Opening…	Otevírání…
+Operating system	Operační systém
+Other files on the drive	Ostatní soubory na disku
+Other mail apps	Jiné poštovní aplikace
+Outgoing (SMTP)	Odchozí (SMTP)
+Own origin (localStorage, IndexedDB, cookies on the apps host)	Vlastní původ (localStorage, IndexedDB, cookies na hostiteli aplikací)
+Password	Heslo
+password	heslo
+Password (10+ characters)	Heslo (10+ znaků)
+Password (at least 10 characters)	Heslo (alespoň 10 znaků)
+Password (optional)	Heslo (volitelné)
+Password changed for artcraftCloud and the mailbox. Their sessions were signed out.	Heslo bylo změněno pro artcraftCloud i schránku. Jejich relace byly odhlášeny.
+Password changed for artcraftCloud and your mailbox. You were signed out everywhere else.	Heslo bylo změněno pro artcraftCloud i vaši schránku. Jinde jste byli odhlášeni.
+Password changed for artcraftCloud, but not yet for your mailbox. See Other mail apps below.	Heslo bylo změněno pro artcraftCloud, ale zatím ne pro vaši schránku. Viz Jiné poštovní aplikace níže.
+Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Heslo bylo změněno, ale poštovní server ho zatím nepřijal ({error}). Jejich schránka si ponechá staré heslo, dokud se nezdaří opakovaný pokus artcraftCloudu.
+Password changed. Their sessions were signed out.	Heslo bylo změněno. Jejich relace byly odhlášeny.
+Password changed. You were signed out everywhere else.	Heslo bylo změněno. Jinde jste byli odhlášeni.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Vlož {url} (nebo {https}, pokud tvůj Mac chce https). Klikni na Connect.
+Paste {url} and sign in with the username {user} and an app password.	Vlož {url} a přihlas se uživatelským jménem {user} a heslem aplikace.
+People	Lidé
+People with access	Lidé s přístupem
+People you add find it under Shared.	Lidé, které přidáte, to najdou ve Sdílených.
+People you add see everything in this folder.	Lidé, které přidáte, uvidí vše v této složce.
+Permission	Oprávnění
+Points	Míří na
+port {port}, SSL/TLS	port {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	port {port}, SSL/TLS (nebo {starttls} se STARTTLS)
+Preparing…	Příprava…
+Publish these at your DNS provider so mail reaches this server and is trusted by others.	Zveřejněte je u svého poskytovatele DNS, aby pošta došla na tento server a ostatní mu důvěřovali.
+Publisher	Vydavatel
+Purpose	Účel
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopíruje oběma směry. První spuštění potřebuje --resync. Poté spouštěj druhý příkaz (nebo naplánovanou úlohu), aby složka a cloud zůstaly synchronizované. Pokud obě strany změní stejný soubor, rclone ponechá oba a jeden pojmenuje s příponou konfliktu.
+Read from and write to the clipboard while the app is open.	Čtení ze schránky a zápis do ní, dokud je aplikace otevřená.
+Recommended	Doporučeno
+Regular (same origin)	Běžný (stejný původ)
+Remove	Odebrat
+Remove access	Odebrat přístup
+Remove from group	Odebrat ze skupiny
+Remove source	Odebrat zdroj
+Remove star	Odebrat hvězdičku
+Remove {app} from this server? Documents stay in the drive; it is not installed again until you add it.	Odebrat {app} z tohoto serveru? Dokumenty zůstanou na disku; aplikace se znovu nenainstaluje, dokud ji nepřidáte.
+Removed	Odebráno
+Rename	Přejmenovat
+Rename {current}	Přejmenovat {current}
+Reset password	Obnovit heslo
+Restarting…	Restartuje se…
+Restore	Obnovit
+Revoke	Zrušit
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Zrušit heslo aplikace „{name}“? Tento počítač se už nepřipojí, dokud nepřidáš nové.
+Risk	Riziko
+Role	Role
+Roll back	Vrátit zpět
+Roll back the last update?	Vrátit poslední aktualizaci?
+Roll back to {version}	Vrátit na {version}
+Roll {app} back to {version}?	Vrátit {app} na {version}?
+Rolled back	Vráceno
+Rolling back the apps…	Vracejí se aplikace…
+Same as the browser	Stejně jako prohlížeč
+Same as the system	Stejně jako systém
+Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Stejný původ jako oficiální aplikace: plné úložiště prohlížeče (localStorage, IndexedDB, cookies). Aplikace může jednat jako přihlášený uživatel. Vysoké riziko – jen pro software, kterému plně důvěřujete. Tokeny oprávnění se pro otevřený soubor stále vydávají.
+Same site, opaque origin. No lasting localStorage, IndexedDB or cookies — settings go through the host bridge. Cannot use the signed-in session. No extra hostname.	Stejný web, neprůhledný původ. Žádný trvalý localStorage, IndexedDB ani cookies – nastavení jdou přes hostitelský most. Nemůže používat přihlášenou relaci. Žádný další název hostitele.
+Sandboxed iframe	Izolovaný iframe
+Save	Uložit
+Save a copy	Uložit kopii
+Save and create mailbox	Uložit a vytvořit schránku
+Save as	Uložit jako
+Save changes to the drive a few seconds after you stop typing	Ukládat změny na disk několik sekund po přestání psaní
+Save this password for {name}. It will not be shown again.	Ulož si toto heslo pro {name}. Znovu se nezobrazí.
+Saved copy of an earlier fetch	Uložená kopie dřívějšího stažení
+Saved {candidate}.	Uloženo {candidate}.
+Saved.	Uloženo.
+Saved. Each app uses it the next time it opens.	Uloženo. Každá aplikace to použije při dalším otevření.
+Security	Zabezpečení
+Select all	Vybrat vše
+Select {name}	Vybrat {name}
+Selected items	Vybrané položky
+Separate domain	Samostatná doména
+Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Samostatná doména není dostupná, dokud se ARTCRAFT_APPS_URL nenastaví na druhý název hostitele pro tentýž server (například https://apps.your-domain). V Helmu nastavte appsUrl a ingress.appsHost a pak tuto stránku znovu načtěte.
+serial {serial}	sériové číslo {serial}
+Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Poskytuje se z ARTCRAFT_APPS_URL, s vlastním skutečným původem a funkčním úložištěm prohlížeče. Nemůže používat přihlášenou relaci. Vyžaduje druhý název hostitele a certifikát.
+Server	Server
+Server address	Adresa serveru
+Server and this web interface	Server a toto webové rozhraní
+Set it up on your computer	Nastav to na svém počítači
+Set password	Nastavit heslo
+Settings	Nastavení
+Settings changed	Nastavení změněno
+Setup	Nastavení
+Share	Sdílet
+Share {name}	Sdílet {name}
+Shared	Sdílené
+Shared by me	Sdíleno mnou
+Shared files	Sdílené soubory
+Shared link	Sdílený odkaz
+Shared with me	Sdíleno se mnou
+Shown next to your comments.	Zobrazuje se u vašich komentářů.
+Shown on comments, tracked changes and document properties.	Zobrazuje se u komentářů, sledovaných změn a vlastností dokumentu.
+Sign in	Přihlásit se
+Sign in with	Přihlásit se přes
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Přihlas se uživatelským jménem {user} a heslem aplikace z této stránky (ne heslem k artcraftCloud).
+Sign in with the username {user} and an app password.	Přihlas se uživatelským jménem {user} a heslem aplikace.
+Sign out	Odhlásit se
+Signature	Podpis
+Signed by the publisher	Podepsáno vydavatelem
+Signed-in session	Přihlášená relace
+Size	Velikost
+Someone else changed this file.	Tento soubor změnil někdo jiný.
+Someone else changed this file. Save a copy to keep your version.	Tento soubor změnil někdo jiný. Uložte kopii, abyste si ponechali svou verzi.
+Source	Zdroj
+Source changed	Zdroj se změnil
+Source code	Zdrojový kód
+Source for {app}	Zdroj pro {app}
+Source URL or owner/repo	Adresa zdroje nebo vlastník/repozitář
+Source…	Zdroj…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Vlastní správce Stalwartu, např. admin@example.com. Není to vaše přihlášení do artcraftCloudu: jde o dva oddělené účty. Recept cloud-init ho ukládá do /root/artcraft-mail-admin.txt.
+Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Webová adresa Stalwartu, jak se k němu tento server dostane, např. http://stalwart:8080 s profilem mail v compose.
+Star	Hvězdička
+Star {name}	Označit hvězdičkou {name}
+Starred {n} items.	Označeno hvězdičkou: {n} položek.
+Starred.	Označeno hvězdičkou.
+Starting…	Spouštění…
+Status	Stav
+Stop sharing	Přestat sdílet
+Stored encrypted and never shown. Leave empty to keep it.	Uloženo šifrovaně a nikdy se nezobrazuje. Nechte prázdné, aby zůstalo.
+Stored encrypted on this server and never shown again.	Uloženo šifrovaně na tomto serveru a už se nikdy nezobrazí.
+Suggested	Navrženo
+Super admin	Hlavní správce
+Switch this install to the official, trusted build from the app registry?	Přepnout tuto instalaci na oficiální, důvěryhodné sestavení z registru aplikací?
+Switch to official	Přepnout na oficiální
+System	Systém
+Test connection	Vyzkoušet připojení
+Testing…	Zkoušení…
+That app	Ta aplikace
+The account was created, but the mail server did not create the mailbox. Try again from Email.	Účet byl vytvořen, ale poštovní server schránku nevytvořil. Zkuste to znovu z části E-mail.
+The account was disabled and its mailbox suspended.	Účet byl zakázán a jeho schránka pozastavena.
+The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Účet byl zakázán, ale poštovní server schránku zatím nepozastavil ({error}). artcraftCloud to zkouší znovu každých pár minut.
+The account was enabled and its mailbox restored.	Účet byl povolen a jeho schránka obnovena.
+The account was enabled, but the mail server did not restore the mailbox yet ({error}). artcraftCloud retries every few minutes.	Účet byl povolen, ale poštovní server schránku zatím neobnovil ({error}). artcraftCloud to zkouší znovu každých pár minut.
+The admin password is then kept on this server (encrypted). An API key can be revoked on its own without changing the admin password.	Heslo správce se pak uchová na tomto serveru (šifrovaně). Klíč API lze zrušit samostatně, aniž by se měnilo heslo správce.
+The app can open or insert other files you pick in the shell's file dialog (File ▸ Open, a picture…). It still cannot use your signed-in session. Only grant this if you trust the app with any file you might choose.	Aplikace může otevírat nebo vkládat další soubory, které vyberete v dialogu souborů shellu (Soubor ▸ Otevřít, obrázek…). Stále nemůže používat vaši přihlášenou relaci. Povolte to jen tehdy, pokud aplikaci důvěřujete s jakýmkoli souborem, který byste mohli vybrat.
+The app can open or insert other files you pick in the shell's file dialog. Only grant this if you trust the app with any file you might choose.	Aplikace může otevírat nebo vkládat další soubory, které vyberete v dialogu souborů shellu. Povolte to jen tehdy, pokud aplikaci důvěřujete s jakýmkoli souborem, který byste mohli vybrat.
+The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Aplikace otevírá a ukládá dokument, který jste vybrali, a nový soubor může vytvořit jen tam, kam ho určíte v dialogu uložení. Zbytek vašeho disku nedostane, pokud to níže také nepovolíte.
+The app registry is up to date.	Registr aplikací je aktuální.
+The app sent a save with no bytes.	Aplikace poslala uložení bez dat.
+The connection broke.	Spojení se přerušilo.
+The current password is not right.	Současné heslo není správné.
+The drive and the apps that have this language use it.	Používá ho disk a aplikace, které tento jazyk mají.
+The drive is not translated into this language yet and shows English; the apps that have it use it.	Disk zatím není do tohoto jazyka přeložen a zobrazuje angličtinu; aplikace, které ho mají, ho používají.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	Složka, kterou připojíš ve Finderu nebo File Exploreru, je živá, ale není to záloha a některé aplikace nerady pracují na síťovém disku. Pro skutečnou obousměrnou kopii na tomto počítači použij rclone bisync nebo synchronizační klient jako Cyberduck, Mountain Duck či WinSCP.
+The last server update did not go through: {message}	Poslední aktualizace serveru se nezdařila: {message}
+The last update was rolled back.	Poslední aktualizace byla vrácena.
+The mail server does not serve this domain, so only the address is kept.	Poštovní server tuto doménu neobsluhuje, uchová se tedy jen adresa.
+The mail server has no domains yet. Add the one your addresses end in.	Poštovní server zatím nemá žádné domény. Přidejte tu, kterou končí vaše adresy.
+The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Poštovní server zatím schránku neobnovil: {error}. artcraftCloud to zkouší znovu každých pár minut.
+The mail server has not suspended the mailbox yet: {error}. artcraftCloud retries every few minutes.	Poštovní server zatím schránku nepozastavil: {error}. artcraftCloud to zkouší znovu každých pár minut.
+The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Schránka má stále vygenerované heslo. Stane se jejich heslem do artcraftCloudu při dalším přihlášení nebo změně hesla; do té doby se jiné poštovní aplikace přihlásit nemohou.
+The new password is the same as the current one.	Nové heslo je stejné jako současné.
+The new passwords do not match.	Nová hesla se neshodují.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	Heslo se odesílá se základním ověřením (Basic). To je v pořádku přes HTTPS, které tento web používá.
+The registry could not be fetched: {error}	Registr se nepodařilo stáhnout: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	Server je {url}, uživatelské jméno je {user} a heslo je heslo aplikace z této stránky.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	Server se pak zobrazí v Souborech pod Shared. Fungují i aplikace třetích stran, například Documents by Readdle, se stejnou adresou.
+The signed app registry has blocked this version.	Podepsaný registr aplikací tuto verzi zablokoval.
+The signed app registry lists this version as safe to run.	Podepsaný registr aplikací uvádí tuto verzi jako bezpečnou ke spuštění.
+The trash is empty.	Koš je prázdný.
+The update finished.	Aktualizace dokončena.
+The update stopped: {error}	Aktualizace se zastavila: {error}
+Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Jejich poslední změna hesla poštovní server nedosáhla. artcraftCloud to zkouší znovu každých pár minut a při jejich dalším přihlášení.
+Theme	Motiv
+These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Tato omezení platí navíc k izolaci původu. Aplikace stále nemůže používat přihlášenou relaci. Přístup k poště a kalendáři nelze udělit.
+These settings are yours on every browser. A change is written into each app's own options and takes effect the next time the app opens.	Tato nastavení jsou vaše v každém prohlížeči. Změna se zapíše do vlastních voleb každé aplikace a projeví se při dalším otevření aplikace.
+They cannot sign in to the mailbox from any app (IMAP, SMTP, MailCraft) and cannot send mail. Mail sent to them is still delivered. Enabling the person restores it.	Nemohou se přihlásit do schránky z žádné aplikace (IMAP, SMTP, MailCraft) a nemohou odesílat poštu. Pošta pro ně se stále doručuje. Povolení osoby ji obnoví.
+This app is not allowed to open other files.	Tato aplikace nesmí otevírat jiné soubory.
+This app is not allowed to save files.	Tato aplikace nesmí ukládat soubory.
+This cannot be undone.	Nelze to vrátit zpět.
+This deletes {address} and all of its mail on the mail server. It cannot be undone. Type the address to confirm.	Tím se smaže {address} a veškerá jeho pošta na poštovním serveru. Nelze to vrátit zpět. Pro potvrzení zadejte adresu.
+This file is too large for this server.	Tento soubor je pro tento server příliš velký.
+This file type is already used.	Tento typ souboru se již používá.
+This link has a password	Tento odkaz má heslo
+This link has expired.	Platnost tohoto odkazu vypršela.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Tento server běží na Kubernetes, takže Aktualizovat vše aktualizuje jen aplikace. Pořiď zálohu a pak spusť jedno z toho:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Tento server nebyl nastaven receptem artcraftCloud, takže Aktualizovat vše aktualizuje jen aplikace. Pořiď zálohu a pak spusť:
+This server was started with ARTCRAFT_MAIL_URL={url}.	Tento server byl spuštěn s ARTCRAFT_MAIL_URL={url}.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	Tento web není na HTTPS. Windows File Explorer posílá heslo jen přes HTTPS; použij rclone, Cyberduck nebo RaiDrive, nebo web dej za HTTPS.
+This version does not work with the running artcraftCloud.	Tato verze nefunguje s běžícím artcraftCloud.
+This version is not in the signed app registry.	Tato verze není v podepsaném registru aplikací.
+Tick the box to confirm you understand this app is not on the trust list.	Zaškrtnutím potvrďte, že rozumíte, že tato aplikace není na seznamu důvěryhodných.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Zaškrtni „Connect using different credentials“. Přihlas se svým uživatelským jménem pro artcraftCloud a heslem aplikace.
+Tick “continue anyway” below if you still want to install, then try again.	Pokud přesto chcete instalovat, zaškrtněte níže „Přesto pokračovat“ a zkuste to znovu.
+Tick “continue anyway” below if you still want to save.	Pokud přesto chcete uložit, zaškrtněte níže „Přesto pokračovat“.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Zaškrtni „Remember this password in my keychain“, pokud chceš heslo uložit. Složka se pak zobrazí pod Locations v postranním panelu Finderu.
+To mount with davfs2:	Připojení pomocí davfs2:
+Toggle sidebar	Přepnout postranní panel
+Too many tries. Wait a few minutes and try again.	Příliš mnoho pokusů. Počkejte několik minut a zkuste to znovu.
+Transfers	Přenosy
+Trash	Koš
+Two-way sync	Obousměrná synchronizace
+Type	Typ
+Unknown	Neznámé
+Unlink mailbox	Odpojit schránku
+Unlock	Odemknout
+Unsaved changes	Neuložené změny
+Unstar	Odebrat hvězdičku
+Unstarred {n} items.	Hvězdička odebrána z položek: {n}.
+Unstarred.	Hvězdička odebrána.
+Unverified	Neověřeno
+Unverified app	Neověřená aplikace
+Up one folder	O složku výš
+Up to date	Aktuální
+Update	Aktualizovat
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	Aktualizovat artcraftCloud na {version} a všechny aplikace nyní? Databáze se nejdřív zálohuje a artcraftCloud se sám restartuje (asi za minutu).
+Update available: {version}	K dispozici je aktualizace: {version}
+Update every app now? The database is backed up first.	Aktualizovat všechny aplikace nyní? Databáze se nejdřív zálohuje.
+Update everything	Aktualizovat vše
+Update the apps	Aktualizovat aplikace
+Updated	Aktualizováno
+Updates	Aktualizace
+Updates available: {count}	Dostupné aktualizace: {count}
+Updating {app}	Aktualizace aplikace {app}
+Updating {app}…	Aktualizuje se {app}…
+Updating…	Aktualizuje se…
+Upload	Nahrát
+Upload a zip or connect a source.	Nahrajte zip nebo připojte zdroj.
+Upload folder	Nahrát složku
+Uploaded {n} files · {size}	Nahráno souborů: {n} · {size}
+Use it	Použít
+Use this login once to create an API key, and store only the key (recommended)	Toto přihlášení použijte jednou k vytvoření klíče API a uložte jen klíč (doporučeno)
+Use Update everything	Použij Aktualizovat vše
+Used once to create the API key, then forgotten.	Použije se jednou k vytvoření klíče API a poté se zapomene.
+User	Uživatel
+Username	Uživatelské jméno
+Valid until	Platné do
+Value	Hodnota
+Verified	Ověřeno
+Version	Verze
+Version {version}	Verze {version}
+Versions	Verze
+Versions from the connected source. Updates stay off until you turn auto-update on.	Verze z připojeného zdroje. Aktualizace zůstávají vypnuté, dokud nezapnete automatickou aktualizaci.
+Versions…	Verze…
+View only — the file was not stored.	Jen pro čtení – soubor nebyl uložen.
+WebDAV	WebDAV
+WebDAV address	Adresa WebDAV
+What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Co lidé zadávají jako server IMAP a SMTP v jiných poštovních aplikacích. Nechte prázdné, aby se použil hostitel MX jejich domény.
+What this app may do	Co tato aplikace smí
+When	Kdy
+Who	Kdo
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	Windows toto heslo posílá jen přes HTTPS. Musí běžet služba WebClient (services.msc ▸ WebClient). Pokud mapování selže, použij raději RaiDrive, Cyberduck nebo rclone; jsou spolehlivější než File Explorer.
+Yes — the app can act as the signed-in user	Ano – aplikace může jednat jako přihlášený uživatel
+You already have 10 app passwords. Revoke one to add another.	Už máš 10 hesel aplikací. Zruš jedno, abys mohl přidat další.
+You can restore it from the trash later.	Později ho můžete obnovit z koše.
+You can restore them from the trash later.	Později je můžete obnovit z koše.
+You have not shared anything yet.	Zatím jste nic nesdíleli.
+Your artcraftCloud password	Vaše heslo do artcraftCloudu
+Your browser is downloading this. Its download list shows the progress.	Váš prohlížeč to stahuje. Průběh ukazuje jeho seznam stahování.
+Your connection	Tvé připojení
+Your files	Vaše soubory
+Your files, in the Crafting Apps.	Vaše soubory v Crafting Apps.
+Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Vaše poslední změna hesla zatím nedosáhla poštovního serveru ({error}). Jiné poštovní aplikace stále používají vaše předchozí heslo; artcraftCloud to zkouší znovu každých pár minut a při vašem dalším přihlášení.
+Your latest changes to this document have not been saved to the drive.	Vaše poslední změny tohoto dokumentu nebyly uloženy na disk.
+Your mailbox gets your artcraftCloud password the next time you sign in or change it. Until then other mail apps cannot sign in; MailCraft works already.	Vaše schránka dostane vaše heslo do artcraftCloudu při dalším přihlášení nebo změně hesla. Do té doby se jiné poštovní aplikace přihlásit nemohou; MailCraft už funguje.
+Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phones) with your email address and your artcraftCloud password.	Vaše schránka funguje v jakékoli poštovní aplikaci IMAP (Thunderbird, Apple Mail, Outlook, telefony) s vaší e-mailovou adresou a heslem do artcraftCloudu.
+Your name in documents	Vaše jméno v dokumentech
+Your session ended. Sign in again.	Vaše relace skončila. Přihlaste se znovu.
+Zip file	Soubor zip
+{app} is back on {version}.	{app} je zpět na {version}.
+{app} is still downloading	{app} se stále stahuje
+{app} versions	Verze aplikace {app}
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	Aplikaci {app} přidal správce a není na seznamu důvěryhodných artcraftCloudu. Běží v izolovaném prostoru (sandboxu) na tomto webu a nemůže používat vaši přihlášenou relaci. Může upravovat dokument, který zde otevřete, a nový soubor může vytvořit jen tam, kam ho určíte v dialogu uložení.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on a separate domain with its own browser storage, and it cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	Aplikaci {app} přidal správce a není na seznamu důvěryhodných artcraftCloudu. Běží na samostatné doméně s vlastním úložištěm prohlížeče a nemůže používat vaši přihlášenou relaci. Může upravovat dokument, který zde otevřete, a nový soubor může vytvořit jen tam, kam ho určíte v dialogu uložení.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on this site like an official app: it has full browser storage and can act as your signed-in user. Only open it if you trust this software.	Aplikaci {app} přidal správce a není na seznamu důvěryhodných artcraftCloudu. Běží na tomto webu jako oficiální aplikace: má plné úložiště prohlížeče a může jednat jako přihlášený uživatel. Otevírejte ji, jen pokud tomuto softwaru důvěřujete.
+{app} {version} is blocked by the app registry ({reason}). It was disabled because no allowed earlier version is on this server.	{app} {version} je zablokována registrem aplikací ({reason}). Byla zakázána, protože na tomto serveru není žádná povolená starší verze.
+{app} {version} is blocked by the app registry ({reason}). It was rolled back to {to} automatically.	{app} {version} je zablokována registrem aplikací ({reason}). Byla automaticky vrácena na {to}.
+{app} {version} is blocked by the app registry ({reason}). Update it or roll it back.	{app} {version} je zablokována registrem aplikací ({reason}). Aktualizujte ji nebo ji vraťte.
+{app} {version} is installed. People see it the next time their page loads.	{app} {version} je nainstalována. Lidé ji uvidí při dalším načtení stránky.
+{count} DNS records	DNS záznamů: {count}
+{count} optional records (autoconfig, SRV, MTA-STS…)	Volitelných záznamů: {count} (autoconfig, SRV, MTA-STS…)
+{domain} added. Publish its DNS records below.	Doména {domain} byla přidána. Níže zveřejněte její DNS záznamy.
+{done} done, {failed} failed: {name}: {error}	Hotovo: {done}, selhalo: {failed}: {name}: {error}
+{done} of {total} files · {loaded} of {size} · {percent}%	{done} z {total} souborů · {loaded} z {size} · {percent} %
+{done} of {total} uploaded	Nahráno {done} z {total}
+{loaded} of {size} · {percent}%	{loaded} z {size} · {percent} %
+{loaded} received	Přijato: {loaded}
+{loaded} received · {n} files, {size} before zipping	Přijato: {loaded} · souborů: {n}, {size} před zabalením
+{name} was added with the mailbox {address}.	{name} byl přidán se schránkou {address}.
+{n} files	Souborů: {n}
+{n} in progress	Probíhá: {n}
+{n} items	Položek: {n}
+{n} selected	Vybráno: {n}
+{when} by {who}	{when}, {who}

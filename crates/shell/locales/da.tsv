@@ -1,0 +1,634 @@
+# artcraftCloud shell, da: English<TAB>translation. Keep {placeholders}.
+(your own registry keys)	(dine egne registreringsnøgler)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Før hver opdatering tages der en kopi af databasen. De nyeste 5 gemmes på serveren, i data/backups; filer, som folk har gemt, er ikke en del af den, fordi opdateringer ikke ændrer dem.
+A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	En GitHub ejer/repo med de sædvanlige udgivelses-zipfiler eller en https-adresse til et manifest.
+Account	Konto
+Accounts	Konti
+Action	Handling
+Actions	Handlinger
+Active	Aktiv
+Add	Tilføj
+Add a member	Tilføj et medlem
+Add a person	Tilføj en person
+Add domain	Tilføj domæne
+Add people or groups	Tilføj personer eller grupper
+Adding {app}	Tilføjer {app}
+Address for Finder and Linux	Adresse til Finder og Linux
+Address to confirm	Adresse der skal bekræftes
+Admin	Administrator
+Admin account	Administratorkonto
+Admin account (fallback)	Administratorkonto (reserve)
+All	Alle
+Allow the app to enter full screen.	Lad appen gå i fuldskærm.
+Allowed by the registry	Tilladt af registret
+Also put back the database from the backup taken before the update. Changes made since are lost.	Gendan også databasen fra sikkerhedskopien, der blev taget før opdateringen. Ændringer siden da går tabt.
+Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Altid med for en host-bridge-app: rediger og gem den fil, der blev åbnet, og opret en ny fil via skallens gem-dialog.
+An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	En API-nøgle fra Stalwart anbefales: åbn Konto › Legitimationsoplysninger › API-nøgler i Stalwarts administration, opret en med tilladelserne sat til Inherit, og indsæt den. Eller log ind én gang med Stalwarts administrator, og lad artcraftCloud oprette nøglen. Med cloud-init-opskriften er det allerede gjort.
+and {n} more	og {n} flere
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	Androids Filer-app har ingen WebDAV-klient. Brug en filapp, der har det: FolderSync, Solid Explorer eller WebDAV Provider, eller rclone i Termux.
+Animations	Animationer
+Anyone with the link	Alle med linket
+Anyone with the link can edit	Alle med linket kan redigere
+Anyone with the link can view	Alle med linket kan se
+API key	API-nøgle
+API key (recommended)	API-nøgle (anbefalet)
+API key created and stored. The admin password was not kept.	API-nøglen er oprettet og gemt. Administratorens adgangskode blev ikke gemt.
+App	App
+App id	App-id
+App password revoked.	Appadgangskoden er tilbagekaldt.
+App passwords	Appadgangskoder
+App registry	App-register
+Appearance	Udseende
+Applies to	Gælder for
+Applying auto-updates…	Anvender automatiske opdateringer…
+Apps	Apps
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Apps kommer fra artcraftCloud-appregistret, en signeret liste over apps og de versioner, der er sikre at køre. Installér, aktivér eller fjern en app her. Versioner, automatisk opdatering og Opdatér findes på siden Opdateringer.
+Apps origin is {origin}.	Appsenes oprindelse er {origin}.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL og et andet værtsnavn
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	artcraftCloud genstarter med {version} om cirka et minut. Siden indlæses igen, når den er tilbage.
+artcraftCloud {version} is running.	artcraftCloud {version} kører.
+Ask your administrator	Spørg din administrator
+At least 10 characters. Your other sessions are signed out.	Mindst 10 tegn. Dine andre sessioner logges ud.
+Audit log	Revisionslog
+Auto-update	Automatisk opdatering
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	Automatisk opdatering er pr. app og er slået fra, indtil du slår den til. artcraftCloud selv opdateres kun, når du trykker på Opdatér alt, ikke automatisk.
+Auto-updates finished.	Automatiske opdateringer er færdige.
+Autosave	Autogem
+Autosaving…	Gemmer automatisk…
+Available	Tilgængelig
+Back to your files	Tilbage til dine filer
+Back up now	Tag backup nu
+Backed up.	Backup taget.
+Backing up the database…	Tager backup af databasen…
+Backups	Backups
+Blocked	Blokeret
+Browser storage	Browserlager
+Can edit	Kan redigere
+Can view	Kan se
+Cancel	Annuller
+Cancelled	Annulleret
+Centimeters	Centimeter
+Change password	Skift adgangskode
+Changing {app}	Ændrer {app}
+Check for versions	Søg efter versioner
+Check now	Tjek nu
+Checking signatures and checksums…	Kontrollerer signaturer og kontrolsummer…
+Checking…	Tjekker…
+Checksum from the app's source	Kontrolsum fra appens kilde
+Checksum from the registry	Kontrolsum fra registeret
+Choose a file	Vælg en fil
+Choose a folder, then name the file. The app cannot see the rest of your drive.	Vælg en mappe, og giv derefter filen et navn. Appen kan ikke se resten af dit drev.
+Choose how this app is kept apart from the rest of artcraftCloud. You can change this later. Sandboxed iframe is the default.	Vælg, hvordan denne app holdes adskilt fra resten af artcraftCloud. Du kan ændre det senere. Sandboxet iframe er standard.
+Clear	Ryd
+Clear selection	Ryd markering
+Clipboard	Udklipsholder
+Close	Luk
+Collapse	Skjul
+Collapse or expand	Skjul eller vis
+Collapse sidebar	Skjul sidepanel
+Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Kommaseparerede endelser, som appen skal åbne, for eksempel md,txt. Tages ikke fra zip-filen.
+Comma-separated suffixes, for example md,txt.	Kommaseparerede endelser, for eksempel md,txt.
+Computer	Computer
+Confirm new password	Bekræft ny adgangskode
+Connect a mail server first.	Tilslut først en mailserver.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Tilslut en Stalwart-mailserver. Personer, hvis e-mailadresse hører til et af dens domæner, kan få en postkasse dér. MailCraft åbner den uden at spørge om adgangskode, og andre mail-apps logger ind med adressen og artcraftCloud-adgangskoden.
+Connect to your computer	Opret forbindelse til din computer
+Connected.	Tilsluttet.
+Continue anyway	Fortsæt alligevel
+Copied	Kopieret
+Copied.	Kopieret.
+Copy	Kopiér
+Copy built into this artcraftCloud	Kopi indbygget i denne artcraftCloud
+Copy here	Kopiér hertil
+Copy rclone commands	Kopiér rclone-kommandoer
+Copy {name}	Kopiér {name}
+Could not find a free name.	Kunne ikke finde et ledigt navn.
+Could not save file types.	Kunne ikke gemme filtyper.
+Could not save the settings: {error}	Kunne ikke gemme indstillingerne: {error}
+Create	Opret
+Create a mailbox for this address on the mail server	Opret en postkasse til denne adresse på mailserveren
+Create app password	Opret appadgangskode
+Create group	Opret gruppe
+Create link	Opret link
+Create the mailbox {address} on the mail server	Opret postkassen {address} på mailserveren
+Created	Oprettet
+Current password	Nuværende adgangskode
+Danger zone	Farezone
+Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Fare: en almindelig sideloadet app kan kalde API'et med din session og gemme data i browseren. Sæt flueben i den ekstra bekræftelse nedenfor.
+Dark	Mørk
+Delete	Slet
+Delete forever	Slet permanent
+Delete forever?	Slet permanent?
+Delete group	Slet gruppe
+Delete link	Slet link
+Delete mailbox and mail	Slet postkasse og mail
+Delete mailbox…	Slet postkasse…
+Description	Beskrivelse
+Details	Detaljer
+Disable	Deaktiver
+Disabled	Deaktiveret
+Discard changes	Kassér ændringer
+Discard unsaved changes?	Kassér ikke-gemte ændringer?
+Disconnect	Afbryd forbindelsen
+Disconnected. Mailboxes stay on the mail server; people keep their email addresses.	Forbindelsen er afbrudt. Postkasserne bliver på mailserveren; personerne beholder deres e-mailadresser.
+Dismiss	Afvis
+Documents	Dokumenter
+Domains	Domæner
+Done.	Færdig.
+Download	Download
+Download {name}	Download {name}
+Downloaded · {size}	Downloadet · {size}
+Downloading…	Downloader…
+Downloading… {percent}%	Downloader… {percent} %
+Drag to move	Træk for at flytte
+Drop to upload to My files	Slip for at uploade til Mine filer
+Drop to upload to {folder}	Slip for at uploade til {folder}
+Each app's default	Hver apps standard
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Hver adgangskode vises kun én gang. Den gemmes som en hash, ligesom din loginadgangskode, og virker stadig, hvis du ændrer den adgangskode. Tilbagekald den, hvis en computer bliver væk.
+Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Rediger og gem den fil, der blev åbnet, og opret en ny fil via skallens gem-dialog (du vælger mappe og navn).
+Email	E-mail
+Email (optional)	E-mail (valgfrit)
+Email address	E-mailadresse
+Email address only	Kun e-mailadresse
+Email for {username}	E-mail til {username}
+Email saved.	E-mail gemt.
+Empty the trash?	Tøm papirkurven?
+Empty trash	Tøm papirkurven
+Enable	Aktiver
+Enabled	Aktiveret
+Enter a GitHub owner/repo or an https manifest URL.	Angiv en GitHub ejer/repo eller en https-manifestadresse.
+Every app in the registry is installed.	Alle apps i registeret er installeret.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Alle får selv en postkasse: nye personer, når de oprettes (deres brugernavn på maildomænet), alle andre ved deres næste login eller første gang, de åbner MailCraft. Angiv en e-mail et andet sted under Personer for at fravælge nogen.
+Everything in the trash is deleted for good. This cannot be undone.	Alt i papirkurven slettes for altid. Det kan ikke fortrydes.
+Everything is up to date.	Alt er opdateret.
+Expand	Udvid
+Expand sidebar	Udvid sidepanel
+expired: new apps cannot be installed until it is renewed	udløbet: nye apps kan ikke installeres, før den er fornyet
+Expires	Udløber
+Fades and smooth scrolling in the apps.	Toninger og jævn rulning i apps.
+Failed.	Mislykkedes.
+Fetched from the registry	Hentet fra registeret
+File name	Filnavn
+File types	Filtyper
+File types for {app}	Filtyper for {app}
+File types…	Filtyper…
+Files	Filer
+Filter by app	Filtrér efter app
+Finished	Afsluttet
+Finished with problems: {error}	Færdig med problemer: {error}
+Folder	Mappe
+Folder name	Mappenavn
+Folder {name}	Mappen {name}
+Folders keep their structure.	Mapper bevarer deres struktur.
+For rulers, margins and sizes.	Til linealer, margener og størrelser.
+From this device…	Fra denne enhed…
+Full (localStorage, IndexedDB, cookies)	Fuld (localStorage, IndexedDB, cookies)
+Full name (optional)	Fulde navn (valgfrit)
+Full screen	Fuldskærm
+GitHub releases	GitHub-udgivelser
+Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Giv en person en e-mailadresse under Personer. Når domænet er på denne server, opretter artcraftCloud postkassen med personens artcraftCloud-adgangskode, så vedkommende også kan bruge andre mail-apps, og ændrer den, hver gang personen skifter sin. MailCraft kommer ind med en separat app-adgangskode, som denne server opbevarer forseglet. Når en person deaktiveres, suspenderes postkassen, så ingen mail-app kan logge ind eller sende, før personen aktiveres igen, mens mail til personen stadig ankommer; når en postkasse fjernes, afkobles den, medmindre du vælger at slette den.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: åbn adresselinjen. Indsæt “Adresse til Finder og Linux” fra denne side.
+Grants for {app}	Tilladelser til {app}
+Grants…	Tilladelser…
+Group {group}	Gruppen {group}
+Group · 1 member	Gruppe · 1 medlem
+Group · {count} members	Gruppe · {count} medlemmer
+Groups	Grupper
+Handed off from the previous app.	Overdraget fra den forrige app.
+Has a mailbox on the mail server	Har en postkasse på mailserveren
+Hide	Skjul
+High — treat this like giving the app your login	Høj – betragt det som at give appen dit login
+Host bridge	Host bridge
+How the modes compare	Sådan adskiller tilstandene sig
+I understand this app can act as the signed-in user and I still want regular isolation.	Jeg forstår, at denne app kan handle som den loggede bruger, og jeg vil stadig have almindelig isolation.
+I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Jeg forstår, at dette build ikke er på artcraftClouds tillidsliste, og jeg har tillid til den fil, jeg tilføjer.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	Vælg This PC ▸ Map network drive i File Explorer. Indsæt WebDAV-adressen fra denne side som mappe.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	Åbn Go ▸ Connect to Server i Finder, eller tryk på Command-K.
+In use	I brug
+Inches	Tommer
+Incoming (IMAP)	Indgående (IMAP)
+Incompatible	Inkompatibel
+Initials	Initialer
+Install	Installer
+Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Installer en app, der ikke er på artcraftClouds tillidsliste. Den kører i en sandbox på dette site og kan ikke bruge den loggede session. Tilføj kun software, du har tillid til.
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Installerer nye tilladte versioner af sig selv. Tjekkes, når serveren starter, hver 6. time og når du trykker på Tjek nu.
+Install unverified app	Installer ikke-verificeret app
+Installed	Installeret
+Installed by hand	Installeret manuelt
+Installing artcraftCloud {version}	Installerer artcraftCloud {version}
+Installing…	Installerer…
+Interface language	Grænsefladens sprog
+iPhone and iPad	iPhone og iPad
+Isolation	Isolation
+Isolation changed	Isolation ændret
+Isolation for {app}	Isolation for {app}
+Isolation…	Isolation…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Hold artcraftCloud og dets apps opdateret i ét trin. Databasen får først en backup, og den seneste opdatering kan rulles tilbage.
+Language	Sprog
+Last check	Seneste tjek
+Last checked: {when}	Sidst tjekket: {when}
+Last fetched	Senest hentet
+Last update	Seneste opdatering
+Last used	Sidst brugt
+Latest	Nyeste
+Light	Lys
+Light, dark, or the same as your system.	Lys, mørk eller det samme som dit system.
+Link copied.	Link kopieret.
+Link created and copied.	Link oprettet og kopieret.
+Link permission	Linkets tilladelse
+Links	Links
+Linux	Linux
+Loading	Indlæser
+Low — no session, own origin	Lav – ingen session, egen oprindelse
+Low — opaque origin	Lav – uigennemsigtig oprindelse
+Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Små bogstaver, tal og bindestreger. Det bliver mappenavnet under /apps.
+macOS	macOS
+Mail	Mail
+Mail host for other apps	Mailvært til andre apps
+mail password at next sign-in	mailadgangskode ved næste login
+mail password not updated	mailadgangskode ikke opdateret
+Mail server	Mailserver
+Mail server saved.	Mailserver gemt.
+Mailbox	Postkasse
+Mailbox deleted from the mail server.	Postkassen er slettet fra mailserveren.
+mailbox not suspended yet	postkassen er endnu ikke suspenderet
+mailbox still suspended	postkassen er stadig suspenderet
+mailbox suspended	postkassen er suspenderet
+Mailbox unlinked. It is still on the mail server.	Postkassen er afkoblet. Den findes stadig på mailserveren.
+Mailbox {address} created.	Postkassen {address} er oprettet.
+Mailboxes	Postkasser
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft åbner denne postkasse for dem. Afkobl først postkassen, hvis du vil ændre adressen.
+Make admin	Gør til administrator
+Make it the default app for these file types, even if an official app already opens them	Gør den til standardapp for disse filtyper, også selv om en officiel app allerede åbner dem
+Make this the default app for these types if an official app already opens them	Gør denne til standardapp for disse typer, hvis en officiel app allerede åbner dem
+Make user	Gør til bruger
+Manifest URL	Manifest-URL
+Measurement units	Måleenheder
+Member	Medlem
+Millimeters	Millimeter
+Modified	Ændret
+Move	Flyt
+Move here	Flyt hertil
+Move to trash	Flyt til papirkurven
+Move {name}	Flyt {name}
+Move {name} to the trash?	Flyt {name} til papirkurven?
+Move {n} items	Flyt {n} emner
+Move {n} items to the trash?	Flyt {n} emner til papirkurven?
+Moved to the trash.	Flyttet til papirkurven.
+Moved {n} items to the trash.	{n} emner flyttet til papirkurven.
+Moved {n} items.	{n} emner flyttet.
+Moved.	Flyttet.
+My files	Mine filer
+Name	Navn
+Navigation	Navigation
+never	aldrig
+Never	Aldrig
+New document	Nyt dokument
+New folder	Ny mappe
+New group name	Nyt gruppenavn
+New name	Nyt navn
+New password	Ny adgangskode
+New password for {username}	Ny adgangskode til {username}
+New {app} document	Nyt {app}-dokument
+Newer	Nyere
+No	Nej
+No app installs, updates or removals have been recorded yet.	Ingen installationer, opdateringer eller fjernelser af apps er registreret endnu.
+No app opens this kind of file by its name. Pick one, or download it.	Ingen app åbner denne filtype ud fra navnet. Vælg en, eller download filen.
+No app takes this from the drive yet.	Ingen app tager endnu imod dette fra drevet.
+No backups yet.	Ingen backups endnu.
+No files of that kind here.	Ingen filer af den slags her.
+No folders inside.	Ingen mapper indeni.
+No groups yet. Groups let you share with a team in one step.	Ingen grupper endnu. Med grupper kan du dele med et team i ét trin.
+No installed app opens {name}.	Ingen installeret app åbner {name}.
+No mail server is connected, so only the address is kept.	Der er ikke tilsluttet nogen mailserver, så kun adressen gemmes.
+No matching files in this folder.	Ingen matchende filer i denne mappe.
+No registry	Intet register
+No update has been made from this page yet.	Der er endnu ikke lavet nogen opdatering fra denne side.
+None (default)	Ingen (standard)
+None (zip only)	Ingen (kun zip)
+None — settings go through the bridge	Ingen – indstillinger går via broen
+None, plus the extra confirmation	Ingen, plus den ekstra bekræftelse
+Not connected.	Ikke tilsluttet.
+Not in the registry	Ikke i registeret
+Not installed	Ikke installeret
+Not installed yet	Endnu ikke installeret
+Not listed yet	Ikke på listen endnu
+Not verified	Ikke verificeret
+Nothing has been shared with you yet.	Der er endnu ikke delt noget med dig.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Intet her endnu. Slip filer eller mapper et vilkårligt sted på siden, eller opret et dokument ovenfor.
+Now in the official registry	Nu i det officielle register
+Off	Fra
+Older	Ældre
+On	Til
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Med rclone 1.66 eller nyere kan du tilføje --create-empty-src-dirs --compare size,modtime --resilient.
+Only admins manage people.	Kun administratorer styrer personer.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Kun udgivelser på listen i det signerede appregister installeres: apps med udgiverens signatur og kontrolsum, artcraftCloud som det officielle image ud fra dets digest.
+Only the super admin manages apps.	Kun superadministratoren styrer apps.
+Only the super admin sets up mail.	Kun superadministratoren opsætter mail.
+Only the super admin updates artcraftCloud.	Kun superadministratoren opdaterer artcraftCloud.
+Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Kun versioner, som app-registeret tillader, kan installeres. Hver version kontrolleres mod registerets kontrolsum og udgiverens signatur.
+Only you.	Kun dig.
+Open anyway	Åbn alligevel
+Open Apps	Åbn Apps
+Open MailCraft	Åbn MailCraft
+Open People	Åbn Personer
+Open setup	Åbn opsætning
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Åbn appen Filer, tryk på menuen ⋯, og vælg Connect to Server (i nogle versioner ligger det under Browse).
+Open with	Åbn med
+Open with…	Åbn med…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Åbn dine filer som en mappe på denne computer, eller hold en mappe synkroniseret begge veje. Brug en appadgangskode, så du aldrig skal skrive din artcraftCloud-adgangskode i Finder eller en synkroniseringsapp.
+Open your files in Finder, File Explorer, or a sync app.	Åbn dine filer i Finder, File Explorer eller en synkroniseringsapp.
+Open {app}	Åbn {app}
+Open {name} with	Åbn {name} med
+Opened document	Åbnet dokument
+Opening…	Åbner…
+Operating system	Operativsystem
+Other files on the drive	Andre filer på drevet
+Other mail apps	Andre mail-apps
+Outgoing (SMTP)	Udgående (SMTP)
+Own origin (localStorage, IndexedDB, cookies on the apps host)	Egen oprindelse (localStorage, IndexedDB, cookies på app-værten)
+Password	Adgangskode
+password	adgangskode
+Password (10+ characters)	Adgangskode (10+ tegn)
+Password (at least 10 characters)	Adgangskode (mindst 10 tegn)
+Password (optional)	Adgangskode (valgfrit)
+Password changed for artcraftCloud and the mailbox. Their sessions were signed out.	Adgangskoden er ændret for artcraftCloud og postkassen. Deres sessioner blev logget ud.
+Password changed for artcraftCloud and your mailbox. You were signed out everywhere else.	Adgangskoden er ændret for artcraftCloud og din postkasse. Du blev logget ud overalt andre steder.
+Password changed for artcraftCloud, but not yet for your mailbox. See Other mail apps below.	Adgangskoden er ændret for artcraftCloud, men endnu ikke for din postkasse. Se Andre mail-apps nedenfor.
+Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Adgangskoden er ændret, men mailserveren har ikke accepteret den endnu ({error}). Deres postkasse beholder den gamle adgangskode, indtil artcraftClouds nye forsøg lykkes.
+Password changed. Their sessions were signed out.	Adgangskoden er ændret. Deres sessioner blev logget ud.
+Password changed. You were signed out everywhere else.	Adgangskoden er ændret. Du blev logget ud overalt andre steder.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Indsæt {url} (eller {https}, hvis din Mac beder om https). Klik på Connect.
+Paste {url} and sign in with the username {user} and an app password.	Indsæt {url}, og log ind med brugernavnet {user} og en appadgangskode.
+People	Personer
+People with access	Personer med adgang
+People you add find it under Shared.	Personer, du tilføjer, finder den under Delt.
+People you add see everything in this folder.	Personer, du tilføjer, kan se alt i denne mappe.
+Permission	Tilladelse
+Points	Peger på
+port {port}, SSL/TLS	port {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	port {port}, SSL/TLS (eller {starttls} med STARTTLS)
+Preparing…	Forbereder…
+Publish these at your DNS provider so mail reaches this server and is trusted by others.	Udgiv disse hos din DNS-udbyder, så mail når frem til denne server og andre stoler på den.
+Publisher	Udgiver
+Purpose	Formål
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopierer begge veje. Første kørsel kræver --resync. Derefter kører du den anden kommando (eller en planlagt opgave) for at holde mappen og skyen synkroniseret. Hvis begge sider ændrer den samme fil, beholder rclone begge og giver den ene et konfliktsuffiks.
+Read from and write to the clipboard while the app is open.	Læs fra og skriv til udklipsholderen, mens appen er åben.
+Recommended	Anbefalet
+Regular (same origin)	Almindelig (samme oprindelse)
+Remove	Fjern
+Remove access	Fjern adgang
+Remove from group	Fjern fra gruppe
+Remove source	Fjern kilde
+Remove star	Fjern stjerne
+Remove {app} from this server? Documents stay in the drive; it is not installed again until you add it.	Fjern {app} fra denne server? Dokumenter bliver på drevet; appen installeres ikke igen, før du tilføjer den.
+Removed	Fjernet
+Rename	Omdøb
+Rename {current}	Omdøb {current}
+Reset password	Nulstil adgangskode
+Restarting…	Genstarter…
+Restore	Gendan
+Revoke	Tilbagekald
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Tilbagekald appadgangskoden “{name}”? Den computer kan ikke længere oprette forbindelse, før du tilføjer en ny.
+Risk	Risiko
+Role	Rolle
+Roll back	Rul tilbage
+Roll back the last update?	Rul den seneste opdatering tilbage?
+Roll back to {version}	Rul tilbage til {version}
+Roll {app} back to {version}?	Rul {app} tilbage til {version}?
+Rolled back	Rullet tilbage
+Rolling back the apps…	Ruller apps tilbage…
+Same as the browser	Samme som browseren
+Same as the system	Samme som systemet
+Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Samme oprindelse som en officiel app: fuldt browserlager (localStorage, IndexedDB, cookies). Appen kan handle som den loggede bruger. Høj risiko – kun til software, du fuldt ud stoler på. Der udstedes stadig capability-tokens til den åbnede fil.
+Same site, opaque origin. No lasting localStorage, IndexedDB or cookies — settings go through the host bridge. Cannot use the signed-in session. No extra hostname.	Samme site, uigennemsigtig oprindelse. Ingen varig localStorage, IndexedDB eller cookies – indstillinger går via host bridge. Kan ikke bruge den loggede session. Intet ekstra værtsnavn.
+Sandboxed iframe	Sandboxet iframe
+Save	Gem
+Save a copy	Gem en kopi
+Save and create mailbox	Gem og opret postkasse
+Save as	Gem som
+Save changes to the drive a few seconds after you stop typing	Gem ændringer på drevet nogle sekunder efter, du holder op med at skrive
+Save this password for {name}. It will not be shown again.	Gem denne adgangskode til {name}. Den vises ikke igen.
+Saved copy of an earlier fetch	Gemt kopi af en tidligere hentning
+Saved {candidate}.	Gemte {candidate}.
+Saved.	Gemt.
+Saved. Each app uses it the next time it opens.	Gemt. Hver app bruger det, næste gang den åbnes.
+Security	Sikkerhed
+Select all	Markér alle
+Select {name}	Markér {name}
+Selected items	Valgte emner
+Separate domain	Separat domæne
+Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Separat domæne er ikke tilgængeligt, før ARTCRAFT_APPS_URL er sat til et andet værtsnavn for den samme server (for eksempel https://apps.your-domain). I Helm skal du sætte appsUrl og ingress.appsHost og derefter genindlæse siden.
+serial {serial}	serienummer {serial}
+Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Leveres fra ARTCRAFT_APPS_URL med sin egen rigtige oprindelse og fungerende browserlager. Kan ikke bruge den loggede session. Kræver et andet værtsnavn og et certifikat.
+Server	Server
+Server address	Serveradresse
+Server and this web interface	Serveren og denne webgrænseflade
+Set it up on your computer	Sæt det op på din computer
+Set password	Angiv adgangskode
+Settings	Indstillinger
+Settings changed	Indstillinger ændret
+Setup	Opsætning
+Share	Del
+Share {name}	Del {name}
+Shared	Delt
+Shared by me	Delt af mig
+Shared files	Delte filer
+Shared link	Delt link
+Shared with me	Delt med mig
+Shown next to your comments.	Vises ved siden af dine kommentarer.
+Shown on comments, tracked changes and document properties.	Vises på kommentarer, sporede ændringer og dokumentegenskaber.
+Sign in	Log ind
+Sign in with	Log ind med
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Log ind med brugernavnet {user} og en appadgangskode fra denne side (ikke din artcraftCloud-adgangskode).
+Sign in with the username {user} and an app password.	Log ind med brugernavnet {user} og en appadgangskode.
+Sign out	Log ud
+Signature	Signatur
+Signed by the publisher	Signeret af udgiveren
+Signed-in session	Logget session
+Size	Størrelse
+Someone else changed this file.	En anden har ændret denne fil.
+Someone else changed this file. Save a copy to keep your version.	En anden har ændret denne fil. Gem en kopi for at beholde din version.
+Source	Kilde
+Source changed	Kilden er ændret
+Source code	Kildekode
+Source for {app}	Kilde til {app}
+Source URL or owner/repo	Kilde-URL eller ejer/repo
+Source…	Kilde…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Stalwarts egen administrator, f.eks. admin@example.com. Det er ikke dit artcraftCloud-login: de to er separate konti. Cloud-init-opskriften gemmer den i /root/artcraft-mail-admin.txt.
+Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Stalwarts webadresse, som denne server når den, f.eks. http://stalwart:8080 med compose-profilen mail.
+Star	Stjernemarkér
+Star {name}	Stjernemarkér {name}
+Starred {n} items.	{n} emner stjernemarkeret.
+Starred.	Stjernemarkeret.
+Starting…	Starter…
+Status	Status
+Stop sharing	Stop deling
+Stored encrypted and never shown. Leave empty to keep it.	Gemmes krypteret og vises aldrig. Lad feltet stå tomt for at beholde den.
+Stored encrypted on this server and never shown again.	Gemmes krypteret på denne server og vises aldrig igen.
+Suggested	Foreslået
+Super admin	Superadministrator
+Switch this install to the official, trusted build from the app registry?	Skift denne installation til den officielle, betroede version fra app-registeret?
+Switch to official	Skift til officiel
+System	System
+Test connection	Test forbindelsen
+Testing…	Tester…
+That app	Den app
+The account was created, but the mail server did not create the mailbox. Try again from Email.	Kontoen blev oprettet, men mailserveren oprettede ikke postkassen. Prøv igen fra E-mail.
+The account was disabled and its mailbox suspended.	Kontoen blev deaktiveret, og dens postkasse suspenderet.
+The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Kontoen blev deaktiveret, men mailserveren har endnu ikke suspenderet postkassen ({error}). artcraftCloud prøver igen hvert par minutter.
+The account was enabled and its mailbox restored.	Kontoen blev aktiveret, og dens postkasse gendannet.
+The account was enabled, but the mail server did not restore the mailbox yet ({error}). artcraftCloud retries every few minutes.	Kontoen blev aktiveret, men mailserveren har endnu ikke gendannet postkassen ({error}). artcraftCloud prøver igen hvert par minutter.
+The admin password is then kept on this server (encrypted). An API key can be revoked on its own without changing the admin password.	Administratorens adgangskode gemmes så på denne server (krypteret). En API-nøgle kan tilbagekaldes for sig uden at ændre administratorens adgangskode.
+The app can open or insert other files you pick in the shell's file dialog (File ▸ Open, a picture…). It still cannot use your signed-in session. Only grant this if you trust the app with any file you might choose.	Appen kan åbne eller indsætte andre filer, du vælger i skallens fildialog (Filer ▸ Åbn, et billede…). Den kan stadig ikke bruge din loggede session. Giv kun dette, hvis du stoler på appen med enhver fil, du kunne vælge.
+The app can open or insert other files you pick in the shell's file dialog. Only grant this if you trust the app with any file you might choose.	Appen kan åbne eller indsætte andre filer, du vælger i skallens fildialog. Giv kun dette, hvis du stoler på appen med enhver fil, du kunne vælge.
+The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Appen åbner og gemmer det dokument, du valgte, og kan kun oprette en ny fil dér, hvor du peger i gem-dialogen. Den får ikke resten af dit drev, medmindre du også giver det nedenfor.
+The app registry is up to date.	App-registeret er ajour.
+The app sent a save with no bytes.	Appen sendte en gem uden bytes.
+The connection broke.	Forbindelsen blev afbrudt.
+The current password is not right.	Den nuværende adgangskode er ikke korrekt.
+The drive and the apps that have this language use it.	Drevet og de apps, der har dette sprog, bruger det.
+The drive is not translated into this language yet and shows English; the apps that have it use it.	Drevet er endnu ikke oversat til dette sprog og viser engelsk; de apps, der har det, bruger det.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	Mappen, du monterer i Finder eller File Explorer, er live, men den er ikke en backup, og nogle apps bryder sig ikke om at arbejde på et netværksdrev. Til en rigtig tovejskopi på denne computer kan du bruge rclone bisync eller en synkroniseringsklient som Cyberduck, Mountain Duck eller WinSCP.
+The last server update did not go through: {message}	Den seneste serveropdatering gik ikke igennem: {message}
+The last update was rolled back.	Den seneste opdatering blev rullet tilbage.
+The mail server does not serve this domain, so only the address is kept.	Mailserveren betjener ikke dette domæne, så kun adressen gemmes.
+The mail server has no domains yet. Add the one your addresses end in.	Mailserveren har endnu ingen domæner. Tilføj det, dine adresser ender på.
+The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Mailserveren har endnu ikke gendannet postkassen: {error}. artcraftCloud prøver igen hvert par minutter.
+The mail server has not suspended the mailbox yet: {error}. artcraftCloud retries every few minutes.	Mailserveren har endnu ikke suspenderet postkassen: {error}. artcraftCloud prøver igen hvert par minutter.
+The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Postkassen har stadig en genereret adgangskode. Den bliver deres artcraftCloud-adgangskode ved næste login eller adgangskodeskift; indtil da kan andre mail-apps ikke logge ind.
+The new password is the same as the current one.	Den nye adgangskode er den samme som den nuværende.
+The new passwords do not match.	De nye adgangskoder er ikke ens.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	Adgangskoden sendes med Basic-godkendelse. Det er fint over HTTPS, som dette site bruger.
+The registry could not be fetched: {error}	Registeret kunne ikke hentes: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	Serveren er {url}, brugernavnet er {user}, og adgangskoden er en appadgangskode fra denne side.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	Serveren vises derefter under Shared i Filer. Tredjepartsapps som Documents by Readdle virker også med samme adresse.
+The signed app registry has blocked this version.	Det signerede appregister har blokeret denne version.
+The signed app registry lists this version as safe to run.	Det signerede appregister angiver denne version som sikker at køre.
+The trash is empty.	Papirkurven er tom.
+The update finished.	Opdateringen er færdig.
+The update stopped: {error}	Opdateringen stoppede: {error}
+Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Deres seneste adgangskodeskift nåede ikke frem til mailserveren. artcraftCloud prøver igen hvert par minutter og ved deres næste login.
+Theme	Tema
+These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Disse begrænsninger gælder oven i oprindelsesisolationen. Appen kan stadig ikke bruge den loggede session. Adgang til mail og kalender kan ikke gives.
+These settings are yours on every browser. A change is written into each app's own options and takes effect the next time the app opens.	Disse indstillinger er dine i hver browser. En ændring skrives i hver apps egne indstillinger og træder i kraft, næste gang appen åbnes.
+They cannot sign in to the mailbox from any app (IMAP, SMTP, MailCraft) and cannot send mail. Mail sent to them is still delivered. Enabling the person restores it.	De kan ikke logge ind på postkassen fra nogen app (IMAP, SMTP, MailCraft) og kan ikke sende mail. Mail til dem leveres stadig. Når personen aktiveres, genoprettes det.
+This app is not allowed to open other files.	Denne app må ikke åbne andre filer.
+This app is not allowed to save files.	Denne app må ikke gemme filer.
+This cannot be undone.	Det kan ikke fortrydes.
+This deletes {address} and all of its mail on the mail server. It cannot be undone. Type the address to confirm.	Dette sletter {address} og al dens mail på mailserveren. Det kan ikke fortrydes. Skriv adressen for at bekræfte.
+This file is too large for this server.	Denne fil er for stor til denne server.
+This file type is already used.	Denne filtype bruges allerede.
+This link has a password	Dette link har en adgangskode
+This link has expired.	Dette link er udløbet.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Denne server kører på Kubernetes, så Opdatér alt opdaterer kun apps. Tag en backup, og kør derefter en af disse:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Denne server blev ikke sat op med artcraftCloud-opskriften, så Opdatér alt opdaterer kun apps. Tag en backup, og kør derefter:
+This server was started with ARTCRAFT_MAIL_URL={url}.	Denne server blev startet med ARTCRAFT_MAIL_URL={url}.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	Dette site bruger ikke HTTPS. Windows File Explorer sender kun en adgangskode over HTTPS; brug rclone, Cyberduck eller RaiDrive, eller sæt sitet bag HTTPS.
+This version does not work with the running artcraftCloud.	Denne version virker ikke med den kørende artcraftCloud.
+This version is not in the signed app registry.	Denne version er ikke i det signerede appregister.
+Tick the box to confirm you understand this app is not on the trust list.	Sæt flueben for at bekræfte, at du forstår, at denne app ikke er på tillidslisten.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Sæt kryds ved “Connect using different credentials”. Log ind med dit artcraftCloud-brugernavn og en appadgangskode.
+Tick “continue anyway” below if you still want to install, then try again.	Sæt flueben ved „Fortsæt alligevel“ nedenfor, hvis du stadig vil installere, og prøv igen.
+Tick “continue anyway” below if you still want to save.	Sæt flueben ved „Fortsæt alligevel“ nedenfor, hvis du stadig vil gemme.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Sæt kryds ved “Remember this password in my keychain”, hvis du vil have den gemt. Mappen vises så under Locations i Finders sidepanel.
+To mount with davfs2:	Sådan monterer du med davfs2:
+Toggle sidebar	Skift sidepanel
+Too many tries. Wait a few minutes and try again.	For mange forsøg. Vent et par minutter, og prøv igen.
+Transfers	Overførsler
+Trash	Papirkurv
+Two-way sync	Tovejssynkronisering
+Type	Type
+Unknown	Ukendt
+Unlink mailbox	Afkobl postkasse
+Unlock	Lås op
+Unsaved changes	Ikke-gemte ændringer
+Unstar	Fjern stjerne
+Unstarred {n} items.	Stjernemarkering fjernet fra {n} emner.
+Unstarred.	Stjernemarkering fjernet.
+Unverified	Ikke verificeret
+Unverified app	Ikke-verificeret app
+Up one folder	Én mappe op
+Up to date	Opdateret
+Update	Opdater
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	Opdatér artcraftCloud til {version} og alle apps nu? Databasen får først en backup, og artcraftCloud genstarter af sig selv (cirka et minut).
+Update available: {version}	Opdatering tilgængelig: {version}
+Update every app now? The database is backed up first.	Opdatér alle apps nu? Databasen får først en backup.
+Update everything	Opdatér alt
+Update the apps	Opdatér apps
+Updated	Opdateret
+Updates	Opdateringer
+Updates available: {count}	Opdateringer tilgængelige: {count}
+Updating {app}	Opdaterer {app}
+Updating {app}…	Opdaterer {app}…
+Updating…	Opdaterer…
+Upload	Upload
+Upload a zip or connect a source.	Upload en zip, eller tilslut en kilde.
+Upload folder	Upload mappe
+Uploaded {n} files · {size}	Uploadede {n} filer · {size}
+Use it	Brug den
+Use this login once to create an API key, and store only the key (recommended)	Brug dette login én gang til at oprette en API-nøgle, og gem kun nøglen (anbefalet)
+Use Update everything	Brug Opdatér alt
+Used once to create the API key, then forgotten.	Bruges én gang til at oprette API-nøglen og glemmes derefter.
+User	Bruger
+Username	Brugernavn
+Valid until	Gyldig til
+Value	Værdi
+Verified	Verificeret
+Version	Version
+Version {version}	Version {version}
+Versions	Versioner
+Versions from the connected source. Updates stay off until you turn auto-update on.	Versioner fra den tilsluttede kilde. Opdateringer forbliver slået fra, indtil du slår automatisk opdatering til.
+Versions…	Versioner…
+View only — the file was not stored.	Kun visning – filen blev ikke gemt.
+WebDAV	WebDAV
+WebDAV address	WebDAV-adresse
+What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Hvad folk indtaster som IMAP- og SMTP-server i andre mail-apps. Lad feltet stå tomt for at bruge MX-værten for deres domæne.
+What this app may do	Hvad denne app må
+When	Hvornår
+Who	Hvem
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	Windows sender kun denne adgangskode over HTTPS. Tjenesten WebClient skal køre (services.msc ▸ WebClient). Hvis tilknytningen mislykkes, så brug RaiDrive, Cyberduck eller rclone i stedet; de er mere pålidelige end File Explorer.
+Yes — the app can act as the signed-in user	Ja – appen kan handle som den loggede bruger
+You already have 10 app passwords. Revoke one to add another.	Du har allerede 10 appadgangskoder. Tilbagekald én for at tilføje en ny.
+You can restore it from the trash later.	Du kan gendanne den fra papirkurven senere.
+You can restore them from the trash later.	Du kan gendanne dem fra papirkurven senere.
+You have not shared anything yet.	Du har ikke delt noget endnu.
+Your artcraftCloud password	Din artcraftCloud-adgangskode
+Your browser is downloading this. Its download list shows the progress.	Din browser henter dette. Dens downloadliste viser fremdriften.
+Your connection	Din forbindelse
+Your files	Dine filer
+Your files, in the Crafting Apps.	Dine filer i Crafting Apps.
+Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Dit seneste adgangskodeskift er endnu ikke nået frem til mailserveren ({error}). Andre mail-apps bruger stadig din tidligere adgangskode; artcraftCloud prøver igen hvert par minutter og ved dit næste login.
+Your latest changes to this document have not been saved to the drive.	Dine seneste ændringer i dette dokument er ikke gemt på drevet.
+Your mailbox gets your artcraftCloud password the next time you sign in or change it. Until then other mail apps cannot sign in; MailCraft works already.	Din postkasse får din artcraftCloud-adgangskode, næste gang du logger ind eller skifter den. Indtil da kan andre mail-apps ikke logge ind; MailCraft virker allerede.
+Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phones) with your email address and your artcraftCloud password.	Din postkasse virker i enhver IMAP-mailapp (Thunderbird, Apple Mail, Outlook, telefoner) med din e-mailadresse og din artcraftCloud-adgangskode.
+Your name in documents	Dit navn i dokumenter
+Your session ended. Sign in again.	Din session er udløbet. Log ind igen.
+Zip file	Zip-fil
+{app} is back on {version}.	{app} er tilbage på {version}.
+{app} is still downloading	{app} hentes stadig
+{app} versions	{app}-versioner
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	{app} blev tilføjet af administratoren og er ikke på artcraftClouds tillidsliste. Den kører i en sandbox på dette site og kan ikke bruge din loggede session. Den kan redigere det dokument, du åbner her, og kan kun oprette en ny fil dér, hvor du vælger i gem-dialogen.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on a separate domain with its own browser storage, and it cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	{app} blev tilføjet af administratoren og er ikke på artcraftClouds tillidsliste. Den kører på et separat domæne med eget browserlager og kan ikke bruge din loggede session. Den kan redigere det dokument, du åbner her, og kan kun oprette en ny fil dér, hvor du vælger i gem-dialogen.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on this site like an official app: it has full browser storage and can act as your signed-in user. Only open it if you trust this software.	{app} blev tilføjet af administratoren og er ikke på artcraftClouds tillidsliste. Den kører på dette site som en officiel app: den har fuldt browserlager og kan handle som den loggede bruger. Åbn den kun, hvis du stoler på denne software.
+{app} {version} is blocked by the app registry ({reason}). It was disabled because no allowed earlier version is on this server.	{app} {version} er blokeret af app-registeret ({reason}). Den blev deaktiveret, fordi ingen tilladt tidligere version findes på denne server.
+{app} {version} is blocked by the app registry ({reason}). It was rolled back to {to} automatically.	{app} {version} er blokeret af app-registeret ({reason}). Den blev automatisk rullet tilbage til {to}.
+{app} {version} is blocked by the app registry ({reason}). Update it or roll it back.	{app} {version} er blokeret af app-registeret ({reason}). Opdater den, eller rul den tilbage.
+{app} {version} is installed. People see it the next time their page loads.	{app} {version} er installeret. Folk ser den, næste gang deres side indlæses.
+{count} DNS records	{count} DNS-poster
+{count} optional records (autoconfig, SRV, MTA-STS…)	{count} valgfrie poster (autoconfig, SRV, MTA-STS…)
+{domain} added. Publish its DNS records below.	{domain} er tilføjet. Udgiv dens DNS-poster nedenfor.
+{done} done, {failed} failed: {name}: {error}	{done} færdige, {failed} mislykkede: {name}: {error}
+{done} of {total} files · {loaded} of {size} · {percent}%	{done} af {total} filer · {loaded} af {size} · {percent} %
+{done} of {total} uploaded	{done} af {total} uploadet
+{loaded} of {size} · {percent}%	{loaded} af {size} · {percent} %
+{loaded} received	{loaded} modtaget
+{loaded} received · {n} files, {size} before zipping	{loaded} modtaget · {n} filer, {size} før zip
+{name} was added with the mailbox {address}.	{name} blev tilføjet med postkassen {address}.
+{n} files	{n} filer
+{n} in progress	{n} i gang
+{n} items	{n} emner
+{n} selected	{n} valgt
+{when} by {who}	{when} af {who}

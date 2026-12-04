@@ -1,0 +1,634 @@
+# artcraftCloud shell, hu: English<TAB>translation. Keep {placeholders}.
+(your own registry keys)	(saját regisztrációs kulcsaid)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Minden frissítés előtt másolat készül az adatbázisról. A legutóbbi 5 a kiszolgálón marad, a data/backups mappában; az emberek által tárolt fájlok nem tartoznak bele, mert a frissítések nem módosítják őket.
+A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Egy GitHub tulajdonos/repó a szokásos kiadási zip-fájlokkal, vagy egy manifest https-címe.
+Account	Fiók
+Accounts	Fiókok
+Action	Művelet
+Actions	Műveletek
+Active	Aktív
+Add	Hozzáadás
+Add a member	Tag hozzáadása
+Add a person	Személy hozzáadása
+Add domain	Domain hozzáadása
+Add people or groups	Személyek vagy csoportok hozzáadása
+Adding {app}	{app} hozzáadása
+Address for Finder and Linux	Cím Finderhez és Linuxhoz
+Address to confirm	Megerősítendő cím
+Admin	Rendszergazda
+Admin account	Rendszergazdai fiók
+Admin account (fallback)	Rendszergazdai fiók (tartalék)
+All	Mind
+Allow the app to enter full screen.	Engedd, hogy az alkalmazás teljes képernyőre váltson.
+Allowed by the registry	A nyilvántartás engedélyezi
+Also put back the database from the backup taken before the update. Changes made since are lost.	Állítsd vissza az adatbázist is a frissítés előtt készült mentésből. Az azóta történt módosítások elvesznek.
+Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Mindig benne van a gazdahidas alkalmazásoknál: a megnyitott fájl szerkesztése és mentése, valamint új fájl létrehozása a shell mentés párbeszédablakán keresztül.
+An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	A Stalwart API-kulcsa ajánlott: a Stalwart adminisztrációjában nyisd meg a Fiók › Hitelesítő adatok › API-kulcsok részt, hozz létre egyet Inherit jogosultsággal, és illeszd be ide. Vagy jelentkezz be egyszer a Stalwart rendszergazdájával, és hagyd, hogy az artcraftCloud létrehozza a kulcsot. A cloud-init recepttel ez már megtörtént.
+and {n} more	és még {n}
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	Az Android Fájlok alkalmazásának nincs WebDAV-kliense. Használj olyan fájlkezelő alkalmazást, amelyben van: FolderSync, Solid Explorer vagy WebDAV Provider, vagy rclone-t Termuxban.
+Animations	Animációk
+Anyone with the link	Bárki, aki rendelkezik a hivatkozással
+Anyone with the link can edit	Bárki, aki rendelkezik a hivatkozással, szerkesztheti
+Anyone with the link can view	Bárki, aki rendelkezik a hivatkozással, megtekintheti
+API key	API-kulcs
+API key (recommended)	API-kulcs (ajánlott)
+API key created and stored. The admin password was not kept.	Az API-kulcs létrejött és el lett mentve. A rendszergazdai jelszót nem őriztük meg.
+App	Alkalmazás
+App id	Alkalmazásazonosító
+App password revoked.	Az alkalmazásjelszó visszavonva.
+App passwords	Alkalmazásjelszavak
+App registry	Alkalmazásnyilvántartás
+Appearance	Megjelenés
+Applies to	Érvényes erre
+Applying auto-updates…	Automatikus frissítések alkalmazása…
+Apps	Alkalmazások
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Az alkalmazások az artcraftCloud alkalmazásnyilvántartásából jönnek, amely az alkalmazások és a biztonságosan futtatható verziók aláírt listája. Itt telepíthetsz, engedélyezhetsz vagy távolíthatsz el alkalmazást. A verziók, az automatikus frissítés és a Frissítés a Frissítések oldalon vannak.
+Apps origin is {origin}.	Az alkalmazások eredete: {origin}.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL és egy második gépnév
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	Az artcraftCloud körülbelül egy perc múlva újraindul a(z) {version} verzióval. Az oldal újratöltődik, ha visszatért.
+artcraftCloud {version} is running.	Az artcraftCloud {version} fut.
+Ask your administrator	Kérdezd meg a rendszergazdát
+At least 10 characters. Your other sessions are signed out.	Legalább 10 karakter. A többi munkameneted kijelentkezik.
+Audit log	Naplózási napló
+Auto-update	Automatikus frissítés
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	Az automatikus frissítés alkalmazásonként érvényes, és addig ki van kapcsolva, amíg be nem kapcsolod. Maga az artcraftCloud csak akkor frissül, ha az Összes frissítése gombot nyomod meg, nem automatikusan.
+Auto-updates finished.	Az automatikus frissítések befejeződtek.
+Autosave	Automatikus mentés
+Autosaving…	Automatikus mentés…
+Available	Elérhető
+Back to your files	Vissza a fájljaidhoz
+Back up now	Mentés most
+Backed up.	Mentve.
+Backing up the database…	Az adatbázis mentése…
+Backups	Mentések
+Blocked	Letiltva
+Browser storage	Böngészőtár
+Can edit	Szerkeszthet
+Can view	Megtekinthet
+Cancel	Mégse
+Cancelled	Megszakítva
+Centimeters	Centiméter
+Change password	Jelszó módosítása
+Changing {app}	{app} módosítása
+Check for versions	Verziók keresése
+Check now	Ellenőrzés most
+Checking signatures and checksums…	Aláírások és ellenőrzőösszegek ellenőrzése…
+Checking…	Ellenőrzés…
+Checksum from the app's source	Ellenőrzőösszeg az alkalmazás forrásából
+Checksum from the registry	Ellenőrzőösszeg a nyilvántartásból
+Choose a file	Válassz fájlt
+Choose a folder, then name the file. The app cannot see the rest of your drive.	Válassz mappát, majd nevezd el a fájlt. Az alkalmazás nem látja a meghajtó többi részét.
+Choose how this app is kept apart from the rest of artcraftCloud. You can change this later. Sandboxed iframe is the default.	Válaszd ki, hogyan legyen elkülönítve ez az alkalmazás az artcraftCloud többi részétől. Később módosíthatod. Az alapértelmezés a homokozóban futó iframe.
+Clear	Törlés
+Clear selection	Kijelölés törlése
+Clipboard	Vágólap
+Close	Bezárás
+Collapse	Összecsukás
+Collapse or expand	Összecsukás vagy kibontás
+Collapse sidebar	Oldalsáv összecsukása
+Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Vesszővel elválasztott kiterjesztések, amelyeket az alkalmazásnak meg kell nyitnia, például md,txt. A zipből nem kerülnek át.
+Comma-separated suffixes, for example md,txt.	Vesszővel elválasztott kiterjesztések, például md,txt.
+Computer	Számítógép
+Confirm new password	Új jelszó megerősítése
+Connect a mail server first.	Előbb csatlakoztass egy levelezőszervert.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Csatlakoztass egy Stalwart levelezőszervert. Azok a személyek, akiknek az e-mail-címe az egyik domainjén van, kaphatnak ott postaládát. A MailCraft jelszókérés nélkül megnyitja, a többi levelezőalkalmazás pedig a címmel és az artcraftCloud-jelszóval jelentkezik be.
+Connect to your computer	Csatlakozz a számítógépedhez
+Connected.	Csatlakoztatva.
+Continue anyway	Folytatás mégis
+Copied	Másolva
+Copied.	Másolva.
+Copy	Másolás
+Copy built into this artcraftCloud	Az artcraftCloudba beépített másolat
+Copy here	Másolás ide
+Copy rclone commands	rclone-parancsok másolása
+Copy {name}	{name} másolása
+Could not find a free name.	Nem sikerült szabad nevet találni.
+Could not save file types.	A fájltípusokat nem sikerült menteni.
+Could not save the settings: {error}	A beállításokat nem sikerült menteni: {error}
+Create	Létrehozás
+Create a mailbox for this address on the mail server	Postaláda létrehozása ehhez a címhez a levelezőszerveren
+Create app password	Alkalmazásjelszó létrehozása
+Create group	Csoport létrehozása
+Create link	Hivatkozás létrehozása
+Create the mailbox {address} on the mail server	A(z) {address} postaláda létrehozása a levelezőszerveren
+Created	Létrehozva
+Current password	Jelenlegi jelszó
+Danger zone	Veszélyzóna
+Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Veszély: egy szokásos, oldalról betöltött alkalmazás hívhatja az API-t a munkameneteddel, és adatokat tarthat a böngészőben. Jelöld be lent a további megerősítést.
+Dark	Sötét
+Delete	Törlés
+Delete forever	Végleges törlés
+Delete forever?	Véglegesen törlöd?
+Delete group	Csoport törlése
+Delete link	Hivatkozás törlése
+Delete mailbox and mail	Postaláda és levelek törlése
+Delete mailbox…	Postaláda törlése…
+Description	Leírás
+Details	Részletek
+Disable	Letiltás
+Disabled	Letiltva
+Discard changes	Módosítások elvetése
+Discard unsaved changes?	Elveted a nem mentett módosításokat?
+Disconnect	Leválasztás
+Disconnected. Mailboxes stay on the mail server; people keep their email addresses.	Leválasztva. A postaládák a levelezőszerveren maradnak; a személyek megtartják az e-mail-címüket.
+Dismiss	Elvetés
+Documents	Dokumentumok
+Domains	Domainek
+Done.	Kész.
+Download	Letöltés
+Download {name}	{name} letöltése
+Downloaded · {size}	Letöltve · {size}
+Downloading…	Letöltés…
+Downloading… {percent}%	Letöltés… {percent}%
+Drag to move	Húzd az áthelyezéshez
+Drop to upload to My files	Engedd el, hogy feltöltsd a Saját fájlok közé
+Drop to upload to {folder}	Engedd el, hogy feltöltsd ide: {folder}
+Each app's default	Minden alkalmazás alapértelmezése
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Minden jelszó csak egyszer látható. Hash-ként tárolódik, mint a bejelentkezési jelszavad, és akkor is működik tovább, ha megváltoztatod azt a jelszót. Vond vissza, ha egy számítógép elveszik.
+Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	A megnyitott fájl szerkesztése és mentése, valamint új fájl létrehozása a shell mentés párbeszédablakán keresztül (te választod ki a mappát és a nevet).
+Email	E-mail
+Email (optional)	E-mail (nem kötelező)
+Email address	E-mail-cím
+Email address only	Csak e-mail-cím
+Email for {username}	E-mail – {username}
+Email saved.	E-mail mentve.
+Empty the trash?	Kiüríted a kukát?
+Empty trash	Kuka ürítése
+Enable	Engedélyezés
+Enabled	Engedélyezve
+Enter a GitHub owner/repo or an https manifest URL.	Adj meg egy GitHub tulajdonos/repót vagy egy manifest https-címét.
+Every app in the registry is installed.	A nyilvántartás minden alkalmazása telepítve van.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Mindenki magától kap postaládát: az új személyek a létrehozásukkor (a felhasználónevük a levelezési domainen), mindenki más a következő bejelentkezéskor vagy a MailCraft első megnyitásakor. Állíts be máshol e-mailt a Személyek részben, hogy valakit kihagyj.
+Everything in the trash is deleted for good. This cannot be undone.	A kukában lévő minden véglegesen törlődik. Ez nem vonható vissza.
+Everything is up to date.	Minden naprakész.
+Expand	Kibontás
+Expand sidebar	Oldalsáv kibontása
+expired: new apps cannot be installed until it is renewed	lejárt: új alkalmazások nem telepíthetők, amíg meg nem újítják
+Expires	Lejár
+Fades and smooth scrolling in the apps.	Áttűnések és finom görgetés az alkalmazásokban.
+Failed.	Sikertelen.
+Fetched from the registry	A nyilvántartásból lekérve
+File name	Fájlnév
+File types	Fájltípusok
+File types for {app}	{app} fájltípusai
+File types…	Fájltípusok…
+Files	Fájlok
+Filter by app	Szűrés alkalmazás szerint
+Finished	Befejezve
+Finished with problems: {error}	Problémákkal fejeződött be: {error}
+Folder	Mappa
+Folder name	Mappanév
+Folder {name}	{name} mappa
+Folders keep their structure.	A mappák megtartják a szerkezetüket.
+For rulers, margins and sizes.	Vonalzókhoz, margókhoz és méretekhez.
+From this device…	Erről az eszközről…
+Full (localStorage, IndexedDB, cookies)	Teljes (localStorage, IndexedDB, sütik)
+Full name (optional)	Teljes név (nem kötelező)
+Full screen	Teljes képernyő
+GitHub releases	GitHub-kiadások
+Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Adj egy személynek e-mail-címet a Személyek részben. Ha a domainje ezen a szerveren van, az artcraftCloud a személy artcraftCloud-jelszavával hozza létre a postaládát, így más levelezőalkalmazásokat is használhat, és módosítja, valahányszor a személy a sajátját módosítja. A MailCraft külön alkalmazásjelszóval lép be, amelyet ez a szerver lepecsételve őriz. Egy személy letiltása felfüggeszti a postaládát, így egyetlen levelezőalkalmazás sem tud bejelentkezni vagy küldeni, amíg újra nem engedélyezed, a neki küldött levelek viszont továbbra is megérkeznek; a postaláda eltávolítása leválasztja, hacsak nem a törlést választod.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: nyisd meg a címsort. Illeszd be az oldalról a „Cím Finderhez és Linuxhoz” értéket.
+Grants for {app}	{app} jogosultságai
+Grants…	Jogosultságok…
+Group {group}	{group} csoport
+Group · 1 member	Csoport · 1 tag
+Group · {count} members	Csoport · {count} tag
+Groups	Csoportok
+Handed off from the previous app.	Az előző alkalmazástól átvéve.
+Has a mailbox on the mail server	Van postaládája a levelezőszerveren
+Hide	Elrejtés
+High — treat this like giving the app your login	Magas – kezeld úgy, mintha a bejelentkezésedet adnád az alkalmazásnak
+Host bridge	Gazdahíd
+How the modes compare	A módok összehasonlítása
+I understand this app can act as the signed-in user and I still want regular isolation.	Értem, hogy ez az alkalmazás a bejelentkezett felhasználóként járhat el, és mégis a szokásos elkülönítést kérem.
+I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Értem, hogy ez a build nincs rajta az artcraftCloud megbízhatósági listáján, és megbízom a hozzáadott fájlban.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	A File Explorerben válaszd a This PC ▸ Map network drive lehetőséget. Mappaként illeszd be az oldalon látható WebDAV-címet.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	A Finderben nyisd meg a Go ▸ Connect to Server menüpontot, vagy nyomd meg a Command-K billentyűt.
+In use	Használatban
+Inches	Hüvelyk
+Incoming (IMAP)	Bejövő (IMAP)
+Incompatible	Nem kompatibilis
+Initials	Monogram
+Install	Telepítés
+Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Telepíts olyan alkalmazást, amely nincs rajta az artcraftCloud megbízhatósági listáján. Homokozóban fut ezen az oldalon, és nem használhatja a bejelentkezett munkamenetet. Csak olyan szoftvert adj hozzá, amelyben megbízol.
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Az új engedélyezett verziókat magától telepíti. Ellenőrzés a kiszolgáló indulásakor, 6 óránként, és amikor megnyomod az Ellenőrzés most gombot.
+Install unverified app	Ellenőrizetlen alkalmazás telepítése
+Installed	Telepítve
+Installed by hand	Kézzel telepítve
+Installing artcraftCloud {version}	Az artcraftCloud {version} telepítése
+Installing…	Telepítés…
+Interface language	Felület nyelve
+iPhone and iPad	iPhone és iPad
+Isolation	Elkülönítés
+Isolation changed	Az elkülönítés módosult
+Isolation for {app}	{app} elkülönítése
+Isolation…	Elkülönítés…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Tartsd naprakészen az artcraftCloudot és az alkalmazásait egyetlen lépéssel. Az adatbázisról előbb mentés készül, és az utolsó frissítés visszavonható.
+Language	Nyelv
+Last check	Utolsó ellenőrzés
+Last checked: {when}	Utoljára ellenőrizve: {when}
+Last fetched	Utoljára lekérve
+Last update	Utolsó frissítés
+Last used	Utoljára használva
+Latest	Legújabb
+Light	Világos
+Light, dark, or the same as your system.	Világos, sötét, vagy ugyanaz, mint a rendszered.
+Link copied.	Hivatkozás másolva.
+Link created and copied.	Hivatkozás létrehozva és másolva.
+Link permission	Hivatkozás jogosultsága
+Links	Hivatkozások
+Linux	Linux
+Loading	Betöltés
+Low — no session, own origin	Alacsony – nincs munkamenet, saját eredet
+Low — opaque origin	Alacsony – átlátszatlan eredet
+Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Kisbetűk, számok és kötőjelek. Ez lesz a mappa neve az /apps alatt.
+macOS	macOS
+Mail	Levelezés
+Mail host for other apps	Levelezési gazda más alkalmazásoknak
+mail password at next sign-in	levelezési jelszó a következő bejelentkezéskor
+mail password not updated	a levelezési jelszó nem frissült
+Mail server	Levelezőszerver
+Mail server saved.	Levelezőszerver mentve.
+Mailbox	Postaláda
+Mailbox deleted from the mail server.	A postaláda törölve a levelezőszerverről.
+mailbox not suspended yet	a postaláda még nincs felfüggesztve
+mailbox still suspended	a postaláda még fel van függesztve
+mailbox suspended	a postaláda fel van függesztve
+Mailbox unlinked. It is still on the mail server.	A postaláda leválasztva. Még mindig a levelezőszerveren van.
+Mailbox {address} created.	A(z) {address} postaláda létrejött.
+Mailboxes	Postaládák
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	A MailCraft megnyitja nekik ezt a postaládát. A cím módosításához előbb válaszd le a postaládát.
+Make admin	Legyen rendszergazda
+Make it the default app for these file types, even if an official app already opens them	Legyen ezeknek a fájltípusoknak az alapértelmezett alkalmazása, akkor is, ha egy hivatalos alkalmazás már megnyitja őket
+Make this the default app for these types if an official app already opens them	Legyen ez az alapértelmezett alkalmazás ezekhez a típusokhoz, ha egy hivatalos alkalmazás már megnyitja őket
+Make user	Legyen felhasználó
+Manifest URL	Manifest URL
+Measurement units	Mértékegységek
+Member	Tag
+Millimeters	Milliméter
+Modified	Módosítva
+Move	Áthelyezés
+Move here	Áthelyezés ide
+Move to trash	Áthelyezés a kukába
+Move {name}	{name} áthelyezése
+Move {name} to the trash?	Áthelyezed a(z) {name} elemet a kukába?
+Move {n} items	{n} elem áthelyezése
+Move {n} items to the trash?	Áthelyezed a(z) {n} elemet a kukába?
+Moved to the trash.	Áthelyezve a kukába.
+Moved {n} items to the trash.	{n} elem áthelyezve a kukába.
+Moved {n} items.	{n} elem áthelyezve.
+Moved.	Áthelyezve.
+My files	Saját fájlok
+Name	Név
+Navigation	Navigáció
+never	soha
+Never	Soha
+New document	Új dokumentum
+New folder	Új mappa
+New group name	Az új csoport neve
+New name	Új név
+New password	Új jelszó
+New password for {username}	Új jelszó – {username}
+New {app} document	Új {app}-dokumentum
+Newer	Újabb
+No	Nem
+No app installs, updates or removals have been recorded yet.	Még nincs rögzítve alkalmazástelepítés, -frissítés vagy -eltávolítás.
+No app opens this kind of file by its name. Pick one, or download it.	Egyetlen alkalmazás sem nyitja meg ezt a fájltípust a neve alapján. Válassz egyet, vagy töltsd le.
+No app takes this from the drive yet.	Egyetlen alkalmazás sem veszi még át ezt a meghajtóról.
+No backups yet.	Még nincs mentés.
+No files of that kind here.	Nincs ilyen típusú fájl itt.
+No folders inside.	Nincsenek mappák benne.
+No groups yet. Groups let you share with a team in one step.	Még nincsenek csoportok. A csoportokkal egy lépésben oszthatsz meg egy csapattal.
+No installed app opens {name}.	Egyetlen telepített alkalmazás sem nyitja meg ezt: {name}.
+No mail server is connected, so only the address is kept.	Nincs csatlakoztatva levelezőszerver, ezért csak a címet tároljuk.
+No matching files in this folder.	Nincs egyező fájl ebben a mappában.
+No registry	Nincs nyilvántartás
+No update has been made from this page yet.	Erről az oldalról még nem történt frissítés.
+None (default)	Nincs (alapértelmezett)
+None (zip only)	Nincs (csak zip)
+None — settings go through the bridge	Nincs – a beállítások a hídon mennek át
+None, plus the extra confirmation	Nincs, plusz a további megerősítés
+Not connected.	Nincs csatlakoztatva.
+Not in the registry	Nincs a nyilvántartásban
+Not installed	Nincs telepítve
+Not installed yet	Még nincs telepítve
+Not listed yet	Még nincs listázva
+Not verified	Nem ellenőrzött
+Nothing has been shared with you yet.	Még semmit nem osztottak meg veled.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Itt még nincs semmi. Engedj el fájlokat vagy mappákat bárhol az oldalon, vagy hozz létre dokumentumot fent.
+Now in the official registry	Most már a hivatalos nyilvántartásban
+Off	Ki
+Older	Régebbi
+On	Be
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Az rclone 1.66-os vagy újabb verziójában hozzáadhatod: --create-empty-src-dirs --compare size,modtime --resilient.
+Only admins manage people.	Csak a rendszergazdák kezelik a személyeket.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Csak az aláírt alkalmazásnyilvántartásban szereplő kiadások települnek: a kiadó aláírásával és ellenőrző összegével ellátott alkalmazások, az artcraftCloud pedig hivatalos image-ként a digestje alapján.
+Only the super admin manages apps.	Csak a főrendszergazda kezeli az alkalmazásokat.
+Only the super admin sets up mail.	Csak a főrendszergazda állítja be a levelezést.
+Only the super admin updates artcraftCloud.	Az artcraftCloudot csak a főadminisztrátor frissítheti.
+Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Csak az alkalmazásnyilvántartás által engedélyezett verziók telepíthetők. Mindegyiket a nyilvántartás ellenőrzőösszegével és a kiadó aláírásával vetjük össze.
+Only you.	Csak te.
+Open anyway	Megnyitás mégis
+Open Apps	Alkalmazások megnyitása
+Open MailCraft	MailCraft megnyitása
+Open People	Személyek megnyitása
+Open setup	Beállítás megnyitása
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Nyisd meg a Fájlok alkalmazást, koppints a ⋯ menüre, majd a Connect to Server pontra (egyes verziókban ez a Browse alatt van).
+Open with	Megnyitás ezzel
+Open with…	Megnyitás ezzel…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Nyisd meg a fájljaidat mappaként ezen a számítógépen, vagy tarts egy mappát mindkét irányban szinkronban. Használj alkalmazásjelszót, hogy soha ne kelljen az artcraftCloud-jelszavadat Finderbe vagy szinkronizáló alkalmazásba írnod.
+Open your files in Finder, File Explorer, or a sync app.	Nyisd meg a fájljaidat Finderben, File Explorerben vagy szinkronizáló alkalmazásban.
+Open {app}	{app} megnyitása
+Open {name} with	{name} megnyitása ezzel
+Opened document	Megnyitott dokumentum
+Opening…	Megnyitás…
+Operating system	Operációs rendszer
+Other files on the drive	További fájlok a meghajtón
+Other mail apps	Más levelezőalkalmazások
+Outgoing (SMTP)	Kimenő (SMTP)
+Own origin (localStorage, IndexedDB, cookies on the apps host)	Saját eredet (localStorage, IndexedDB, sütik az alkalmazások gazdáján)
+Password	Jelszó
+password	jelszó
+Password (10+ characters)	Jelszó (10+ karakter)
+Password (at least 10 characters)	Jelszó (legalább 10 karakter)
+Password (optional)	Jelszó (nem kötelező)
+Password changed for artcraftCloud and the mailbox. Their sessions were signed out.	A jelszó módosult az artcraftCloudban és a postaládában. A munkameneteik kijelentkeztek.
+Password changed for artcraftCloud and your mailbox. You were signed out everywhere else.	A jelszó módosult az artcraftCloudban és a postaládádban. Mindenhol máshol kijelentkeztél.
+Password changed for artcraftCloud, but not yet for your mailbox. See Other mail apps below.	A jelszó módosult az artcraftCloudban, de a postaládádban még nem. Lásd lent: Más levelezőalkalmazások.
+Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	A jelszó módosult, de a levelezőszerver még nem fogadta el ({error}). A postaládájuk a régi jelszót tartja, amíg az artcraftCloud újabb próbálkozása sikerül.
+Password changed. Their sessions were signed out.	A jelszó módosult. A munkameneteik kijelentkeztek.
+Password changed. You were signed out everywhere else.	A jelszó módosult. Mindenhol máshol kijelentkeztél.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Illeszd be: {url} (vagy {https}, ha a Mac https-t kér). Kattints a Connect gombra.
+Paste {url} and sign in with the username {user} and an app password.	Illeszd be: {url}, és jelentkezz be a(z) {user} felhasználónévvel és egy alkalmazásjelszóval.
+People	Személyek
+People with access	Hozzáféréssel rendelkező személyek
+People you add find it under Shared.	A hozzáadott személyek a Megosztott részben találják meg.
+People you add see everything in this folder.	A hozzáadott személyek mindent látnak ebben a mappában.
+Permission	Jogosultság
+Points	Erre mutat
+port {port}, SSL/TLS	{port}. port, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	{port}. port, SSL/TLS (vagy {starttls} STARTTLS-sel)
+Preparing…	Előkészítés…
+Publish these at your DNS provider so mail reaches this server and is trusted by others.	Tedd közzé ezeket a DNS-szolgáltatódnál, hogy a levelek elérjék ezt a szervert, és mások megbízzanak benne.
+Publisher	Kiadó
+Purpose	Cél
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	Az rclone bisync mindkét irányba másol. Az első futtatáshoz --resync kell. Utána futtasd a második parancsot (vagy egy ütemezett feladatot), hogy a mappa és a felhő szinkronban maradjon. Ha mindkét oldal módosítja ugyanazt a fájlt, az rclone mindkettőt megtartja, és az egyiket ütközési utótaggal nevezi el.
+Read from and write to the clipboard while the app is open.	Olvasás a vágólapról és írás a vágólapra, amíg az alkalmazás nyitva van.
+Recommended	Ajánlott
+Regular (same origin)	Szokásos (azonos eredet)
+Remove	Eltávolítás
+Remove access	Hozzáférés megszüntetése
+Remove from group	Eltávolítás a csoportból
+Remove source	Forrás eltávolítása
+Remove star	Csillag eltávolítása
+Remove {app} from this server? Documents stay in the drive; it is not installed again until you add it.	Eltávolítod a(z) {app} alkalmazást erről a szerverről? A dokumentumok a meghajtón maradnak; az alkalmazás nem települ újra, amíg újra nem adod hozzá.
+Removed	Eltávolítva
+Rename	Átnevezés
+Rename {current}	{current} átnevezése
+Reset password	Jelszó visszaállítása
+Restarting…	Újraindítás…
+Restore	Visszaállítás
+Revoke	Visszavonás
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Visszavonod a(z) „{name}” alkalmazásjelszót? Az a számítógép többé nem tud csatlakozni, amíg újat nem adsz hozzá.
+Risk	Kockázat
+Role	Szerep
+Roll back	Visszaállítás
+Roll back the last update?	Visszavonod az utolsó frissítést?
+Roll back to {version}	Visszaállás erre: {version}
+Roll {app} back to {version}?	Visszaállítod a(z) {app} alkalmazást erre: {version}?
+Rolled back	Visszaállítva
+Rolling back the apps…	Az alkalmazások visszaállítása…
+Same as the browser	Mint a böngészőé
+Same as the system	Mint a rendszeré
+Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Ugyanaz az eredet, mint egy hivatalos alkalmazásé: teljes böngészőtár (localStorage, IndexedDB, sütik). Az alkalmazás a bejelentkezett felhasználóként járhat el. Nagy kockázat – csak olyan szoftverhez, amelyben teljesen megbízol. A megnyitott fájlhoz továbbra is kiadunk képességi tokeneket.
+Same site, opaque origin. No lasting localStorage, IndexedDB or cookies — settings go through the host bridge. Cannot use the signed-in session. No extra hostname.	Ugyanaz az oldal, átlátszatlan eredet. Nincs tartós localStorage, IndexedDB vagy süti – a beállítások a gazdahídon mennek át. Nem használhatja a bejelentkezett munkamenetet. Nincs további gépnév.
+Sandboxed iframe	Homokozóban futó iframe
+Save	Mentés
+Save a copy	Másolat mentése
+Save and create mailbox	Mentés és postaláda létrehozása
+Save as	Mentés másként
+Save changes to the drive a few seconds after you stop typing	A módosítások mentése a meghajtóra néhány másodperccel a gépelés abbahagyása után
+Save this password for {name}. It will not be shown again.	Mentsd el ezt a jelszót ehhez: {name}. Többé nem jelenik meg.
+Saved copy of an earlier fetch	Egy korábbi lekérés mentett másolata
+Saved {candidate}.	{candidate} mentve.
+Saved.	Mentve.
+Saved. Each app uses it the next time it opens.	Mentve. Minden alkalmazás a következő megnyitáskor használja.
+Security	Biztonság
+Select all	Összes kijelölése
+Select {name}	{name} kijelölése
+Selected items	Kijelölt elemek
+Separate domain	Külön domain
+Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	A külön domain nem érhető el, amíg az ARTCRAFT_APPS_URL nincs beállítva ugyanennek a szervernek egy második gépnevére (például https://apps.your-domain). Helmben állítsd be az appsUrl és az ingress.appsHost értékét, majd töltsd újra ezt az oldalt.
+serial {serial}	sorozatszám: {serial}
+Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Az ARTCRAFT_APPS_URL címről szolgáljuk ki, saját valódi eredettel és működő böngészőtárral. Nem használhatja a bejelentkezett munkamenetet. Második gépnevet és tanúsítványt igényel.
+Server	Szerver
+Server address	Szervercím
+Server and this web interface	A kiszolgáló és ez a webes felület
+Set it up on your computer	Állítsd be a számítógépeden
+Set password	Jelszó beállítása
+Settings	Beállítások
+Settings changed	A beállítások módosultak
+Setup	Beállítás
+Share	Megosztás
+Share {name}	{name} megosztása
+Shared	Megosztott
+Shared by me	Általam megosztott
+Shared files	Megosztott fájlok
+Shared link	Megosztott hivatkozás
+Shared with me	Velem megosztott
+Shown next to your comments.	A megjegyzéseid mellett jelenik meg.
+Shown on comments, tracked changes and document properties.	Megjegyzéseken, követett módosításokon és dokumentumtulajdonságokon jelenik meg.
+Sign in	Bejelentkezés
+Sign in with	Bejelentkezés ezzel
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Jelentkezz be a(z) {user} felhasználónévvel és az oldalon látható alkalmazásjelszóval (nem az artcraftCloud-jelszavaddal).
+Sign in with the username {user} and an app password.	Jelentkezz be a(z) {user} felhasználónévvel és egy alkalmazásjelszóval.
+Sign out	Kijelentkezés
+Signature	Aláírás
+Signed by the publisher	A kiadó aláírta
+Signed-in session	Bejelentkezett munkamenet
+Size	Méret
+Someone else changed this file.	Valaki más módosította ezt a fájlt.
+Someone else changed this file. Save a copy to keep your version.	Valaki más módosította ezt a fájlt. Mentsd el másolatként, hogy megtartsd a saját verziódat.
+Source	Forrás
+Source changed	A forrás megváltozott
+Source code	Forráskód
+Source for {app}	{app} forrása
+Source URL or owner/repo	Forrás URL-je vagy tulajdonos/repó
+Source…	Forrás…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	A Stalwart saját rendszergazdája, pl. admin@example.com. Nem az artcraftCloud-bejelentkezésed: a két fiók különálló. A cloud-init recept a /root/artcraft-mail-admin.txt fájlba menti.
+Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	A Stalwart webcíme úgy, ahogy ez a szerver eléri, pl. http://stalwart:8080 a compose mail profiljával.
+Star	Csillagozás
+Star {name}	{name} csillagozása
+Starred {n} items.	{n} elem csillagozva.
+Starred.	Csillagozva.
+Starting…	Indítás…
+Status	Állapot
+Stop sharing	Megosztás leállítása
+Stored encrypted and never shown. Leave empty to keep it.	Titkosítva tároljuk, és soha nem jelenítjük meg. Hagyd üresen, hogy megmaradjon.
+Stored encrypted on this server and never shown again.	Titkosítva tároljuk ezen a szerveren, és soha többé nem jelenítjük meg.
+Suggested	Javasolt
+Super admin	Főrendszergazda
+Switch this install to the official, trusted build from the app registry?	Átváltod ezt a telepítést az alkalmazásnyilvántartás hivatalos, megbízható buildjére?
+Switch to official	Váltás a hivatalosra
+System	Rendszer
+Test connection	Kapcsolat tesztelése
+Testing…	Tesztelés…
+That app	Az az alkalmazás
+The account was created, but the mail server did not create the mailbox. Try again from Email.	A fiók létrejött, de a levelezőszerver nem hozta létre a postaládát. Próbáld újra az E-mail részből.
+The account was disabled and its mailbox suspended.	A fiók le lett tiltva, és a postaládája felfüggesztve.
+The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	A fiók le lett tiltva, de a levelezőszerver még nem függesztette fel a postaládát ({error}). Az artcraftCloud néhány percenként újrapróbálja.
+The account was enabled and its mailbox restored.	A fiók engedélyezve lett, és a postaládája helyreállt.
+The account was enabled, but the mail server did not restore the mailbox yet ({error}). artcraftCloud retries every few minutes.	A fiók engedélyezve lett, de a levelezőszerver még nem állította helyre a postaládát ({error}). Az artcraftCloud néhány percenként újrapróbálja.
+The admin password is then kept on this server (encrypted). An API key can be revoked on its own without changing the admin password.	A rendszergazdai jelszót ekkor ezen a szerveren őrizzük (titkosítva). Az API-kulcs külön visszavonható a rendszergazdai jelszó módosítása nélkül.
+The app can open or insert other files you pick in the shell's file dialog (File ▸ Open, a picture…). It still cannot use your signed-in session. Only grant this if you trust the app with any file you might choose.	Az alkalmazás megnyithat vagy beszúrhat más fájlokat, amelyeket a shell fájlpárbeszédablakában választasz (Fájl ▸ Megnyitás, egy kép…). A bejelentkezett munkamenetedet továbbra sem használhatja. Csak akkor add meg, ha megbízol az alkalmazásban bármely fájllal, amelyet kiválaszthatsz.
+The app can open or insert other files you pick in the shell's file dialog. Only grant this if you trust the app with any file you might choose.	Az alkalmazás megnyithat vagy beszúrhat más fájlokat, amelyeket a shell fájlpárbeszédablakában választasz. Csak akkor add meg, ha megbízol az alkalmazásban bármely fájllal, amelyet kiválaszthatsz.
+The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Az alkalmazás megnyitja és menti a kiválasztott dokumentumot, új fájlt pedig csak ott hozhat létre, ahová a mentés párbeszédablakban mutatsz. A meghajtó többi részét nem kapja meg, hacsak azt lent külön nem engedélyezed.
+The app registry is up to date.	Az alkalmazásnyilvántartás naprakész.
+The app sent a save with no bytes.	Az alkalmazás bájtok nélküli mentést küldött.
+The connection broke.	A kapcsolat megszakadt.
+The current password is not right.	A jelenlegi jelszó nem helyes.
+The drive and the apps that have this language use it.	A meghajtó és az alkalmazások használják, amelyek ismerik ezt a nyelvet.
+The drive is not translated into this language yet and shows English; the apps that have it use it.	A meghajtó még nincs lefordítva erre a nyelvre, ezért angolul jelenik meg; az alkalmazások, amelyek ismerik, használják.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	A Finderben vagy File Explorerben csatolt mappa élő, de nem mentés, és egyes alkalmazások nem szeretnek hálózati meghajtón dolgozni. Valódi kétirányú másolathoz ezen a számítógépen használd az rclone bisync-et vagy egy szinkronizáló klienst, például a Cyberducket, a Mountain Ducköt vagy a WinSCP-t.
+The last server update did not go through: {message}	Az utolsó kiszolgálófrissítés nem sikerült: {message}
+The last update was rolled back.	Az utolsó frissítést visszavonták.
+The mail server does not serve this domain, so only the address is kept.	A levelezőszerver nem szolgálja ki ezt a domaint, ezért csak a címet tároljuk.
+The mail server has no domains yet. Add the one your addresses end in.	A levelezőszerveren még nincs domain. Add hozzá azt, amelyre a címeid végződnek.
+The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	A levelezőszerver még nem állította helyre a postaládát: {error}. Az artcraftCloud néhány percenként újrapróbálja.
+The mail server has not suspended the mailbox yet: {error}. artcraftCloud retries every few minutes.	A levelezőszerver még nem függesztette fel a postaládát: {error}. Az artcraftCloud néhány percenként újrapróbálja.
+The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	A postaládának még generált jelszava van. Ez lesz az artcraftCloud-jelszavuk a következő bejelentkezéskor vagy jelszómódosításkor; addig más levelezőalkalmazások nem tudnak bejelentkezni.
+The new password is the same as the current one.	Az új jelszó megegyezik a jelenlegivel.
+The new passwords do not match.	Az új jelszavak nem egyeznek.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	A jelszót Basic hitelesítéssel küldi el. Ez HTTPS-en rendben van, amelyet ez az oldal használ.
+The registry could not be fetched: {error}	A nyilvántartást nem sikerült lekérni: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	A kiszolgáló {url}, a felhasználónév {user}, a jelszó pedig az oldalon látható alkalmazásjelszó.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	A kiszolgáló ezután a Fájlokban a Shared alatt jelenik meg. Harmadik fél alkalmazásai, például a Documents by Readdle, ugyanezzel a címmel szintén működnek.
+The signed app registry has blocked this version.	Az aláírt alkalmazásnyilvántartás letiltotta ezt a verziót.
+The signed app registry lists this version as safe to run.	Az aláírt alkalmazásnyilvántartás biztonságosan futtathatóként tünteti fel ezt a verziót.
+The trash is empty.	A kuka üres.
+The update finished.	A frissítés befejeződött.
+The update stopped: {error}	A frissítés leállt: {error}
+Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Az utolsó jelszómódosításuk nem jutott el a levelezőszerverre. Az artcraftCloud néhány percenként, valamint a következő bejelentkezésükkor újrapróbálja.
+Theme	Téma
+These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Ezek a korlátozások az eredet elkülönítésén felül érvényesek. Az alkalmazás továbbra sem használhatja a bejelentkezett munkamenetet. Levelezéshez és naptárhoz nem adható hozzáférés.
+These settings are yours on every browser. A change is written into each app's own options and takes effect the next time the app opens.	Ezek a beállítások minden böngészőben a tieid. A módosítás az egyes alkalmazások saját beállításaiba íródik, és az alkalmazás következő megnyitásakor lép érvénybe.
+They cannot sign in to the mailbox from any app (IMAP, SMTP, MailCraft) and cannot send mail. Mail sent to them is still delivered. Enabling the person restores it.	Egyetlen alkalmazásból (IMAP, SMTP, MailCraft) sem tudnak bejelentkezni a postaládába, és nem tudnak levelet küldeni. A nekik küldött levelek továbbra is megérkeznek. A személy engedélyezése visszaállítja.
+This app is not allowed to open other files.	Ez az alkalmazás nem nyithat meg más fájlokat.
+This app is not allowed to save files.	Ez az alkalmazás nem menthet fájlokat.
+This cannot be undone.	Ez nem vonható vissza.
+This deletes {address} and all of its mail on the mail server. It cannot be undone. Type the address to confirm.	Ez törli a(z) {address} címet és az összes levelét a levelezőszerveren. Nem vonható vissza. A megerősítéshez írd be a címet.
+This file is too large for this server.	Ez a fájl túl nagy ehhez a szerverhez.
+This file type is already used.	Ezt a fájltípust már használják.
+This link has a password	Ennek a hivatkozásnak jelszava van
+This link has expired.	Ez a hivatkozás lejárt.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Ez a kiszolgáló Kubernetesen fut, ezért az Összes frissítése csak az alkalmazásokat frissíti. Készíts mentést, majd futtasd az egyiket:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Ezt a kiszolgálót nem az artcraftCloud-recepttel állították be, ezért az Összes frissítése csak az alkalmazásokat frissíti. Készíts mentést, majd futtasd:
+This server was started with ARTCRAFT_MAIL_URL={url}.	Ez a szerver ARTCRAFT_MAIL_URL={url} értékkel indult.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	Ez az oldal nem HTTPS-en fut. A Windows File Explorer csak HTTPS-en küld jelszót; használj rclone-t, Cyberducket vagy RaiDrive-ot, vagy tedd az oldalt HTTPS mögé.
+This version does not work with the running artcraftCloud.	Ez a verzió nem működik a futó artcraftClouddal.
+This version is not in the signed app registry.	Ez a verzió nincs benne az aláírt alkalmazásnyilvántartásban.
+Tick the box to confirm you understand this app is not on the trust list.	Jelöld be a négyzetet annak megerősítéséhez, hogy érted: ez az alkalmazás nincs rajta a megbízhatósági listán.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Jelöld be a „Connect using different credentials” négyzetet. Jelentkezz be az artcraftCloud-felhasználóneveddel és egy alkalmazásjelszóval.
+Tick “continue anyway” below if you still want to install, then try again.	Jelöld be lent a „Folytatás mégis” lehetőséget, ha mégis telepíteni szeretnél, majd próbáld újra.
+Tick “continue anyway” below if you still want to save.	Jelöld be lent a „Folytatás mégis” lehetőséget, ha mégis menteni szeretnél.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Jelöld be a „Remember this password in my keychain” négyzetet, ha el szeretnéd menteni. A mappa ezután a Finder oldalsávjában a Locations alatt jelenik meg.
+To mount with davfs2:	Csatolás davfs2-vel:
+Toggle sidebar	Oldalsáv váltása
+Too many tries. Wait a few minutes and try again.	Túl sok próbálkozás. Várj néhány percet, és próbáld újra.
+Transfers	Átvitelek
+Trash	Kuka
+Two-way sync	Kétirányú szinkronizálás
+Type	Típus
+Unknown	Ismeretlen
+Unlink mailbox	Postaláda leválasztása
+Unlock	Feloldás
+Unsaved changes	Nem mentett módosítások
+Unstar	Csillag eltávolítása
+Unstarred {n} items.	A csillag eltávolítva {n} elemről.
+Unstarred.	A csillag eltávolítva.
+Unverified	Nem ellenőrzött
+Unverified app	Ellenőrizetlen alkalmazás
+Up one folder	Egy mappával feljebb
+Up to date	Naprakész
+Update	Frissítés
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	Frissíted az artcraftCloudot a(z) {version} verzióra és most minden alkalmazást? Az adatbázisról előbb mentés készül, és az artcraftCloud magától újraindul (körülbelül egy perc).
+Update available: {version}	Frissítés érhető el: {version}
+Update every app now? The database is backed up first.	Most frissíted az összes alkalmazást? Az adatbázisról előbb mentés készül.
+Update everything	Összes frissítése
+Update the apps	Alkalmazások frissítése
+Updated	Frissítve
+Updates	Frissítések
+Updates available: {count}	Elérhető frissítések: {count}
+Updating {app}	{app} frissítése
+Updating {app}…	{app} frissítése…
+Updating…	Frissítés…
+Upload	Feltöltés
+Upload a zip or connect a source.	Tölts fel egy zipet, vagy csatlakoztass egy forrást.
+Upload folder	Mappa feltöltése
+Uploaded {n} files · {size}	{n} fájl feltöltve · {size}
+Use it	Használat
+Use this login once to create an API key, and store only the key (recommended)	Használd ezt a bejelentkezést egyszer egy API-kulcs létrehozásához, és csak a kulcsot tárold (ajánlott)
+Use Update everything	Használd az Összes frissítése gombot
+Used once to create the API key, then forgotten.	Egyszer használjuk az API-kulcs létrehozásához, aztán elfelejtjük.
+User	Felhasználó
+Username	Felhasználónév
+Valid until	Érvényes eddig
+Value	Érték
+Verified	Ellenőrzött
+Version	Verzió
+Version {version}	{version} verzió
+Versions	Verziók
+Versions from the connected source. Updates stay off until you turn auto-update on.	Verziók a csatlakoztatott forrásból. A frissítések kikapcsolva maradnak, amíg be nem kapcsolod az automatikus frissítést.
+Versions…	Verziók…
+View only — the file was not stored.	Csak megtekintés – a fájl nem lett mentve.
+WebDAV	WebDAV
+WebDAV address	WebDAV-cím
+What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Amit az emberek IMAP- és SMTP-szerverként megadnak más levelezőalkalmazásokban. Hagyd üresen, hogy a domainjük MX gazdáját használja.
+What this app may do	Mit tehet ez az alkalmazás
+When	Mikor
+Who	Ki
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	A Windows ezt a jelszót csak HTTPS-en küldi el. A WebClient szolgáltatásnak futnia kell (services.msc ▸ WebClient). Ha a leképezés nem sikerül, használj helyette RaiDrive-ot, Cyberducket vagy rclone-t; ezek megbízhatóbbak a File Explorernél.
+Yes — the app can act as the signed-in user	Igen – az alkalmazás a bejelentkezett felhasználóként járhat el
+You already have 10 app passwords. Revoke one to add another.	Már van 10 alkalmazásjelszavad. Vonj vissza egyet, hogy újat adhass hozzá.
+You can restore it from the trash later.	Később visszaállíthatod a kukából.
+You can restore them from the trash later.	Később visszaállíthatod őket a kukából.
+You have not shared anything yet.	Még nem osztottál meg semmit.
+Your artcraftCloud password	Az artcraftCloud-jelszavad
+Your browser is downloading this. Its download list shows the progress.	A böngésződ letölti ezt. A letöltési listája mutatja az előrehaladást.
+Your connection	A kapcsolatod
+Your files	Fájljaid
+Your files, in the Crafting Apps.	A fájljaid a Crafting Appsben.
+Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Az utolsó jelszómódosításod még nem jutott el a levelezőszerverre ({error}). A többi levelezőalkalmazás még az előző jelszavadat használja; az artcraftCloud néhány percenként, valamint a következő bejelentkezésedkor újrapróbálja.
+Your latest changes to this document have not been saved to the drive.	A dokumentum legutóbbi módosításai nem lettek mentve a meghajtóra.
+Your mailbox gets your artcraftCloud password the next time you sign in or change it. Until then other mail apps cannot sign in; MailCraft works already.	A postaládád a következő bejelentkezéskor vagy jelszómódosításkor megkapja az artcraftCloud-jelszavadat. Addig más levelezőalkalmazások nem tudnak bejelentkezni; a MailCraft már működik.
+Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phones) with your email address and your artcraftCloud password.	A postaládád bármely IMAP levelezőalkalmazásban működik (Thunderbird, Apple Mail, Outlook, telefonok) az e-mail-címeddel és az artcraftCloud-jelszavaddal.
+Your name in documents	A neved a dokumentumokban
+Your session ended. Sign in again.	A munkameneted lejárt. Jelentkezz be újra.
+Zip file	Zip-fájl
+{app} is back on {version}.	{app} visszaállt erre: {version}.
+{app} is still downloading	{app} még töltődik le
+{app} versions	{app} verziói
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	A(z) {app} alkalmazást a rendszergazda adta hozzá, és nincs rajta az artcraftCloud megbízhatósági listáján. Homokozóban fut ezen az oldalon, és nem használhatja a bejelentkezett munkamenetedet. Szerkesztheti az itt megnyitott dokumentumot, új fájlt pedig csak ott hozhat létre, ahová a mentés párbeszédablakban mutatsz.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on a separate domain with its own browser storage, and it cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	A(z) {app} alkalmazást a rendszergazda adta hozzá, és nincs rajta az artcraftCloud megbízhatósági listáján. Külön domainen fut saját böngészőtárral, és nem használhatja a bejelentkezett munkamenetedet. Szerkesztheti az itt megnyitott dokumentumot, új fájlt pedig csak ott hozhat létre, ahová a mentés párbeszédablakban mutatsz.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on this site like an official app: it has full browser storage and can act as your signed-in user. Only open it if you trust this software.	A(z) {app} alkalmazást a rendszergazda adta hozzá, és nincs rajta az artcraftCloud megbízhatósági listáján. Ezen az oldalon hivatalos alkalmazásként fut: teljes böngészőtára van, és a bejelentkezett felhasználóként járhat el. Csak akkor nyisd meg, ha megbízol ebben a szoftverben.
+{app} {version} is blocked by the app registry ({reason}). It was disabled because no allowed earlier version is on this server.	A(z) {app} {version} verziót letiltotta az alkalmazásnyilvántartás ({reason}). Le lett tiltva, mert ezen a szerveren nincs engedélyezett korábbi verzió.
+{app} {version} is blocked by the app registry ({reason}). It was rolled back to {to} automatically.	A(z) {app} {version} verziót letiltotta az alkalmazásnyilvántartás ({reason}). Automatikusan visszaállt erre: {to}.
+{app} {version} is blocked by the app registry ({reason}). Update it or roll it back.	A(z) {app} {version} verziót letiltotta az alkalmazásnyilvántartás ({reason}). Frissítsd, vagy állítsd vissza.
+{app} {version} is installed. People see it the next time their page loads.	A(z) {app} {version} telepítve van. A személyek az oldaluk következő betöltésekor látják.
+{count} DNS records	{count} DNS-rekord
+{count} optional records (autoconfig, SRV, MTA-STS…)	{count} nem kötelező rekord (autoconfig, SRV, MTA-STS…)
+{domain} added. Publish its DNS records below.	A(z) {domain} hozzáadva. Tedd közzé lent a DNS-rekordjait.
+{done} done, {failed} failed: {name}: {error}	{done} kész, {failed} sikertelen: {name}: {error}
+{done} of {total} files · {loaded} of {size} · {percent}%	{done} / {total} fájl · {loaded} / {size} · {percent}%
+{done} of {total} uploaded	{done} / {total} feltöltve
+{loaded} of {size} · {percent}%	{loaded} / {size} · {percent}%
+{loaded} received	{loaded} érkezett
+{loaded} received · {n} files, {size} before zipping	{loaded} érkezett · {n} fájl, {size} tömörítés előtt
+{name} was added with the mailbox {address}.	{name} hozzáadva a(z) {address} postaládával.
+{n} files	{n} fájl
+{n} in progress	{n} folyamatban
+{n} items	{n} elem
+{n} selected	{n} kijelölve
+{when} by {who}	{when}, {who}
