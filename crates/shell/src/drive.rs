@@ -118,6 +118,9 @@ pub fn Drive() -> impl IntoView {
                                 ui.open_modal(Modal::NewFolder { dir });
                             }
                         }>{icon(Icon::FolderPlus)}<span>{t("New folder")}</span></button>
+                        <button type="button" class="button" on:click=move |_| ui.go(Route::Connect)>
+                            {icon(Icon::Computer)}<span>{t("Connect to your computer")}</span>
+                        </button>
                     </Show>
                 </div>
             </header>
@@ -365,6 +368,7 @@ async fn load(
         | Route::Updates
         | Route::Mail
         | Route::Settings
+        | Route::Connect
         | Route::Open { .. }
         | Route::New { .. } => {}
     }

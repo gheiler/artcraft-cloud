@@ -23,6 +23,7 @@ mod stalwart;
 mod throttle;
 pub mod updates;
 mod vault;
+mod davlock;
 mod webdav;
 
 pub use config::Config;

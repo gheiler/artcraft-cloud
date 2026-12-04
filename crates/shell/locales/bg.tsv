@@ -1,0 +1,634 @@
+# artcraftCloud shell, bg: English<TAB>translation. Keep {placeholders}.
+(your own registry keys)	(собствени ключове на регистъра)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Преди всяка актуализация се прави копие на базата данни. Най-новите 5 се пазят на сървъра, в data/backups; файловете, които хората са съхранили, не са част от него, защото актуализациите не ги променят.
+A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub собственик/хранилище с обичайните zip файлове на изданията или https адрес към манифест.
+Account	Профил
+Accounts	Профили
+Action	Действие
+Actions	Действия
+Active	Активен
+Add	Добавяне
+Add a member	Добавяне на член
+Add a person	Добавяне на човек
+Add domain	Добавяне на домейн
+Add people or groups	Добавяне на хора или групи
+Adding {app}	Добавяне на {app}
+Address for Finder and Linux	Адрес за Finder и Linux
+Address to confirm	Адрес за потвърждение
+Admin	Администратор
+Admin account	Администраторски профил
+Admin account (fallback)	Администраторски профил (резервен)
+All	Всички
+Allow the app to enter full screen.	Позволява на приложението да премине на цял екран.
+Allowed by the registry	Разрешено от регистъра
+Also put back the database from the backup taken before the update. Changes made since are lost.	Върнете и базата данни от копието, направено преди актуализацията. Промените оттогава се губят.
+Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Винаги включено за приложение с хост мост: редактиране и запазване на отворения файл и създаване на нов файл през диалога за запазване на обвивката.
+An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Препоръчва се API ключ от Stalwart: в администрацията на Stalwart отворете Профил › Данни за вход › API ключове, създайте ключ с права Inherit и го поставете тук. Или влезте веднъж с администратора на Stalwart и оставете artcraftCloud да създаде ключа. С рецептата cloud-init това вече е направено.
+and {n} more	и още {n}
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	Приложението „Файлове“ на Android няма WebDAV клиент. Използвайте файлово приложение, което има: FolderSync, Solid Explorer или WebDAV Provider, или rclone в Termux.
+Animations	Анимации
+Anyone with the link	Всеки, който има връзката
+Anyone with the link can edit	Всеки, който има връзката, може да редактира
+Anyone with the link can view	Всеки, който има връзката, може да преглежда
+API key	API ключ
+API key (recommended)	API ключ (препоръчително)
+API key created and stored. The admin password was not kept.	API ключът е създаден и запазен. Администраторската парола не е запазена.
+App	Приложение
+App id	ИД на приложението
+App password revoked.	Паролата за приложение е отменена.
+App passwords	Пароли за приложения
+App registry	Регистър на приложенията
+Appearance	Външен вид
+Applies to	Отнася се за
+Applying auto-updates…	Прилагане на автоматичните актуализации…
+Apps	Приложения
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Приложенията идват от регистъра на приложенията на artcraftCloud – подписан списък с приложения и версиите, които са безопасни за работа. Тук инсталирате, включвате или премахвате приложение. Версиите, автоматичната актуализация и Актуализиране са на страницата „Актуализации“.
+Apps origin is {origin}.	Източникът на приложенията е {origin}.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL и второ име на хост
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	artcraftCloud се рестартира с {version} след около минута. Тази страница се презарежда, когато е готов.
+artcraftCloud {version} is running.	artcraftCloud {version} работи.
+Ask your administrator	Попитайте администратора си
+At least 10 characters. Your other sessions are signed out.	Поне 10 знака. Другите ви сесии ще бъдат прекратени.
+Audit log	Журнал за одит
+Auto-update	Автоматично обновяване
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	Автоматичната актуализация е за всяко приложение отделно и е изключена, докато не я включите. Самият artcraftCloud се актуализира само когато натиснете „Актуализирай всичко“, не автоматично.
+Auto-updates finished.	Автоматичните актуализации приключиха.
+Autosave	Автоматично запазване
+Autosaving…	Автоматично запазване…
+Available	Налично
+Back to your files	Обратно към файловете ви
+Back up now	Архивирай сега
+Backed up.	Архивирано.
+Backing up the database…	Архивиране на базата данни…
+Backups	Резервни копия
+Blocked	Блокирано
+Browser storage	Хранилище на браузъра
+Can edit	Може да редактира
+Can view	Може да преглежда
+Cancel	Отказ
+Cancelled	Отказано
+Centimeters	Сантиметри
+Change password	Промяна на паролата
+Changing {app}	Промяна на {app}
+Check for versions	Проверка за версии
+Check now	Провери сега
+Checking signatures and checksums…	Проверка на подписите и контролните суми…
+Checking…	Проверка…
+Checksum from the app's source	Контролна сума от източника на приложението
+Checksum from the registry	Контролна сума от регистъра
+Choose a file	Изберете файл
+Choose a folder, then name the file. The app cannot see the rest of your drive.	Изберете папка, после наименувайте файла. Приложението не вижда останалата част от диска ви.
+Choose how this app is kept apart from the rest of artcraftCloud. You can change this later. Sandboxed iframe is the default.	Изберете как това приложение да бъде отделено от останалото в artcraftCloud. Можете да го промените по-късно. По подразбиране е изолиран iframe.
+Clear	Изчистване
+Clear selection	Изчистване на избора
+Clipboard	Клипборд
+Close	Затваряне
+Collapse	Свиване
+Collapse or expand	Свиване или разгъване
+Collapse sidebar	Свиване на страничната лента
+Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Разширения, разделени със запетая, които приложението да отваря, например md,txt. Не се вземат от zip файла.
+Comma-separated suffixes, for example md,txt.	Разширения, разделени със запетая, например md,txt.
+Computer	Компютър
+Confirm new password	Потвърдете новата парола
+Connect a mail server first.	Първо свържете пощенски сървър.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Свържете пощенски сървър Stalwart. Хората, чийто имейл адрес е в един от неговите домейни, могат да получат пощенска кутия там. MailCraft я отваря без искане на парола, а другите пощенски приложения влизат с адреса и паролата за artcraftCloud.
+Connect to your computer	Свържете се с компютъра си
+Connected.	Свързано.
+Continue anyway	Продължи въпреки това
+Copied	Копирано
+Copied.	Копирано.
+Copy	Копиране
+Copy built into this artcraftCloud	Копие, вградено в този artcraftCloud
+Copy here	Копирай тук
+Copy rclone commands	Копирай командите за rclone
+Copy {name}	Копиране на {name}
+Could not find a free name.	Не може да се намери свободно име.
+Could not save file types.	Типовете файлове не можаха да се запазят.
+Could not save the settings: {error}	Настройките не можаха да се запазят: {error}
+Create	Създаване
+Create a mailbox for this address on the mail server	Създаване на пощенска кутия за този адрес на пощенския сървър
+Create app password	Създай парола за приложение
+Create group	Създаване на група
+Create link	Създаване на връзка
+Create the mailbox {address} on the mail server	Създаване на пощенската кутия {address} на пощенския сървър
+Created	Създадена
+Current password	Текуща парола
+Danger zone	Опасна зона
+Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Опасност: обикновено инсталирано отвън приложение може да извиква API със сесията ви и да пази данни в браузъра. Отметнете допълнителното потвърждение по-долу.
+Dark	Тъмна
+Delete	Изтриване
+Delete forever	Изтриване завинаги
+Delete forever?	Изтриване завинаги?
+Delete group	Изтриване на група
+Delete link	Изтриване на връзка
+Delete mailbox and mail	Изтриване на пощенската кутия и пощата
+Delete mailbox…	Изтриване на пощенска кутия…
+Description	Описание
+Details	Подробности
+Disable	Изключване
+Disabled	Изключено
+Discard changes	Отхвърляне на промените
+Discard unsaved changes?	Да се отхвърлят ли незапазените промени?
+Disconnect	Прекъсване на връзката
+Disconnected. Mailboxes stay on the mail server; people keep their email addresses.	Връзката е прекъсната. Пощенските кутии остават на пощенския сървър; хората запазват имейл адресите си.
+Dismiss	Скриване
+Documents	Документи
+Domains	Домейни
+Done.	Готово.
+Download	Изтегляне
+Download {name}	Изтегляне на {name}
+Downloaded · {size}	Изтеглено · {size}
+Downloading…	Изтегляне…
+Downloading… {percent}%	Изтегляне… {percent}%
+Drag to move	Плъзнете, за да преместите
+Drop to upload to My files	Пуснете, за да качите в Моите файлове
+Drop to upload to {folder}	Пуснете, за да качите в {folder}
+Each app's default	По подразбиране за всяко приложение
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Всяка парола се показва само веднъж. Съхранява се като хеш, подобно на паролата ви за вход, и продължава да работи, ако промените тази парола. Отменете я, ако компютър бъде загубен.
+Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Редактиране и запазване на отворения файл и създаване на нов файл през диалога за запазване на обвивката (вие избирате папката и името).
+Email	Имейл
+Email (optional)	Имейл (по избор)
+Email address	Имейл адрес
+Email address only	Само имейл адрес
+Email for {username}	Имейл за {username}
+Email saved.	Имейлът е запазен.
+Empty the trash?	Изпразване на кошчето?
+Empty trash	Изпразване на кошчето
+Enable	Включване
+Enabled	Включено
+Enter a GitHub owner/repo or an https manifest URL.	Въведете GitHub собственик/хранилище или https адрес на манифест.
+Every app in the registry is installed.	Всяко приложение от регистъра е инсталирано.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Всеки получава пощенска кутия автоматично: новите хора – когато бъдат създадени (потребителското им име в пощенския домейн), всички останали – при следващия вход или при първото отваряне на MailCraft. Задайте имейл другаде в „Хора“, за да изключите някого.
+Everything in the trash is deleted for good. This cannot be undone.	Всичко в кошчето ще бъде изтрито завинаги. Това не може да бъде отменено.
+Everything is up to date.	Всичко е актуално.
+Expand	Разгъване
+Expand sidebar	Разгъване на страничната лента
+expired: new apps cannot be installed until it is renewed	изтекъл: нови приложения не могат да се инсталират, докато не бъде подновен
+Expires	Изтича
+Fades and smooth scrolling in the apps.	Избледняване и плавно превъртане в приложенията.
+Failed.	Неуспешно.
+Fetched from the registry	Изтеглено от регистъра
+File name	Име на файла
+File types	Типове файлове
+File types for {app}	Типове файлове за {app}
+File types…	Типове файлове…
+Files	Файлове
+Filter by app	Филтриране по приложение
+Finished	Завършено
+Finished with problems: {error}	Приключи с проблеми: {error}
+Folder	Папка
+Folder name	Име на папката
+Folder {name}	Папка {name}
+Folders keep their structure.	Папките запазват структурата си.
+For rulers, margins and sizes.	За линийки, полета и размери.
+From this device…	От това устройство…
+Full (localStorage, IndexedDB, cookies)	Пълно (localStorage, IndexedDB, бисквитки)
+Full name (optional)	Пълно име (по избор)
+Full screen	Цял екран
+GitHub releases	Издания в GitHub
+Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Задайте на човек имейл адрес в „Хора“. Когато домейнът му е на този сървър, artcraftCloud създава пощенската кутия с паролата на човека за artcraftCloud, така че да може да ползва и други пощенски приложения, и я променя всеки път, когато той смени своята. MailCraft влиза със отделна парола за приложение, която този сървър пази запечатана. Изключването на човек спира пощенската му кутия, така че никое пощенско приложение не може да влезе или да изпраща, докато не бъде включен отново, а пощата към него продължава да пристига; премахването на пощенска кутия я разкача, освен ако не изберете да я изтриете.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: отворете адресната лента. Поставете „Адрес за Finder и Linux“ от тази страница.
+Grants for {app}	Разрешения за {app}
+Grants…	Разрешения…
+Group {group}	Група {group}
+Group · 1 member	Група · 1 член
+Group · {count} members	Група · {count} члена
+Groups	Групи
+Handed off from the previous app.	Предадено от предишното приложение.
+Has a mailbox on the mail server	Има пощенска кутия на пощенския сървър
+Hide	Скриване
+High — treat this like giving the app your login	Високо – приемете това като предоставяне на вашия вход на приложението
+Host bridge	Хост мост
+How the modes compare	Сравнение на режимите
+I understand this app can act as the signed-in user and I still want regular isolation.	Разбирам, че това приложение може да действа като влезлия потребител, и все пак искам обикновена изолация.
+I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Разбирам, че това издание не е в списъка с доверени на artcraftCloud и вярвам на файла, който добавям.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	В File Explorer изберете This PC ▸ Map network drive. За папката поставете WebDAV адреса от тази страница.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	Във Finder отворете Go ▸ Connect to Server или натиснете Command-K.
+In use	Използва се
+Inches	Инчове
+Incoming (IMAP)	Входяща (IMAP)
+Incompatible	Несъвместимо
+Initials	Инициали
+Install	Инсталиране
+Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Инсталирайте приложение, което не е в списъка с доверени на artcraftCloud. Работи в пясъчник на този сайт и не може да ползва сесията на влезлия потребител. Добавяйте само софтуер, на който вярвате.
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Инсталира сам новите разрешени версии. Проверява се при стартиране на сървъра, на всеки 6 часа и когато натиснете „Провери сега“.
+Install unverified app	Инсталиране на непроверено приложение
+Installed	Инсталирано
+Installed by hand	Инсталирано ръчно
+Installing artcraftCloud {version}	Инсталиране на artcraftCloud {version}
+Installing…	Инсталиране…
+Interface language	Език на интерфейса
+iPhone and iPad	iPhone и iPad
+Isolation	Изолация
+Isolation changed	Изолацията е променена
+Isolation for {app}	Изолация за {app}
+Isolation…	Изолация…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Поддържайте artcraftCloud и приложенията му актуални с една стъпка. Първо се архивира базата данни, а последната актуализация може да бъде върната.
+Language	Език
+Last check	Последна проверка
+Last checked: {when}	Последна проверка: {when}
+Last fetched	Последно изтегляне
+Last update	Последна актуализация
+Last used	Последно използвана
+Latest	Най-нова
+Light	Светла
+Light, dark, or the same as your system.	Светла, тъмна или същата като на системата ви.
+Link copied.	Връзката е копирана.
+Link created and copied.	Връзката е създадена и копирана.
+Link permission	Право на връзката
+Links	Връзки
+Linux	Linux
+Loading	Зареждане
+Low — no session, own origin	Ниско – без сесия, собствен произход
+Low — opaque origin	Ниско – непрозрачен произход
+Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Малки букви, цифри и тирета. Това става името на папката в /apps.
+macOS	macOS
+Mail	Поща
+Mail host for other apps	Пощенски хост за други приложения
+mail password at next sign-in	паролата за пощата – при следващия вход
+mail password not updated	паролата за пощата не е обновена
+Mail server	Пощенски сървър
+Mail server saved.	Пощенският сървър е запазен.
+Mailbox	Пощенска кутия
+Mailbox deleted from the mail server.	Пощенската кутия е изтрита от пощенския сървър.
+mailbox not suspended yet	пощенската кутия още не е спряна
+mailbox still suspended	пощенската кутия още е спряна
+mailbox suspended	пощенската кутия е спряна
+Mailbox unlinked. It is still on the mail server.	Пощенската кутия е разкачена. Все още е на пощенския сървър.
+Mailbox {address} created.	Пощенската кутия {address} е създадена.
+Mailboxes	Пощенски кутии
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	MailCraft отваря тази пощенска кутия вместо тях. За да смените адреса, първо разкачете пощенската кутия.
+Make admin	Направи администратор
+Make it the default app for these file types, even if an official app already opens them	Направи го приложение по подразбиране за тези типове файлове, дори ако официално приложение вече ги отваря
+Make this the default app for these types if an official app already opens them	Направи това приложение по подразбиране за тези типове, ако официално приложение вече ги отваря
+Make user	Направи потребител
+Manifest URL	Адрес на манифеста
+Measurement units	Мерни единици
+Member	Член
+Millimeters	Милиметри
+Modified	Променено
+Move	Преместване
+Move here	Премести тук
+Move to trash	Преместване в кошчето
+Move {name}	Преместване на {name}
+Move {name} to the trash?	Да се премести ли {name} в кошчето?
+Move {n} items	Преместване на {n} елемента
+Move {n} items to the trash?	Да се преместят ли {n} елемента в кошчето?
+Moved to the trash.	Преместено в кошчето.
+Moved {n} items to the trash.	{n} елемента са преместени в кошчето.
+Moved {n} items.	{n} елемента са преместени.
+Moved.	Преместено.
+My files	Моите файлове
+Name	Име
+Navigation	Навигация
+never	никога
+Never	Никога
+New document	Нов документ
+New folder	Нова папка
+New group name	Име на новата група
+New name	Ново име
+New password	Нова парола
+New password for {username}	Нова парола за {username}
+New {app} document	Нов документ в {app}
+Newer	По-нова
+No	Не
+No app installs, updates or removals have been recorded yet.	Все още няма записани инсталирания, обновявания или премахвания на приложения.
+No app opens this kind of file by its name. Pick one, or download it.	Никое приложение не отваря този вид файл по името му. Изберете приложение или го изтеглете.
+No app takes this from the drive yet.	Все още няма приложение, което да приема това от диска.
+No backups yet.	Още няма резервни копия.
+No files of that kind here.	Тук няма файлове от този вид.
+No folders inside.	Няма папки вътре.
+No groups yet. Groups let you share with a team in one step.	Още няма групи. Групите ви позволяват да споделяте с екип с една стъпка.
+No installed app opens {name}.	Никое инсталирано приложение не отваря {name}.
+No mail server is connected, so only the address is kept.	Не е свързан пощенски сървър, затова се пази само адресът.
+No matching files in this folder.	Няма съответстващи файлове в тази папка.
+No registry	Няма регистър
+No update has been made from this page yet.	От тази страница още не е правена актуализация.
+None (default)	Няма (по подразбиране)
+None (zip only)	Няма (само zip)
+None — settings go through the bridge	Няма – настройките минават през моста
+None, plus the extra confirmation	Няма, плюс допълнителното потвърждение
+Not connected.	Не е свързано.
+Not in the registry	Не е в регистъра
+Not installed	Не е инсталирано
+Not installed yet	Все още не е инсталирано
+Not listed yet	Още не е в списъка
+Not verified	Непроверено
+Nothing has been shared with you yet.	Все още нищо не е споделено с вас.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Още нищо няма тук. Пуснете файлове или папки навсякъде на тази страница или създайте документ по-горе.
+Now in the official registry	Вече е в официалния регистър
+Off	Изключено
+Older	По-стара
+On	Включено
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	С rclone 1.66 или по-нова можете да добавите --create-empty-src-dirs --compare size,modtime --resilient.
+Only admins manage people.	Само администраторите управляват хората.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Инсталират се само издания от подписания регистър на приложенията: приложения с подписа и контролната сума на издателя, artcraftCloud като официален образ по своя digest.
+Only the super admin manages apps.	Само главният администратор управлява приложенията.
+Only the super admin sets up mail.	Само главният администратор настройва пощата.
+Only the super admin updates artcraftCloud.	Само главният администратор актуализира artcraftCloud.
+Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Могат да се инсталират само версии, които регистърът на приложенията позволява. Всяка се проверява спрямо контролната сума на регистъра и подписа на издателя.
+Only you.	Само вие.
+Open anyway	Отвори въпреки това
+Open Apps	Отваряне на Приложения
+Open MailCraft	Отваряне на MailCraft
+Open People	Отваряне на Хора
+Open setup	Отвори настройката
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Отворете приложението „Файлове“, докоснете менюто ⋯, после Connect to Server (при някои версии е под Browse).
+Open with	Отваряне с
+Open with…	Отваряне с…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Отворете файловете си като папка на този компютър или поддържайте папка синхронизирана в двете посоки. Използвайте парола за приложение, за да не въвеждате паролата си за artcraftCloud във Finder или приложение за синхронизиране.
+Open your files in Finder, File Explorer, or a sync app.	Отворете файловете си във Finder, File Explorer или приложение за синхронизиране.
+Open {app}	Отваряне на {app}
+Open {name} with	Отваряне на {name} с
+Opened document	Отворен документ
+Opening…	Отваряне…
+Operating system	Операционна система
+Other files on the drive	Други файлове на диска
+Other mail apps	Други пощенски приложения
+Outgoing (SMTP)	Изходяща (SMTP)
+Own origin (localStorage, IndexedDB, cookies on the apps host)	Собствен произход (localStorage, IndexedDB, бисквитки на хоста на приложенията)
+Password	Парола
+password	парола
+Password (10+ characters)	Парола (10+ знака)
+Password (at least 10 characters)	Парола (поне 10 знака)
+Password (optional)	Парола (по избор)
+Password changed for artcraftCloud and the mailbox. Their sessions were signed out.	Паролата е променена за artcraftCloud и пощенската кутия. Сесиите им са прекратени.
+Password changed for artcraftCloud and your mailbox. You were signed out everywhere else.	Паролата е променена за artcraftCloud и вашата пощенска кутия. Излязохте отвсякъде другаде.
+Password changed for artcraftCloud, but not yet for your mailbox. See Other mail apps below.	Паролата е променена за artcraftCloud, но още не за пощенската ви кутия. Вижте „Други пощенски приложения“ по-долу.
+Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Паролата е променена, но пощенският сървър още не я прие ({error}). Пощенската им кутия запазва старата парола, докато повторният опит на artcraftCloud успее.
+Password changed. Their sessions were signed out.	Паролата е променена. Сесиите им са прекратени.
+Password changed. You were signed out everywhere else.	Паролата е променена. Излязохте отвсякъде другаде.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Поставете {url} (или {https}, ако Mac ви поиска https). Натиснете Connect.
+Paste {url} and sign in with the username {user} and an app password.	Поставете {url} и влезте с потребителско име {user} и парола за приложение.
+People	Хора
+People with access	Хора с достъп
+People you add find it under Shared.	Хората, които добавите, го намират в „Споделени“.
+People you add see everything in this folder.	Хората, които добавите, виждат всичко в тази папка.
+Permission	Право
+Points	Сочи към
+port {port}, SSL/TLS	порт {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	порт {port}, SSL/TLS (или {starttls} със STARTTLS)
+Preparing…	Подготовка…
+Publish these at your DNS provider so mail reaches this server and is trusted by others.	Публикувайте ги при вашия DNS доставчик, за да стига пощата до този сървър и да му се вярва от другите.
+Publisher	Издател
+Purpose	Цел
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync копира в двете посоки. Първото изпълнение изисква --resync. После изпълнявайте втората команда (или планирана задача), за да държите папката и облака синхронизирани. Ако и двете страни променят един и същ файл, rclone пази и двата и именува единия със суфикс за конфликт.
+Read from and write to the clipboard while the app is open.	Четене от и запис в клипборда, докато приложението е отворено.
+Recommended	Препоръчително
+Regular (same origin)	Обикновен (същият произход)
+Remove	Премахване
+Remove access	Премахване на достъпа
+Remove from group	Премахване от групата
+Remove source	Премахване на източника
+Remove star	Премахване на звездата
+Remove {app} from this server? Documents stay in the drive; it is not installed again until you add it.	Да се премахне ли {app} от този сървър? Документите остават на диска; приложението не се инсталира отново, докато не го добавите.
+Removed	Премахнато
+Rename	Преименуване
+Rename {current}	Преименуване на {current}
+Reset password	Нулиране на паролата
+Restarting…	Рестартиране…
+Restore	Възстановяване
+Revoke	Отмени
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Да се отмени ли паролата за приложение „{name}“? Този компютър повече няма да се свързва, докато не добавите нова.
+Risk	Риск
+Role	Роля
+Roll back	Върни назад
+Roll back the last update?	Да се върне ли последната актуализация?
+Roll back to {version}	Връщане към {version}
+Roll {app} back to {version}?	Да се върне ли {app} към {version}?
+Rolled back	Върнато назад
+Rolling back the apps…	Връщане на приложенията…
+Same as the browser	Като на браузъра
+Same as the system	Като на системата
+Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Същият произход като официално приложение: пълно хранилище на браузъра (localStorage, IndexedDB, бисквитки). Приложението може да действа като влезлия потребител. Висок риск – само за софтуер, на който напълно вярвате. За отворения файл все още се издават токени за достъп.
+Same site, opaque origin. No lasting localStorage, IndexedDB or cookies — settings go through the host bridge. Cannot use the signed-in session. No extra hostname.	Същият сайт, непрозрачен произход. Без траен localStorage, IndexedDB или бисквитки – настройките минават през хост моста. Не може да ползва сесията на влезлия потребител. Без допълнително име на хост.
+Sandboxed iframe	Изолиран iframe
+Save	Запазване
+Save a copy	Запазване на копие
+Save and create mailbox	Запазване и създаване на пощенска кутия
+Save as	Запазване като
+Save changes to the drive a few seconds after you stop typing	Запазване на промените на диска няколко секунди след като спрете да пишете
+Save this password for {name}. It will not be shown again.	Запазете тази парола за {name}. Няма да бъде показана отново.
+Saved copy of an earlier fetch	Запазено копие от по-ранно изтегляне
+Saved {candidate}.	Запазено {candidate}.
+Saved.	Запазено.
+Saved. Each app uses it the next time it opens.	Запазено. Всяко приложение го използва при следващото си отваряне.
+Security	Сигурност
+Select all	Избиране на всички
+Select {name}	Избиране на {name}
+Selected items	Избрани елементи
+Separate domain	Отделен домейн
+Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Отделен домейн не е наличен, докато ARTCRAFT_APPS_URL не бъде зададен на второ име на хост за същия сървър (например https://apps.your-domain). В Helm задайте appsUrl и ingress.appsHost, после презаредете тази страница.
+serial {serial}	сериен номер {serial}
+Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Сервира се от ARTCRAFT_APPS_URL, със собствен реален произход и работещо хранилище на браузъра. Не може да ползва сесията на влезлия потребител. Изисква второ име на хост и сертификат.
+Server	Сървър
+Server address	Адрес на сървъра
+Server and this web interface	Сървърът и този уеб интерфейс
+Set it up on your computer	Настройте го на компютъра си
+Set password	Задаване на парола
+Settings	Настройки
+Settings changed	Настройките са променени
+Setup	Настройка
+Share	Споделяне
+Share {name}	Споделяне на {name}
+Shared	Споделени
+Shared by me	Споделени от мен
+Shared files	Споделени файлове
+Shared link	Споделена връзка
+Shared with me	Споделени с мен
+Shown next to your comments.	Показва се до коментарите ви.
+Shown on comments, tracked changes and document properties.	Показва се в коментари, проследени промени и свойства на документа.
+Sign in	Вход
+Sign in with	Вход с
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Влезте с потребителско име {user} и парола за приложение от тази страница (не паролата ви за artcraftCloud).
+Sign in with the username {user} and an app password.	Влезте с потребителско име {user} и парола за приложение.
+Sign out	Изход
+Signature	Подпис
+Signed by the publisher	Подписано от издателя
+Signed-in session	Сесия на влезлия потребител
+Size	Размер
+Someone else changed this file.	Някой друг е променил този файл.
+Someone else changed this file. Save a copy to keep your version.	Някой друг е променил този файл. Запазете копие, за да запазите вашата версия.
+Source	Източник
+Source changed	Източникът е променен
+Source code	Изходен код
+Source for {app}	Източник за {app}
+Source URL or owner/repo	Адрес на източника или собственик/хранилище
+Source…	Източник…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Собственият администратор на Stalwart, напр. admin@example.com. Това не е вашият вход в artcraftCloud: двата профила са отделни. Рецептата cloud-init го запазва в /root/artcraft-mail-admin.txt.
+Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Уеб адресът на Stalwart, както го достига този сървър, напр. http://stalwart:8080 с профила mail на compose.
+Star	Със звезда
+Star {name}	Добавяне на звезда на {name}
+Starred {n} items.	{n} елемента са отбелязани със звезда.
+Starred.	Отбелязано със звезда.
+Starting…	Стартиране…
+Status	Състояние
+Stop sharing	Спиране на споделянето
+Stored encrypted and never shown. Leave empty to keep it.	Пази се криптирано и никога не се показва. Оставете празно, за да я запазите.
+Stored encrypted on this server and never shown again.	Пази се криптирано на този сървър и никога повече не се показва.
+Suggested	Предложено
+Super admin	Главен администратор
+Switch this install to the official, trusted build from the app registry?	Да се премине ли тази инсталация към официалната, доверена версия от регистъра на приложенията?
+Switch to official	Преминаване към официалната
+System	Система
+Test connection	Проверка на връзката
+Testing…	Проверка…
+That app	Това приложение
+The account was created, but the mail server did not create the mailbox. Try again from Email.	Профилът е създаден, но пощенският сървър не създаде пощенската кутия. Опитайте отново от „Имейл“.
+The account was disabled and its mailbox suspended.	Профилът е изключен и пощенската му кутия е спряна.
+The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Профилът е изключен, но пощенският сървър още не спря пощенската кутия ({error}). artcraftCloud опитва отново на всеки няколко минути.
+The account was enabled and its mailbox restored.	Профилът е включен и пощенската му кутия е възстановена.
+The account was enabled, but the mail server did not restore the mailbox yet ({error}). artcraftCloud retries every few minutes.	Профилът е включен, но пощенският сървър още не възстанови пощенската кутия ({error}). artcraftCloud опитва отново на всеки няколко минути.
+The admin password is then kept on this server (encrypted). An API key can be revoked on its own without changing the admin password.	Тогава администраторската парола се пази на този сървър (криптирана). API ключът може да бъде отменен самостоятелно, без да се променя администраторската парола.
+The app can open or insert other files you pick in the shell's file dialog (File ▸ Open, a picture…). It still cannot use your signed-in session. Only grant this if you trust the app with any file you might choose.	Приложението може да отваря или вмъква други файлове, които изберете в диалога за файлове на обвивката (Файл ▸ Отвори, картинка…). Все още не може да ползва сесията ви. Давайте това само ако вярвате на приложението с всеки файл, който бихте могли да изберете.
+The app can open or insert other files you pick in the shell's file dialog. Only grant this if you trust the app with any file you might choose.	Приложението може да отваря или вмъква други файлове, които изберете в диалога за файлове на обвивката. Давайте това само ако вярвате на приложението с всеки файл, който бихте могли да изберете.
+The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Приложението отваря и запазва избрания от вас документ и може да създаде нов файл само там, където посочите в диалога за запазване. Не получава останалата част от диска ви, освен ако не го разрешите по-долу.
+The app registry is up to date.	Регистърът на приложенията е актуален.
+The app sent a save with no bytes.	Приложението изпрати запазване без данни.
+The connection broke.	Връзката прекъсна.
+The current password is not right.	Текущата парола не е вярна.
+The drive and the apps that have this language use it.	Дискът и приложенията, които имат този език, го използват.
+The drive is not translated into this language yet and shows English; the apps that have it use it.	Дискът още не е преведен на този език и показва английски; приложенията, които го имат, го използват.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	Папката, която монтирате във Finder или File Explorer, е на живо, но не е резервно копие и някои приложения не обичат да работят на мрежов диск. За истинско двупосочно копие на този компютър използвайте rclone bisync или клиент за синхронизиране като Cyberduck, Mountain Duck или WinSCP.
+The last server update did not go through: {message}	Последната актуализация на сървъра не мина: {message}
+The last update was rolled back.	Последната актуализация беше върната.
+The mail server does not serve this domain, so only the address is kept.	Пощенският сървър не обслужва този домейн, затова се пази само адресът.
+The mail server has no domains yet. Add the one your addresses end in.	Пощенският сървър още няма домейни. Добавете този, с който завършват адресите ви.
+The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Пощенският сървър още не е възстановил пощенската кутия: {error}. artcraftCloud опитва отново на всеки няколко минути.
+The mail server has not suspended the mailbox yet: {error}. artcraftCloud retries every few minutes.	Пощенският сървър още не е спрял пощенската кутия: {error}. artcraftCloud опитва отново на всеки няколко минути.
+The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Пощенската кутия все още има генерирана парола. Тя става паролата им за artcraftCloud при следващия вход или смяна на парола; дотогава други пощенски приложения не могат да влязат.
+The new password is the same as the current one.	Новата парола е същата като текущата.
+The new passwords do not match.	Новите пароли не съвпадат.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	Паролата се изпраща с Basic authentication. Това е наред при HTTPS, който този сайт използва.
+The registry could not be fetched: {error}	Регистърът не можа да бъде изтеглен: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	Сървърът е {url}, потребителското име е {user}, а паролата е парола за приложение от тази страница.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	След това сървърът се появява под Shared във „Файлове“. Приложения на трети страни като Documents by Readdle също работят със същия адрес.
+The signed app registry has blocked this version.	Подписаният регистър на приложенията е блокирал тази версия.
+The signed app registry lists this version as safe to run.	Подписаният регистър на приложенията посочва тази версия като безопасна за работа.
+The trash is empty.	Кошчето е празно.
+The update finished.	Актуализацията приключи.
+The update stopped: {error}	Актуализацията спря: {error}
+Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Последната им смяна на парола не стигна до пощенския сървър. artcraftCloud опитва отново на всеки няколко минути и при следващия им вход.
+Theme	Тема
+These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Тези ограничения важат допълнително към изолацията на произхода. Приложението все още не може да ползва сесията на влезлия потребител. Достъп до поща и календар не може да се дава.
+These settings are yours on every browser. A change is written into each app's own options and takes effect the next time the app opens.	Тези настройки са ваши във всеки браузър. Промяната се записва в собствените настройки на всяко приложение и влиза в сила при следващото му отваряне.
+They cannot sign in to the mailbox from any app (IMAP, SMTP, MailCraft) and cannot send mail. Mail sent to them is still delivered. Enabling the person restores it.	Не могат да влизат в пощенската кутия от никое приложение (IMAP, SMTP, MailCraft) и не могат да изпращат поща. Пощата към тях все още се доставя. Включването на човека го възстановява.
+This app is not allowed to open other files.	Това приложение няма право да отваря други файлове.
+This app is not allowed to save files.	Това приложение няма право да запазва файлове.
+This cannot be undone.	Това не може да бъде отменено.
+This deletes {address} and all of its mail on the mail server. It cannot be undone. Type the address to confirm.	Това изтрива {address} и цялата поща в него на пощенския сървър. Не може да бъде отменено. Въведете адреса за потвърждение.
+This file is too large for this server.	Този файл е твърде голям за този сървър.
+This file type is already used.	Този тип файл вече се използва.
+This link has a password	Тази връзка има парола
+This link has expired.	Тази връзка е изтекла.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Този сървър работи на Kubernetes, затова „Актуализирай всичко“ актуализира само приложенията. Направете резервно копие, после изпълнете едно от тези:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Този сървър не е настроен с рецептата на artcraftCloud, затова „Актуализирай всичко“ актуализира само приложенията. Направете резервно копие, после изпълнете:
+This server was started with ARTCRAFT_MAIL_URL={url}.	Този сървър е стартиран с ARTCRAFT_MAIL_URL={url}.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	Този сайт не е на HTTPS. Windows File Explorer изпраща парола само през HTTPS; използвайте rclone, Cyberduck или RaiDrive или сложете сайта зад HTTPS.
+This version does not work with the running artcraftCloud.	Тази версия не работи с текущия artcraftCloud.
+This version is not in the signed app registry.	Тази версия не е в подписания регистър на приложенията.
+Tick the box to confirm you understand this app is not on the trust list.	Отметнете квадратчето, за да потвърдите, че разбирате, че това приложение не е в списъка с доверени.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Отбележете „Connect using different credentials“. Влезте с потребителското си име за artcraftCloud и парола за приложение.
+Tick “continue anyway” below if you still want to install, then try again.	Отметнете „Продължи въпреки това“ по-долу, ако все пак искате да инсталирате, и опитайте отново.
+Tick “continue anyway” below if you still want to save.	Отметнете „Продължи въпреки това“ по-долу, ако все пак искате да запазите.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Отбележете „Remember this password in my keychain“, ако искате да се запази. Тогава папката се появява под Locations в страничната лента на Finder.
+To mount with davfs2:	За монтиране с davfs2:
+Toggle sidebar	Превключване на страничната лента
+Too many tries. Wait a few minutes and try again.	Твърде много опити. Изчакайте няколко минути и опитайте отново.
+Transfers	Прехвърляния
+Trash	Кошче
+Two-way sync	Двупосочно синхронизиране
+Type	Тип
+Unknown	Неизвестно
+Unlink mailbox	Разкачане на пощенската кутия
+Unlock	Отключване
+Unsaved changes	Незапазени промени
+Unstar	Премахване на звездата
+Unstarred {n} items.	Звездата е премахната от {n} елемента.
+Unstarred.	Звездата е премахната.
+Unverified	Непроверено
+Unverified app	Непроверено приложение
+Up one folder	Една папка нагоре
+Up to date	Актуално
+Update	Обновяване
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	Да се актуализира ли artcraftCloud до {version} и всяко приложение сега? Първо се архивира базата данни, а artcraftCloud се рестартира сам (около минута).
+Update available: {version}	Налично обновление: {version}
+Update every app now? The database is backed up first.	Да се актуализира ли всяко приложение сега? Първо се архивира базата данни.
+Update everything	Актуализирай всичко
+Update the apps	Актуализирай приложенията
+Updated	Обновено
+Updates	Актуализации
+Updates available: {count}	Налични актуализации: {count}
+Updating {app}	Обновяване на {app}
+Updating {app}…	Актуализиране на {app}…
+Updating…	Актуализиране…
+Upload	Качване
+Upload a zip or connect a source.	Качете zip или свържете източник.
+Upload folder	Качване на папка
+Uploaded {n} files · {size}	Качени {n} файла · {size}
+Use it	Използвай го
+Use this login once to create an API key, and store only the key (recommended)	Използвайте този вход веднъж, за да създадете API ключ, и запазете само ключа (препоръчително)
+Use Update everything	Използвайте „Актуализирай всичко“
+Used once to create the API key, then forgotten.	Използва се веднъж за създаване на API ключа, после се забравя.
+User	Потребител
+Username	Потребителско име
+Valid until	Валидно до
+Value	Стойност
+Verified	Проверено
+Version	Версия
+Version {version}	Версия {version}
+Versions	Версии
+Versions from the connected source. Updates stay off until you turn auto-update on.	Версии от свързания източник. Обновяванията остават изключени, докато не включите автоматичното обновяване.
+Versions…	Версии…
+View only — the file was not stored.	Само преглед – файлът не е запазен.
+WebDAV	WebDAV
+WebDAV address	WebDAV адрес
+What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	Какво въвеждат хората като IMAP и SMTP сървър в други пощенски приложения. Оставете празно, за да се ползва MX хостът на техния домейн.
+What this app may do	Какво може да прави това приложение
+When	Кога
+Who	Кой
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	Windows изпраща тази парола само през HTTPS. Услугата WebClient трябва да работи (services.msc ▸ WebClient). Ако свързването не успее, използвайте RaiDrive, Cyberduck или rclone; те са по-надеждни от File Explorer.
+Yes — the app can act as the signed-in user	Да – приложението може да действа като влезлия потребител
+You already have 10 app passwords. Revoke one to add another.	Вече имате 10 пароли за приложения. Отменете една, за да добавите друга.
+You can restore it from the trash later.	Можете да го възстановите от кошчето по-късно.
+You can restore them from the trash later.	Можете да ги възстановите от кошчето по-късно.
+You have not shared anything yet.	Още нищо не сте споделили.
+Your artcraftCloud password	Вашата парола за artcraftCloud
+Your browser is downloading this. Its download list shows the progress.	Браузърът ви изтегля това. Списъкът му с изтегляния показва напредъка.
+Your connection	Вашата връзка
+Your files	Вашите файлове
+Your files, in the Crafting Apps.	Вашите файлове, в Crafting Apps.
+Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Последната ви смяна на парола още не е стигнала до пощенския сървър ({error}). Другите пощенски приложения още ползват предишната ви парола; artcraftCloud опитва отново на всеки няколко минути и при следващия ви вход.
+Your latest changes to this document have not been saved to the drive.	Последните ви промени в този документ не са запазени на диска.
+Your mailbox gets your artcraftCloud password the next time you sign in or change it. Until then other mail apps cannot sign in; MailCraft works already.	Пощенската ви кутия получава паролата ви за artcraftCloud при следващия вход или смяна на парола. Дотогава другите пощенски приложения не могат да влязат; MailCraft вече работи.
+Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phones) with your email address and your artcraftCloud password.	Пощенската ви кутия работи във всяко IMAP пощенско приложение (Thunderbird, Apple Mail, Outlook, телефони) с вашия имейл адрес и паролата ви за artcraftCloud.
+Your name in documents	Вашето име в документите
+Your session ended. Sign in again.	Сесията ви приключи. Влезте отново.
+Zip file	Zip файл
+{app} is back on {version}.	{app} е отново на {version}.
+{app} is still downloading	{app} все още се изтегля
+{app} versions	Версии на {app}
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	{app} е добавено от администратора и не е в списъка с доверени на artcraftCloud. Работи в пясъчник на този сайт и не може да ползва вашата влязла сесия. Може да редактира документа, който отваряте тук, и може да създаде нов файл само там, където изберете в диалога за запазване.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on a separate domain with its own browser storage, and it cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	{app} е добавено от администратора и не е в списъка с доверени на artcraftCloud. Работи на отделен домейн със собствено хранилище на браузъра и не може да ползва вашата влязла сесия. Може да редактира документа, който отваряте тук, и може да създаде нов файл само там, където изберете в диалога за запазване.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on this site like an official app: it has full browser storage and can act as your signed-in user. Only open it if you trust this software.	{app} е добавено от администратора и не е в списъка с доверени на artcraftCloud. Работи на този сайт като официално приложение: има пълно хранилище на браузъра и може да действа като влезлия потребител. Отваряйте го само ако вярвате на този софтуер.
+{app} {version} is blocked by the app registry ({reason}). It was disabled because no allowed earlier version is on this server.	{app} {version} е блокирано от регистъра на приложенията ({reason}). Изключено е, защото на този сървър няма разрешена по-ранна версия.
+{app} {version} is blocked by the app registry ({reason}). It was rolled back to {to} automatically.	{app} {version} е блокирано от регистъра на приложенията ({reason}). Автоматично е върнато към {to}.
+{app} {version} is blocked by the app registry ({reason}). Update it or roll it back.	{app} {version} е блокирано от регистъра на приложенията ({reason}). Обновете го или го върнете назад.
+{app} {version} is installed. People see it the next time their page loads.	{app} {version} е инсталирано. Хората го виждат при следващото зареждане на страницата.
+{count} DNS records	{count} DNS записа
+{count} optional records (autoconfig, SRV, MTA-STS…)	{count} незадължителни записа (autoconfig, SRV, MTA-STS…)
+{domain} added. Publish its DNS records below.	{domain} е добавен. Публикувайте DNS записите му по-долу.
+{done} done, {failed} failed: {name}: {error}	{done} готови, {failed} неуспешни: {name}: {error}
+{done} of {total} files · {loaded} of {size} · {percent}%	{done} от {total} файла · {loaded} от {size} · {percent}%
+{done} of {total} uploaded	{done} от {total} качени
+{loaded} of {size} · {percent}%	{loaded} от {size} · {percent}%
+{loaded} received	{loaded} получени
+{loaded} received · {n} files, {size} before zipping	{loaded} получени · {n} файла, {size} преди архивирането
+{name} was added with the mailbox {address}.	{name} е добавен с пощенската кутия {address}.
+{n} files	{n} файла
+{n} in progress	{n} в процес
+{n} items	{n} елемента
+{n} selected	{n} избрани
+{when} by {who}	{when} от {who}

@@ -148,6 +148,17 @@ pub struct CalendarRemoteCredential {
     pub secret: Vec<u8>,
 }
 
+/// A WebDAV app password row. The hash is argon2id; the secret is never stored in plaintext.
+#[derive(Debug, Clone)]
+pub struct WebDavPasswordRow {
+    pub id: i64,
+    pub user_id: i64,
+    pub name: String,
+    pub password_hash: String,
+    pub created_at: i64,
+    pub last_used_at: Option<i64>,
+}
+
 impl Db {
     pub fn open(path: &Path) -> Result<Self, Error> {
         if let Some(parent) = path.parent() {
@@ -251,6 +262,49 @@ impl Db {
                 return Err(Error::NotFound);
             }
             c.execute("DELETE FROM sessions WHERE user_id = ?1", params![id])?;
+            Ok(())
+        })
+    }
+
+    pub const WEBDAV_PASSWORD_LIMIT: usize = 10;
+
+    pub fn list_webdav_passwords(&self, user_id: i64) -> Result<Vec<WebDavPasswordRow>, Error> {
+        self.with(|c| {
+            let mut stmt = c.prepare(
+                "SELECT id, user_id, name, password_hash, created_at, last_used_at
+                 FROM webdav_passwords WHERE user_id = ?1 ORDER BY created_at, id",
+            )?;
+            let rows = stmt.query_map(params![user_id], webdav_password_row)?.collect::<Result<Vec<_>, _>>()?;
+            Ok(rows)
+        })
+    }
+
+    pub fn insert_webdav_password(&self, user_id: i64, name: &str, password_hash: &str) -> Result<WebDavPasswordRow, Error> {
+        self.with(|c| {
+            let count: i64 = c.query_row("SELECT COUNT(*) FROM webdav_passwords WHERE user_id = ?1", params![user_id], |row| row.get(0))?;
+            if count >= Self::WEBDAV_PASSWORD_LIMIT as i64 {
+                return Err(Error::Invalid("too many WebDAV passwords".into()));
+            }
+            let now = now_secs();
+            c.execute(
+                "INSERT INTO webdav_passwords (user_id, name, password_hash, created_at) VALUES (?1, ?2, ?3, ?4)",
+                params![user_id, name, password_hash, now],
+            )?;
+            let id = c.last_insert_rowid();
+            Ok(WebDavPasswordRow { id, user_id, name: name.to_string(), password_hash: password_hash.to_string(), created_at: now, last_used_at: None })
+        })
+    }
+
+    pub fn delete_webdav_password(&self, user_id: i64, id: i64) -> Result<(), Error> {
+        self.with(|c| {
+            let changed = c.execute("DELETE FROM webdav_passwords WHERE id = ?1 AND user_id = ?2", params![id, user_id])?;
+            if changed == 0 { Err(Error::NotFound) } else { Ok(()) }
+        })
+    }
+
+    pub fn touch_webdav_password(&self, id: i64) -> Result<(), Error> {
+        self.with(|c| {
+            c.execute("UPDATE webdav_passwords SET last_used_at = ?1 WHERE id = ?2", params![now_secs(), id])?;
             Ok(())
         })
     }
@@ -1232,7 +1286,28 @@ fn migrate(c: &Connection) -> Result<(), Error> {
     acked_at INTEGER NOT NULL,
     PRIMARY KEY (user_id, app)
 )")?;
+    c.execute_batch("CREATE TABLE IF NOT EXISTS webdav_passwords (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    last_used_at INTEGER
+)")?;
+    c.execute_batch("CREATE INDEX IF NOT EXISTS idx_webdav_passwords_user ON webdav_passwords(user_id)")?;
     ensure_super(c)
+}
+
+
+fn webdav_password_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<WebDavPasswordRow> {
+    Ok(WebDavPasswordRow {
+        id: row.get(0)?,
+        user_id: row.get(1)?,
+        name: row.get(2)?,
+        password_hash: row.get(3)?,
+        created_at: row.get(4)?,
+        last_used_at: row.get(5)?,
+    })
 }
 
 fn has_column(c: &Connection, table: &str, column: &str) -> Result<bool, Error> {
@@ -1302,6 +1377,27 @@ mod migration_tests {
         assert!(db.calendar_remote_credential(1, "acc_other").unwrap().is_none());
         db.delete_calendar_remote_credential(1, "acc_one").unwrap();
         assert!(db.calendar_remote_credential(1, "acc_one").unwrap().is_none());
+    }
+
+    #[test]
+    fn an_existing_install_gains_webdav_passwords() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("old.db");
+        {
+            let c = Connection::open(&path).unwrap();
+            c.execute_batch(
+                "CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE COLLATE NOCASE, password_hash TEXT NOT NULL,
+                     role TEXT NOT NULL CHECK (role IN ('admin', 'user')), disabled INTEGER NOT NULL DEFAULT 0, display_name TEXT NOT NULL, created_at INTEGER NOT NULL);
+                 INSERT INTO users VALUES (1, 'ada', 'h', 'user', 0, 'Ada', 0);",
+            )
+            .unwrap();
+        }
+        let db = Db::open(&path).unwrap();
+        let row = db.insert_webdav_password(1, "Laptop", "hash-not-used-in-this-test").unwrap();
+        assert_eq!(row.name, "Laptop");
+        assert_eq!(db.list_webdav_passwords(1).unwrap().len(), 1);
+        db.delete_webdav_password(1, row.id).unwrap();
+        assert!(db.list_webdav_passwords(1).unwrap().is_empty());
     }
 
     #[test]

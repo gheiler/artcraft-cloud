@@ -1,0 +1,634 @@
+# artcraftCloud shell, pt: English<TAB>translation. Keep {placeholders}.
+(your own registry keys)	(as suas próprias chaves do registo)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Antes de cada atualização, é feita uma cópia da base de dados. As 5 mais recentes ficam no servidor, em data/backups; os ficheiros que as pessoas guardaram não fazem parte dela, porque as atualizações não os alteram.
+A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Um proprietário/repositório do GitHub com os zips de versões habituais, ou um URL https para um manifesto.
+Account	Conta
+Accounts	Contas
+Action	Ação
+Actions	Ações
+Active	Ativo
+Add	Adicionar
+Add a member	Adicionar um membro
+Add a person	Adicionar uma pessoa
+Add domain	Adicionar domínio
+Add people or groups	Adicionar pessoas ou grupos
+Adding {app}	A adicionar {app}
+Address for Finder and Linux	Endereço para o Finder e o Linux
+Address to confirm	Endereço a confirmar
+Admin	Administrador
+Admin account	Conta de administrador
+Admin account (fallback)	Conta de administrador (alternativa)
+All	Todos
+Allow the app to enter full screen.	Permitir que a aplicação entre em ecrã inteiro.
+Allowed by the registry	Permitida pelo registo
+Also put back the database from the backup taken before the update. Changes made since are lost.	Repõe também a base de dados a partir da cópia feita antes da atualização. As alterações feitas desde então perdem-se.
+Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	Sempre incluído para uma aplicação com ponte do anfitrião: editar e guardar o ficheiro que foi aberto e criar um novo ficheiro através da caixa de diálogo de guardar da shell.
+An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Recomenda-se uma chave de API do Stalwart: na administração do Stalwart abra Conta › Credenciais › Chaves de API, crie uma com as permissões definidas como Inherit e cole-a. Ou inicie sessão uma vez com o administrador do Stalwart e deixe o artcraftCloud criar a chave. Com a receita cloud-init isto já está feito.
+and {n} more	e mais {n}
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	A aplicação Ficheiros do Android não tem cliente WebDAV. Usa uma aplicação de ficheiros que o tenha: FolderSync, Solid Explorer ou WebDAV Provider, ou o rclone no Termux.
+Animations	Animações
+Anyone with the link	Qualquer pessoa com a ligação
+Anyone with the link can edit	Qualquer pessoa com a ligação pode editar
+Anyone with the link can view	Qualquer pessoa com a ligação pode ver
+API key	Chave de API
+API key (recommended)	Chave de API (recomendado)
+API key created and stored. The admin password was not kept.	Chave de API criada e guardada. A palavra-passe do administrador não foi mantida.
+App	Aplicação
+App id	ID da aplicação
+App password revoked.	Palavra-passe da aplicação revogada.
+App passwords	Palavras-passe de aplicação
+App registry	Registo de aplicações
+Appearance	Aspeto
+Applies to	Aplica-se a
+Applying auto-updates…	A aplicar as atualizações automáticas…
+Apps	Aplicações
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	As aplicações vêm do registo de aplicações do artcraftCloud, uma lista assinada de aplicações e das versões que são seguras de executar. Instala, ativa ou remove uma aplicação aqui. As versões, a atualização automática e Atualizar estão na página Atualizações.
+Apps origin is {origin}.	A origem das aplicações é {origin}.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL e um segundo nome de anfitrião
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	O artcraftCloud reinicia com a {version} dentro de cerca de um minuto. Esta página volta a carregar quando ele regressar.
+artcraftCloud {version} is running.	O artcraftCloud {version} está em execução.
+Ask your administrator	Pergunte ao seu administrador
+At least 10 characters. Your other sessions are signed out.	Pelo menos 10 caracteres. As suas outras sessões são terminadas.
+Audit log	Registo de auditoria
+Auto-update	Atualização automática
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	A atualização automática é por aplicação e está desativada até a ativares. O próprio artcraftCloud só é atualizado quando carregas em Atualizar tudo, não automaticamente.
+Auto-updates finished.	Atualizações automáticas concluídas.
+Autosave	Guardar automaticamente
+Autosaving…	A guardar automaticamente…
+Available	Disponível
+Back to your files	Voltar aos seus ficheiros
+Back up now	Fazer cópia agora
+Backed up.	Cópia feita.
+Backing up the database…	A fazer a cópia da base de dados…
+Backups	Cópias de segurança
+Blocked	Bloqueado
+Browser storage	Armazenamento do navegador
+Can edit	Pode editar
+Can view	Pode ver
+Cancel	Cancelar
+Cancelled	Cancelado
+Centimeters	Centímetros
+Change password	Alterar palavra-passe
+Changing {app}	A alterar {app}
+Check for versions	Procurar versões
+Check now	Verificar agora
+Checking signatures and checksums…	A verificar assinaturas e somas de verificação…
+Checking…	A verificar…
+Checksum from the app's source	Soma de verificação da origem da aplicação
+Checksum from the registry	Soma de verificação do registo
+Choose a file	Escolher um ficheiro
+Choose a folder, then name the file. The app cannot see the rest of your drive.	Escolha uma pasta e dê um nome ao ficheiro. A aplicação não vê o resto do seu disco.
+Choose how this app is kept apart from the rest of artcraftCloud. You can change this later. Sandboxed iframe is the default.	Escolha como esta aplicação é mantida separada do resto do artcraftCloud. Pode alterar isto mais tarde. Iframe em sandbox é a predefinição.
+Clear	Limpar
+Clear selection	Limpar seleção
+Clipboard	Área de transferência
+Close	Fechar
+Collapse	Recolher
+Collapse or expand	Recolher ou expandir
+Collapse sidebar	Recolher barra lateral
+Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Extensões separadas por vírgulas que esta aplicação deve abrir, por exemplo md,txt. Não são retiradas do zip.
+Comma-separated suffixes, for example md,txt.	Extensões separadas por vírgulas, por exemplo md,txt.
+Computer	Computador
+Confirm new password	Confirmar nova palavra-passe
+Connect a mail server first.	Ligue primeiro um servidor de correio.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Ligue um servidor de correio Stalwart. As pessoas cujo endereço de email está num dos seus domínios podem receber aí uma caixa de correio. O MailCraft abre-a sem pedir palavra-passe e as outras aplicações de correio iniciam sessão com o endereço e a palavra-passe do artcraftCloud.
+Connect to your computer	Liga ao teu computador
+Connected.	Ligado.
+Continue anyway	Continuar mesmo assim
+Copied	Copiado
+Copied.	Copiado.
+Copy	Copiar
+Copy built into this artcraftCloud	Cópia incorporada neste artcraftCloud
+Copy here	Copiar para aqui
+Copy rclone commands	Copiar comandos do rclone
+Copy {name}	Copiar {name}
+Could not find a free name.	Não foi possível encontrar um nome livre.
+Could not save file types.	Não foi possível guardar os tipos de ficheiro.
+Could not save the settings: {error}	Não foi possível guardar as definições: {error}
+Create	Criar
+Create a mailbox for this address on the mail server	Criar uma caixa de correio para este endereço no servidor de correio
+Create app password	Criar palavra-passe de aplicação
+Create group	Criar grupo
+Create link	Criar ligação
+Create the mailbox {address} on the mail server	Criar a caixa de correio {address} no servidor de correio
+Created	Criada
+Current password	Palavra-passe atual
+Danger zone	Zona de perigo
+Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Perigo: uma aplicação carregada de fora normal pode chamar a API com a sua sessão e guardar dados no navegador. Assinale a confirmação adicional abaixo.
+Dark	Escuro
+Delete	Eliminar
+Delete forever	Eliminar definitivamente
+Delete forever?	Eliminar definitivamente?
+Delete group	Eliminar grupo
+Delete link	Eliminar ligação
+Delete mailbox and mail	Eliminar caixa de correio e correio
+Delete mailbox…	Eliminar caixa de correio…
+Description	Descrição
+Details	Detalhes
+Disable	Desativar
+Disabled	Desativado
+Discard changes	Descartar alterações
+Discard unsaved changes?	Descartar alterações não guardadas?
+Disconnect	Desligar
+Disconnected. Mailboxes stay on the mail server; people keep their email addresses.	Desligado. As caixas de correio ficam no servidor de correio; as pessoas mantêm os seus endereços de email.
+Dismiss	Dispensar
+Documents	Documentos
+Domains	Domínios
+Done.	Concluído.
+Download	Transferir
+Download {name}	Transferir {name}
+Downloaded · {size}	Transferido · {size}
+Downloading…	A transferir…
+Downloading… {percent}%	A transferir… {percent}%
+Drag to move	Arraste para mover
+Drop to upload to My files	Largue para carregar em Os meus ficheiros
+Drop to upload to {folder}	Largue para carregar em {folder}
+Each app's default	Predefinição de cada aplicação
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Cada palavra-passe só é mostrada uma vez. É guardada como hash, tal como a tua palavra-passe de início de sessão, e continua a funcionar se alterares essa palavra-passe. Revoga-a se um computador se perder.
+Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Editar e guardar o ficheiro que foi aberto e criar um novo ficheiro através da caixa de diálogo de guardar da shell (escolhe a pasta e o nome).
+Email	Email
+Email (optional)	Email (opcional)
+Email address	Endereço de email
+Email address only	Apenas endereço de email
+Email for {username}	Email de {username}
+Email saved.	Email guardado.
+Empty the trash?	Esvaziar o lixo?
+Empty trash	Esvaziar o lixo
+Enable	Ativar
+Enabled	Ativado
+Enter a GitHub owner/repo or an https manifest URL.	Introduza um proprietário/repositório do GitHub ou um URL https de manifesto.
+Every app in the registry is installed.	Todas as aplicações do registo estão instaladas.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Todos recebem uma caixa de correio automaticamente: as pessoas novas quando são criadas (o nome de utilizador no domínio de correio), as restantes no próximo início de sessão ou da primeira vez que abrirem o MailCraft. Defina um email noutro local em Pessoas para excluir alguém.
+Everything in the trash is deleted for good. This cannot be undone.	Tudo o que está no lixo é eliminado definitivamente. Isto não pode ser anulado.
+Everything is up to date.	Está tudo atualizado.
+Expand	Expandir
+Expand sidebar	Expandir barra lateral
+expired: new apps cannot be installed until it is renewed	expirou: não é possível instalar novas aplicações até ser renovado
+Expires	Expira
+Fades and smooth scrolling in the apps.	Desvanecimentos e deslocação suave nas aplicações.
+Failed.	Falhou.
+Fetched from the registry	Obtido do registo
+File name	Nome do ficheiro
+File types	Tipos de ficheiro
+File types for {app}	Tipos de ficheiro para {app}
+File types…	Tipos de ficheiro…
+Files	Ficheiros
+Filter by app	Filtrar por aplicação
+Finished	Terminado
+Finished with problems: {error}	Concluído com problemas: {error}
+Folder	Pasta
+Folder name	Nome da pasta
+Folder {name}	Pasta {name}
+Folders keep their structure.	As pastas mantêm a sua estrutura.
+For rulers, margins and sizes.	Para réguas, margens e tamanhos.
+From this device…	Deste dispositivo…
+Full (localStorage, IndexedDB, cookies)	Completo (localStorage, IndexedDB, cookies)
+Full name (optional)	Nome completo (opcional)
+Full screen	Ecrã inteiro
+GitHub releases	Versões do GitHub
+Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Atribua um endereço de email a uma pessoa em Pessoas. Quando o seu domínio está neste servidor, o artcraftCloud cria a caixa de correio com a palavra-passe da pessoa no artcraftCloud, para que possa usar também outras aplicações de correio, e altera-a sempre que a pessoa mudar a sua. O MailCraft entra com uma palavra-passe de aplicação separada que este servidor guarda selada. Desativar uma pessoa suspende a caixa de correio, pelo que nenhuma aplicação de correio pode iniciar sessão ou enviar até a pessoa ser ativada novamente, enquanto o correio que lhe é enviado continua a chegar; remover uma caixa de correio desliga-a, a menos que escolha eliminá-la.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: abre a barra de endereços. Cola o “Endereço para o Finder e o Linux” desta página.
+Grants for {app}	Permissões para {app}
+Grants…	Permissões…
+Group {group}	Grupo {group}
+Group · 1 member	Grupo · 1 membro
+Group · {count} members	Grupo · {count} membros
+Groups	Grupos
+Handed off from the previous app.	Passado da aplicação anterior.
+Has a mailbox on the mail server	Tem uma caixa de correio no servidor de correio
+Hide	Ocultar
+High — treat this like giving the app your login	Alto — trate isto como dar à aplicação o seu início de sessão
+Host bridge	Ponte do anfitrião
+How the modes compare	Como os modos se comparam
+I understand this app can act as the signed-in user and I still want regular isolation.	Compreendo que esta aplicação pode agir como o utilizador com sessão iniciada e, mesmo assim, quero o isolamento normal.
+I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Compreendo que esta versão não está na lista de confiança do artcraftCloud e confio no ficheiro que estou a adicionar.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	No File Explorer, escolhe This PC ▸ Map network drive. Para a pasta, cola o endereço WebDAV desta página.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	No Finder, abre Go ▸ Connect to Server ou carrega em Command-K.
+In use	Em utilização
+Inches	Polegadas
+Incoming (IMAP)	Receção (IMAP)
+Incompatible	Incompatível
+Initials	Iniciais
+Install	Instalar
+Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Instale uma aplicação que não está na lista de confiança do artcraftCloud. Corre numa sandbox neste site e não pode usar a sessão iniciada. Adicione apenas software em que confia.
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Instala sozinho as novas versões permitidas. Verificado quando o servidor arranca, de 6 em 6 horas e quando carregas em Verificar agora.
+Install unverified app	Instalar aplicação não verificada
+Installed	Instalada
+Installed by hand	Instalada manualmente
+Installing artcraftCloud {version}	A instalar o artcraftCloud {version}
+Installing…	A instalar…
+Interface language	Idioma da interface
+iPhone and iPad	iPhone e iPad
+Isolation	Isolamento
+Isolation changed	Isolamento alterado
+Isolation for {app}	Isolamento de {app}
+Isolation…	Isolamento…
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Mantém o artcraftCloud e as suas aplicações atualizados num só passo. Primeiro é feita uma cópia da base de dados e a última atualização pode ser revertida.
+Language	Idioma
+Last check	Última verificação
+Last checked: {when}	Última verificação: {when}
+Last fetched	Última obtenção
+Last update	Última atualização
+Last used	Última utilização
+Latest	Mais recente
+Light	Claro
+Light, dark, or the same as your system.	Claro, escuro ou igual ao do seu sistema.
+Link copied.	Ligação copiada.
+Link created and copied.	Ligação criada e copiada.
+Link permission	Permissão da ligação
+Links	Ligações
+Linux	Linux
+Loading	A carregar
+Low — no session, own origin	Baixo — sem sessão, origem própria
+Low — opaque origin	Baixo — origem opaca
+Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Letras minúsculas, números e hífenes. Torna-se o nome da pasta em /apps.
+macOS	macOS
+Mail	Correio
+Mail host for other apps	Anfitrião de correio para outras aplicações
+mail password at next sign-in	palavra-passe do correio no próximo início de sessão
+mail password not updated	palavra-passe do correio não atualizada
+Mail server	Servidor de correio
+Mail server saved.	Servidor de correio guardado.
+Mailbox	Caixa de correio
+Mailbox deleted from the mail server.	Caixa de correio eliminada do servidor de correio.
+mailbox not suspended yet	caixa de correio ainda não suspensa
+mailbox still suspended	caixa de correio ainda suspensa
+mailbox suspended	caixa de correio suspensa
+Mailbox unlinked. It is still on the mail server.	Caixa de correio desligada. Continua no servidor de correio.
+Mailbox {address} created.	Caixa de correio {address} criada.
+Mailboxes	Caixas de correio
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	O MailCraft abre esta caixa de correio por eles. Para alterar o endereço, desligue primeiro a caixa de correio.
+Make admin	Tornar administrador
+Make it the default app for these file types, even if an official app already opens them	Tornar a aplicação predefinida para estes tipos de ficheiro, mesmo que uma aplicação oficial já os abra
+Make this the default app for these types if an official app already opens them	Tornar esta a aplicação predefinida para estes tipos se uma aplicação oficial já os abrir
+Make user	Tornar utilizador
+Manifest URL	URL do manifesto
+Measurement units	Unidades de medida
+Member	Membro
+Millimeters	Milímetros
+Modified	Modificado
+Move	Mover
+Move here	Mover para aqui
+Move to trash	Mover para o lixo
+Move {name}	Mover {name}
+Move {name} to the trash?	Mover {name} para o lixo?
+Move {n} items	Mover {n} itens
+Move {n} items to the trash?	Mover {n} itens para o lixo?
+Moved to the trash.	Movido para o lixo.
+Moved {n} items to the trash.	{n} itens movidos para o lixo.
+Moved {n} items.	{n} itens movidos.
+Moved.	Movido.
+My files	Os meus ficheiros
+Name	Nome
+Navigation	Navegação
+never	nunca
+Never	Nunca
+New document	Novo documento
+New folder	Nova pasta
+New group name	Nome do novo grupo
+New name	Novo nome
+New password	Nova palavra-passe
+New password for {username}	Nova palavra-passe de {username}
+New {app} document	Novo documento {app}
+Newer	Mais nova
+No	Não
+No app installs, updates or removals have been recorded yet.	Ainda não foi registada nenhuma instalação, atualização ou remoção de aplicações.
+No app opens this kind of file by its name. Pick one, or download it.	Nenhuma aplicação abre este tipo de ficheiro pelo nome. Escolha uma ou transfira-o.
+No app takes this from the drive yet.	Nenhuma aplicação aceita ainda isto a partir do disco.
+No backups yet.	Ainda não há cópias.
+No files of that kind here.	Não há aqui ficheiros desse tipo.
+No folders inside.	Sem pastas no interior.
+No groups yet. Groups let you share with a team in one step.	Ainda não há grupos. Os grupos permitem partilhar com uma equipa num só passo.
+No installed app opens {name}.	Nenhuma aplicação instalada abre {name}.
+No mail server is connected, so only the address is kept.	Não está ligado nenhum servidor de correio, por isso só o endereço é guardado.
+No matching files in this folder.	Nenhum ficheiro correspondente nesta pasta.
+No registry	Sem registo
+No update has been made from this page yet.	Ainda não foi feita nenhuma atualização a partir desta página.
+None (default)	Nenhuma (predefinição)
+None (zip only)	Nenhuma (só zip)
+None — settings go through the bridge	Nenhuma — as definições passam pela ponte
+None, plus the extra confirmation	Nenhuma, mais a confirmação adicional
+Not connected.	Não ligado.
+Not in the registry	Não está no registo
+Not installed	Não instalada
+Not installed yet	Ainda não instalada
+Not listed yet	Ainda não listada
+Not verified	Não verificada
+Nothing has been shared with you yet.	Ainda não foi partilhado nada consigo.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Ainda não há nada aqui. Largue ficheiros ou pastas em qualquer ponto desta página ou crie um documento acima.
+Now in the official registry	Agora no registo oficial
+Off	Desligado
+Older	Mais antiga
+On	Ligado
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Com o rclone 1.66 ou mais recente, podes acrescentar --create-empty-src-dirs --compare size,modtime --resilient.
+Only admins manage people.	Só os administradores gerem pessoas.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Só são instaladas versões listadas no registo de aplicações assinado: aplicações com a assinatura e a soma de verificação do editor, o artcraftCloud como a imagem oficial pelo seu digest.
+Only the super admin manages apps.	Só o superadministrador gere aplicações.
+Only the super admin sets up mail.	Só o superadministrador configura o correio.
+Only the super admin updates artcraftCloud.	Só o superadministrador atualiza o artcraftCloud.
+Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Só podem ser instaladas versões que o registo de aplicações permite. Cada uma é verificada com a soma de verificação do registo e a assinatura do editor.
+Only you.	Só você.
+Open anyway	Abrir mesmo assim
+Open Apps	Abrir Aplicações
+Open MailCraft	Abrir MailCraft
+Open People	Abrir Pessoas
+Open setup	Abrir configuração
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Abre a aplicação Ficheiros, toca no menu ⋯ e depois em Connect to Server (em algumas versões está em Browse).
+Open with	Abrir com
+Open with…	Abrir com…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Abre os teus ficheiros como uma pasta neste computador ou mantém uma pasta sincronizada nos dois sentidos. Usa uma palavra-passe de aplicação para nunca teres de escrever a palavra-passe do artcraftCloud no Finder ou numa aplicação de sincronização.
+Open your files in Finder, File Explorer, or a sync app.	Abre os teus ficheiros no Finder, no File Explorer ou numa aplicação de sincronização.
+Open {app}	Abrir {app}
+Open {name} with	Abrir {name} com
+Opened document	Documento aberto
+Opening…	A abrir…
+Operating system	Sistema operativo
+Other files on the drive	Outros ficheiros no disco
+Other mail apps	Outras aplicações de correio
+Outgoing (SMTP)	Envio (SMTP)
+Own origin (localStorage, IndexedDB, cookies on the apps host)	Origem própria (localStorage, IndexedDB, cookies no anfitrião das aplicações)
+Password	Palavra-passe
+password	palavra-passe
+Password (10+ characters)	Palavra-passe (10+ caracteres)
+Password (at least 10 characters)	Palavra-passe (pelo menos 10 caracteres)
+Password (optional)	Palavra-passe (opcional)
+Password changed for artcraftCloud and the mailbox. Their sessions were signed out.	Palavra-passe alterada no artcraftCloud e na caixa de correio. As sessões deles foram terminadas.
+Password changed for artcraftCloud and your mailbox. You were signed out everywhere else.	Palavra-passe alterada no artcraftCloud e na sua caixa de correio. A sua sessão foi terminada em todos os outros locais.
+Password changed for artcraftCloud, but not yet for your mailbox. See Other mail apps below.	Palavra-passe alterada no artcraftCloud, mas ainda não na sua caixa de correio. Veja Outras aplicações de correio abaixo.
+Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Palavra-passe alterada, mas o servidor de correio ainda não a aceitou ({error}). A caixa de correio deles mantém a palavra-passe antiga até uma nova tentativa do artcraftCloud ter êxito.
+Password changed. Their sessions were signed out.	Palavra-passe alterada. As sessões deles foram terminadas.
+Password changed. You were signed out everywhere else.	Palavra-passe alterada. A sua sessão foi terminada em todos os outros locais.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Cola {url} (ou {https}, se o teu Mac pedir https). Clica em Connect.
+Paste {url} and sign in with the username {user} and an app password.	Cola {url} e inicia sessão com o nome de utilizador {user} e uma palavra-passe de aplicação.
+People	Pessoas
+People with access	Pessoas com acesso
+People you add find it under Shared.	As pessoas que adicionar encontram-no em Partilhado.
+People you add see everything in this folder.	As pessoas que adicionar veem tudo nesta pasta.
+Permission	Permissão
+Points	Aponta para
+port {port}, SSL/TLS	porta {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	porta {port}, SSL/TLS (ou {starttls} com STARTTLS)
+Preparing…	A preparar…
+Publish these at your DNS provider so mail reaches this server and is trusted by others.	Publique-os no seu fornecedor de DNS para que o correio chegue a este servidor e os outros confiem nele.
+Publisher	Editor
+Purpose	Finalidade
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	O rclone bisync copia nos dois sentidos. A primeira execução precisa de --resync. Depois, executa o segundo comando (ou uma tarefa agendada) para manter a pasta e a nuvem sincronizadas. Se os dois lados alterarem o mesmo ficheiro, o rclone guarda ambos e dá a um deles um sufixo de conflito.
+Read from and write to the clipboard while the app is open.	Ler da área de transferência e escrever nela enquanto a aplicação estiver aberta.
+Recommended	Recomendado
+Regular (same origin)	Normal (mesma origem)
+Remove	Remover
+Remove access	Remover acesso
+Remove from group	Remover do grupo
+Remove source	Remover origem
+Remove star	Remover estrela
+Remove {app} from this server? Documents stay in the drive; it is not installed again until you add it.	Remover {app} deste servidor? Os documentos ficam no disco; a aplicação não é instalada de novo até a adicionar.
+Removed	Removida
+Rename	Mudar o nome
+Rename {current}	Mudar o nome de {current}
+Reset password	Repor palavra-passe
+Restarting…	A reiniciar…
+Restore	Restaurar
+Revoke	Revogar
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Revogar a palavra-passe de aplicação “{name}”? Esse computador deixa de se ligar até acrescentares uma nova.
+Risk	Risco
+Role	Função
+Roll back	Reverter
+Roll back the last update?	Reverter a última atualização?
+Roll back to {version}	Reverter para {version}
+Roll {app} back to {version}?	Reverter {app} para {version}?
+Rolled back	Revertida
+Rolling back the apps…	A reverter as aplicações…
+Same as the browser	Igual ao navegador
+Same as the system	Igual ao sistema
+Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	Mesma origem que uma aplicação oficial: armazenamento completo do navegador (localStorage, IndexedDB, cookies). A aplicação pode agir como o utilizador com sessão iniciada. Risco alto — só para software em que confia totalmente. Continuam a ser emitidos tokens de capacidade para o ficheiro aberto.
+Same site, opaque origin. No lasting localStorage, IndexedDB or cookies — settings go through the host bridge. Cannot use the signed-in session. No extra hostname.	Mesmo site, origem opaca. Sem localStorage, IndexedDB nem cookies duradouros — as definições passam pela ponte do anfitrião. Não pode usar a sessão iniciada. Sem nome de anfitrião adicional.
+Sandboxed iframe	Iframe em sandbox
+Save	Guardar
+Save a copy	Guardar uma cópia
+Save and create mailbox	Guardar e criar caixa de correio
+Save as	Guardar como
+Save changes to the drive a few seconds after you stop typing	Guardar as alterações no disco alguns segundos depois de parar de escrever
+Save this password for {name}. It will not be shown again.	Guarda esta palavra-passe para {name}. Não será mostrada outra vez.
+Saved copy of an earlier fetch	Cópia guardada de uma obtenção anterior
+Saved {candidate}.	{candidate} guardado.
+Saved.	Guardado.
+Saved. Each app uses it the next time it opens.	Guardado. Cada aplicação usa-o da próxima vez que abrir.
+Security	Segurança
+Select all	Selecionar tudo
+Select {name}	Selecionar {name}
+Selected items	Itens selecionados
+Separate domain	Domínio separado
+Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	O domínio separado não está disponível até ARTCRAFT_APPS_URL ser definido para um segundo nome de anfitrião do mesmo servidor (por exemplo https://apps.your-domain). No Helm, defina appsUrl e ingress.appsHost e depois recarregue esta página.
+serial {serial}	número de série {serial}
+Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Servido a partir de ARTCRAFT_APPS_URL, com origem real própria e armazenamento do navegador funcional. Não pode usar a sessão iniciada. Precisa de um segundo nome de anfitrião e de um certificado.
+Server	Servidor
+Server address	Endereço do servidor
+Server and this web interface	O servidor e esta interface web
+Set it up on your computer	Configura-o no teu computador
+Set password	Definir palavra-passe
+Settings	Definições
+Settings changed	Definições alteradas
+Setup	Configuração
+Share	Partilhar
+Share {name}	Partilhar {name}
+Shared	Partilhado
+Shared by me	Partilhado por mim
+Shared files	Ficheiros partilhados
+Shared link	Ligação partilhada
+Shared with me	Partilhado comigo
+Shown next to your comments.	Mostrado junto dos seus comentários.
+Shown on comments, tracked changes and document properties.	Mostrado nos comentários, nas alterações controladas e nas propriedades do documento.
+Sign in	Iniciar sessão
+Sign in with	Iniciar sessão com
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Inicia sessão com o nome de utilizador {user} e uma palavra-passe de aplicação desta página (não a tua palavra-passe do artcraftCloud).
+Sign in with the username {user} and an app password.	Inicia sessão com o nome de utilizador {user} e uma palavra-passe de aplicação.
+Sign out	Terminar sessão
+Signature	Assinatura
+Signed by the publisher	Assinado pelo editor
+Signed-in session	Sessão iniciada
+Size	Tamanho
+Someone else changed this file.	Outra pessoa alterou este ficheiro.
+Someone else changed this file. Save a copy to keep your version.	Outra pessoa alterou este ficheiro. Guarde uma cópia para manter a sua versão.
+Source	Origem
+Source changed	A origem mudou
+Source code	Código-fonte
+Source for {app}	Origem de {app}
+Source URL or owner/repo	URL da origem ou proprietário/repositório
+Source…	Origem…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	O administrador do próprio Stalwart, p. ex. admin@example.com. Não é o seu início de sessão no artcraftCloud: são duas contas separadas. A receita cloud-init guarda-o em /root/artcraft-mail-admin.txt.
+Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	O endereço web do Stalwart tal como este servidor lhe chega, p. ex. http://stalwart:8080 com o perfil mail do compose.
+Star	Marcar com estrela
+Star {name}	Marcar {name} com estrela
+Starred {n} items.	{n} itens marcados com estrela.
+Starred.	Marcado com estrela.
+Starting…	A iniciar…
+Status	Estado
+Stop sharing	Parar de partilhar
+Stored encrypted and never shown. Leave empty to keep it.	Guardada cifrada e nunca mostrada. Deixe vazio para a manter.
+Stored encrypted on this server and never shown again.	Guardada cifrada neste servidor e nunca mais mostrada.
+Suggested	Sugerido
+Super admin	Superadministrador
+Switch this install to the official, trusted build from the app registry?	Mudar esta instalação para a versão oficial e fidedigna do registo de aplicações?
+Switch to official	Mudar para a oficial
+System	Sistema
+Test connection	Testar ligação
+Testing…	A testar…
+That app	Essa aplicação
+The account was created, but the mail server did not create the mailbox. Try again from Email.	A conta foi criada, mas o servidor de correio não criou a caixa de correio. Tente novamente em Email.
+The account was disabled and its mailbox suspended.	A conta foi desativada e a sua caixa de correio suspensa.
+The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	A conta foi desativada, mas o servidor de correio ainda não suspendeu a caixa de correio ({error}). O artcraftCloud tenta de novo de poucos em poucos minutos.
+The account was enabled and its mailbox restored.	A conta foi ativada e a sua caixa de correio restaurada.
+The account was enabled, but the mail server did not restore the mailbox yet ({error}). artcraftCloud retries every few minutes.	A conta foi ativada, mas o servidor de correio ainda não restaurou a caixa de correio ({error}). O artcraftCloud tenta de novo de poucos em poucos minutos.
+The admin password is then kept on this server (encrypted). An API key can be revoked on its own without changing the admin password.	A palavra-passe do administrador fica então guardada neste servidor (cifrada). Uma chave de API pode ser revogada por si só sem alterar a palavra-passe do administrador.
+The app can open or insert other files you pick in the shell's file dialog (File ▸ Open, a picture…). It still cannot use your signed-in session. Only grant this if you trust the app with any file you might choose.	A aplicação pode abrir ou inserir outros ficheiros que escolha na caixa de diálogo de ficheiros da shell (Ficheiro ▸ Abrir, uma imagem…). Continua a não poder usar a sua sessão iniciada. Só conceda isto se confiar na aplicação com qualquer ficheiro que possa escolher.
+The app can open or insert other files you pick in the shell's file dialog. Only grant this if you trust the app with any file you might choose.	A aplicação pode abrir ou inserir outros ficheiros que escolha na caixa de diálogo de ficheiros da shell. Só conceda isto se confiar na aplicação com qualquer ficheiro que possa escolher.
+The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	A aplicação abre e guarda o documento que escolheu e só pode criar um novo ficheiro onde indicar na caixa de diálogo de guardar. Não recebe o resto do seu disco, a menos que também o conceda abaixo.
+The app registry is up to date.	O registo de aplicações está atualizado.
+The app sent a save with no bytes.	A aplicação enviou um guardar sem bytes.
+The connection broke.	A ligação foi interrompida.
+The current password is not right.	A palavra-passe atual não está correta.
+The drive and the apps that have this language use it.	O disco e as aplicações que têm este idioma usam-no.
+The drive is not translated into this language yet and shows English; the apps that have it use it.	O disco ainda não está traduzido para este idioma e mostra inglês; as aplicações que o têm usam-no.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	A pasta que montas no Finder ou no File Explorer é em direto, mas não é uma cópia de segurança, e algumas aplicações não gostam de trabalhar numa unidade de rede. Para uma cópia verdadeira nos dois sentidos neste computador, usa o rclone bisync ou um cliente de sincronização como o Cyberduck, o Mountain Duck ou o WinSCP.
+The last server update did not go through: {message}	A última atualização do servidor não foi concluída: {message}
+The last update was rolled back.	A última atualização foi revertida.
+The mail server does not serve this domain, so only the address is kept.	O servidor de correio não serve este domínio, por isso só o endereço é guardado.
+The mail server has no domains yet. Add the one your addresses end in.	O servidor de correio ainda não tem domínios. Adicione aquele em que terminam os seus endereços.
+The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	O servidor de correio ainda não restaurou a caixa de correio: {error}. O artcraftCloud tenta de novo de poucos em poucos minutos.
+The mail server has not suspended the mailbox yet: {error}. artcraftCloud retries every few minutes.	O servidor de correio ainda não suspendeu a caixa de correio: {error}. O artcraftCloud tenta de novo de poucos em poucos minutos.
+The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	A caixa de correio ainda tem uma palavra-passe gerada. Torna-se a palavra-passe deles no artcraftCloud no próximo início de sessão ou alteração de palavra-passe; até lá, outras aplicações de correio não podem iniciar sessão.
+The new password is the same as the current one.	A nova palavra-passe é igual à atual.
+The new passwords do not match.	As novas palavras-passe não coincidem.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	A palavra-passe é enviada com autenticação Basic. Isso é aceitável em HTTPS, que este site usa.
+The registry could not be fetched: {error}	Não foi possível obter o registo: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	O servidor é {url}, o nome de utilizador é {user} e a palavra-passe é uma palavra-passe de aplicação desta página.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	O servidor aparece depois em Shared na aplicação Ficheiros. Aplicações de terceiros como o Documents by Readdle também funcionam, com o mesmo endereço.
+The signed app registry has blocked this version.	O registo de aplicações assinado bloqueou esta versão.
+The signed app registry lists this version as safe to run.	O registo de aplicações assinado indica esta versão como segura de executar.
+The trash is empty.	O lixo está vazio.
+The update finished.	A atualização terminou.
+The update stopped: {error}	A atualização parou: {error}
+Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	A última alteração de palavra-passe deles não chegou ao servidor de correio. O artcraftCloud tenta de novo de poucos em poucos minutos e no próximo início de sessão deles.
+Theme	Tema
+These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Estes limites aplicam-se além do isolamento de origem. A aplicação continua a não poder usar a sessão iniciada. Não é possível conceder acesso ao correio e ao calendário.
+These settings are yours on every browser. A change is written into each app's own options and takes effect the next time the app opens.	Estas definições são suas em todos os navegadores. Uma alteração é escrita nas opções próprias de cada aplicação e produz efeito da próxima vez que a aplicação abrir.
+They cannot sign in to the mailbox from any app (IMAP, SMTP, MailCraft) and cannot send mail. Mail sent to them is still delivered. Enabling the person restores it.	Não podem iniciar sessão na caixa de correio a partir de nenhuma aplicação (IMAP, SMTP, MailCraft) e não podem enviar correio. O correio enviado para eles continua a ser entregue. Ativar a pessoa repõe isto.
+This app is not allowed to open other files.	Esta aplicação não tem permissão para abrir outros ficheiros.
+This app is not allowed to save files.	Esta aplicação não tem permissão para guardar ficheiros.
+This cannot be undone.	Isto não pode ser anulado.
+This deletes {address} and all of its mail on the mail server. It cannot be undone. Type the address to confirm.	Isto elimina {address} e todo o seu correio no servidor de correio. Não pode ser anulado. Escreva o endereço para confirmar.
+This file is too large for this server.	Este ficheiro é demasiado grande para este servidor.
+This file type is already used.	Este tipo de ficheiro já está a ser usado.
+This link has a password	Esta ligação tem palavra-passe
+This link has expired.	Esta ligação expirou.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Este servidor corre em Kubernetes, por isso Atualizar tudo só atualiza as aplicações. Faz uma cópia e depois executa um destes comandos:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Este servidor não foi configurado com a receita do artcraftCloud, por isso Atualizar tudo só atualiza as aplicações. Faz uma cópia e depois executa:
+This server was started with ARTCRAFT_MAIL_URL={url}.	Este servidor foi iniciado com ARTCRAFT_MAIL_URL={url}.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	Este site não usa HTTPS. O File Explorer do Windows só envia uma palavra-passe por HTTPS; usa o rclone, o Cyberduck ou o RaiDrive, ou coloca o site atrás de HTTPS.
+This version does not work with the running artcraftCloud.	Esta versão não funciona com o artcraftCloud em execução.
+This version is not in the signed app registry.	Esta versão não está no registo de aplicações assinado.
+Tick the box to confirm you understand this app is not on the trust list.	Assinale a caixa para confirmar que compreende que esta aplicação não está na lista de confiança.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Marca “Connect using different credentials”. Inicia sessão com o teu nome de utilizador do artcraftCloud e uma palavra-passe de aplicação.
+Tick “continue anyway” below if you still want to install, then try again.	Assinale “Continuar mesmo assim” abaixo se ainda quiser instalar e tente novamente.
+Tick “continue anyway” below if you still want to save.	Assinale “Continuar mesmo assim” abaixo se ainda quiser guardar.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Marca “Remember this password in my keychain” se quiseres guardá-la. A pasta aparece então em Locations na barra lateral do Finder.
+To mount with davfs2:	Para montar com o davfs2:
+Toggle sidebar	Alternar barra lateral
+Too many tries. Wait a few minutes and try again.	Demasiadas tentativas. Aguarde alguns minutos e tente novamente.
+Transfers	Transferências
+Trash	Lixo
+Two-way sync	Sincronização nos dois sentidos
+Type	Tipo
+Unknown	Desconhecido
+Unlink mailbox	Desligar caixa de correio
+Unlock	Desbloquear
+Unsaved changes	Alterações não guardadas
+Unstar	Remover estrela
+Unstarred {n} items.	Estrela removida de {n} itens.
+Unstarred.	Estrela removida.
+Unverified	Não verificada
+Unverified app	Aplicação não verificada
+Up one folder	Subir uma pasta
+Up to date	Atualizado
+Update	Atualizar
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	Atualizar já o artcraftCloud para {version} e todas as aplicações? Primeiro é feita uma cópia da base de dados e o artcraftCloud reinicia sozinho (cerca de um minuto).
+Update available: {version}	Atualização disponível: {version}
+Update every app now? The database is backed up first.	Atualizar já todas as aplicações? Primeiro é feita uma cópia da base de dados.
+Update everything	Atualizar tudo
+Update the apps	Atualizar as aplicações
+Updated	Atualizada
+Updates	Atualizações
+Updates available: {count}	Atualizações disponíveis: {count}
+Updating {app}	A atualizar {app}
+Updating {app}…	A atualizar {app}…
+Updating…	A atualizar…
+Upload	Carregar
+Upload a zip or connect a source.	Carregue um zip ou ligue uma origem.
+Upload folder	Carregar pasta
+Uploaded {n} files · {size}	Carregados {n} ficheiros · {size}
+Use it	Usar
+Use this login once to create an API key, and store only the key (recommended)	Use este início de sessão uma vez para criar uma chave de API e guarde apenas a chave (recomendado)
+Use Update everything	Usa Atualizar tudo
+Used once to create the API key, then forgotten.	Usada uma vez para criar a chave de API e depois esquecida.
+User	Utilizador
+Username	Nome de utilizador
+Valid until	Válido até
+Value	Valor
+Verified	Verificada
+Version	Versão
+Version {version}	Versão {version}
+Versions	Versões
+Versions from the connected source. Updates stay off until you turn auto-update on.	Versões da origem ligada. As atualizações ficam desligadas até ativar a atualização automática.
+Versions…	Versões…
+View only — the file was not stored.	Só leitura — o ficheiro não foi guardado.
+WebDAV	WebDAV
+WebDAV address	Endereço WebDAV
+What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	O que as pessoas introduzem como servidor IMAP e SMTP noutras aplicações de correio. Deixe vazio para usar o anfitrião MX do domínio delas.
+What this app may do	O que esta aplicação pode fazer
+When	Quando
+Who	Quem
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	O Windows só envia esta palavra-passe por HTTPS. O serviço WebClient tem de estar a correr (services.msc ▸ WebClient). Se o mapeamento falhar, usa antes o RaiDrive, o Cyberduck ou o rclone; são mais fiáveis do que o File Explorer.
+Yes — the app can act as the signed-in user	Sim — a aplicação pode agir como o utilizador com sessão iniciada
+You already have 10 app passwords. Revoke one to add another.	Já tens 10 palavras-passe de aplicação. Revoga uma para acrescentar outra.
+You can restore it from the trash later.	Pode restaurá-lo do lixo mais tarde.
+You can restore them from the trash later.	Pode restaurá-los do lixo mais tarde.
+You have not shared anything yet.	Ainda não partilhou nada.
+Your artcraftCloud password	A sua palavra-passe do artcraftCloud
+Your browser is downloading this. Its download list shows the progress.	O seu navegador está a transferir isto. A lista de transferências dele mostra o progresso.
+Your connection	A tua ligação
+Your files	Os seus ficheiros
+Your files, in the Crafting Apps.	Os seus ficheiros, nas Crafting Apps.
+Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	A sua última alteração de palavra-passe ainda não chegou ao servidor de correio ({error}). As outras aplicações de correio ainda usam a sua palavra-passe anterior; o artcraftCloud tenta de novo de poucos em poucos minutos e no seu próximo início de sessão.
+Your latest changes to this document have not been saved to the drive.	As suas últimas alterações a este documento não foram guardadas no disco.
+Your mailbox gets your artcraftCloud password the next time you sign in or change it. Until then other mail apps cannot sign in; MailCraft works already.	A sua caixa de correio recebe a sua palavra-passe do artcraftCloud da próxima vez que iniciar sessão ou a alterar. Até lá, outras aplicações de correio não podem iniciar sessão; o MailCraft já funciona.
+Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phones) with your email address and your artcraftCloud password.	A sua caixa de correio funciona em qualquer aplicação de correio IMAP (Thunderbird, Apple Mail, Outlook, telemóveis) com o seu endereço de email e a sua palavra-passe do artcraftCloud.
+Your name in documents	O seu nome nos documentos
+Your session ended. Sign in again.	A sua sessão terminou. Inicie sessão novamente.
+Zip file	Ficheiro zip
+{app} is back on {version}.	{app} voltou à versão {version}.
+{app} is still downloading	{app} ainda está a ser transferida
+{app} versions	Versões de {app}
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	{app} foi adicionada pelo administrador e não está na lista de confiança do artcraftCloud. Corre numa sandbox neste site e não pode usar a sua sessão iniciada. Pode editar o documento que abre aqui e só pode criar um novo ficheiro onde escolher na caixa de diálogo de guardar.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on a separate domain with its own browser storage, and it cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	{app} foi adicionada pelo administrador e não está na lista de confiança do artcraftCloud. Corre num domínio separado com o seu próprio armazenamento do navegador e não pode usar a sua sessão iniciada. Pode editar o documento que abre aqui e só pode criar um novo ficheiro onde escolher na caixa de diálogo de guardar.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on this site like an official app: it has full browser storage and can act as your signed-in user. Only open it if you trust this software.	{app} foi adicionada pelo administrador e não está na lista de confiança do artcraftCloud. Corre neste site como uma aplicação oficial: tem armazenamento completo do navegador e pode agir como o utilizador com sessão iniciada. Só a abra se confiar neste software.
+{app} {version} is blocked by the app registry ({reason}). It was disabled because no allowed earlier version is on this server.	{app} {version} está bloqueada pelo registo de aplicações ({reason}). Foi desativada porque não existe nenhuma versão anterior permitida neste servidor.
+{app} {version} is blocked by the app registry ({reason}). It was rolled back to {to} automatically.	{app} {version} está bloqueada pelo registo de aplicações ({reason}). Foi revertida automaticamente para {to}.
+{app} {version} is blocked by the app registry ({reason}). Update it or roll it back.	{app} {version} está bloqueada pelo registo de aplicações ({reason}). Atualize-a ou reverta-a.
+{app} {version} is installed. People see it the next time their page loads.	{app} {version} está instalada. As pessoas veem-na da próxima vez que a página delas carregar.
+{count} DNS records	{count} registos DNS
+{count} optional records (autoconfig, SRV, MTA-STS…)	{count} registos opcionais (autoconfig, SRV, MTA-STS…)
+{domain} added. Publish its DNS records below.	{domain} adicionado. Publique os respetivos registos DNS abaixo.
+{done} done, {failed} failed: {name}: {error}	{done} concluídos, {failed} falharam: {name}: {error}
+{done} of {total} files · {loaded} of {size} · {percent}%	{done} de {total} ficheiros · {loaded} de {size} · {percent}%
+{done} of {total} uploaded	{done} de {total} carregados
+{loaded} of {size} · {percent}%	{loaded} de {size} · {percent}%
+{loaded} received	{loaded} recebidos
+{loaded} received · {n} files, {size} before zipping	{loaded} recebidos · {n} ficheiros, {size} antes de compactar
+{name} was added with the mailbox {address}.	{name} foi adicionado com a caixa de correio {address}.
+{n} files	{n} ficheiros
+{n} in progress	{n} em curso
+{n} items	{n} itens
+{n} selected	{n} selecionados
+{when} by {who}	{when} por {who}
