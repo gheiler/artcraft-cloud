@@ -1,0 +1,25 @@
+{{- if .Values.storage.s3.enabled }}
+{{- if not (or .Values.storage.s3.existingSecret (and .Values.storage.s3.accessKeyId .Values.storage.s3.secretAccessKey)) }}
+{{- fail "storage.s3 needs existingSecret (keys access-key-id and secret-access-key) or accessKeyId and secretAccessKey" }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "artcraft-cloud.fullname" . }}-storage
+  labels: {{- include "artcraft-cloud.labels" . | nindent 4 }}
+data:
+  storage-mount.sh: |
+{{ .Files.Get "files/storage-mount.sh" | indent 4 }}
+{{- if not .Values.storage.s3.existingSecret }}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ include "artcraft-cloud.s3SecretName" . }}
+  labels: {{- include "artcraft-cloud.labels" . | nindent 4 }}
+type: Opaque
+stringData:
+  access-key-id: {{ .Values.storage.s3.accessKeyId | quote }}
+  secret-access-key: {{ .Values.storage.s3.secretAccessKey | quote }}
+{{- end }}
+{{- end }}

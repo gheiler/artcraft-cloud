@@ -18,7 +18,7 @@ struct Cli {
 enum Command {
     /// Listen for HTTP (the default).
     Serve,
-    /// Exit 0 when /healthz on ARTCRAFT_LISTEN answers.
+    /// Exit 0 when /readyz on ARTCRAFT_LISTEN answers (database and, with S3 storage, the mounted bucket).
     Healthcheck,
     /// Install and roll back Crafting App web builds.
     Apps {
@@ -625,7 +625,7 @@ fn healthcheck(config: &Config) -> Result<(), String> {
     let addr = std::net::SocketAddr::from(([127, 0, 0, 1], config.listen.port()));
     let mut stream = std::net::TcpStream::connect_timeout(&addr, std::time::Duration::from_secs(3)).map_err(|err| err.to_string())?;
     stream.set_read_timeout(Some(std::time::Duration::from_secs(3))).ok();
-    stream.write_all(b"GET /healthz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n").map_err(|err| err.to_string())?;
+    stream.write_all(b"GET /readyz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n").map_err(|err| err.to_string())?;
     let mut buf = String::new();
     stream.read_to_string(&mut buf).map_err(|err| err.to_string())?;
     if buf.starts_with("HTTP/1.1 200") || buf.starts_with("HTTP/1.0 200") {

@@ -1,0 +1,79 @@
+# Files in an S3-compatible bucket instead of the Docker volume (docs/storage.md). An rclone
+# container mounts the bucket; artcraftCloud sees an ordinary folder and never holds the keys.
+#
+#   put the values below in .env (chmod 600 .env)
+#   docker compose -f compose.yaml -f compose.s3.yaml up -d
+#
+# Needs Linux with FUSE (/dev/fuse) and shared mount propagation (the default with systemd). Docker
+# Desktop on a Mac or Windows cannot share a FUSE mount with another container; use the cloud-init
+# recipe on a Linux server instead.
+#
+# What .env needs:
+#   ARTCRAFT_S3_ENDPOINT=https://s3.example.com
+#   ARTCRAFT_S3_REGION=            optional
+#   ARTCRAFT_S3_BUCKET=my-bucket
+#   ARTCRAFT_S3_PREFIX=            optional folder inside the bucket
+#   ARTCRAFT_S3_ACCESS_KEY_ID=
+#   ARTCRAFT_S3_SECRET_ACCESS_KEY=
+#   ARTCRAFT_S3_PROVIDER=Other     AWS for Amazon S3
+#   ARTCRAFT_S3_CACHE_SIZE=5G      upload and download cache on this host's disk
+
+services:
+  artcraft-cloud:
+    environment:
+      ARTCRAFT_STORAGE: s3
+      ARTCRAFT_STORAGE_DIR: /mnt/storage
+      ARTCRAFT_STORAGE_LABEL: ${ARTCRAFT_S3_ENDPOINT:?Set ARTCRAFT_S3_ENDPOINT in .env}/${ARTCRAFT_S3_BUCKET:?Set ARTCRAFT_S3_BUCKET in .env}
+    volumes:
+      # Where the storage container mounts the bucket (/mnt/storage). rslave: a mount made there
+      # later, for example after the storage container restarts, shows up here too.
+      - type: bind
+        source: ${ARTCRAFT_MNT_DIR:-./mnt}
+        target: /mnt
+        bind:
+          propagation: rslave
+          create_host_path: true
+    depends_on:
+      storage:
+        condition: service_healthy
+
+  storage:
+    image: docker.io/rclone/rclone:1.76.0
+    container_name: artcraft-storage
+    restart: unless-stopped
+    entrypoint: ["sh", "/usr/local/bin/storage-mount.sh"]
+    environment:
+      RCLONE_CONFIG_S3_TYPE: s3
+      RCLONE_CONFIG_S3_PROVIDER: ${ARTCRAFT_S3_PROVIDER:-Other}
+      RCLONE_CONFIG_S3_ENDPOINT: ${ARTCRAFT_S3_ENDPOINT:?Set ARTCRAFT_S3_ENDPOINT in .env}
+      RCLONE_CONFIG_S3_REGION: ${ARTCRAFT_S3_REGION:-}
+      RCLONE_CONFIG_S3_ACCESS_KEY_ID: ${ARTCRAFT_S3_ACCESS_KEY_ID:?Set ARTCRAFT_S3_ACCESS_KEY_ID in .env}
+      RCLONE_CONFIG_S3_SECRET_ACCESS_KEY: ${ARTCRAFT_S3_SECRET_ACCESS_KEY:?Set ARTCRAFT_S3_SECRET_ACCESS_KEY in .env}
+      ARTCRAFT_S3_BUCKET: ${ARTCRAFT_S3_BUCKET:?Set ARTCRAFT_S3_BUCKET in .env}
+      ARTCRAFT_S3_PREFIX: ${ARTCRAFT_S3_PREFIX:-}
+      ARTCRAFT_S3_CACHE_SIZE: ${ARTCRAFT_S3_CACHE_SIZE:-5G}
+      GOMEMLIMIT: 192MiB
+    cap_add: [SYS_ADMIN]
+    devices: ["/dev/fuse:/dev/fuse"]
+    security_opt: ["apparmor:unconfined"]
+    volumes:
+      - type: bind
+        source: ${ARTCRAFT_MNT_DIR:-./mnt}
+        target: /mnt
+        bind:
+          propagation: rshared
+          create_host_path: true
+      - artcraft-storage-cache:/cache
+      - ./deploy/storage/storage-mount.sh:/usr/local/bin/storage-mount.sh:ro
+    # A pause of up to two minutes lets rclone finish uploads it still holds in its cache.
+    stop_grace_period: 2m
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "awk '$$5 == \"/mnt/storage\" { l = $$0 } END { exit !(l ~ / - fuse/) }' /proc/self/mountinfo"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+volumes:
+  artcraft-storage-cache:

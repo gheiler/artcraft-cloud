@@ -2,6 +2,7 @@
 (your own registry keys)	(vlastné kľúče registra)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Pred každou aktualizáciou sa vytvorí kópia databázy. Najnovších 5 sa uchováva na serveri v data/backups; súbory, ktoré ľudia uložili, v nej nie sú, pretože ich aktualizácie nemenia.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Vlastník/repozitár na GitHube s bežnými zip súbormi vydaní alebo https adresa manifestu.
+A bucket has no fixed size, so no free space is shown.	Bucket nemá pevnú veľkosť, takže voľné miesto sa nezobrazuje.
 Account	Účet
 Accounts	Účty
 Action	Akcia
@@ -179,6 +180,10 @@ File types	Typy súborov
 File types for {app}	Typy súborov pre {app}
 File types…	Typy súborov…
 Files	Súbory
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Súbory sú uložené v buckete S3 ({place}), pripojenom pomocou rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Súbory sú uložené v buckete S3, pripojenom pomocou rclone.
+Files are kept on this server's disk.	Súbory sú uložené na disku tohto servera.
+Files are kept on this server's disk. {free} free.	Súbory sú uložené na disku tohto servera. {free} voľného miesta.
 Filter by app	Filtrovať podľa aplikácie
 Finished	Dokončené
 Finished with problems: {error}	Dokončené s problémami: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Aplikácia otvorí a uloží dokument, ktorý ste vybrali, a nový súbor môže vytvoriť iba tam, kam ukážete v dialógu ukladania. Zvyšok vášho disku nedostane, ak to nepovolíte aj nižšie.
 The app registry is up to date.	Register aplikácií je aktuálny.
 The app sent a save with no bytes.	Aplikácia poslala uloženie bez bajtov.
+The bucket is not available: {problem}	Bucket nie je dostupný: {problem}
 The connection broke.	Spojenie sa prerušilo.
 The current password is not right.	Aktuálne heslo nie je správne.
 The drive and the apps that have this language use it.	Používa ho disk a aplikácie, ktoré tento jazyk majú.

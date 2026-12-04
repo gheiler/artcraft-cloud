@@ -347,6 +347,26 @@ pub struct PasswordChanged {
     pub error: Option<String>,
 }
 
+/// Where files are kept (admins only, `GET /api/admin/storage`).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct StorageInfo {
+    /// `local` (the server's disk) or `s3` (a bucket mounted with rclone).
+    pub kind: String,
+    /// Where the bucket is (`endpoint / bucket`), never a key.
+    #[serde(default)]
+    pub label: Option<String>,
+    /// False when files cannot go where they should, for example the bucket is no longer mounted.
+    pub ok: bool,
+    #[serde(default)]
+    pub problem: Option<String>,
+    /// The mount's file system type, for example `fuse.rclone`.
+    #[serde(default)]
+    pub fs_type: Option<String>,
+    /// Free room on the disk. Empty for a bucket, which has no limit the server could trust.
+    #[serde(default)]
+    pub free_bytes: Option<u64>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct FileEntry {
     pub name: String,

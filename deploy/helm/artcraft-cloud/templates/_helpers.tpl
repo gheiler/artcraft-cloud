@@ -18,3 +18,7 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- define "artcraft-cloud.secretName" -}}
 {{- if .Values.admin.existingSecret -}}{{ .Values.admin.existingSecret }}{{- else -}}{{ include "artcraft-cloud.fullname" . }}{{- end -}}
 {{- end -}}
+
+{{- define "artcraft-cloud.s3SecretName" -}}
+{{- if .Values.storage.s3.existingSecret -}}{{ .Values.storage.s3.existingSecret }}{{- else -}}{{ printf "%s-s3" (include "artcraft-cloud.fullname" .) }}{{- end -}}
+{{- end -}}

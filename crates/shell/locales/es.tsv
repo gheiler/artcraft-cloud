@@ -1,6 +1,7 @@
 # artcraftCloud shell, es: English<TAB>translation. Keep {placeholders}.
 (your own registry keys)	(claves de registro propias)
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Un propietario/repo de GitHub con los zips de versión habituales, o una URL https a un manifiesto.
+A bucket has no fixed size, so no free space is shown.	Un bucket no tiene un tamaño fijo, por eso no se muestra el espacio libre.
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Antes de cada actualización se hace una copia de la base de datos. Las 5 más recientes se guardan en el servidor, en data/backups; los archivos guardados no se incluyen, porque las actualizaciones no los cambian.
 Address for Finder and Linux	Dirección para Finder y Linux
 Android	Android
@@ -175,6 +176,10 @@ File types	Tipos de archivo
 File types for {app}	Tipos de archivo para {app}
 File types…	Tipos de archivo…
 Files	Archivos
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Los archivos se guardan en un bucket S3 ({place}), montado con rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Los archivos se guardan en un bucket S3, montado con rclone.
+Files are kept on this server's disk.	Los archivos se guardan en el disco de este servidor.
+Files are kept on this server's disk. {free} free.	Los archivos se guardan en el disco de este servidor. {free} libres.
 Filter by app	Filtrar por aplicación
 Finished	Terminado
 Finished with problems: {error}	Terminado con problemas: {error}
@@ -487,6 +492,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	La app abre y guarda el documento que elegiste, y solo puede crear un archivo nuevo donde indiques en el diálogo de guardar. No obtiene el resto de tu unidad a menos que también lo concedas abajo.
 The app registry is up to date.	El registro de apps está al día.
 The app sent a save with no bytes.	La aplicación envió un guardado sin datos.
+The bucket is not available: {problem}	El bucket no está disponible: {problem}
 The connection broke.	Se cortó la conexión.
 The current password is not right.	La contraseña actual no es correcta.
 The drive and the apps that have this language use it.	El drive y las aplicaciones que tienen este idioma lo usan.

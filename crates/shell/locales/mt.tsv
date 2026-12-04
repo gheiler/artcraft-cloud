@@ -2,6 +2,7 @@
 (your own registry keys)	(iċ-ċwievet tar-reġistru tiegħek stess)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Qabel kull aġġornament, titieħed kopja tad-database. L-aħħar 5 jinżammu fis-server, f'data/backups; il-fajls li n-nies ħażnu mhumiex parti minnha, għax l-aġġornamenti ma jibdluhomx.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Sid/repożitorju GitHub bil-fajls zip tar-rilaxx tas-soltu, jew URL https lejn manifest.
+A bucket has no fixed size, so no free space is shown.	Il-bucket m'għandux daqs fiss, għalhekk l-ispazju ħieles ma jidhirx.
 Account	Kont
 Accounts	Kontijiet
 Action	Azzjoni
@@ -179,6 +180,10 @@ File types	Tipi ta’ fajls
 File types for {app}	Tipi ta’ fajls għal {app}
 File types…	Tipi ta’ fajls…
 Files	Fajls
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Il-fajls jinżammu f'bucket S3 ({place}), immuntat bir-rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Il-fajls jinżammu f'bucket S3, immuntat bir-rclone.
+Files are kept on this server's disk.	Il-fajls jinżammu fuq id-diska ta' dan is-server.
+Files are kept on this server's disk. {free} free.	Il-fajls jinżammu fuq id-diska ta' dan is-server. {free} ħieles.
 Filter by app	Iffiltra skont l-app
 Finished	Spiċċat
 Finished with problems: {error}	Spiċċa b'problemi: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	L-app tiftaħ u tissejvja d-dokument li għażilt, u tista’ toħloq fajl ġdid biss fejn tindika fid-djalogu tas-salvataġġ. Ma tieħu l-bqija tad-drive tiegħek sakemm ma tagħtix dan ukoll hawn taħt.
 The app registry is up to date.	Ir-reġistru tal-apps huwa aġġornat.
 The app sent a save with no bytes.	L-app bagħtet salvataġġ mingħajr bytes.
+The bucket is not available: {problem}	Il-bucket mhux disponibbli: {problem}
 The connection broke.	Il-konnessjoni nqatgħet.
 The current password is not right.	Il-password attwali mhijiex tajba.
 The drive and the apps that have this language use it.	Id-drive u l-apps li għandhom din il-lingwa jużawha.

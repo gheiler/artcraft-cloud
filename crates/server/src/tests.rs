@@ -871,6 +871,55 @@ fn home_stays_on_disk() {
     let _ = boot;
 }
 
+#[test]
+fn s3_storage_refuses_to_boot_without_a_mounted_bucket() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = Config::for_tests(dir.path());
+    config.storage_kind = crate::storage::StorageKind::S3;
+    config.storage_dir = dir.path().join("storage");
+    let err = bootstrap(&config).err().expect("no mount, no start").to_string();
+    assert!(err.contains("mount"), "{err}");
+    // Nothing was created in the folder that should have been the bucket.
+    assert!(!dir.path().join("storage").exists());
+}
+
+#[tokio::test]
+async fn files_trash_and_scratch_live_in_the_storage_folder() {
+    let storage = tempfile::tempdir().unwrap();
+    let place = storage.path().to_path_buf();
+    let env = Env::boot_with(|config| config.storage_dir = place).await;
+    for folder in ["files", "trash", "tmp"] {
+        assert!(storage.path().join(folder).is_dir(), "{folder}");
+    }
+    for folder in ["files", "trash"] {
+        assert!(!env._dir.path().join(folder).exists(), "{folder} must not be in the data folder");
+    }
+    assert!(env._dir.path().join("db.sqlite").is_file());
+    let (status, _, body) = env.call(req("PUT", "/api/files/content?path=hello.txt", "hi", None)).await;
+    assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+    let (status, _, body) = env.call(req("POST", "/api/files/delete", r#"{"path":"hello.txt"}"#, None)).await;
+    assert!(status.is_success(), "{status} {}", String::from_utf8_lossy(&body));
+    let trashed = std::fs::read_dir(storage.path().join("trash")).unwrap().flatten().count();
+    assert_eq!(trashed, 1, "the trash is next to the files, so a delete is a rename in one place");
+}
+
+#[tokio::test]
+async fn admin_storage_says_where_files_are() {
+    let env = Env::boot().await;
+    let (status, _, body) = env.call(Request::builder().uri("/api/admin/storage").body(Body::empty()).unwrap()).await;
+    assert_eq!(status, StatusCode::OK);
+    let info: artcraft_cloud_types::StorageInfo = json(&body);
+    assert_eq!((info.kind.as_str(), info.ok), ("local", true));
+    assert!(info.free_bytes.is_some_and(|free| free > 0));
+    let (status, _, _) = env.call(Request::builder().method("POST").uri("/api/users").body(Body::from(r#"{"username":"ada","password":"ada-password","role":"user"}"#)).unwrap()).await;
+    assert_eq!(status, StatusCode::CREATED);
+    let ada = env.login("ada", "ada-password").await;
+    let (status, _, _) = env.call(req("GET", "/api/admin/storage", "", Some(&ada))).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    let (status, _, _) = env.call(Request::builder().uri("/readyz").body(Body::empty()).unwrap()).await;
+    assert_eq!(status, StatusCode::OK);
+}
+
 fn req(method: &str, uri: &str, body: &str, cookie: Option<&str>) -> Request<Body> {
     let mut req = Request::builder().method(method).uri(uri).body(Body::from(body.to_string())).unwrap();
     if let Some(cookie) = cookie {

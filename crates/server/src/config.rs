@@ -13,6 +13,17 @@ pub enum CookieSecure {
 #[derive(Debug, Clone)]
 pub struct Config {
     pub data_dir: PathBuf,
+    /// Where people's files, their trash and upload scratch space live (`ARTCRAFT_STORAGE_DIR`):
+    /// `files/`, `trash/` and `tmp/` sit inside it. Unset: the data folder. With an S3 bucket it
+    /// is the folder the bucket is mounted on (docs/storage.md); the database stays in `data_dir`.
+    pub storage_dir: PathBuf,
+    /// `ARTCRAFT_STORAGE`: `local` (default) or `s3`, which says the storage folder is an S3
+    /// bucket mounted with rclone. The server then refuses to run while nothing is mounted there,
+    /// so a lost mount never turns into files on the host's disk.
+    pub storage_kind: crate::storage::StorageKind,
+    /// What the admin page shows next to the storage kind (`ARTCRAFT_STORAGE_LABEL`), for example
+    /// `s3.example.com / my-bucket`. Never a key.
+    pub storage_label: Option<String>,
     pub listen: SocketAddr,
     pub shell_dir: PathBuf,
     pub public_url: Option<String>,
@@ -47,6 +58,9 @@ pub struct Config {
 impl Config {
     pub fn from_env() -> Result<Self, Error> {
         let data_dir = env_path("ARTCRAFT_DATA").or_else(|| env_path("ARTCRAFT_DATA_DIR")).unwrap_or_else(|| PathBuf::from("data"));
+        let storage_dir = env_path("ARTCRAFT_STORAGE_DIR").unwrap_or_else(|| data_dir.clone());
+        let storage_kind = crate::storage::StorageKind::parse(std::env::var("ARTCRAFT_STORAGE").ok().as_deref())?;
+        let storage_label = std::env::var("ARTCRAFT_STORAGE_LABEL").ok().map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
         let listen = std::env::var("ARTCRAFT_LISTEN")
             .unwrap_or_else(|_| "0.0.0.0:8080".into())
             .parse::<SocketAddr>()
@@ -81,6 +95,9 @@ impl Config {
         let apps_url = parse_apps_url(std::env::var("ARTCRAFT_APPS_URL").ok(), public_url.as_deref(), listen.port());
         Ok(Self {
             data_dir,
+            storage_dir,
+            storage_kind,
+            storage_label,
             listen,
             shell_dir,
             public_url,
@@ -107,6 +124,9 @@ impl Config {
     pub fn for_tests(data: &std::path::Path) -> Self {
         Self {
             data_dir: data.to_path_buf(),
+            storage_dir: data.to_path_buf(),
+            storage_kind: crate::storage::StorageKind::Local,
+            storage_label: None,
             listen: "127.0.0.1:0".parse().expect("addr"),
             shell_dir: data.join("shell"),
             public_url: None,

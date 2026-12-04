@@ -2,6 +2,7 @@
 (your own registry keys)	(do chuid eochracha cláir féin)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Tógtar cóip den bhunachar sonraí roimh gach nuashonrú. Coinnítear na 5 cinn is déanaí ar an bhfreastalaí, i data/backups; ní chuimsítear comhaid a stóráil daoine, mar ní athraíonn nuashonruithe iad.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Úinéir/stórlann GitHub leis na zipeanna scaoilte is gnách, nó URL https chuig mainifest.
+A bucket has no fixed size, so no free space is shown.	Níl méid seasta ar bhuicéad, mar sin ní thaispeántar an spás saor.
 Account	Cuntas
 Accounts	Cuntais
 Action	Gníomh
@@ -179,6 +180,10 @@ File types	Cineálacha comhad
 File types for {app}	Cineálacha comhad do {app}
 File types…	Cineálacha comhad…
 Files	Comhaid
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Coinnítear comhaid i mbuicéad S3 ({place}), feistithe le rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Coinnítear comhaid i mbuicéad S3, feistithe le rclone.
+Files are kept on this server's disk.	Coinnítear comhaid ar dhiosca an fhreastalaí seo.
+Files are kept on this server's disk. {free} free.	Coinnítear comhaid ar dhiosca an fhreastalaí seo. {free} saor.
 Filter by app	Scag de réir aipe
 Finished	Críochnaithe
 Finished with problems: {error}	Críochnaithe le fadhbanna: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Osclaíonn an aip an cháipéis a roghnaigh tú agus sábhálann sí í, agus ní féidir léi comhad nua a chruthú ach san áit a roghnaíonn tú sa dialóg sábhála. Ní fhaigheann sí an chuid eile de do thiomántán mura dtugann tú sin thíos freisin.
 The app registry is up to date.	Tá clárlann na n-aipeanna cothrom le dáta.
 The app sent a save with no bytes.	Sheol an aip sábháil gan bearta.
+The bucket is not available: {problem}	Níl an buicéad ar fáil: {problem}
 The connection broke.	Briseadh an ceangal.
 The current password is not right.	Níl an pasfhocal reatha ceart.
 The drive and the apps that have this language use it.	Úsáideann an tiomántán agus na haipeanna ina bhfuil an teanga seo é.

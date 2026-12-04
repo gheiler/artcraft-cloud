@@ -75,6 +75,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/files/delete", post(files::delete_path))
         .route("/api/files/bulk", post(transfer::bulk))
         .route("/api/files/zip", get(transfer::zip))
+        .route("/api/admin/storage", get(files::admin_storage))
         .route("/api/files/recent", get(library::recent))
         .route("/api/files/starred", get(library::starred))
         .route("/api/files/usage", get(library::usage))
@@ -186,6 +187,14 @@ async fn health() -> Json<HealthBody> {
 
 async fn ready(State(state): State<AppState>) -> Result<Json<HealthBody>, ApiError> {
     state.db.ping().map_err(ApiError::from)?;
+    // With an S3 bucket: not ready (so no traffic, and an unhealthy container) while it is not mounted.
+    let config = state.config.clone();
+    let storage = tokio::task::spawn_blocking(move || crate::storage::check(&config)).await.unwrap_or_else(|_| Err("worker failed".into()));
+    storage.map_err(|problem| {
+        // The details are for the log and for admins (`/api/admin/storage`), not for anyone who asks.
+        tracing::warn!(%problem, "storage is not available");
+        ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "storage is not available")
+    })?;
     Ok(Json(HealthBody { status: "ready".into(), version: env!("CARGO_PKG_VERSION").into() }))
 }
 

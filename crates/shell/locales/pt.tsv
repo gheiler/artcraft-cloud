@@ -2,6 +2,7 @@
 (your own registry keys)	(as suas próprias chaves do registo)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Antes de cada atualização, é feita uma cópia da base de dados. As 5 mais recentes ficam no servidor, em data/backups; os ficheiros que as pessoas guardaram não fazem parte dela, porque as atualizações não os alteram.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Um proprietário/repositório do GitHub com os zips de versões habituais, ou um URL https para um manifesto.
+A bucket has no fixed size, so no free space is shown.	Um bucket não tem tamanho fixo, por isso o espaço livre não é mostrado.
 Account	Conta
 Accounts	Contas
 Action	Ação
@@ -179,6 +180,10 @@ File types	Tipos de ficheiro
 File types for {app}	Tipos de ficheiro para {app}
 File types…	Tipos de ficheiro…
 Files	Ficheiros
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Os ficheiros ficam num bucket S3 ({place}), montado com o rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Os ficheiros ficam num bucket S3, montado com o rclone.
+Files are kept on this server's disk.	Os ficheiros ficam no disco deste servidor.
+Files are kept on this server's disk. {free} free.	Os ficheiros ficam no disco deste servidor. {free} livres.
 Filter by app	Filtrar por aplicação
 Finished	Terminado
 Finished with problems: {error}	Concluído com problemas: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	A aplicação abre e guarda o documento que escolheu e só pode criar um novo ficheiro onde indicar na caixa de diálogo de guardar. Não recebe o resto do seu disco, a menos que também o conceda abaixo.
 The app registry is up to date.	O registo de aplicações está atualizado.
 The app sent a save with no bytes.	A aplicação enviou um guardar sem bytes.
+The bucket is not available: {problem}	O bucket não está disponível: {problem}
 The connection broke.	A ligação foi interrompida.
 The current password is not right.	A palavra-passe atual não está correta.
 The drive and the apps that have this language use it.	O disco e as aplicações que têm este idioma usam-no.

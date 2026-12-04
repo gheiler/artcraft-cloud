@@ -18,7 +18,7 @@ metadata:
   labels:
     app.kubernetes.io/name: artcraft-cloud
     app.kubernetes.io/instance: artcraft-cloud
-    app.kubernetes.io/version: "0.3.0"
+    app.kubernetes.io/version: "0.3.1"
   annotations:
     helm.sh/resource-policy: keep
 spec:
@@ -35,7 +35,7 @@ metadata:
   labels:
     app.kubernetes.io/name: artcraft-cloud
     app.kubernetes.io/instance: artcraft-cloud
-    app.kubernetes.io/version: "0.3.0"
+    app.kubernetes.io/version: "0.3.1"
 spec:
   type: ClusterIP
   selector:
@@ -54,7 +54,7 @@ metadata:
   labels:
     app.kubernetes.io/name: artcraft-cloud
     app.kubernetes.io/instance: artcraft-cloud
-    app.kubernetes.io/version: "0.3.0"
+    app.kubernetes.io/version: "0.3.1"
 spec:
   replicas: 1            # SQLite + a local volume: one writer. Scale up, not out.
   strategy:
@@ -78,7 +78,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: artcraft-cloud
-          image: "ghcr.io/gheiler/artcraft-cloud:0.3.0"
+          image: "ghcr.io/gheiler/artcraft-cloud:0.3.1"
           imagePullPolicy: IfNotPresent
           args: ["serve"]
           ports:
