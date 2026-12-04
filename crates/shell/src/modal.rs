@@ -29,7 +29,13 @@ pub fn Modals() -> impl IntoView {
                     run(api::req("POST", "/api/files/rename", Some(serde_json::json!({"path": path, "name": name}))), None);
                 }) /> }.into_any()
             }
-            Modal::Transfer { path, copy } => view! { <FolderDialog path=path copy=copy /> }.into_any(),
+            Modal::Transfer { path, copy } => view! { <FolderDialog paths=vec![path] copy=copy /> }.into_any(),
+            Modal::MoveMany { paths } => view! { <FolderDialog paths=paths copy=false /> }.into_any(),
+            Modal::TrashMany { paths } => {
+                let n = paths.len().to_string();
+                view! { <ConfirmDialog title=tf("Move {n} items to the trash?", &[("n", &n)]) body=t("You can restore them from the trash later.").into() confirm=t("Move to trash").into() danger=true
+                    on_ok=Callback::new(move |_| crate::drive::run_bulk("trash", paths.clone(), None)) /> }.into_any()
+            }
             Modal::Trash { path } => {
                 let name = file_name(&path);
                 view! { <ConfirmDialog title=tf("Move {name} to the trash?", &[("name", &name)]) body=t("You can restore it from the trash later.").into() confirm=t("Move to trash").into() danger=true
@@ -206,11 +212,13 @@ fn ConfirmDialog(
     }
 }
 
-/// Browse folders of My files and pick one (move, copy).
+/// Browse folders of My files and pick one (move, copy). Several paths (a selection) can only be
+/// moved.
 #[component]
-fn FolderDialog(path: String, copy: bool) -> impl IntoView {
+fn FolderDialog(paths: Vec<String>, copy: bool) -> impl IntoView {
     let ui = ui();
-    let start = parent_folder(&path);
+    let first = paths.first().cloned().unwrap_or_default();
+    let start = parent_folder(&first);
     let folder = RwSignal::new(start.clone());
     let dirs = RwSignal::new(Vec::<FileEntry>::new());
     Effect::new(move |_| {
@@ -227,18 +235,21 @@ fn FolderDialog(path: String, copy: bool) -> impl IntoView {
             }
         });
     });
-    let name = file_name(&path);
-    let moving = path.clone();
-    let title = if copy {
-        tf("Copy {name}", &[("name", &name)])
-    } else {
-        tf("Move {name}", &[("name", &name)])
+    let many = paths.len() > 1;
+    let name = file_name(&first);
+    let title = match (many, copy) {
+        (true, _) => tf("Move {n} items", &[("n", &paths.len().to_string())]),
+        (false, true) => tf("Copy {name}", &[("name", &name)]),
+        (false, false) => tf("Move {name}", &[("name", &name)]),
     };
+    let moving = paths.clone();
     let blocked = move || {
         let at = folder.get();
-        (!copy && at == start) || at == moving || at.starts_with(&format!("{moving}/"))
+        (!copy && at == start)
+            || moving.iter().any(|p| at == *p || at.starts_with(&format!("{p}/")))
     };
-    let source = path.clone();
+    let source = paths.clone();
+    let listed = paths.clone();
     view! {
         <Dialog title=title wide=false>
             <div class="dialog-body">
@@ -255,7 +266,7 @@ fn FolderDialog(path: String, copy: bool) -> impl IntoView {
                 </div>
                 <ul class="picker-list">
                     <For each=move || dirs.get() key=|e| e.path.clone() let(entry)>
-                        <li><button type="button" class="file-name" disabled=entry.path == path on:click={
+                        <li><button type="button" class="file-name" disabled=listed.contains(&entry.path) on:click={
                             let target = entry.path.clone();
                             move |_| folder.set(target.clone())
                         }><span class="file-icon">{icon(Icon::Folder)}</span><span class="label">{entry.name.clone()}</span></button></li>
@@ -266,9 +277,13 @@ fn FolderDialog(path: String, copy: bool) -> impl IntoView {
                     <button type="button" class="button" on:click=move |_| ui.close_modal()>{t("Cancel")}</button>
                     <button type="button" class="button primary" disabled=blocked on:click=move |_| {
                         let to_dir = folder.get_untracked();
-                        let url = if copy { "/api/files/copy" } else { "/api/files/move" };
-                        let body = serde_json::json!({"from": source, "to_dir": to_dir});
                         ui.close_modal();
+                        if many {
+                            crate::drive::run_bulk("move", source.clone(), Some(to_dir));
+                            return;
+                        }
+                        let url = if copy { "/api/files/copy" } else { "/api/files/move" };
+                        let body = serde_json::json!({"from": source[0], "to_dir": to_dir});
                         run(async move { api::call("POST", url, Some(&body)).await }, Some(if copy { t("Copied.") } else { t("Moved.") }));
                     }>{if copy { t("Copy here") } else { t("Move here") }}</button>
                 </footer>
@@ -568,7 +583,7 @@ fn link_of(token: &str) -> String {
     format!("{origin}/s/{token}")
 }
 
-fn copy_text(text: &str) {
+pub(crate) fn copy_text(text: &str) {
     if let Some(window) = web_sys::window() {
         let _ = window.navigator().clipboard().write_text(text);
     }

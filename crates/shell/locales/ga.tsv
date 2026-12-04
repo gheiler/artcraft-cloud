@@ -1,0 +1,652 @@
+# artcraftCloud shell, ga: English<TAB>translation. Keep {placeholders}.
+(your own registry keys)	(do chuid eochracha cláir féin)
+A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Tógtar cóip den bhunachar sonraí roimh gach nuashonrú. Coinnítear na 5 cinn is déanaí ar an bhfreastalaí, i data/backups; ní chuimsítear comhaid a stóráil daoine, mar ní athraíonn nuashonruithe iad.
+A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Úinéir/stórlann GitHub leis na zipeanna scaoilte is gnách, nó URL https chuig mainifest.
+Account	Cuntas
+Accounts	Cuntais
+Action	Gníomh
+Actions	Gníomhartha
+Active	Gníomhach
+Add	Cuir leis
+Add a member	Cuir ball leis
+Add a person	Cuir duine leis
+Add domain	Cuir fearann leis
+Add people or groups	Cuir daoine nó grúpaí leis
+Adding {app}	{app} á chur leis
+Address for Finder and Linux	Seoladh do Finder agus Linux
+Address to confirm	Seoladh le deimhniú
+Admin	Riarthóir
+Admin account	Cuntas riarthóra
+Admin account (fallback)	Cuntas riarthóra (cúltaca)
+All	Gach
+Allow the app to enter full screen.	Lig don aip dul i mód lánscáileáin.
+Allowed by the registry	Ceadaithe ag an gclár
+Also put back the database from the backup taken before the update. Changes made since are lost.	Cuir an bunachar sonraí ar ais freisin ón gcúltaca a glacadh roimh an nuashonrú. Cailltear athruithe a rinneadh ó shin.
+Always included for a host-bridge app: edit and save the file that was opened, and create a new file through the shell's save dialog.	San áireamh i gcónaí d’aip droichid óstaigh: cuir an comhad a osclaíodh in eagar agus sábháil é, agus cruthaigh comhad nua trí dhialóg sábhála an bhlaosc.
+An API key from Stalwart is recommended: in Stalwart's admin open Account › Credentials › API Keys, create one with the permissions set to Inherit, and paste it. Or sign in once with Stalwart's administrator and let artcraftCloud make the key. With the cloud-init recipe this is already done.	Moltar eochair API ó Stalwart: in riarachán Stalwart oscail Cuntas › Dintiúir › Eochracha API, cruthaigh ceann le ceadanna socraithe ar Inherit, agus greamaigh é. Nó sínigh isteach uair amháin le riarthóir Stalwart agus lig d’artcraftCloud an eochair a dhéanamh. Leis an oideas cloud-init tá sé seo déanta cheana.
+and {n} more	agus {n} eile
+Android	Android
+Android’s Files app has no WebDAV client. Use a file app that does: FolderSync, Solid Explorer, or WebDAV Provider, or rclone in Termux.	Níl cliant WebDAV ag aip Files Android. Úsáid aip comhad a bhfuil ceann aici: FolderSync, Solid Explorer nó WebDAV Provider, nó rclone i Termux.
+Animations	Beochan
+Anyone with the link	Aon duine leis an nasc
+Anyone with the link can edit	Is féidir le haon duine leis an nasc eagarthóireacht a dhéanamh
+Anyone with the link can view	Is féidir le haon duine leis an nasc amharc air
+API key	Eochair API
+API key (recommended)	Eochair API (molta)
+API key created and stored. The admin password was not kept.	Cruthaíodh agus sábháladh an eochair API. Níor coinníodh pasfhocal an riarthóra.
+App	Aip
+App id	Aitheantas aipe
+App password revoked.	Cuireadh pasfhocal na haipe ar ceal.
+App passwords	Pasfhocail aipeanna
+App registry	Clárlann aipeanna
+Appearance	Cuma
+Applies to	Baineann le
+Applying auto-updates…	Nuashonruithe uathoibríocha á gcur i bhfeidhm…
+Apps	Aipeanna
+Apps come from the artcraftCloud app registry, a signed list of apps and the versions that are safe to run. Install, enable or remove an app here. Versions, auto-update and Update are on the Updates page.	Tagann aipeanna ó chlár aipeanna artcraftCloud, liosta sínithe d'aipeanna agus de na leaganacha atá sábháilte le rith. Suiteáil, cumasaigh nó bain aip anseo. Tá na leaganacha, an nuashonrú uathoibríoch agus Nuashonraigh ar an leathanach Nuashonruithe.
+Apps origin is {origin}.	Is é {origin} bunús na n-aipeanna.
+ARTCRAFT_APPS_URL and a second hostname	ARTCRAFT_APPS_URL agus dara óstainm
+artcraftCloud restarts with {version} in about a minute. This page reloads when it is back.	Atosaíonn artcraftCloud le {version} i gceann timpeall nóiméad. Athlódálann an leathanach seo nuair a bhíonn sé ar ais.
+artcraftCloud {version} is running.	Tá artcraftCloud {version} ag rith.
+Ask your administrator	Fiafraigh de do riarthóir
+At least 10 characters. Your other sessions are signed out.	10 gcarachtar ar a laghad. Sínfear amach do chuid seisiún eile.
+Audit log	Logleabhar iniúchta
+Auto-update	Uath-nuashonrú
+Auto-update is per app and off until you turn it on. artcraftCloud itself is only updated when you press Update everything, not automatically.	Tá an nuashonrú uathoibríoch in aghaidh gach aipe agus díchumasaithe go dtí go gcuirfidh tú air é. Ní nuashonraítear artcraftCloud féin ach nuair a bhrúnn tú Nuashonraigh gach rud, ní go huathoibríoch.
+Auto-updates finished.	Críochnaíodh na nuashonruithe uathoibríocha.
+Autosave	Uathshábháil
+Autosaving…	Ag uathshábháil…
+Available	Ar fáil
+Back to your files	Ar ais chuig do chomhaid
+Back up now	Cúltacaigh anois
+Backed up.	Cúltacaithe.
+Backing up the database…	Bunachar sonraí á chúltacú…
+Backups	Cúltacaí
+Blocked	Blocáilte
+Browser storage	Stóras brabhsálaí
+Can edit	Is féidir eagarthóireacht a dhéanamh
+Can view	Is féidir amharc
+Cancel	Cealaigh
+Cancelled	Cealaithe
+Centimeters	Ceintiméadair
+Change password	Athraigh an pasfhocal
+Changing {app}	{app} á athrú
+Check for versions	Seiceáil le haghaidh leaganacha
+Check now	Seiceáil anois
+Checking signatures and checksums…	Ag seiceáil sínithe agus seicsumaí…
+Checking…	Ag seiceáil…
+Checksum from the app's source	Seicsuim ó fhoinse na haipe
+Checksum from the registry	Seicsuim ón gclárlann
+Choose a file	Roghnaigh comhad
+Choose a folder, then name the file. The app cannot see the rest of your drive.	Roghnaigh fillteán, ansin ainmnigh an comhad. Ní fheiceann an aip an chuid eile de do thiomántán.
+Choose how this app is kept apart from the rest of artcraftCloud. You can change this later. Sandboxed iframe is the default.	Roghnaigh conas a choinnítear an aip seo scartha ó chuid eile d’artcraftCloud. Is féidir é a athrú ar ball. Is é iframe i mbosca gainimh an réamhshocrú.
+Clear	Glan
+Clear selection	Glan an roghnú
+Clipboard	Ghearrthaisce
+Close	Dún
+Collapse	Laghdaigh
+Collapse or expand	Laghdaigh nó leathnaigh
+Collapse sidebar	Laghdaigh an barra taoibh
+Comma-separated suffixes this app should open, for example md,txt. Not taken from the zip.	Iarmhíreanna scartha le camóga ba cheart don aip a oscailt, mar shampla md,txt. Níl siad á dtógáil ón zip.
+Comma-separated suffixes, for example md,txt.	Iarmhíreanna scartha le camóga, mar shampla md,txt.
+Computer	Ríomhaire
+Confirm new password	Deimhnigh an pasfhocal nua
+Connect a mail server first.	Ceangail freastalaí ríomhphoist ar dtús.
+Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.	Ceangail freastalaí ríomhphoist Stalwart. Is féidir le daoine a bhfuil a seoladh ríomhphoist ar cheann dá fhearainn bosca poist a fháil ansin. Osclaíonn MailCraft é gan pasfhocal a iarraidh, agus síníonn aipeanna ríomhphoist eile isteach leis an seoladh agus le pasfhocal artcraftCloud.
+Connect to your computer	Ceangail le do ríomhaire
+Connected.	Ceangailte.
+Continue anyway	Lean ar aghaidh mar sin féin
+Copied	Cóipeáilte
+Copied.	Cóipeáilte.
+Copy	Cóipeáil
+Copy built into this artcraftCloud	Cóip atá tógtha isteach san artcraftCloud seo
+Copy here	Cóipeáil anseo
+Copy rclone commands	Cóipeáil orduithe rclone
+Copy {name}	Cóipeáil {name}
+Could not find a free name.	Níorbh fhéidir ainm saor a aimsiú.
+Could not save file types.	Níorbh fhéidir cineálacha comhad a shábháil.
+Could not save the settings: {error}	Níorbh fhéidir na socruithe a shábháil: {error}
+Create	Cruthaigh
+Create a mailbox for this address on the mail server	Cruthaigh bosca poist don seoladh seo ar an bhfreastalaí ríomhphoist
+Create app password	Cruthaigh pasfhocal aipe
+Create group	Cruthaigh grúpa
+Create link	Cruthaigh nasc
+Create the mailbox {address} on the mail server	Cruthaigh an bosca poist {address} ar an bhfreastalaí ríomhphoist
+Created	Cruthaithe
+Current password	An pasfhocal reatha
+Danger zone	Crios contúirte
+Danger: a regular sideloaded app can call the API with your session and keep data in the browser. Tick the extra confirmation below.	Contúirt: is féidir le gnáthaip sideloaded an API a ghlaoch le do sheisiún agus sonraí a choinneáil sa bhrabhsálaí. Cuir tic sa deimhniú breise thíos.
+Dark	Dorcha
+Delete	Scrios
+Delete forever	Scrios go deo
+Delete forever?	Scrios go deo?
+Delete group	Scrios grúpa
+Delete link	Scrios nasc
+Delete mailbox and mail	Scrios an bosca poist agus an post
+Delete mailbox…	Scrios bosca poist…
+Delete {name} forever	Scrios {name} go deo
+Deleted for good in {n} days	Scriosfar go deo i gceann {n} lá
+Deleted for good today	Scriosadh go deo inniu
+Deleted for good tomorrow	Scriosfar go deo amárach
+Deleted {date}	Scriosadh {date}
+Description	Cur síos
+Details	Sonraí
+Disable	Díchumasaigh
+Disabled	Díchumasaithe
+Discard changes	Caith na hathruithe uait
+Discard unsaved changes?	An gcaithfear na hathruithe nár sábháladh uait?
+Disconnect	Dícheangail
+Disconnected. Mailboxes stay on the mail server; people keep their email addresses.	Dícheangailte. Fanann na boscaí poist ar an bhfreastalaí ríomhphoist; coinníonn daoine a seoltaí ríomhphoist.
+Dismiss	Diúltaigh
+Documents	Cáipéisí
+Domains	Fearainn
+Done.	Déanta.
+Download	Íoslódáil
+Download {name}	Íoslódáil {name}
+Downloaded · {size}	Íoslódáilte · {size}
+Downloading…	Ag íoslódáil…
+Downloading… {percent}%	Ag íoslódáil… {percent}%
+Drag to move	Tarraing chun bogadh
+Drop to upload to My files	Scaoil chun uaslódáil go Mo chomhaid
+Drop to upload to {folder}	Scaoil chun uaslódáil go {folder}
+Each app's default	Réamhshocrú gach aipe
+Each password is shown only once. It is stored as a hash, like your sign-in password, and keeps working if you change that password. Revoke it if a computer is lost.	Ní thaispeántar gach pasfhocal ach uair amháin. Stóráiltear é mar hais, cosúil le do phasfhocal sínithe isteach, agus leanann sé ag obair má athraíonn tú an pasfhocal sin. Cuir ar ceal é má chailltear ríomhaire.
+Edit and save the file that was opened, and create a new file through the shell's save dialog (you pick the folder and name).	Cuir an comhad a osclaíodh in eagar agus sábháil é, agus cruthaigh comhad nua trí dhialóg sábhála an bhlaosc (roghnaíonn tú an fillteán agus an t-ainm).
+Email	Ríomhphost
+Email (optional)	Ríomhphost (roghnach)
+Email address	Seoladh ríomhphoist
+Email address only	Seoladh ríomhphoist amháin
+Email for {username}	Ríomhphost do {username}
+Email saved.	Sábháladh an ríomhphost.
+Empty the trash?	Folmhaigh an bruscar?
+Empty trash	Folmhaigh an bruscar
+Enable	Cumasaigh
+Enabled	Cumasaithe
+Enter a GitHub owner/repo or an https manifest URL.	Cuir isteach úinéir/stórlann GitHub nó URL mainifeste https.
+Every app in the registry is installed.	Tá gach aip sa chlárlann suiteáilte.
+Everyone gets a mailbox by themselves: new people when they are made (their user name at the mail domain), everyone else at their next sign-in or the first time they open MailCraft. Set an email elsewhere in People to opt someone out.	Faigheann gach duine bosca poist leo féin: daoine nua nuair a chruthaítear iad (a n-ainm úsáideora ag an bhfearann poist), gach duine eile ag a gcéad síniú isteach eile nó an chéad uair a osclaíonn siad MailCraft. Socraigh ríomhphost in áit eile faoi Daoine chun duine a fhágáil as.
+Everything in the trash is deleted for good. This cannot be undone.	Scriostar gach rud sa bhruscar go buan. Ní féidir seo a chealú.
+Everything is up to date.	Tá gach rud cothrom le dáta.
+Expand	Leathnaigh
+Expand sidebar	Leathnaigh an barra taoibh
+expired: new apps cannot be installed until it is renewed	as feidhm: ní féidir aipeanna nua a shuiteáil go dtí go n-athnuaitear é
+Expires	Rachaidh as feidhm
+Fades and smooth scrolling in the apps.	Céimeanna isteach agus scrollú mín sna haipeanna.
+Failed.	Theip air.
+Fetched from the registry	Faighte ón gclárlann
+File name	Ainm comhaid
+File types	Cineálacha comhad
+File types for {app}	Cineálacha comhad do {app}
+File types…	Cineálacha comhad…
+Files	Comhaid
+Filter by app	Scag de réir aipe
+Finished	Críochnaithe
+Finished with problems: {error}	Críochnaithe le fadhbanna: {error}
+Folder	Fillteán
+Folder name	Ainm fillteáin
+Folder {name}	Fillteán {name}
+Folders keep their structure.	Coinníonn fillteáin a struchtúr.
+For rulers, margins and sizes.	Le haghaidh rialóirí, imlínte agus méideanna.
+From this device…	Ón ngléas seo…
+Full (localStorage, IndexedDB, cookies)	Iomlán (localStorage, IndexedDB, fianáin)
+Full name (optional)	Ainm iomlán (roghnach)
+Full screen	Lánscáileán
+GitHub releases	Eisiúintí GitHub
+Give someone an email address in People. When its domain is on this server, artcraftCloud creates the mailbox with the person's artcraftCloud password, so they can use other mail apps too, and changes it whenever they change theirs. MailCraft gets in with a separate app password that this server keeps sealed. Disabling a person suspends the mailbox, so no mail app can sign in or send until they are enabled again, while mail sent to them still arrives; removing a mailbox unlinks it unless you choose to delete it.	Tabhair seoladh ríomhphoist do dhuine faoi Daoine. Nuair atá a fhearann ar an bhfreastalaí seo, cruthaíonn artcraftCloud an bosca poist le pasfhocal artcraftCloud an duine, ionas gur féidir leis aipeanna ríomhphoist eile a úsáid freisin, agus athraíonn sé é aon uair a athraíonn an duine a phasfhocal féin. Faigheann MailCraft isteach le pasfhocal aipe ar leith a choinníonn an freastalaí seo séalaithe. Má dhíchumasaítear duine, cuirtear an bosca poist ar fionraí, mar sin ní féidir le haon aip ríomhphoist síniú isteach ná seoladh go dtí go gcumasaítear arís é, cé go sroicheann post a seoltar chuige i gcónaí; má bhaintear bosca poist, dícheanglaítear é mura roghnaíonn tú é a scriosadh.
+GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: open the address bar. Paste the “Address for Finder and Linux” from this page.	GNOME Files: Other Locations ▸ Connect to Server. KDE Dolphin: oscail an barra seoltaí. Greamaigh an “Seoladh do Finder agus Linux” ón leathanach seo.
+Grants for {app}	Ceadanna do {app}
+Grants…	Ceadanna…
+Group {group}	Grúpa {group}
+Group · 1 member	Grúpa · 1 bhall
+Group · {count} members	Grúpa · {count} ball
+Groups	Grúpaí
+Handed off from the previous app.	Tugtha ar aghaidh ón aip roimhe seo.
+Has a mailbox on the mail server	Tá bosca poist aige ar an bhfreastalaí ríomhphoist
+Hide	Folaigh
+High — treat this like giving the app your login	Ard – déileáil leis seo amhail is dá dtabharfá do logáil isteach don aip
+Host bridge	Droichead óstaigh
+How the modes compare	Conas a chuirtear na móid i gcomparáid
+I understand this app can act as the signed-in user and I still want regular isolation.	Tuigim gur féidir leis an aip seo gníomhú mar an t-úsáideoir sínithe isteach agus tá gnáth-leithlisiú uaim fós.
+I understand this build is not on the artcraftCloud trust list and I trust the file I am adding.	Tuigim nach bhfuil an tógáil seo ar liosta iontaobhais artcraftCloud agus tá muinín agam as an gcomhad atá á chur leis agam.
+In File Explorer, choose This PC ▸ Map network drive. For the folder, paste the WebDAV address from this page.	In File Explorer, roghnaigh This PC ▸ Map network drive. Don fhillteán, greamaigh an seoladh WebDAV ón leathanach seo.
+In Finder, open Go ▸ Connect to Server, or press Command-K.	I Finder, oscail Go ▸ Connect to Server, nó brúigh Command-K.
+In use	In úsáid
+Inches	Orlaí
+Incoming (IMAP)	Isteach (IMAP)
+Incompatible	Neamh-chomhoiriúnach
+Initials	Tús-litreacha
+Install	Suiteáil
+Install an app that is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use the signed-in session. Only add software you trust.	Suiteáil aip nach bhfuil ar liosta iontaobhais artcraftCloud. Ritheann sí i mbosca gainimh ar an suíomh seo agus ní féidir léi an seisiún sínithe isteach a úsáid. Ná cuir leis ach bogearraí ina bhfuil muinín agat.
+Install new allowed versions on its own. Checked when the server starts, every 6 hours, and when you press Check now.	Suiteálann sé leaganacha nua ceadaithe leis féin. Seiceáiltear nuair a thosaíonn an freastalaí, gach 6 uair an chloig, agus nuair a bhrúnn tú Seiceáil anois.
+Install unverified app	Suiteáil aip neamhdheimhnithe
+Installed	Suiteáilte
+Installed by hand	Suiteáilte de láimh
+Installing artcraftCloud {version}	artcraftCloud {version} á shuiteáil
+Installing…	Ag suiteáil…
+Interface language	Teanga an chomhéadain
+iPhone and iPad	iPhone agus iPad
+Isolation	Leithlisiú
+Isolation changed	Athraíodh an leithlisiú
+Isolation for {app}	Leithlisiú do {app}
+Isolation…	Leithlisiú…
+Items stay here for {days} days, then they are deleted for good.	Fanann míreanna anseo ar feadh {days} lá, agus scriostar iad go deo ina dhiaidh sin.
+Items stay here until you delete them.	Fanann míreanna anseo go dtí go scriosann tú iad.
+Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Coinnigh artcraftCloud agus a aipeanna cothrom le dáta i gcéim amháin. Cúltacaítear an bunachar sonraí ar dtús, agus is féidir an nuashonrú deireanach a chur ar ais.
+Language	Teanga
+Last check	Seiceáil dheireanach
+Last checked: {when}	Seiceáilte go deireanach: {when}
+Last fetched	Faighte go deireanach
+Last update	An nuashonrú deireanach
+Last used	Úsáidte go deireanach
+Latest	Is déanaí
+Light	Geal
+Light, dark, or the same as your system.	Geal, dorcha, nó mar an gcéanna le do chóras.
+Link copied.	Cóipeáladh an nasc.
+Link created and copied.	Cruthaíodh agus cóipeáladh an nasc.
+Link permission	Cead an naisc
+Links	Naisc
+Linux	Linux
+Loading	Ag luchtú
+Low — no session, own origin	Íseal – gan seisiún, bunús féin
+Low — opaque origin	Íseal – bunús teimhneach
+Lower-case letters, numbers and dashes. This becomes the folder name under /apps.	Litreacha beaga, uimhreacha agus fleiscíní. Is é seo ainm an fhillteáin faoi /apps.
+macOS	macOS
+Mail	Post
+Mail host for other apps	Óstach poist d’aipeanna eile
+mail password at next sign-in	pasfhocal ríomhphoist ag an chéad síniú isteach eile
+mail password not updated	níor nuashonraíodh an pasfhocal ríomhphoist
+Mail server	Freastalaí ríomhphoist
+Mail server saved.	Sábháladh an freastalaí ríomhphoist.
+Mailbox	Bosca poist
+Mailbox deleted from the mail server.	Scriosadh an bosca poist ón bhfreastalaí ríomhphoist.
+mailbox not suspended yet	níl an bosca poist ar fionraí go fóill
+mailbox still suspended	tá an bosca poist ar fionraí fós
+mailbox suspended	tá an bosca poist ar fionraí
+Mailbox unlinked. It is still on the mail server.	Dícheanglaíodh an bosca poist. Tá sé fós ar an bhfreastalaí ríomhphoist.
+Mailbox {address} created.	Cruthaíodh an bosca poist {address}.
+Mailboxes	Boscaí poist
+MailCraft opens this mailbox for them. To change the address, unlink the mailbox first.	Osclaíonn MailCraft an bosca poist seo dóibh. Chun an seoladh a athrú, dícheangail an bosca poist ar dtús.
+Make admin	Déan riarthóir de
+Make it the default app for these file types, even if an official app already opens them	Déan an aip réamhshocraithe de do na cineálacha comhad seo, fiú má osclaíonn aip oifigiúil iad cheana
+Make this the default app for these types if an official app already opens them	Déan an aip réamhshocraithe de do na cineálacha seo má osclaíonn aip oifigiúil iad cheana
+Make user	Déan úsáideoir de
+Manifest URL	URL an mhainifeste
+Measurement units	Aonaid tomhais
+Member	Ball
+Millimeters	Milliméadair
+Modified	Athraithe
+Move	Bog
+Move here	Bog anseo
+Move to trash	Bog go dtí an bruscar
+Move {name}	Bog {name}
+Move {name} to the trash?	An mbogfar {name} go dtí an bruscar?
+Move {n} items	Bog {n} mír
+Move {n} items to the trash?	An mbogfar {n} mír go dtí an bruscar?
+Moved to the trash.	Bogtha go dtí an bruscar.
+Moved {n} items to the trash.	Bogadh {n} mír go dtí an bruscar.
+Moved {n} items.	Bogadh {n} mír.
+Moved.	Bogtha.
+My files	Mo chomhaid
+Name	Ainm
+Navigation	Nascleanúint
+never	riamh
+Never	Choíche
+New document	Cáipéis nua
+New folder	Fillteán nua
+New group name	Ainm an ghrúpa nua
+New name	Ainm nua
+New password	Pasfhocal nua
+New password for {username}	Pasfhocal nua do {username}
+New {app} document	Cáipéis {app} nua
+Newer	Níos nuaí
+No	Níl
+No app installs, updates or removals have been recorded yet.	Níor taifeadadh aon suiteáil, nuashonrú ná baint aipeanna go fóill.
+No app opens this kind of file by its name. Pick one, or download it.	Ní osclaíonn aon aip an cineál comhaid seo de réir ainm. Roghnaigh ceann, nó íoslódáil é.
+No app takes this from the drive yet.	Ní ghlacann aon aip leis seo ón tiomántán go fóill.
+No backups yet.	Gan cúltaca ar bith go fóill.
+No files of that kind here.	Níl aon chomhaid den chineál sin anseo.
+No files yet. The ones you add or change show up here.	Níl aon chomhaid ann fós. Taispeántar anseo comhaid a chuireann tú leis nó a athraíonn tú.
+No folders inside.	Níl aon fhillteáin istigh.
+No groups yet. Groups let you share with a team in one step.	Níl aon ghrúpaí ann go fóill. Le grúpaí is féidir comhroinnt le foireann i gceann amháin.
+No installed app opens {name}.	Ní osclaíonn aon aip shuiteáilte {name}.
+No mail server is connected, so only the address is kept.	Níl aon fhreastalaí ríomhphoist ceangailte, mar sin ní choinnítear ach an seoladh.
+No matching files in this folder.	Níl aon chomhaid chomhoiriúnacha sa fhillteán seo.
+No registry	Gan clárlann
+No update has been made from this page yet.	Níor rinneadh aon nuashonrú ón leathanach seo go fóill.
+None (default)	Ceann ar bith (réamhshocrú)
+None (zip only)	Ceann ar bith (zip amháin)
+None — settings go through the bridge	Ceann ar bith – téann socruithe tríd an droichead
+None, plus the extra confirmation	Ceann ar bith, móide an deimhniú breise
+Not connected.	Gan cheangal.
+Not in the registry	Níl sa chlárlann
+Not installed	Gan suiteáil
+Not installed yet	Gan suiteáil go fóill
+Not listed yet	Gan liostú go fóill
+Not verified	Neamhdheimhnithe
+Nothing has been shared with you yet.	Níor comhroinneadh aon rud leat go fóill.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Níl aon rud anseo go fóill. Scaoil comhaid nó fillteáin áit ar bith ar an leathanach seo, nó cruthaigh cáipéis thuas.
+Nothing is starred yet. Star a file or folder to find it here.	Níl aon réalta curtha le faic fós. Cuir réalta le comhad nó le fillteán chun é a aimsiú anseo.
+Now in the official registry	Anois sa chlárlann oifigiúil
+Off	As
+Older	Níos sine
+On	Air
+On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Le rclone 1.66 nó níos nuaí, is féidir leat --create-empty-src-dirs --compare size,modtime --resilient a chur leis.
+Only admins manage people.	Ní bhainistíonn ach riarthóirí daoine.
+Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Ní shuiteáiltear ach eisiúintí atá liostaithe sa chlár sínithe aipeanna: aipeanna le síniú agus seicsum an fhoilsitheora, artcraftCloud mar an íomhá oifigiúil de réir a digest.
+Only the super admin manages apps.	Ní bhainistíonn ach an forriarthóir aipeanna.
+Only the super admin sets up mail.	Ní shocraíonn ach an forriarthóir an post.
+Only the super admin updates artcraftCloud.	Ní nuashonraíonn ach an super-riarthóir artcraftCloud.
+Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Ní féidir ach leaganacha a cheadaíonn clárlann na n-aipeanna a shuiteáil. Seiceáiltear gach ceann in aghaidh sheicsuim na clárlainne agus shíniú an fhoilsitheora.
+Only you.	Tusa amháin.
+Open anyway	Oscail mar sin féin
+Open Apps	Oscail Aipeanna
+Open MailCraft	Oscail MailCraft
+Open People	Oscail Daoine
+Open setup	Oscail an socrú
+Open the Files app, tap the ⋯ menu, then Connect to Server (on some versions this is under Browse).	Oscail an aip Files, tapáil an roghchlár ⋯, ansin Connect to Server (i roinnt leaganacha tá sé faoi Browse).
+Open with	Oscail le
+Open with…	Oscail le…
+Open your files as a folder on this computer, or keep a folder in sync both ways. Use an app password so you never type your artcraftCloud password into Finder or a sync app.	Oscail do chomhaid mar fhillteán ar an ríomhaire seo, nó coinnigh fillteán sioncronaithe sa dá threo. Úsáid pasfhocal aipe ionas nach gcaithfidh tú do phasfhocal artcraftCloud a chlóscríobh isteach i Finder ná i aip sioncronaithe riamh.
+Open your files in Finder, File Explorer, or a sync app.	Oscail do chomhaid i Finder, i File Explorer nó in aip sioncronaithe.
+Open {app}	Oscail {app}
+Open {name} with	Oscail {name} le
+Opened document	Cáipéis oscailte
+Opening…	Ag oscailt…
+Operating system	Córas oibriúcháin
+Other files on the drive	Comhaid eile ar an tiomántán
+Other mail apps	Aipeanna ríomhphoist eile
+Outgoing (SMTP)	Amach (SMTP)
+Own origin (localStorage, IndexedDB, cookies on the apps host)	Bunús féin (localStorage, IndexedDB, fianáin ar óstach na n-aipeanna)
+Password	Pasfhocal
+password	pasfhocal
+Password (10+ characters)	Pasfhocal (10+ carachtar)
+Password (at least 10 characters)	Pasfhocal (10 gcarachtar ar a laghad)
+Password (optional)	Pasfhocal (roghnach)
+Password changed for artcraftCloud and the mailbox. Their sessions were signed out.	Athraíodh an pasfhocal d’artcraftCloud agus don bhosca poist. Sínadh a seisiúin amach.
+Password changed for artcraftCloud and your mailbox. You were signed out everywhere else.	Athraíodh an pasfhocal d’artcraftCloud agus do do bhosca poist. Sínadh amach thú i ngach áit eile.
+Password changed for artcraftCloud, but not yet for your mailbox. See Other mail apps below.	Athraíodh an pasfhocal d’artcraftCloud, ach níor athraíodh do do bhosca poist go fóill. Féach Aipeanna ríomhphoist eile thíos.
+Password changed, but the mail server did not take it yet ({error}). Their mailbox keeps the old password until artcraftCloud's retry gets through.	Athraíodh an pasfhocal, ach níor ghlac an freastalaí ríomhphoist leis go fóill ({error}). Coinníonn a mbosca poist an seanphasfhocal go dtí go n-éiríonn le hiarracht eile artcraftCloud.
+Password changed. Their sessions were signed out.	Athraíodh an pasfhocal. Sínadh a seisiúin amach.
+Password changed. You were signed out everywhere else.	Athraíodh an pasfhocal. Sínadh amach thú i ngach áit eile.
+Paste {url} (or {https} if your Mac asks for https). Click Connect.	Greamaigh {url} (nó {https} má iarrann do Mac https). Cliceáil Connect.
+Paste {url} and sign in with the username {user} and an app password.	Greamaigh {url} agus sínigh isteach leis an ainm úsáideora {user} agus pasfhocal aipe.
+People	Daoine
+People with access	Daoine a bhfuil rochtain acu
+People you add find it under Shared.	Gheobhaidh na daoine a chuireann tú leis é faoi Comhroinnte.
+People you add see everything in this folder.	Feiceann na daoine a chuireann tú leis gach rud sa fhillteán seo.
+Permission	Cead
+Points	Díríonn sé ar
+port {port}, SSL/TLS	port {port}, SSL/TLS
+port {port}, SSL/TLS (or {starttls} with STARTTLS)	port {port}, SSL/TLS (nó {starttls} le STARTTLS)
+Preparing…	Ag ullmhú…
+Publish these at your DNS provider so mail reaches this server and is trusted by others.	Foilsigh iad seo ag do sholáthraí DNS ionas go sroichfidh post an freastalaí seo agus go mbeidh muinín ag daoine eile as.
+Publisher	Foilsitheoir
+Purpose	Críoch
+rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	Cóipeálann rclone bisync sa dá threo. Teastaíonn --resync ón gcéad rith. Ina dhiaidh sin, rith an dara hordú (nó tasc sceidealaithe) chun an fillteán agus an scamall a choinneáil sioncronaithe. Má athraíonn an dá thaobh an comhad céanna, coinníonn rclone an dá cheann agus ainmníonn sé ceann acu le iarmhír coinbhleachta.
+Read from and write to the clipboard while the app is open.	Léigh ón ghearrthaisce agus scríobh chuige agus an aip oscailte.
+Recent	Le déanaí
+Recommended	Molta
+Regular (same origin)	Rialta (an bunús céanna)
+Remove	Bain
+Remove access	Bain rochtain
+Remove from group	Bain as an ngrúpa
+Remove source	Bain an fhoinse
+Remove star	Bain an réalta
+Remove {app} from this server? Documents stay in the drive; it is not installed again until you add it.	An mbainfear {app} den fhreastalaí seo? Fanann cáipéisí sa tiomántán; ní shuiteálfar an aip arís go dtí go gcuirfidh tú leis í.
+Removed	Bainte
+Rename	Athainmnigh
+Rename {current}	Athainmnigh {current}
+Reset password	Athshocraigh an pasfhocal
+Restarting…	Á atosú…
+Restore	Athchóirigh
+Restore {name}	Athchóirigh {name}
+Restored to {path}.	Athchóiríodh go {path}.
+Revoke	Cuir ar ceal
+Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Cuir pasfhocal na haipe “{name}” ar ceal? Ní cheanglóidh an ríomhaire sin arís go dtí go gcuirfidh tú ceann nua leis.
+Risk	Riosca
+Role	Ról
+Roll back	Cuir siar
+Roll back the last update?	An nuashonrú deireanach a chur siar?
+Roll back to {version}	Rollaigh siar go {version}
+Roll {app} back to {version}?	An rollfar {app} siar go {version}?
+Rolled back	Rollaithe siar
+Rolling back the apps…	Aipeanna á gcur siar…
+Same as the browser	Mar an mbrabhsálaí
+Same as the system	Mar an gcóras
+Same origin as an official app: full browser storage (localStorage, IndexedDB, cookies). The app can act as the signed-in user. High risk — only for software you fully trust. Capability tokens are still issued for the opened file.	An bunús céanna le haip oifigiúil: stóras brabhsálaí iomlán (localStorage, IndexedDB, fianáin). Is féidir leis an aip gníomhú mar an t-úsáideoir sínithe isteach. Riosca ard – do bhogearraí ina bhfuil muinín iomlán agat amháin. Eisítear comharthaí cumais fós don chomhad a osclaíodh.
+Same site, opaque origin. No lasting localStorage, IndexedDB or cookies — settings go through the host bridge. Cannot use the signed-in session. No extra hostname.	An suíomh céanna, bunús teimhneach. Gan localStorage, IndexedDB ná fianáin mharthanacha – téann socruithe tríd an droichead óstaigh. Ní féidir leis an seisiún sínithe isteach a úsáid. Gan óstainm breise.
+Sandboxed iframe	Iframe i mbosca gainimh
+Save	Sábháil
+Save a copy	Sábháil cóip
+Save and create mailbox	Sábháil agus cruthaigh bosca poist
+Save as	Sábháil mar
+Save changes to the drive a few seconds after you stop typing	Sábháil athruithe ar an tiomántán cúpla soicind tar éis duit stopadh de bheith ag clóscríobh
+Save this password for {name}. It will not be shown again.	Sábháil an pasfhocal seo do {name}. Ní thaispeánfar arís é.
+Saved copy of an earlier fetch	Cóip shábháilte d’fháil níos luaithe
+Saved {candidate}.	Sábháladh {candidate}.
+Saved.	Sábháilte.
+Saved. Each app uses it the next time it opens.	Sábháilte. Úsáideann gach aip é an chéad uair eile a osclaítear í.
+Security	Slándáil
+Select all	Roghnaigh gach rud
+Select {name}	Roghnaigh {name}
+Selected items	Míreanna roghnaithe
+Separate domain	Fearann ar leith
+Separate domain is unavailable until ARTCRAFT_APPS_URL is set to a second hostname for this same server (for example https://apps.your-domain). In Helm, set appsUrl and ingress.appsHost, then reload this page.	Níl fearann ar leith ar fáil go dtí go socraítear ARTCRAFT_APPS_URL ar dhara óstainm don fhreastalaí céanna (mar shampla https://apps.your-domain). I Helm, socraigh appsUrl agus ingress.appsHost, ansin athluchtaigh an leathanach seo.
+serial {serial}	sraithuimhir {serial}
+Served from ARTCRAFT_APPS_URL, with its own real origin and working browser storage. Cannot use the signed-in session. Needs a second hostname and certificate.	Seirbheáiltear ó ARTCRAFT_APPS_URL é, le bunús fíor féin agus stóras brabhsálaí ag obair. Ní féidir leis an seisiún sínithe isteach a úsáid. Teastaíonn dara óstainm agus teastas.
+Server	Freastalaí
+Server address	Seoladh an fhreastalaí
+Server and this web interface	An freastalaí agus an comhéadan gréasáin seo
+Set it up on your computer	Socraigh ar do ríomhaire é
+Set password	Socraigh pasfhocal
+Settings	Socruithe
+Settings changed	Athraíodh na socruithe
+Setup	Socrú
+Share	Comhroinn
+Share {name}	Comhroinn {name}
+Shared	Comhroinnte
+Shared by me	Comhroinnte agamsa
+Shared files	Comhaid chomhroinnte
+Shared link	Nasc comhroinnte
+Shared with me	Comhroinnte liom
+Show in folder	Taispeáin sa fhillteán
+Shown next to your comments.	Taispeántar in aice le do thuairimí é.
+Shown on comments, tracked changes and document properties.	Taispeántar ar thuairimí, ar athruithe rianaithe agus ar airíonna na cáipéise é.
+Sign in	Sínigh isteach
+Sign in with	Sínigh isteach le
+Sign in with the username {user} and an app password from this page (not your artcraftCloud password).	Sínigh isteach leis an ainm úsáideora {user} agus pasfhocal aipe ón leathanach seo (ní do phasfhocal artcraftCloud).
+Sign in with the username {user} and an app password.	Sínigh isteach leis an ainm úsáideora {user} agus pasfhocal aipe.
+Sign out	Sínigh amach
+Signature	Síniú
+Signed by the publisher	Sínithe ag an bhfoilsitheoir
+Signed-in session	Seisiún sínithe isteach
+Size	Méid
+Someone else changed this file.	D’athraigh duine éigin eile an comhad seo.
+Someone else changed this file. Save a copy to keep your version.	D’athraigh duine éigin eile an comhad seo. Sábháil cóip chun do leagan a choinneáil.
+Source	Foinse
+Source changed	D’athraigh an fhoinse
+Source code	Cód foinse
+Source for {app}	Foinse do {app}
+Source URL or owner/repo	URL foinse nó úinéir/stórlann
+Source…	Foinse…
+Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftCloud login: the two are separate accounts. The cloud-init recipe saves it in /root/artcraft-mail-admin.txt.	Riarthóir Stalwart féin, m.sh. admin@example.com. Ní hé do logáil isteach artcraftCloud é: is cuntais ar leith iad an dá cheann. Sábhálann an t-oideas cloud-init é in /root/artcraft-mail-admin.txt.
+Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Seoladh gréasáin Stalwart mar a shroicheann an freastalaí seo é, m.sh. http://stalwart:8080 leis an bpróifíl mail de compose.
+Star	Réaltaigh
+Star {name}	Réaltaigh {name}
+Starred	Réaltaithe
+Starred {n} items.	Réaltaíodh {n} mír.
+Starred.	Réaltaithe.
+Starting…	Ag tosú…
+Status	Stádas
+Stop sharing	Stop de chomhroinnt
+Storage	Stóráil
+Stored encrypted and never shown. Leave empty to keep it.	Stóráiltear criptithe é agus ní thaispeántar riamh é. Fág folamh chun é a choinneáil.
+Stored encrypted on this server and never shown again.	Stóráiltear criptithe ar an bhfreastalaí seo é agus ní thaispeántar arís é.
+Suggested	Molta
+Super admin	Forriarthóir
+Switch this install to the official, trusted build from the app registry?	An n-athrófar an tsuiteáil seo go dtí an tógáil oifigiúil iontaofa ó chlárlann na n-aipeanna?
+Switch to official	Athraigh go dtí an ceann oifigiúil
+System	Córas
+Test connection	Tástáil an ceangal
+Testing…	Ag tástáil…
+That app	An aip sin
+The account was created, but the mail server did not create the mailbox. Try again from Email.	Cruthaíodh an cuntas, ach níor chruthaigh an freastalaí ríomhphoist an bosca poist. Bain triail eile as ó Ríomhphost.
+The account was disabled and its mailbox suspended.	Díchumasaíodh an cuntas agus cuireadh a bhosca poist ar fionraí.
+The account was disabled, but the mail server did not suspend the mailbox yet ({error}). artcraftCloud retries every few minutes.	Díchumasaíodh an cuntas, ach níor chuir an freastalaí ríomhphoist an bosca poist ar fionraí go fóill ({error}). Déanann artcraftCloud iarracht eile gach cúpla nóiméad.
+The account was enabled and its mailbox restored.	Cumasaíodh an cuntas agus athchóiríodh a bhosca poist.
+The account was enabled, but the mail server did not restore the mailbox yet ({error}). artcraftCloud retries every few minutes.	Cumasaíodh an cuntas, ach níor athchóirigh an freastalaí ríomhphoist an bosca poist go fóill ({error}). Déanann artcraftCloud iarracht eile gach cúpla nóiméad.
+The admin password is then kept on this server (encrypted). An API key can be revoked on its own without changing the admin password.	Coinnítear pasfhocal an riarthóra ar an bhfreastalaí seo ansin (criptithe). Is féidir eochair API a chúlghairm ar leithligh gan pasfhocal an riarthóra a athrú.
+The app can open or insert other files you pick in the shell's file dialog (File ▸ Open, a picture…). It still cannot use your signed-in session. Only grant this if you trust the app with any file you might choose.	Is féidir leis an aip comhaid eile a roghnaíonn tú i ndialóg comhad an bhlaosc a oscailt nó a ionsáil (Comhad ▸ Oscail, pictiúr…). Ní féidir leis do sheisiún sínithe isteach a úsáid fós. Ná tabhair seo ach má tá muinín agat as an aip le haon chomhad a d’fhéadfá a roghnú.
+The app can open or insert other files you pick in the shell's file dialog. Only grant this if you trust the app with any file you might choose.	Is féidir leis an aip comhaid eile a roghnaíonn tú i ndialóg comhad an bhlaosc a oscailt nó a ionsáil. Ná tabhair seo ach má tá muinín agat as an aip le haon chomhad a d’fhéadfá a roghnú.
+The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Osclaíonn an aip an cháipéis a roghnaigh tú agus sábhálann sí í, agus ní féidir léi comhad nua a chruthú ach san áit a roghnaíonn tú sa dialóg sábhála. Ní fhaigheann sí an chuid eile de do thiomántán mura dtugann tú sin thíos freisin.
+The app registry is up to date.	Tá clárlann na n-aipeanna cothrom le dáta.
+The app sent a save with no bytes.	Sheol an aip sábháil gan bearta.
+The connection broke.	Briseadh an ceangal.
+The current password is not right.	Níl an pasfhocal reatha ceart.
+The drive and the apps that have this language use it.	Úsáideann an tiomántán agus na haipeanna ina bhfuil an teanga seo é.
+The drive is not translated into this language yet and shows English; the apps that have it use it.	Níl an tiomántán aistrithe go dtí an teanga seo go fóill agus taispeánann sé Béarla; úsáideann na haipeanna ina bhfuil sí í.
+The folder you mount in Finder or File Explorer is live, but it is not a backup and some apps dislike working on a network drive. For a real two-way copy on this computer, use rclone bisync, or a sync client such as Cyberduck, Mountain Duck or WinSCP.	Tá an fillteán a chuireann tú suas i Finder nó i File Explorer beo, ach ní cúltaca é agus ní maith le roinnt aipeanna obair ar thiomántán líonra. Le haghaidh fíorchóip dhá threo ar an ríomhaire seo, úsáid rclone bisync, nó cliant sioncronaithe mar Cyberduck, Mountain Duck nó WinSCP.
+The last server update did not go through: {message}	Níor éirigh leis an nuashonrú freastalaí deireanach: {message}
+The last update was rolled back.	Cuireadh an nuashonrú deireanach siar.
+The mail server does not serve this domain, so only the address is kept.	Ní fhreastalaíonn an freastalaí ríomhphoist ar an bhfearann seo, mar sin ní choinnítear ach an seoladh.
+The mail server has no domains yet. Add the one your addresses end in.	Níl aon fhearainn ag an bhfreastalaí ríomhphoist go fóill. Cuir leis an ceann a gcríochnaíonn do sheoltaí leis.
+The mail server has not restored the mailbox yet: {error}. artcraftCloud retries every few minutes.	Níor athchóirigh an freastalaí ríomhphoist an bosca poist go fóill: {error}. Déanann artcraftCloud iarracht eile gach cúpla nóiméad.
+The mail server has not suspended the mailbox yet: {error}. artcraftCloud retries every few minutes.	Níor chuir an freastalaí ríomhphoist an bosca poist ar fionraí go fóill: {error}. Déanann artcraftCloud iarracht eile gach cúpla nóiméad.
+The mailbox still has a generated password. It becomes their artcraftCloud password at their next sign-in or password change; until then other mail apps cannot sign in.	Tá pasfhocal giniúnaithe fós ag an mbosca poist. Éiríonn sé ina bpasfhocal artcraftCloud ag an chéad síniú isteach eile nó athrú pasfhocail; go dtí sin ní féidir le haipeanna ríomhphoist eile síniú isteach.
+The new password is the same as the current one.	Is ionann an pasfhocal nua agus an ceann reatha.
+The new passwords do not match.	Ní hionann na pasfhocail nua.
+The password is sent with Basic authentication. That is fine on HTTPS, which this site uses.	Seoltar an pasfhocal le fíordheimhniú Basic. Tá sé sin ceart go leor thar HTTPS, a úsáideann an suíomh seo.
+The registry could not be fetched: {error}	Níorbh fhéidir an chlárlann a fháil: {error}
+The server is {url}, the username is {user}, and the password is an app password from this page.	Is é {url} an freastalaí, is é {user} an t-ainm úsáideora, agus is pasfhocal aipe ón leathanach seo an pasfhocal.
+The server then appears under Shared in Files. Third-party apps such as Documents by Readdle also work, with the same address.	Ansin taispeánann an freastalaí faoi Shared i Files. Oibríonn aipeanna tríú páirtí mar Documents by Readdle freisin, leis an seoladh céanna.
+The signed app registry has blocked this version.	Chuir an clár sínithe aipeanna bac ar an leagan seo.
+The signed app registry lists this version as safe to run.	Liostaíonn an clár sínithe aipeanna an leagan seo mar leagan sábháilte le rith.
+The trash is empty.	Tá an bruscar folamh.
+The update finished.	Críochnaíodh an nuashonrú.
+The update stopped: {error}	Stop an nuashonrú: {error}
+Their last password change did not reach the mail server. artcraftCloud retries every few minutes and at their next sign-in.	Níor shroich a n-athrú pasfhocail deireanach an freastalaí ríomhphoist. Déanann artcraftCloud iarracht eile gach cúpla nóiméad agus ag a gcéad síniú isteach eile.
+Theme	Téama
+These limits apply on top of origin isolation. The app still cannot use the signed-in session. Mail and calendar access cannot be granted.	Baineann na teorainneacha seo ar bharr leithlisiú an bhunúis. Ní féidir leis an aip an seisiún sínithe isteach a úsáid fós. Ní féidir rochtain ar phost agus ar fhéilire a dheonú.
+These settings are yours on every browser. A change is written into each app's own options and takes effect the next time the app opens.	Is leatsa na socruithe seo i ngach brabhsálaí. Scríobhtar athrú isteach i roghanna féin gach aipe agus tagann sé i bhfeidhm an chéad uair eile a osclaítear an aip.
+They cannot sign in to the mailbox from any app (IMAP, SMTP, MailCraft) and cannot send mail. Mail sent to them is still delivered. Enabling the person restores it.	Ní féidir leo síniú isteach sa bhosca poist ó aon aip (IMAP, SMTP, MailCraft) agus ní féidir leo post a sheoladh. Seachadtar post a seoltar chucu fós. Athchóiríonn cumasú an duine é.
+This app is not allowed to open other files.	Níl cead ag an aip seo comhaid eile a oscailt.
+This app is not allowed to save files.	Níl cead ag an aip seo comhaid a shábháil.
+This cannot be undone.	Ní féidir seo a chealú.
+This deletes {address} and all of its mail on the mail server. It cannot be undone. Type the address to confirm.	Scriosann sé seo {address} agus a phost go léir ar an bhfreastalaí ríomhphoist. Ní féidir é a chealú. Clóscríobh an seoladh chun é a dheimhniú.
+This file is too large for this server.	Tá an comhad seo rómhór don fhreastalaí seo.
+This file type is already used.	Tá an cineál comhaid seo in úsáid cheana.
+This link has a password	Tá pasfhocal ag an nasc seo
+This link has expired.	Chuaigh an nasc seo as feidhm.
+This server runs on Kubernetes, so Update everything updates the apps only. Take a backup, then run one of these:	Ritheann an freastalaí seo ar Kubernetes, mar sin ní nuashonraíonn Nuashonraigh gach rud ach na haipeanna. Glac cúltaca, ansin rith ceann de seo:
+This server was not set up with the artcraftCloud recipe, so Update everything updates the apps only. Take a backup, then run:	Níor socraíodh an freastalaí seo suas le oideas artcraftCloud, mar sin ní nuashonraíonn Nuashonraigh gach rud ach na haipeanna. Glac cúltaca, ansin rith:
+This server was started with ARTCRAFT_MAIL_URL={url}.	Cuireadh an freastalaí seo tús leis le ARTCRAFT_MAIL_URL={url}.
+This site is not on HTTPS. Windows File Explorer only sends a password over HTTPS; use rclone, Cyberduck or RaiDrive, or put the site behind HTTPS.	Níl an suíomh seo ar HTTPS. Ní sheolann Windows File Explorer pasfhocal ach thar HTTPS; úsáid rclone, Cyberduck nó RaiDrive, nó cuir an suíomh taobh thiar de HTTPS.
+This version does not work with the running artcraftCloud.	Ní oibríonn an leagan seo leis an artcraftCloud atá ag rith.
+This version is not in the signed app registry.	Níl an leagan seo sa chlár sínithe aipeanna.
+Tick the box to confirm you understand this app is not on the trust list.	Cuir tic sa bhosca chun a dheimhniú go dtuigeann tú nach bhfuil an aip seo ar an liosta iontaobhais.
+Tick “Connect using different credentials”. Sign in with your artcraftCloud username and an app password.	Tic “Connect using different credentials”. Sínigh isteach le d'ainm úsáideora artcraftCloud agus pasfhocal aipe.
+Tick “continue anyway” below if you still want to install, then try again.	Cuir tic i “Lean ar aghaidh mar sin féin” thíos más mian leat suiteáil mar sin féin, ansin bain triail eile as.
+Tick “continue anyway” below if you still want to save.	Cuir tic i “Lean ar aghaidh mar sin féin” thíos más mian leat sábháil mar sin féin.
+Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Tic “Remember this password in my keychain” más mian leat é a shábháil. Ansin taispeánann an fillteán faoi Locations sa bharra taoibh de Finder.
+To mount with davfs2:	Chun suiteáil le davfs2:
+Toggle sidebar	Scoránaigh an barra taoibh
+Too many tries. Wait a few minutes and try again.	An iomarca iarrachtaí. Fan cúpla nóiméad agus bain triail eile as.
+Transfers	Aistrithe
+Trash	Bruscar
+Two-way sync	Sioncronú dhá threo
+Type	Cineál
+Unknown	Anaithnid
+Unlink mailbox	Dícheangail an bosca poist
+Unlock	Díghlasáil
+Unsaved changes	Athruithe gan sábháil
+Unstar	Bain an réalta
+Unstarred {n} items.	Baineadh an réalta de {n} mír.
+Unstarred.	Baineadh an réalta.
+Unverified	Neamhdheimhnithe
+Unverified app	Aip neamhdheimhnithe
+Up one folder	Suas fillteán amháin
+Up to date	Cothrom le dáta
+Update	Nuashonraigh
+Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).	An nuashonrú artcraftCloud go {version} agus gach aip anois? Cúltacaítear an bunachar sonraí ar dtús, agus atosaíonn artcraftCloud leis féin (timpeall nóiméad).
+Update available: {version}	Nuashonrú ar fáil: {version}
+Update every app now? The database is backed up first.	An nuashonrú gach aip anois? Cúltacaítear an bunachar sonraí ar dtús.
+Update everything	Nuashonraigh gach rud
+Update the apps	Nuashonraigh na haipeanna
+Updated	Nuashonraithe
+Updates	Nuashonruithe
+Updates available: {count}	Nuashonruithe ar fáil: {count}
+Updating {app}	{app} á nuashonrú
+Updating {app}…	{app} á nuashonrú…
+Updating…	Á nuashonrú…
+Upload	Uaslódáil
+Upload a zip or connect a source.	Uaslódáil zip nó ceangail foinse.
+Upload folder	Uaslódáil fillteán
+Uploaded {n} files · {size}	Uaslódáladh {n} comhad · {size}
+Use it	Úsáid é
+Use this login once to create an API key, and store only the key (recommended)	Úsáid an logáil isteach seo uair amháin chun eochair API a chruthú, agus ná stóráil ach an eochair (molta)
+Use Update everything	Úsáid Nuashonraigh gach rud
+Used once to create the API key, then forgotten.	Úsáidtear uair amháin é chun an eochair API a chruthú, ansin déantar dearmad air.
+User	Úsáideoir
+Username	Ainm úsáideora
+Valid until	Bailí go dtí
+Value	Luach
+Verified	Deimhnithe
+Version	Leagan
+Version {version}	Leagan {version}
+Versions	Leaganacha
+Versions from the connected source. Updates stay off until you turn auto-update on.	Leaganacha ón bhfoinse cheangailte. Fanann nuashonruithe as go dtí go gcasann tú uath-nuashonrú air.
+Versions…	Leaganacha…
+View only — the file was not stored.	Amharc amháin – níor sábháladh an comhad.
+WebDAV	WebDAV
+WebDAV address	Seoladh WebDAV
+What people enter as IMAP and SMTP server in other mail apps. Leave empty to use the MX host of their domain.	An rud a chuireann daoine isteach mar fhreastalaí IMAP agus SMTP in aipeanna ríomhphoist eile. Fág folamh chun óstach MX a bhfearainn a úsáid.
+What this app may do	An rud a cheadaítear don aip seo a dhéanamh
+When	Cathain
+Who	Cé
+Windows	Windows
+Windows only sends this password over HTTPS. The WebClient service must be running (services.msc ▸ WebClient). If mapping fails, use RaiDrive, Cyberduck or rclone instead; they are more reliable than File Explorer.	Ní sheolann Windows an pasfhocal seo ach thar HTTPS. Caithfidh an tseirbhís WebClient a bheith ag rith (services.msc ▸ WebClient). Má theipeann ar an mapáil, úsáid RaiDrive, Cyberduck nó rclone ina ionad; tá siad níos iontaofa ná File Explorer.
+Yes — the app can act as the signed-in user	Is ea – is féidir leis an aip gníomhú mar an t-úsáideoir sínithe isteach
+You already have 10 app passwords. Revoke one to add another.	Tá 10 bpasfhocal aipe agat cheana. Cuir ceann ar ceal chun ceann eile a chur leis.
+You can restore it from the trash later.	Is féidir leat é a athchóiriú ón mbruscar ar ball.
+You can restore them from the trash later.	Is féidir leat iad a athchóiriú ón mbruscar ar ball.
+You have not shared anything yet.	Níor chomhroinn tú aon rud go fóill.
+Your artcraftCloud password	Do phasfhocal artcraftCloud
+Your browser is downloading this. Its download list shows the progress.	Tá do bhrabhsálaí á íoslódáil seo. Taispeánann a liosta íoslódálacha an dul chun cinn.
+Your connection	Do cheangal
+Your files	Do chomhaid
+Your files, in the Crafting Apps.	Do chomhaid, sna Crafting Apps.
+Your last password change has not reached the mail server yet ({error}). Other mail apps still use your previous password; artcraftCloud keeps retrying every few minutes and at your next sign-in.	Níor shroich d’athrú pasfhocail deireanach an freastalaí ríomhphoist go fóill ({error}). Úsáideann aipeanna ríomhphoist eile do phasfhocal roimhe seo fós; déanann artcraftCloud iarracht eile gach cúpla nóiméad agus ag do chéad síniú isteach eile.
+Your latest changes to this document have not been saved to the drive.	Níor sábháladh do chuid athruithe is déanaí ar an gcáipéis seo ar an tiomántán.
+Your mailbox gets your artcraftCloud password the next time you sign in or change it. Until then other mail apps cannot sign in; MailCraft works already.	Faigheann do bhosca poist do phasfhocal artcraftCloud an chéad uair eile a shíníonn tú isteach nó a athraíonn tú é. Go dtí sin ní féidir le haipeanna ríomhphoist eile síniú isteach; oibríonn MailCraft cheana.
+Your mailbox works in any IMAP mail app (Thunderbird, Apple Mail, Outlook, phones) with your email address and your artcraftCloud password.	Oibríonn do bhosca poist in aon aip ríomhphoist IMAP (Thunderbird, Apple Mail, Outlook, fóin) le do sheoladh ríomhphoist agus le do phasfhocal artcraftCloud.
+Your name in documents	D’ainm i gcáipéisí
+Your session ended. Sign in again.	Tháinig deireadh le do sheisiún. Sínigh isteach arís.
+Zip file	Comhad zip
+{app} is back on {version}.	Tá {app} ar ais ar {version}.
+{app} is still downloading	Tá {app} á íoslódáil fós
+{app} versions	Leaganacha de {app}
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs in a sandbox on this site and cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	Chuir an riarthóir {app} leis agus níl sé ar liosta iontaobhais artcraftCloud. Ritheann sé i mbosca gainimh ar an suíomh seo agus ní féidir leis do sheisiún sínithe isteach a úsáid. Is féidir leis an cháipéis a osclaíonn tú anseo a chur in eagar, agus ní féidir leis comhad nua a chruthú ach san áit a roghnaíonn tú sa dialóg sábhála.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on a separate domain with its own browser storage, and it cannot use your signed-in session. It can edit the document you open here, and it can create a new file only where you choose in the save dialog.	Chuir an riarthóir {app} leis agus níl sé ar liosta iontaobhais artcraftCloud. Ritheann sé ar fhearann ar leith le stóras brabhsálaí féin agus ní féidir leis do sheisiún sínithe isteach a úsáid. Is féidir leis an cháipéis a osclaíonn tú anseo a chur in eagar, agus ní féidir leis comhad nua a chruthú ach san áit a roghnaíonn tú sa dialóg sábhála.
+{app} was added by the administrator and is not on the artcraftCloud trust list. It runs on this site like an official app: it has full browser storage and can act as your signed-in user. Only open it if you trust this software.	Chuir an riarthóir {app} leis agus níl sé ar liosta iontaobhais artcraftCloud. Ritheann sé ar an suíomh seo cosúil le haip oifigiúil: tá stóras brabhsálaí iomlán aige agus is féidir leis gníomhú mar an t-úsáideoir sínithe isteach. Ná hosclaigh é ach má tá muinín agat as na bogearraí seo.
+{app} {version} is blocked by the app registry ({reason}). It was disabled because no allowed earlier version is on this server.	Tá {app} {version} blocáilte ag clárlann na n-aipeanna ({reason}). Díchumasaíodh é toisc nach bhfuil aon leagan ceadaithe níos luaithe ar an bhfreastalaí seo.
+{app} {version} is blocked by the app registry ({reason}). It was rolled back to {to} automatically.	Tá {app} {version} blocáilte ag clárlann na n-aipeanna ({reason}). Rollaíodh siar go {to} go huathoibríoch é.
+{app} {version} is blocked by the app registry ({reason}). Update it or roll it back.	Tá {app} {version} blocáilte ag clárlann na n-aipeanna ({reason}). Nuashonraigh é nó rollaigh siar é.
+{app} {version} is installed. People see it the next time their page loads.	Tá {app} {version} suiteáilte. Feiceann daoine é an chéad uair eile a luchtaítear a leathanach.
+{count} DNS records	{count} taifead DNS
+{count} optional records (autoconfig, SRV, MTA-STS…)	{count} taifead roghnach (autoconfig, SRV, MTA-STS…)
+{domain} added. Publish its DNS records below.	Cuireadh {domain} leis. Foilsigh a thaifid DNS thíos.
+{done} done, {failed} failed: {name}: {error}	{done} déanta, {failed} theip: {name}: {error}
+{done} of {total} files · {loaded} of {size} · {percent}%	{done} as {total} comhad · {loaded} as {size} · {percent}%
+{done} of {total} uploaded	{done} as {total} uaslódáilte
+{loaded} of {size} · {percent}%	{loaded} as {size} · {percent}%
+{loaded} received	{loaded} faighte
+{loaded} received · {n} files, {size} before zipping	{loaded} faighte · {n} comhad, {size} roimh zipeáil
+{name} was added with the mailbox {address}.	Cuireadh {name} leis agus an bosca poist {address}.
+{n} files	{n} comhad
+{n} in progress	{n} ar siúl
+{n} items	{n} mír
+{n} selected	{n} roghnaithe
+{size} free on this server	{size} saor ar an bhfreastalaí seo
+{size} in the trash	{size} sa bhruscar
+{size} used	{size} úsáidte
+{when} by {who}	{when} ag {who}

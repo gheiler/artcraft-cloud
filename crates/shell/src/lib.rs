@@ -1,8 +1,11 @@
 mod api;
 mod apps_admin;
 mod catalog;
+mod connect;
 mod drive;
+mod dropzone;
 mod editor;
+mod files;
 mod i18n;
 mod icons;
 mod mail;
@@ -11,8 +14,12 @@ mod people;
 mod picker;
 mod preferences;
 mod route;
+mod storage;
 mod settings;
+mod transfer;
+mod transfer_ui;
 mod ui;
+mod updates;
 
 use crate::i18n::t;
 use catalog::app_by_id;
@@ -48,6 +55,10 @@ pub fn App() -> impl IntoView {
     settings::install();
     install_history();
     install_escape();
+    files::init();
+    storage::init();
+    transfer::install();
+    dropzone::install();
     ui.route.set(location_route());
 
     wasm_bindgen_futures::spawn_local(async move {
@@ -134,6 +145,7 @@ pub fn App() -> impl IntoView {
                 </Show>
             </Show>
             <Modals />
+            <transfer_ui::TransferLayer />
             <Show when=move || !ui.toast.get().is_empty()>
                 <div class="toast" role="status">
                     <span>{move || ui.toast.get()}</span>
@@ -280,6 +292,8 @@ fn Workspace() -> impl IntoView {
                 </div>
                 <nav>
                     {nav(t("My files"), Icon::Folder, Route::Files(String::new()))}
+                    {nav(t("Recent"), Icon::Clock, Route::Recent)}
+                    {nav(t("Starred"), Icon::Star, Route::Starred)}
                     {nav(t("Shared"), Icon::Shared, Route::Shared)}
                     {nav(t("Trash"), Icon::Trash, Route::Trash)}
                     {nav(t("Settings"), Icon::Settings, Route::Settings)}
@@ -289,14 +303,17 @@ fn Workspace() -> impl IntoView {
                     <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin))>
                         {nav(t("Mail"), Icon::Mail, Route::Mail)}
                         {nav(t("Apps"), Icon::Apps, Route::Apps)}
+                        {nav(t("Updates"), Icon::Update, Route::Updates)}
                     </Show>
                 </nav>
+                <storage::StorageMeter />
                 <div class="sidebar-who">
                     <span class="avatar">{move || modal::initials(&ui.user.get().map(|u| u.display_name).unwrap_or_default())}</span>
                     <span class="nav-label who-name">
                         <strong>{move || ui.user.get().map(|u| u.display_name).unwrap_or_default()}</strong>
                         <span class="muted">{move || ui.user.get().map(|u| if u.super_admin { t("Super admin") } else if u.role == "admin" { t("Admin") } else { t("Member") }).unwrap_or_default()}</span>
                     </span>
+                    <button type="button" class="icon-button" title=t("Connect to your computer") aria-label=t("Connect to your computer") on:click=move |_| ui.go(Route::Connect)>{icon(Icon::Computer)}</button>
                     <button type="button" class="icon-button" title=t("Sign out") aria-label=t("Sign out") on:click=move |_| {
                         wasm_bindgen_futures::spawn_local(async move {
                             let _ = api::logout().await;
@@ -313,9 +330,16 @@ fn Workspace() -> impl IntoView {
             <Show when=move || !ui.route.get().is_doc()>
                 <apps_admin::AppAlerts />
                 <Show when=move || matches!(ui.route.get(), Route::Settings) fallback=move || view! {
+                    <Show when=move || matches!(ui.route.get(), Route::Connect) fallback=move || view! {
                     <Show when=move || matches!(ui.route.get(), Route::People) fallback=move || view! {
                         <Show when=move || matches!(ui.route.get(), Route::Mail) fallback=move || view! {
-                            <Show when=move || matches!(ui.route.get(), Route::Apps) fallback=|| view! { <Drive /> }>
+                            <Show when=move || matches!(ui.route.get(), Route::Apps) fallback=move || view! {
+                                <Show when=move || matches!(ui.route.get(), Route::Updates) fallback=|| view! { <Drive /> }>
+                                    <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin)) fallback=|| view! { <p class="empty">{t("Only the super admin updates artcraftCloud.")}</p> }>
+                                        <updates::UpdatesPage />
+                                    </Show>
+                                </Show>
+                            }>
                                 <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin)) fallback=|| view! { <p class="empty">{t("Only the super admin manages apps.")}</p> }>
                                     <apps_admin::AppsPage />
                                 </Show>
@@ -329,6 +353,9 @@ fn Workspace() -> impl IntoView {
                         <Show when=move || ui.is_admin() fallback=|| view! { <p class="empty">{t("Only admins manage people.")}</p> }>
                             <People />
                         </Show>
+                    </Show>
+                    }>
+                        <connect::ConnectPage />
                     </Show>
                 }>
                     <preferences::Settings />

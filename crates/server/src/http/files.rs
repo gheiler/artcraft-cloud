@@ -18,6 +18,22 @@ pub struct PathQuery {
     pub path: Option<String>,
 }
 
+#[derive(Deserialize)]
+pub struct UploadQuery {
+    pub path: Option<String>,
+    /// `1`: create the folder in `path` (and the ones above it) when it is missing, which is
+    /// how a folder upload keeps its structure.
+    #[serde(default)]
+    pub parents: Option<String>,
+}
+
+#[derive(Deserialize)]
+pub struct MkdirQuery {
+    /// `1`: also create the folders above, and accept a folder that already exists.
+    #[serde(default)]
+    pub parents: Option<String>,
+}
+
 fn rel_of(path: Option<&str>) -> Result<RelPath, ApiError> {
     RelPath::parse(path.unwrap_or("")).map_err(ApiError::from)
 }
@@ -62,8 +78,11 @@ pub async fn list_files(State(state): State<AppState>, AuthUser(user): AuthUser,
     let rel = rel_of(query.path.as_deref())?;
     let id = user.id;
     let store = state.store.clone();
+    let dir = rel.as_str().to_string();
     let entries = blocking(move || store.list(id, &rel)).await?;
-    Ok(Json(DirListing { path: query.path.unwrap_or_default(), entries }))
+    let db = state.db.clone();
+    let starred = blocking(move || db.starred_in(id, &dir)).await?;
+    Ok(Json(DirListing { path: query.path.unwrap_or_default(), entries, starred }))
 }
 
 pub async fn read_file(State(state): State<AppState>, actor: FileActor, Query(query): Query<PathQuery>) -> Result<Response, ApiError> {
@@ -107,13 +126,19 @@ pub async fn write_file(
     Ok(response)
 }
 
+/// `POST /api/files/upload?path=<folder>[&parents=1]` with one multipart file. A name that is
+/// taken is never overwritten: the new file becomes `name (1).ext`, and the answer says so.
 pub async fn upload(
     State(state): State<AppState>,
     AuthUser(user): AuthUser,
-    Query(query): Query<PathQuery>,
+    Query(query): Query<UploadQuery>,
     mut multipart: Multipart,
 ) -> Result<Json<FileEntry>, ApiError> {
     let dir = rel_of(query.path.as_deref())?;
+    if query.parents.as_deref() == Some("1") {
+        let (store, dir2, id) = (state.store.clone(), dir.clone(), user.id);
+        blocking(move || store.mkdir_p(id, &dir2)).await?;
+    }
     let mut created = None;
     while let Some(mut field) = multipart.next_field().await.map_err(|err| ApiError::new(StatusCode::BAD_REQUEST, err.to_string()))? {
         let raw_name = field.file_name().unwrap_or("upload").to_string();
@@ -131,21 +156,33 @@ pub async fn upload(
             tokio::io::AsyncWriteExt::write_all(&mut file, &chunk).await.map_err(crate::error::Error::from).map_err(ApiError::from)?;
         }
         file.sync_all().await.map_err(crate::error::Error::from).map_err(ApiError::from)?;
-        let rel = dir.join_name(&name).map_err(ApiError::from)?;
         let store = state.store.clone();
         let tmp2 = tmp.clone();
         let id = user.id;
-        let result = blocking(move || store.write_file(id, &rel, &tmp2, None)).await;
+        let dir2 = dir.clone();
+        let result = blocking(move || {
+            let free = store.free_name(id, &dir2, &name)?;
+            let rel = dir2.join_name(&free)?;
+            store.write_file(id, &rel, &tmp2, None)
+        })
+        .await;
         let _ = tokio::fs::remove_file(&tmp).await;
         created = Some(result?);
     }
     created.map(Json).ok_or_else(|| ApiError::new(StatusCode::BAD_REQUEST, "missing file"))
 }
 
-pub async fn mkdir(State(state): State<AppState>, AuthUser(user): AuthUser, Json(body): Json<PathBody>) -> Result<Json<FileEntry>, ApiError> {
+pub async fn mkdir(State(state): State<AppState>, AuthUser(user): AuthUser, Query(query): Query<MkdirQuery>, Json(body): Json<PathBody>) -> Result<Json<FileEntry>, ApiError> {
     let rel = rel_of(Some(&body.path))?;
     let store = state.store.clone();
     let id = user.id;
+    if query.parents.as_deref() == Some("1") {
+        return Ok(Json(blocking(move || {
+            store.mkdir_p(id, &rel)?;
+            store.stat(id, &rel)
+        })
+        .await?));
+    }
     Ok(Json(blocking(move || store.mkdir(id, &rel)).await?))
 }
 
@@ -185,7 +222,8 @@ pub async fn delete_path(State(state): State<AppState>, AuthUser(user): AuthUser
 
 pub async fn list_trash(State(state): State<AppState>, AuthUser(user): AuthUser) -> Result<Json<Vec<TrashEntry>>, ApiError> {
     let rows = state.db.list_trash(user.id).map_err(ApiError::from)?;
-    Ok(Json(rows.into_iter().map(trash_entry).collect()))
+    let days = state.config.trash_days;
+    Ok(Json(rows.into_iter().map(|row| trash_entry(row, days)).collect()))
 }
 
 pub async fn restore_trash(State(state): State<AppState>, AuthUser(user): AuthUser, Path(id): Path<String>) -> Result<Json<FileEntry>, ApiError> {
@@ -229,8 +267,9 @@ fn write_result(entry: &FileEntry) -> WriteResult {
     WriteResult { path: entry.path.clone(), etag: entry.etag.clone(), size: entry.size, is_dir: entry.is_dir, rev: entry.rev }
 }
 
-fn trash_entry(row: crate::db::TrashRow) -> TrashEntry {
+fn trash_entry(row: crate::db::TrashRow, days: u32) -> TrashEntry {
     TrashEntry {
+        expires_at: if days == 0 { 0 } else { row.deleted_at.saturating_add(days as i64 * 86_400) },
         id: row.id,
         name: row.name,
         original_path: row.original_path,

@@ -1,5 +1,5 @@
 use artcraft_cloud_types::{
-    AppStatus, DirListing, ErrorBody, FileEntry, Share, TrashEntry, User, WriteResult,
+    AppStatus, DirListing, ErrorBody, Share, TrashEntry, User, WriteResult,
 };
 use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::JsFuture;
@@ -189,6 +189,18 @@ pub async fn trash() -> Result<Vec<TrashEntry>, String> {
     get_json("/api/trash").await
 }
 
+pub async fn recent() -> Result<Vec<artcraft_cloud_types::FileEntry>, String> {
+    get_json("/api/files/recent?limit=60").await
+}
+
+pub async fn starred() -> Result<Vec<artcraft_cloud_types::FileEntry>, String> {
+    get_json("/api/files/starred").await
+}
+
+pub async fn usage() -> Result<artcraft_cloud_types::files::Usage, String> {
+    get_json("/api/files/usage").await
+}
+
 pub async fn shares(incoming: bool) -> Result<Vec<Share>, String> {
     let which = if incoming { "in" } else { "out" };
     get_json(&format!("/api/shares?box={which}")).await
@@ -236,42 +248,6 @@ pub fn share_content(id: i64, path: &str) -> String {
 
 pub fn public_content(token: &str, path: &str) -> String {
     format!("/api/public/{token}/content?path={}", enc(path))
-}
-
-pub async fn upload(dir: &str, name: &str, bytes: &[u8]) -> Result<FileEntry, String> {
-    let window = web_sys::window().ok_or("no window")?;
-    let form = web_sys::FormData::new().map_err(|err| format!("{err:?}"))?;
-    let blob = web_sys::Blob::new_with_u8_array_sequence(&js_sys::Array::of1(
-        &js_sys::Uint8Array::from(bytes),
-    ))
-    .map_err(|err| format!("{err:?}"))?;
-    form.append_with_blob_and_filename("file", &blob, name)
-        .map_err(|err| format!("{err:?}"))?;
-    let init = RequestInit::new();
-    init.set_method("POST");
-    init.set_credentials(RequestCredentials::Include);
-    init.set_body(&form);
-    let url = format!("/api/files/upload?path={}", enc(dir));
-    let request = Request::new_with_str_and_init(&url, &init).map_err(|err| format!("{err:?}"))?;
-    request
-        .headers()
-        .set("x-requested-with", "artcraft")
-        .map_err(|err| format!("{err:?}"))?;
-    let response = JsFuture::from(window.fetch_with_request(&request))
-        .await
-        .map_err(|err| format!("{err:?}"))?;
-    let response: Response = response
-        .dyn_into()
-        .map_err(|_| "not a response".to_string())?;
-    let status = response.status();
-    let buffer = JsFuture::from(response.array_buffer().map_err(|err| format!("{err:?}"))?)
-        .await
-        .map_err(|err| format!("{err:?}"))?;
-    let body = js_sys::Uint8Array::new(&buffer).to_vec();
-    if status >= 400 {
-        return Err(message(&body));
-    }
-    serde_json::from_slice(&body).map_err(|err| err.to_string())
 }
 
 /// Any request whose reply body does not matter: `Err` carries the server's message.

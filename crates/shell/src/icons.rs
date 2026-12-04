@@ -15,6 +15,8 @@ pub enum Icon {
     FolderPlus,
     File,
     Upload,
+    Star,
+    Clock,
     Back,
     Home,
     Sidebar,
@@ -34,6 +36,8 @@ pub enum Icon {
     Mail,
     Key,
     Apps,
+    Update,
+    Computer,
 }
 
 fn paths(icon: Icon) -> &'static str {
@@ -73,6 +77,10 @@ fn paths(icon: Icon) -> &'static str {
             r#"<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/>"#
         }
         Icon::Upload => r#"<path d="M12 16V5"/><path d="m7 10 5-5 5 5"/><path d="M5 20h14"/>"#,
+        Icon::Star => {
+            r#"<path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9Z"/>"#
+        }
+        Icon::Clock => r#"<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>"#,
         Icon::Back => r#"<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>"#,
         Icon::Home => r#"<path d="m3 11 9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>"#,
         Icon::Sidebar => r#"<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>"#,
@@ -93,6 +101,9 @@ fn paths(icon: Icon) -> &'static str {
         Icon::Grip => {
             r#"<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>"#
         }
+        Icon::Update => {
+            r#"<path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18 3v4.5h-4.5"/><path d="M6 21v-4.5h4.5"/>"#
+        }
         Icon::Restore => r#"<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>"#,
         Icon::Plus => r#"<path d="M12 5v14M5 12h14"/>"#,
         Icon::Logout => {
@@ -104,6 +115,9 @@ fn paths(icon: Icon) -> &'static str {
         Icon::Chevron => r#"<path d="m9 6 6 6-6 6"/>"#,
         Icon::Settings => {
             r#"<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>"#
+        }
+        Icon::Computer => {
+            r#"<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>"#
         }
     }
 }

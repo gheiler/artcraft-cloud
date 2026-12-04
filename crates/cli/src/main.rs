@@ -1,5 +1,6 @@
 mod apps;
 mod maintain;
+mod updates;
 
 use std::process::ExitCode;
 
@@ -39,6 +40,28 @@ enum Command {
         #[command(subcommand)]
         cmd: MailCmd,
     },
+    /// Server updates (the Updates page; the host helper of the cloud-init recipe uses these).
+    Updates {
+        #[command(subcommand)]
+        cmd: UpdatesCmd,
+    },
+}
+
+#[derive(Subcommand)]
+enum UpdatesCmd {
+    /// Check an update request the server wrote (official image, digest allowed by the signed
+    /// registry) and print it as KEY=value lines; exit 1 when it does not hold.
+    CheckRequest {
+        file: std::path::PathBuf,
+        /// The server's cached registry (data/registry), also checked with the built-in keys.
+        #[arg(long)]
+        registry_dir: Option<std::path::PathBuf>,
+        /// Do not fetch the registry from GitHub.
+        #[arg(long)]
+        offline: bool,
+    },
+    /// Take a database backup now (data/backups/<id>; the newest 5 are kept).
+    Backup,
 }
 
 #[derive(Subcommand)]
@@ -278,6 +301,22 @@ enum RegistryCmd {
         #[command(flatten)]
         common: RegistryFile,
     },
+    /// List an artcraftCloud release (the server image) for the Updates page; the digest is read
+    /// from ghcr.io unless given.
+    AddCloudVersion {
+        version: String,
+        /// The image digest (sha256:…); default: what ghcr.io serves for the version tag.
+        #[arg(long)]
+        digest: Option<String>,
+        /// Make it the version Update installs.
+        #[arg(long)]
+        recommend: bool,
+        /// Recompute a version that is already listed.
+        #[arg(long)]
+        replace: bool,
+        #[command(flatten)]
+        common: RegistryFile,
+    },
     /// Block a version (compromised, broken); installs running it are warned, and for --security
     /// rolled back or disabled.
     Block {
@@ -326,7 +365,21 @@ enum RegistryCmd {
         #[command(flatten)]
         common: RegistryFile,
     },
-    /// Bump the serial and the expiry date and sign (the monthly CI run).
+    /// List and recommend each app's latest GitHub release when it is newer than what is listed
+    /// (same checks as add-version); releases that fail them are reported and skipped.
+    Bump {
+        /// Only these apps (default: all).
+        apps: Vec<String>,
+        /// Only say what would change.
+        #[arg(long)]
+        dry_run: bool,
+        /// Also write the outcome as Markdown here (for the pull request).
+        #[arg(long)]
+        report: Option<std::path::PathBuf>,
+        #[command(flatten)]
+        common: RegistryFile,
+    },
+    /// Bump the serial and the expiry date and sign (the weekly CI run).
     Renew {
         #[command(flatten)]
         common: RegistryFile,
@@ -430,6 +483,15 @@ async fn run(command: Command) -> Result<(), String> {
         Command::Registry { cmd } => registry_cmd(cmd).await,
         Command::User { cmd } => user_cmd(&config, cmd),
         Command::Mail { cmd } => mail_cmd(&config, cmd).await,
+        Command::Updates { cmd } => match cmd {
+            UpdatesCmd::CheckRequest { file, registry_dir, offline } => updates::check_request(&file, registry_dir.as_deref(), offline).await,
+            UpdatesCmd::Backup => {
+                let boot = bootstrap(&config).map_err(|err| err.to_string())?;
+                let info = artcraft_cloud_server::updates::backup(&boot.state.db, &config.data_dir)?;
+                println!("backup {} ({} bytes) in {}", info.id, info.bytes, artcraft_cloud_server::updates::backups_dir(&config.data_dir).join(&info.id).display());
+                Ok(())
+            }
+        },
     }
 }
 
@@ -445,6 +507,7 @@ async fn registry_cmd(cmd: RegistryCmd) -> Result<(), String> {
             let new = maintain::NewVersion { app, version, tag, asset, url, recommend, trust_key, min_cloud, max_cloud, replace };
             maintain::add_version(&common.file, new, common.key_file.as_deref()).await
         }
+        RegistryCmd::AddCloudVersion { version, digest, recommend, replace, common } => maintain::add_cloud_version(&common.file, &version, digest, recommend, replace, common.key_file.as_deref()).await,
         RegistryCmd::Block { app, version, reason, security, common } => {
             let change = maintain::StatusChange { status: VersionStatus::Blocked, reason: Some(reason), security, min_cloud: None, max_cloud: None };
             maintain::set_status(&common.file, &app, &version, change, common.key_file.as_deref())
@@ -462,6 +525,13 @@ async fn registry_cmd(cmd: RegistryCmd) -> Result<(), String> {
             maintain::set_keys(&common.file, &app, &ed25519_key, &openpgp_key, common.key_file.as_deref())
         }
         RegistryCmd::Recommend { app, version, common } => maintain::recommend(&common.file, &app, version.as_deref(), common.key_file.as_deref()),
+        RegistryCmd::Bump { apps, dry_run, report, common } => {
+            let outcome = maintain::bump(&common.file, &apps, dry_run, common.key_file.as_deref()).await?;
+            if let Some(path) = report {
+                std::fs::write(&path, maintain::bump_markdown(&outcome)).map_err(|err| format!("{}: {err}", path.display()))?;
+            }
+            Ok(())
+        }
         RegistryCmd::Renew { common } => maintain::renew(&common.file, common.key_file.as_deref()),
         RegistryCmd::Sign { common } => maintain::sign_file(&common.file, common.key_file.as_deref(), true),
         RegistryCmd::Verify { file, keys, against, unsigned_ok } => maintain::verify(&file, &keys, against.as_deref(), unsigned_ok),

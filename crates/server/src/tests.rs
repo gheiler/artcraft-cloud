@@ -8,6 +8,11 @@ use tower::ServiceExt;
 
 use super::{bootstrap, router, Config};
 
+#[path = "files_tests.rs"]
+mod files_tests;
+#[path = "library_tests.rs"]
+mod library_tests;
+
 struct Env {
     _dir: tempfile::TempDir,
     app: axum::Router,
@@ -442,6 +447,401 @@ async fn webdav_round_trip() {
     assert_eq!(response.status(), StatusCode::NO_CONTENT);
     let response = env.app.clone().oneshot(Request::builder().uri("/dav/moved.txt").header(header::AUTHORIZATION, &auth).body(Body::empty()).unwrap()).await.unwrap();
     assert_eq!(response.status(), StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn webdav_options_locks_and_app_passwords() {
+    let env = Env::boot().await;
+    let account_auth = format!(
+        "Basic {}",
+        base64::engine::general_purpose::STANDARD.encode("admin:admin-password-test")
+    );
+
+    // OPTIONS is public so clients can discover WebDAV (class 2, LOCK).
+    let (status, headers, _) = env
+        .call(
+            Request::builder()
+                .method(Method::OPTIONS)
+                .uri("/dav/")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    assert_eq!(headers.get("dav").unwrap().to_str().unwrap(), "1,2");
+    let allow = headers.get(header::ALLOW).unwrap().to_str().unwrap();
+    assert!(allow.contains("LOCK"), "{allow}");
+    assert!(allow.contains("PROPFIND"), "{allow}");
+
+    let (status, headers, _) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"PROPFIND").unwrap())
+                .uri("/dav/")
+                .header("depth", "0")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    assert!(headers.get(header::WWW_AUTHENTICATE).is_some());
+
+    // Create a file, then a lock, and refuse a PUT without the token.
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("PUT")
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::from("one"))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::CREATED);
+
+    let lock_body = r#"<?xml version="1.0"?><d:lockinfo xmlns:d="DAV:"><d:lockscope><d:exclusive/></d:lockscope><d:locktype><d:write/></d:locktype><d:owner><d:href>finder</d:href></d:owner></d:lockinfo>"#;
+    let (status, headers, body) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"LOCK").unwrap())
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .header("timeout", "Second-120")
+                .header("depth", "0")
+                .body(Body::from(lock_body))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+    let token = headers
+        .get("lock-token")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("")
+        .trim_matches(['<', '>'])
+        .to_string();
+    assert!(token.starts_with("opaquelocktoken:"), "{token}");
+    let xml = String::from_utf8_lossy(&body);
+    assert!(xml.contains(&token), "{xml}");
+    assert!(headers.get(header::CONTENT_LENGTH).is_some());
+
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("PUT")
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::from("two"))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::LOCKED);
+
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("PUT")
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .header("if", format!("(<{token})"))
+                .body(Body::from("two"))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+
+    let (status, _, body) = env
+        .call(
+            Request::builder()
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(&body[..], b"two");
+    // Content-Length must match the body (Finder and rclone both check it).
+    let (status, headers, _) = env
+        .call(
+            Request::builder()
+                .method(Method::HEAD)
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(headers.get(header::CONTENT_LENGTH).unwrap(), "3");
+
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"UNLOCK").unwrap())
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .header("lock-token", format!("<{token}>"))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("PUT")
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::from("three"))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+
+    // GET of a folder is 405; PROPFIND lists it and includes content length and lock support.
+    let (status, headers, _) = env
+        .call(
+            Request::builder()
+                .uri("/dav/")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::METHOD_NOT_ALLOWED);
+    assert!(headers.get(header::ALLOW).is_some());
+
+    let (status, headers, body) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"PROPFIND").unwrap())
+                .uri("/dav/")
+                .header(header::AUTHORIZATION, &account_auth)
+                .header("depth", "1")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::MULTI_STATUS);
+    assert!(headers.get(header::CONTENT_LENGTH).is_some());
+    let xml = String::from_utf8_lossy(&body);
+    assert!(xml.contains("locked.txt"), "{xml}");
+    assert!(xml.contains("getcontentlength"), "{xml}");
+    assert!(xml.contains("supportedlock"), "{xml}");
+
+    // MKCOL of an existing folder is 405.
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"MKCOL").unwrap())
+                .uri("/dav/folder-exists")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::CREATED);
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method(Method::from_bytes(b"MKCOL").unwrap())
+                .uri("/dav/folder-exists")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::METHOD_NOT_ALLOWED);
+
+    // A large file keeps its Content-Length on GET.
+    let payload = vec![b'A'; 1_048_576];
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("PUT")
+                .uri("/dav/large.bin")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::from(payload.clone()))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::CREATED);
+    let (status, headers, body) = env
+        .call(
+            Request::builder()
+                .uri("/dav/large.bin")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(headers.get(header::CONTENT_LENGTH).unwrap(), "1048576");
+    assert_eq!(body.len(), 1_048_576);
+    assert_eq!(body, payload);
+
+    // App passwords: created once, hashed at rest, work for WebDAV, and stop working when revoked.
+    let (status, _, body) = env
+        .call(
+            Request::builder()
+                .method("POST")
+                .uri("/api/webdav/passwords")
+                .body(Body::from(r#"{"name":"Laptop"}"#))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(
+        status,
+        StatusCode::CREATED,
+        "{}",
+        String::from_utf8_lossy(&body)
+    );
+    let created: artcraft_cloud_types::WebDavPassword = json(&body);
+    assert_eq!(created.name, "Laptop");
+    let secret = created.password.expect("shown once");
+    assert!(secret.starts_with("accw_"), "{secret}");
+    let (status, _, body) = env
+        .call(
+            Request::builder()
+                .uri("/api/webdav/passwords")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    let listed: Vec<artcraft_cloud_types::WebDavPassword> = json(&body);
+    assert_eq!(listed.len(), 1);
+    assert!(
+        listed[0].password.is_none(),
+        "the secret is not stored or listed again"
+    );
+
+    let app_auth = format!(
+        "Basic {}",
+        base64::engine::general_purpose::STANDARD.encode(format!("admin:{secret}"))
+    );
+    let (status, _, body) = env
+        .call(
+            Request::builder()
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &app_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(&body[..], b"three");
+
+    // A second user cannot use this password, and the account password still works.
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("POST")
+                .uri("/api/users")
+                .body(Body::from(
+                    r#"{"username":"ada","password":"ada-password","role":"user"}"#,
+                ))
+                .unwrap(),
+        )
+        .await;
+    assert!(status.is_success(), "create ada {status}");
+    let ada_auth = format!(
+        "Basic {}",
+        base64::engine::general_purpose::STANDARD.encode(format!("ada:{secret}"))
+    );
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .uri("/dav/")
+                .header(header::AUTHORIZATION, &ada_auth)
+                .header("depth", "0")
+                .method(Method::from_bytes(b"PROPFIND").unwrap())
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .method("DELETE")
+                .uri(format!("/api/webdav/passwords/{}", created.id))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (status, _, _) = env
+        .call(
+            Request::builder()
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &app_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+
+    let (status, _, body) = env
+        .call(
+            Request::builder()
+                .uri("/dav/locked.txt")
+                .header(header::AUTHORIZATION, &account_auth)
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(&body[..], b"three");
+
+    // A live client sends many requests; only failed sign-ins are rate limited.
+    for i in 0..25 {
+        let (status, _, _) = env
+            .call(
+                Request::builder()
+                    .method(Method::from_bytes(b"PROPFIND").unwrap())
+                    .uri("/dav/")
+                    .header(header::AUTHORIZATION, &account_auth)
+                    .header("depth", "0")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await;
+        assert_eq!(
+            status,
+            StatusCode::MULTI_STATUS,
+            "successful request {i} must not be throttled"
+        );
+    }
+    let bad = format!(
+        "Basic {}",
+        base64::engine::general_purpose::STANDARD.encode("admin:wrong-password-xx")
+    );
+    let mut last = StatusCode::UNAUTHORIZED;
+    for _ in 0..25 {
+        let (status, _, _) = env
+            .call(
+                Request::builder()
+                    .method(Method::from_bytes(b"PROPFIND").unwrap())
+                    .uri("/dav/")
+                    .header(header::AUTHORIZATION, &bad)
+                    .header("depth", "0")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await;
+        last = status;
+        if status == StatusCode::TOO_MANY_REQUESTS {
+            break;
+        }
+    }
+    assert_eq!(
+        last,
+        StatusCode::TOO_MANY_REQUESTS,
+        "failed sign-ins are still rate limited"
+    );
 }
 
 trait StatusParts {
@@ -1346,17 +1746,37 @@ async fn apps_are_added_updated_blocked_and_rolled_back_at_runtime() {
     let (status, _, _) = env.call(send("POST", "/api/admin/apps/democraft/install", r#"{"version":"1.0.0"}"#)).await;
     assert_eq!(status, StatusCode::ACCEPTED);
     let demo = wait_for_job().await;
-    assert_eq!((demo.installed.as_deref(), demo.signature.as_deref(), demo.update.as_deref()), (Some("1.0.0"), Some("verified"), Some("1.1.0")));
+    assert_eq!((demo.installed.as_deref(), demo.signature.as_deref(), demo.update.as_deref(), demo.auto_update), (Some("1.0.0"), Some("verified"), Some("1.1.0"), false));
     let (_, _, body) = env.call(get("/api/catalog")).await;
     let catalog: Vec<artcraft_cloud_types::AppStatus> = json(&body);
     assert!(catalog.iter().any(|a| a.id == "democraft" && a.installed && a.extensions == ["demo"]));
     let (status, _, body) = env.call(get("/apps/democraft/")).await;
     assert_eq!(status, StatusCode::OK);
     assert!(String::from_utf8_lossy(&body).contains("DemoCraft 1.0.0"));
-    let (status, _, _) = env.call(send("POST", "/api/admin/apps/democraft/install", "{}")).await;
-    assert_eq!(status, StatusCode::ACCEPTED);
-    let demo = wait_for_job().await;
-    assert_eq!((demo.installed.as_deref(), demo.previous.as_deref(), demo.can_roll_back), (Some("1.1.0"), Some("1.0.0"), true));
+    // Check now without auto-update does not install the new version.
+    env.call(send("POST", "/api/admin/apps/refresh", "")).await;
+    let (_, _, body) = env.call(get("/api/admin/apps")).await;
+    assert_eq!(admin(&body).apps.iter().find(|a| a.id == "democraft").unwrap().installed.as_deref(), Some("1.0.0"));
+    // Turning auto-update on, then Check now, installs 1.1.0 (the 6-hour loop does the same, and also runs at start).
+    let (status, _, body) = env.call(send("PUT", "/api/admin/apps/democraft/settings", r#"{"auto_update":true}"#)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(admin(&body).apps.iter().find(|a| a.id == "democraft").unwrap().auto_update);
+    crate::http::apps::apply_auto_updates(&env.state).await;
+    let demo = {
+        let mut found = None;
+        for _ in 0..200 {
+            let (_, _, body) = env.call(get("/api/admin/apps")).await;
+            let app = admin(&body).apps.iter().find(|a| a.id == "democraft").cloned().unwrap();
+            if app.installed.as_deref() == Some("1.1.0") && app.job.as_ref().is_none_or(|j| j.done) {
+                assert!(app.job.as_ref().and_then(|j| j.error.clone()).is_none(), "{:?}", app.job);
+                found = Some(app);
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+        }
+        found.expect("auto-update did not install 1.1.0")
+    };
+    assert_eq!((demo.installed.as_deref(), demo.previous.as_deref(), demo.can_roll_back, demo.auto_update), (Some("1.1.0"), Some("1.0.0"), true, true));
     let (_, _, body) = env.call(get("/apps/democraft/")).await;
     assert!(String::from_utf8_lossy(&body).contains("DemoCraft 1.1.0"));
 
@@ -2093,4 +2513,178 @@ async fn automatic_mailboxes_can_be_turned_off() {
     fake_mailcraft(&env);
     let (_, _, body) = env.call(Request::builder().uri("/apps/mailcraft/").body(Body::empty()).unwrap()).await;
     assert!(String::from_utf8_lossy(&body).contains("handed out by an administrator"));
+}
+
+#[tokio::test]
+async fn updates_page_backs_up_updates_everything_and_rolls_back() {
+    use crate::registry::{cloud_version, public_key, sign};
+    use artcraft_cloud_types::{AdminUpdates, UpdateRecord};
+    use sha2::{Digest, Sha256};
+
+    let engine = base64::engine::general_purpose::STANDARD;
+    let registry_seed = engine.encode([7u8; 32]);
+    let app_seed = engine.encode([9u8; 32]);
+    let (base, files) = fake_registry::start().await;
+    let registry_url = format!("{base}/apps.json");
+    let env = Env::boot_with(|config| {
+        config.registry = crate::registry::RegistryConfig { url: registry_url.clone(), keys: vec![public_key(&registry_seed).unwrap()], custom_keys: true };
+    })
+    .await;
+    let data = env.state.config.data_dir.clone();
+    let get = |uri: &str| Request::builder().uri(uri).body(Body::empty()).unwrap();
+    let send = |method: &str, uri: &str, body: &str| Request::builder().method(method).uri(uri).body(Body::from(body.to_string())).unwrap();
+    let mut versions = Vec::new();
+    for version in ["1.0.0", "1.1.0"] {
+        let zip = fake_registry::zip(version);
+        let sha = hex::encode(Sha256::digest(&zip));
+        let asset = format!("democraft-web-{version}.zip");
+        let sums = format!("{sha}  {asset}\n");
+        let mut files = files.lock().unwrap();
+        files.insert(format!("democraft/{version}/SHA256SUMS.txt.sig"), sign(sums.as_bytes(), &app_seed).unwrap().into_bytes());
+        files.insert(format!("democraft/{version}/SHA256SUMS.txt"), sums.into_bytes());
+        files.insert(format!("democraft/{version}/{asset}"), zip);
+        versions.push(serde_json::json!({"version": version, "tag": format!("v{version}"), "asset": asset, "url": format!("{base}/democraft/{version}/{asset}"), "sha256": sha, "signed": "ed25519", "status": "ok"}));
+    }
+    let new_digest = format!("sha256:{}", "b".repeat(64));
+    let old_digest = format!("sha256:{}", "c".repeat(64));
+    let publish = |serial: u64, recommended: &str| {
+        let now = crate::registry::unix_now();
+        let registry = serde_json::json!({"schema": 1, "serial": serial, "issued": now, "expires": now + 30 * 86400, "apps": [{
+            "id": "democraft", "title": "DemoCraft", "publisher": "Test", "owner": "test", "repo": "democraft", "blurb": "A demo",
+            "extensions": ["demo"], "bridge": true, "keys": {"ed25519": [public_key(&app_seed).unwrap()]}, "recommended": recommended, "versions": versions,
+        }], "cloud": {"image": "ghcr.io/gheiler/artcraft-cloud", "versions": [
+            {"version": cloud_version(), "digest": old_digest},
+            {"version": "99.0.0", "digest": new_digest},
+        ]}});
+        let bytes = serde_json::to_vec_pretty(&registry).unwrap();
+        let mut files = files.lock().unwrap();
+        files.insert("apps.json.sig".into(), sign(&bytes, &registry_seed).unwrap().into_bytes());
+        files.insert("apps.json".into(), bytes);
+    };
+    let view = |body: &[u8]| -> AdminUpdates { json(body) };
+    let wait = || async {
+        for _ in 0..400 {
+            let (_, _, body) = env.call(get("/api/admin/updates")).await;
+            let v = view(&body);
+            if v.job.as_ref().is_some_and(|j| j.done) {
+                return v;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+        }
+        panic!("the update did not finish");
+    };
+
+    // DemoCraft 1.0.0 installed; the registry then recommends 1.1.0 and artcraftCloud 99.0.0.
+    publish(5, "1.0.0");
+    env.call(send("POST", "/api/admin/apps/refresh", "")).await;
+    assert_eq!(env.call(send("POST", "/api/admin/apps/democraft/install", "{}")).await.0, StatusCode::ACCEPTED);
+    for _ in 0..200 {
+        if crate::read_manifest(&data).apps.get("democraft").is_some_and(|r| r.version == "1.0.0") && env.state.app_jobs.lock().unwrap().values().all(|j| j.done) {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+    }
+    publish(6, "1.1.0");
+    let (status, _, body) = env.call(send("POST", "/api/admin/updates/check", "")).await;
+    assert_eq!(status, StatusCode::OK);
+    let v = view(&body);
+    assert_eq!((v.server.installed.as_str(), v.server.update.as_deref(), v.server.mode.as_str()), (cloud_version(), Some("99.0.0"), "manual"));
+    assert_eq!(v.server.reference.as_deref(), Some(format!("ghcr.io/gheiler/artcraft-cloud:99.0.0@{new_digest}").as_str()));
+    let demo = v.apps.iter().find(|a| a.id == "democraft").unwrap();
+    assert_eq!((demo.installed.as_deref(), demo.update.as_deref()), (Some("1.0.0"), Some("1.1.0")));
+
+    // Super admin only, and only with the CSRF header.
+    env.call(send("POST", "/api/users", r#"{"username":"ada","password":"ada-password","role":"admin"}"#)).await;
+    let ada = env.login("ada", "ada-password").await;
+    for (method, uri) in [("GET", "/api/admin/updates"), ("POST", "/api/admin/updates/apply"), ("POST", "/api/admin/updates/rollback"), ("POST", "/api/admin/updates/backup")] {
+        let mut req = send(method, uri, "");
+        req.headers_mut().insert(header::COOKIE, ada.parse().unwrap());
+        assert_eq!(env.call(req).await.0, StatusCode::FORBIDDEN, "{uri} is for the super admin");
+    }
+    let mut forged = Request::builder().method("POST").uri("/api/admin/updates/apply").header(header::COOKIE, env.cookie.as_str()).body(Body::empty()).unwrap();
+    forged.headers_mut().insert(header::CONTENT_TYPE, "application/json".parse().unwrap());
+    let response = env.app.clone().oneshot(forged).await.unwrap();
+    assert_eq!(response.status(), StatusCode::FORBIDDEN, "no X-Requested-With");
+
+    // Without the host helper (manual): Update backs up and updates the apps only.
+    let (status, _, _) = env.call(send("POST", "/api/admin/updates/apply", "")).await;
+    assert_eq!(status, StatusCode::ACCEPTED);
+    let v = wait().await;
+    let job = v.job.clone().unwrap();
+    assert_eq!((job.phase.as_str(), job.error.as_deref()), ("done", None));
+    assert_eq!(crate::read_manifest(&data).apps["democraft"].version, "1.1.0");
+    assert_eq!(v.backups.len(), 1);
+    assert!(data.join("backups").join(&v.backups[0].id).join("db.sqlite").is_file());
+    let last: UpdateRecord = v.last.clone().unwrap();
+    assert_eq!((last.server_to.as_deref(), last.apps.len(), last.backup.as_deref()), (None, 1, Some(v.backups[0].id.as_str())));
+    assert!(!data.join("updates/request.json").exists(), "manual servers get no host request");
+    // The backup is a real copy of the database.
+    let copy = rusqlite::Connection::open(data.join("backups").join(&v.backups[0].id).join("db.sqlite")).unwrap();
+    let users: i64 = copy.query_row("SELECT COUNT(*) FROM users", [], |r| r.get(0)).unwrap();
+    assert_eq!(users, 2);
+
+    // Roll back: the app goes back; the database is restored only together with the server.
+    let (status, _, _) = env.call(send("POST", "/api/admin/updates/rollback", r#"{"restore_data":true}"#)).await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+    let (status, _, body) = env.call(send("POST", "/api/admin/updates/rollback", "{}")).await;
+    assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+    assert_eq!(crate::read_manifest(&data).apps["democraft"].version, "1.0.0");
+    assert!(view(&body).last.unwrap().rolled_back);
+    assert_eq!(env.call(send("POST", "/api/admin/updates/rollback", "{}")).await.0, StatusCode::CONFLICT, "nothing left to roll back");
+
+    // With the host helper (compose): the server part becomes a request for the host.
+    std::fs::write(data.join("updates/updater.json"), r#"{"kind":"compose","version":1}"#).unwrap();
+    let (status, _, _) = env.call(send("POST", "/api/admin/updates/apply", "")).await;
+    assert_eq!(status, StatusCode::ACCEPTED);
+    let v = wait().await;
+    let job = v.job.clone().unwrap();
+    assert_eq!((job.phase.as_str(), job.error.as_deref()), ("server", None));
+    assert_eq!((v.server.mode.as_str(), v.server.pending.as_deref()), ("compose", Some("99.0.0")));
+    assert_eq!(v.last.as_ref().unwrap().server_to.as_deref(), Some("99.0.0"));
+    assert_eq!(v.backups.len(), 2);
+    let request = std::fs::read(data.join("updates/request.json")).unwrap();
+    let registry: artcraft_cloud_types::registry::Registry = serde_json::from_slice(&files.lock().unwrap()["apps.json"]).unwrap();
+    let now = crate::registry::unix_now();
+    let checked = crate::updates::check_request(&request, std::slice::from_ref(&registry), now).unwrap();
+    assert_eq!((checked.action.as_str(), checked.reference.as_str()), ("update", format!("ghcr.io/gheiler/artcraft-cloud:99.0.0@{new_digest}").as_str()));
+    assert_eq!(env.call(send("POST", "/api/admin/updates/apply", "")).await.0, StatusCode::CONFLICT, "one request at a time");
+    // The rollback waits until the new server really runs.
+    assert_eq!(env.call(send("POST", "/api/admin/updates/rollback", "{}")).await.0, StatusCode::CONFLICT);
+
+    // The host helper's check: another image, another digest, a blocked or unlisted version, or a
+    // backup restore on an update are all refused.
+    let edit = |change: &dyn Fn(&mut serde_json::Value)| {
+        let mut value: serde_json::Value = serde_json::from_slice(&request).unwrap();
+        change(&mut value);
+        serde_json::to_vec(&value).unwrap()
+    };
+    let refused = |bytes: Vec<u8>, reg: &artcraft_cloud_types::registry::Registry| crate::updates::check_request(&bytes, std::slice::from_ref(reg), now).is_err();
+    assert!(refused(edit(&|v| v["reference"] = serde_json::json!(format!("docker.io/evil/artcraft-cloud:99.0.0@{new_digest}"))), &registry));
+    assert!(refused(edit(&|v| { v["digest"] = serde_json::json!(old_digest); v["reference"] = serde_json::json!(format!("ghcr.io/gheiler/artcraft-cloud:99.0.0@{old_digest}")) }), &registry));
+    assert!(refused(edit(&|v| { v["version"] = serde_json::json!("98.0.0"); v["reference"] = serde_json::json!(format!("ghcr.io/gheiler/artcraft-cloud:98.0.0@{new_digest}")) }), &registry));
+    assert!(refused(edit(&|v| v["restore_backup"] = serde_json::json!("1700000000-abcdef")), &registry));
+    assert!(refused(edit(&|v| v["id"] = serde_json::json!("../../etc")), &registry));
+    let mut blocked = registry.clone();
+    let cloud = blocked.cloud.as_mut().unwrap();
+    cloud.versions[1].status = artcraft_cloud_types::registry::VersionStatus::Blocked;
+    cloud.versions[1].reason = Some("broken".into());
+    blocked.serial += 1;
+    assert!(refused(request.clone(), &blocked), "blocked in the newest registry");
+    assert!(crate::updates::check_request(&request, &[blocked.clone(), registry.clone()], now).is_err(), "the newest registry decides");
+    let mut expired = registry.clone();
+    expired.expires = 1;
+    assert!(refused(request.clone(), &expired), "no update from an expired registry");
+
+    // Once the host reports on the request, it is no longer pending.
+    std::fs::write(data.join("updates/status.json"), format!(r#"{{"id":"{}","state":"failed","version":"99.0.0","message":"x","at":1}}"#, checked.id)).unwrap();
+    let (_, _, body) = env.call(get("/api/admin/updates")).await;
+    let v = view(&body);
+    assert_eq!((v.server.pending.as_deref(), v.server.status.as_ref().map(|s| s.state.as_str())), (None, Some("failed")));
+    // The host never switched, so a rollback puts back the apps only (and no database).
+    assert_eq!(env.call(send("POST", "/api/admin/updates/rollback", r#"{"restore_data":true}"#)).await.0, StatusCode::UNPROCESSABLE_ENTITY);
+    let (status, _, _) = env.call(send("POST", "/api/admin/updates/rollback", "{}")).await;
+    assert_eq!(status, StatusCode::OK);
+    let v = wait().await;
+    assert!(v.last.as_ref().unwrap().rolled_back);
+    assert_eq!(v.server.pending, None, "no new request for the host");
 }

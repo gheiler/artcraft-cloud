@@ -144,6 +144,52 @@ impl Store {
         Ok(entry_of(rel, false, size, &etag))
     }
 
+    /// Create `rel` and every missing folder above it (uploading a folder). Folders that exist
+    /// are kept; a file in the way is an error.
+    pub fn mkdir_p(&self, owner: i64, rel: &RelPath) -> Result<(), Error> {
+        let root = self.ensure_home(owner)?;
+        let mut at = RelPath::root();
+        for segment in rel.as_str().split('/').filter(|s| !s.is_empty()) {
+            at = at.join_name(segment)?;
+            let dest = contained_parent(&root, &at)?;
+            match fs::symlink_metadata(&dest) {
+                Ok(meta) if meta.is_dir() => continue,
+                Ok(_) => return Err(Error::Exists),
+                Err(err) if err.kind() == io::ErrorKind::NotFound => {
+                    // Parallel uploads into the same new folder race here: losing is fine.
+                    match fs::create_dir(&dest) {
+                        Ok(()) => {
+                            self.db.next_file_etag(owner, at.as_str(), true)?;
+                        }
+                        Err(err) if err.kind() == io::ErrorKind::AlreadyExists && fs::symlink_metadata(&dest).map(|m| m.is_dir()).unwrap_or(false) => {}
+                        Err(err) => return Err(Error::Io(err)),
+                    }
+                }
+                Err(err) => return Err(Error::Io(err)),
+            }
+        }
+        Ok(())
+    }
+
+    /// `name` if nothing in `dir` has it, else `name (1)`, `name (2)`… (before the extension).
+    pub fn free_name(&self, owner: i64, dir: &RelPath, name: &str) -> Result<String, Error> {
+        let root = self.ensure_home(owner)?;
+        let (base, ext) = match name.rfind('.') {
+            Some(at) if at > 0 => (&name[..at], &name[at..]),
+            _ => (name, ""),
+        };
+        let mut candidate = name.to_string();
+        for n in 1..10_000 {
+            let rel = dir.join_name(&candidate)?;
+            let dest = contained_parent(&root, &rel)?;
+            if fs::symlink_metadata(&dest).is_err() {
+                return Ok(candidate);
+            }
+            candidate = format!("{base} ({n}){ext}");
+        }
+        Err(Error::Exists)
+    }
+
     pub fn rename(&self, owner: i64, from: &RelPath, new_name: &str) -> Result<FileEntry, Error> {
         let name = single_name(new_name)?;
         let dest = from.parent().join_name(&name)?;
@@ -175,6 +221,7 @@ impl Store {
         fs::rename(&src, &dst)?;
         self.db.rewrite_meta_prefix(owner, from.as_str(), dest.as_str())?;
         self.db.rewrite_share_prefix(owner, from.as_str(), dest.as_str())?;
+        self.db.rewrite_star_prefix(owner, from.as_str(), dest.as_str())?;
         let etag = self.db.ensure_etag(owner, dest.as_str(), meta.is_dir())?;
         let size = if meta.is_dir() { 0 } else { meta.len() };
         Ok(entry_of(dest, meta.is_dir(), size, &etag))
@@ -220,6 +267,7 @@ impl Store {
         self.db.insert_trash(&id, owner, rel.as_str(), name, meta.is_dir(), size)?;
         self.db.delete_meta_tree(owner, rel.as_str())?;
         self.db.delete_share_tree(owner, rel.as_str())?;
+        self.db.delete_star_tree(owner, rel.as_str())?;
         Ok(())
     }
 
@@ -231,10 +279,14 @@ impl Store {
             let parent = root.join(rel.parent().to_path());
             fs::create_dir_all(&parent)?;
         }
+        // The name may have been taken again since (a file saved over it, or the same name
+        // uploaded): the item comes back beside it as `name (1)` rather than not at all.
+        let rel = if contained_parent(&root, &rel)?.exists() {
+            rel.parent().join_name(&self.free_name(owner, &rel.parent(), &row.name)?)?
+        } else {
+            rel
+        };
         let dest = contained_parent(&root, &rel)?;
-        if dest.exists() {
-            return Err(Error::Exists);
-        }
         let src = self.trash_root.join(owner.to_string()).join(id).join(&row.name);
         fs::rename(&src, &dest)?;
         let _ = fs::remove_dir_all(self.trash_root.join(owner.to_string()).join(id));

@@ -18,6 +18,7 @@ ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
 flate2 = "1"
 fs2 = "0.4"
 chacha20poly1305 = "0.10"
+crc32fast = "1"
 futures-util = "0.3"
 hex = "0.4"
 hmac = "0.12"

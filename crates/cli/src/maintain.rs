@@ -9,14 +9,14 @@ use artcraft_cloud_server::apps::{expected_sha256, file_sha256, openpgp_fingerpr
 use artcraft_cloud_server::registry::{self, unix_now, USER_AGENT};
 use artcraft_cloud_types::registry::{Registry, RegistryApp, RegistryIcon, RegistryVersion, ReleaseKeys, VersionStatus, REGISTRY_SCHEMA};
 
-/// How long a signed registry stays valid. CI renews it monthly.
+/// How long a signed registry stays valid. CI renews it weekly.
 pub const VALID_DAYS: i64 = 120;
 pub const KEY_ENV: &str = "ARTCRAFT_REGISTRY_SIGNING_KEY";
 
 pub fn load(path: &Path) -> Result<Registry, String> {
     match fs::read(path) {
         Ok(bytes) => serde_json::from_slice(&bytes).map_err(|err| format!("{}: {err}", path.display())),
-        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(Registry { schema: REGISTRY_SCHEMA, serial: 0, issued: 0, expires: 1, apps: Vec::new() }),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(Registry { schema: REGISTRY_SCHEMA, serial: 0, issued: 0, expires: 1, apps: Vec::new(), cloud: None }),
         Err(err) => Err(format!("{}: {err}", path.display())),
     }
 }
@@ -297,6 +297,148 @@ pub async fn add_version(path: &Path, new: NewVersion, key_file: Option<&Path>) 
     save(path, &mut reg, key_file)
 }
 
+/// The digest ghcr.io serves for `ghcr.io/gheiler/artcraft-cloud:<version>` (anonymous pull token).
+pub async fn ghcr_digest(version: &str) -> Result<String, String> {
+    let repo = artcraft_cloud_types::registry::CLOUD_IMAGE.trim_start_matches("ghcr.io/");
+    let client = reqwest::Client::builder().user_agent(USER_AGENT).build().map_err(|err| err.to_string())?;
+    let token: serde_json::Value = client.get(format!("https://ghcr.io/token?scope=repository:{repo}:pull")).send().await.map_err(|err| err.to_string())?.json().await.map_err(|err| err.to_string())?;
+    let token = token.get("token").and_then(|t| t.as_str()).ok_or("ghcr.io gave no pull token")?.to_string();
+    let url = format!("https://ghcr.io/v2/{repo}/manifests/{version}");
+    let response = client
+        .head(&url)
+        .bearer_auth(token)
+        .header("Accept", "application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json")
+        .send()
+        .await
+        .map_err(|err| format!("{url}: {err}"))?;
+    if !response.status().is_success() {
+        return Err(format!("{url}: {} (is v{version} published?)", response.status()));
+    }
+    let digest = response.headers().get("docker-content-digest").and_then(|v| v.to_str().ok()).ok_or("ghcr.io sent no Docker-Content-Digest")?.to_string();
+    if !artcraft_cloud_types::registry::valid_digest(&digest) {
+        return Err(format!("unexpected digest {digest:?}"));
+    }
+    Ok(digest)
+}
+
+/// `registry add-cloud-version`: list an artcraftCloud release (its image digest) for the Updates
+/// page, and optionally recommend it.
+pub async fn add_cloud_version(path: &Path, version: &str, digest: Option<String>, recommend: bool, replace: bool, key_file: Option<&Path>) -> Result<(), String> {
+    use artcraft_cloud_types::registry::{CloudVersion, RegistryCloud, CLOUD_IMAGE};
+    let version = version.trim_start_matches('v').to_string();
+    let mut reg = load(path)?;
+    if reg.cloud.as_ref().and_then(|c| c.version(&version)).is_some() && !replace {
+        return Err(format!("artcraftCloud {version} is already listed (--replace to recompute it)"));
+    }
+    let digest = match digest {
+        Some(d) => d,
+        None => ghcr_digest(&version).await?,
+    };
+    println!("artcraftCloud {version}: {CLOUD_IMAGE}@{digest}");
+    let cloud = reg.cloud.get_or_insert_with(|| RegistryCloud { image: CLOUD_IMAGE.into(), recommended: None, versions: Vec::new() });
+    cloud.versions.retain(|v| v.version != version);
+    cloud.versions.push(CloudVersion { version: version.clone(), digest, status: VersionStatus::Ok, reason: None });
+    cloud.versions.sort_by(|a, b| artcraft_cloud_types::registry::compare_versions(&a.version, &b.version));
+    if recommend {
+        cloud.recommended = Some(version);
+    }
+    save(path, &mut reg, key_file)
+}
+
+/// What `registry bump` did for one app.
+#[derive(Debug, PartialEq)]
+pub enum BumpOutcome {
+    /// A newer release was checked, listed and recommended.
+    Added { from: Option<String>, to: String },
+    /// The latest release is already listed (or older than what is listed).
+    UpToDate { latest: String },
+    /// The latest release could not be listed (no web archive, bad or missing signature, …).
+    Failed { latest: Option<String>, error: String },
+}
+
+/// The version a release tag stands for, when it is a plain release (`v1.2.3` or `1.2.3`): no
+/// nightlies or other pre-releases, which `releases/latest` already leaves out.
+pub fn release_version(tag: &str) -> Option<String> {
+    let v = tag.trim().trim_start_matches('v');
+    let parts: Vec<&str> = v.split('.').collect();
+    (parts.len() >= 2 && parts.iter().all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))).then(|| v.to_string())
+}
+
+/// Whether `latest` should be added on top of what the app lists already.
+pub fn needs_bump(app: &RegistryApp, latest: &str) -> bool {
+    use std::cmp::Ordering;
+    app.version(latest).is_none() && app.versions.iter().all(|v| artcraft_cloud_types::registry::compare_versions(latest, &v.version) == Ordering::Greater)
+}
+
+/// The tag of an app's latest GitHub release (not a draft or a pre-release).
+async fn latest_release_tag(owner: &str, repo: &str) -> Result<String, String> {
+    let url = format!("{}/repos/{owner}/{repo}/releases/latest", std::env::var("GITHUB_API_URL").unwrap_or_else(|_| "https://api.github.com".into()));
+    let client = reqwest::Client::builder().user_agent(USER_AGENT).build().map_err(|err| err.to_string())?;
+    let mut request = client.get(&url).header("Accept", "application/vnd.github+json").header("X-GitHub-Api-Version", "2022-11-28");
+    // A token only raises the rate limit (60 an hour without); the repositories are public.
+    if let Some(token) = ["GITHUB_TOKEN", "GH_TOKEN"].iter().find_map(|k| std::env::var(k).ok().filter(|t| !t.is_empty())) {
+        request = request.bearer_auth(token);
+    }
+    let response = request.send().await.map_err(|err| format!("{url}: {err}"))?;
+    if !response.status().is_success() {
+        return Err(format!("{url}: {}", response.status()));
+    }
+    let body: serde_json::Value = response.json().await.map_err(|err| format!("{url}: {err}"))?;
+    body.get("tag_name").and_then(|t| t.as_str()).map(str::to_string).ok_or_else(|| format!("{url}: no tag_name"))
+}
+
+/// `registry bump`: for every app (or the ones named), look up its latest GitHub release and, when
+/// it is newer than every listed version, list it (download, checksum and the publisher's
+/// signature with the pinned keys, exactly as `add-version`) and make it the recommended version.
+/// A release that fails those checks is reported and skipped; the other apps still move on.
+pub async fn bump(path: &Path, only: &[String], dry_run: bool, key_file: Option<&Path>) -> Result<Vec<(String, BumpOutcome)>, String> {
+    let reg = load(path)?;
+    for id in only {
+        if reg.app(id).is_none() {
+            return Err(format!("{id} is not in the registry"));
+        }
+    }
+    let mut report = Vec::new();
+    for app in reg.apps.iter().filter(|a| only.is_empty() || only.contains(&a.id)) {
+        let outcome = match latest_release_tag(&app.owner, &app.repo).await {
+            Err(error) => BumpOutcome::Failed { latest: None, error },
+            Ok(tag) => match release_version(&tag) {
+                None => BumpOutcome::Failed { latest: Some(tag.clone()), error: format!("latest release tag {tag} is not a plain version") },
+                Some(version) if !needs_bump(app, &version) => BumpOutcome::UpToDate { latest: version },
+                Some(version) if dry_run => BumpOutcome::Added { from: app.recommended.clone(), to: version },
+                Some(version) => {
+                    let new = NewVersion { app: app.id.clone(), version: version.clone(), tag: Some(tag), asset: None, url: None, recommend: true, trust_key: false, min_cloud: None, max_cloud: None, replace: false };
+                    match add_version(path, new, key_file).await {
+                        Ok(()) => BumpOutcome::Added { from: app.recommended.clone(), to: version },
+                        Err(error) => BumpOutcome::Failed { latest: Some(version), error },
+                    }
+                }
+            },
+        };
+        match &outcome {
+            BumpOutcome::Added { from, to } => println!("{}: {} -> {to}{}", app.id, from.as_deref().unwrap_or("none"), if dry_run { " (dry run)" } else { "" }),
+            BumpOutcome::UpToDate { latest } => println!("{}: up to date (latest release {latest})", app.id),
+            BumpOutcome::Failed { latest, error } => println!("{}: NOT bumped{}: {error}", app.id, latest.as_deref().map(|v| format!(" to {v}")).unwrap_or_default()),
+        }
+        report.push((app.id.clone(), outcome));
+    }
+    Ok(report)
+}
+
+/// The bump report as Markdown, for the pull request the registry workflow opens.
+pub fn bump_markdown(report: &[(String, BumpOutcome)]) -> String {
+    let mut out = String::new();
+    for (id, outcome) in report {
+        let line = match outcome {
+            BumpOutcome::Added { from, to } => format!("- **{id}**: {} → **{to}** (checked and recommended)\n", from.as_deref().unwrap_or("none")),
+            BumpOutcome::UpToDate { latest } => format!("- {id}: up to date ({latest})\n"),
+            BumpOutcome::Failed { latest, error } => format!("- ⚠️ **{id}**: not bumped{}: {error}\n", latest.as_deref().map(|v| format!(" to {v}")).unwrap_or_default()),
+        };
+        out.push_str(&line);
+    }
+    out
+}
+
 /// What `registry block` / `registry set-status` changes on one version.
 pub struct StatusChange {
     pub status: VersionStatus,
@@ -387,6 +529,25 @@ async fn download(url: &str, dest: &Path) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bump_picks_only_newer_plain_releases() {
+        assert_eq!(release_version("v0.19.1").as_deref(), Some("0.19.1"));
+        assert_eq!(release_version("0.3.5").as_deref(), Some("0.3.5"));
+        assert_eq!(release_version("v0.19.1-nightly.20261201.4659.1.g14112e7"), None);
+        assert_eq!(release_version("latest"), None);
+        let reg = load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../registry/apps.json")).unwrap();
+        let word = reg.app("wordcraft").unwrap();
+        let newest = word.versions.iter().map(|v| v.version.clone()).max_by(|a, b| artcraft_cloud_types::registry::compare_versions(a, b)).unwrap();
+        assert!(!needs_bump(word, &newest), "already listed");
+        assert!(!needs_bump(word, "0.0.1"), "older than what is listed");
+        assert!(needs_bump(word, "99.0.0"));
+        let md = bump_markdown(&[
+            ("wordcraft".into(), BumpOutcome::Added { from: Some("0.18.1".into()), to: "0.19.1".into() }),
+            ("cadcraft".into(), BumpOutcome::Failed { latest: Some("0.21.0".into()), error: "no SHA256SUMS.txt".into() }),
+        ]);
+        assert!(md.contains("0.18.1 → **0.19.1**") && md.contains("not bumped to 0.21.0"));
+    }
 
     #[test]
     fn keys_sign_and_status_changes_bump_the_serial() {

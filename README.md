@@ -8,15 +8,17 @@ save straight into it.
 ![artcraftCloud drive and app launcher](docs/screenshots/drive.png)
 
 - **One Rust binary** (axum + SQLite), files stored as plain folders on disk, about **8–12 MB of RAM** idle.
-- **A drive in Rust/wasm** (Leptos, no JavaScript framework): folders, upload, download, rename,
-  move, copy, trash, sharing, and an app launcher.
+- **A drive in Rust/wasm** (Leptos, no JavaScript framework): folders, upload (drag and drop
+  anywhere, whole folders, progress, cancel), multi-select with bulk actions, folders and selections
+  downloaded as a streamed zip, rename, move, copy, star, a trash that empties itself after 30 days,
+  Recent and Starred views, storage used, sharing, and an app launcher ([details](docs/files.md)).
 - **Multi-user**: argon2id passwords, cookie sessions, admins who create and disable accounts, and one
   super admin who alone makes or removes admins.
 - **Sharing**: with other users or groups (view or edit), a *Shared* view, and public links (view or
   edit, optional password and expiry).
 - **Apps full screen** at their own address (`/open/Reports/q3.xlsx`), with a back arrow to the drive,
   and app options (author name, initials…) kept per user on the server.
-- **WebDAV** at `/dav/` for desktop clients and, later, the apps' own cloud pages.
+- **WebDAV** at `/dav/` for desktop clients, with a **Connect to your computer** page (`/connect`) that gives the address, app passwords and setup steps, and later the apps' own cloud pages.
 - **Safe saves**: every write carries an ETag. If someone else changed the file meanwhile, the
   shell keeps theirs and offers *Save a copy* for yours.
 - **App updates** from a signed trust list (`registry/apps.json`, ed25519), with SHA-256 and publisher
@@ -86,7 +88,8 @@ Docker, opens 22/80/443 in ufw, runs artcraftCloud behind Caddy (automatic Let's
 saves the admin login to `/root/artcraft-admin-password.txt`. Set `ARTCRAFT_MAIL=1` to also start
 Stalwart, connected for you, with a mailbox for everyone ([docs/mail.md](docs/mail.md)).
 `deploy/cloud-init/check.sh` dry-runs it. The recipe pulls the image of its own release
-([docs/releasing.md](docs/releasing.md)).
+([docs/releasing.md](docs/releasing.md)). Later, the super admin's **Updates** page backs up the
+database and updates artcraftCloud and every app in one step, with rollback ([docs/updates.md](docs/updates.md)).
 
 ## Apps
 
@@ -159,7 +162,7 @@ they cannot use the signed-in session. See [docs/sideloaded-apps.md](docs/sidelo
 - **Groups** are managed under *People* by admins. Sharing with a group gives every member access; a
   member who leaves loses it.
 - **Addresses.** `/files/<folder>` is a folder, `/open/<path>?app=<app>` a document, `/new/<app>` a new
-  one (it moves to `/open/…` after the first save), `/shared`, `/trash`, `/people`, `/mail`, `/admin/apps`, `/settings`, `/s/<token>` a
+  one (it moves to `/open/…` after the first save), `/shared`, `/trash`, `/people`, `/mail`, `/admin/apps`, `/settings`, `/connect`, `/s/<token>` a
   public link. Opened from the drive, a document has a bar with a back arrow; opened from a link, it
   gets a small home button you can drag and fold away.
 - **Autosave.** On by default (switch in *Settings* for every app, and in the document bar per app,
@@ -179,11 +182,14 @@ on the server (`GET`/`PUT /api/preferences`), so it follows you between browsers
 
 - **Theme**: System, Light or Dark. The shell switches at once (SnowUI-Dark tokens from the SnowUI
   Figma file's dark mode; *System* follows `prefers-color-scheme`).
-- **Interface language**: *Same as the browser* or one of 44 languages, the union of what the apps
+- **Interface language**: *Same as the browser* or one of 49 languages, the union of what the apps
   ship (WordCraft 29, PdfCraft 36, GridCraft 19, CADCraft 19, LightCraft 18, CalendarCraft 6). Each app only gets a
-  language it has; the page shows which. The shell itself is translated into **English, German,
-  Spanish, French, Italian and Brazilian Portuguese** (`crates/shell/locales/*.tsv`, English source
-  text as the key, English fallback); for another language it shows English. A change reloads the page.
+  language it has; the page shows which. The shell itself is translated into **all 24 official EU
+  languages** (Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German,
+  Greek, Hungarian, Irish, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian,
+  Slovak, Slovenian, Spanish, Swedish) plus Brazilian Portuguese (`crates/shell/locales/*.tsv`,
+  English source text as the key, English fallback: a string added later and not yet translated shows
+  in English); for another language it shows English. A change reloads the page.
 - **Name and initials** for comments, tracked changes and document properties (empty = your account
   name and its initials).
 - **Measurement units**: each app's default, inches, centimeters, millimeters or points.
@@ -260,6 +266,7 @@ switch on the next request; no restart. No GitHub API calls are made, so no toke
 | `ARTCRAFT_COOKIE_SECURE` | `auto` | `1` / `0` to force |
 | `ARTCRAFT_SESSION_HOURS` | `336` | |
 | `ARTCRAFT_MAX_UPLOAD_MB` | `512` | |
+| `ARTCRAFT_TRASH_DAYS` | `30` | Days a deleted item stays in the trash before it is removed for good; `0` keeps it until someone deletes it ([docs/files.md](docs/files.md#trash)) |
 | `ARTCRAFT_SKIP_APP_SYNC` | | `1` skips the first-start download of the default apps |
 | `ARTCRAFT_REGISTRY_URL` | this repository's `registry/apps.json` on `main` | A mirror of the app registry; `<url>.sig` is fetched beside it ([docs/registry.md](docs/registry.md)) |
 | `ARTCRAFT_REGISTRY_KEYS` | the built-in keys | Comma-separated ed25519 public keys (base64) for a registry you sign yourself; replaces the built-in keys |
@@ -268,6 +275,7 @@ switch on the next request; no restart. No GitHub API calls are made, so no toke
 | `ARTCRAFT_MAIL_URL` | | Stalwart address offered on the Mail page (`http://stalwart:8080` in compose); see [docs/mail.md](docs/mail.md) |
 | `ARTCRAFT_CALENDAR_ALLOW_PRIVATE` | | `1` lets `/api/calendar/remote` reach private/loopback addresses in a local lab ([docs/calendar.md](docs/calendar.md)) |
 | `ARTCRAFT_SHELL_DIR` | `/opt/artcraft-cloud/shell` (image) | The built drive UI |
+| `ARTCRAFT_DEPLOY` | | `kubernetes` (set by the Helm chart): the Updates page updates the apps and shows `helm`/`kubectl` for the server ([docs/updates.md](docs/updates.md)) |
 | `ARTCRAFT_OIDC_ISSUER` | | Reserved: the server refuses to start while OIDC is not implemented, rather than fall back to passwords silently |
 
 Accounts and mail from the command line: `artcraft-cloud user create --username ana --password '…' [--admin]`,
@@ -307,7 +315,7 @@ browser ── one origin ──────────────────
 
 Cargo workspace (a modular monolith, one binary):
 
-- `crates/server`: HTTP API, sessions, permissions, file store, WebDAV, static app serving.
+- `crates/server`: HTTP API, sessions, permissions, file store, WebDAV (see [`docs/webdav.md`](docs/webdav.md)), static app serving.
 - `crates/cli`: the `artcraft-cloud` binary: `serve`, `healthcheck`, `apps`, `registry`, `user`, `mail`.
 - `crates/shell`: the drive and the app host, compiled to wasm with trunk.
 - `crates/types`: API types and the app catalog, shared by server and shell.
@@ -320,7 +328,7 @@ to a same-origin parent.
 
 ## Security notes
 
-- Passwords: argon2id (19 MiB, 2 passes). Logins are rate limited per user name (8 per 10 minutes, 20 for WebDAV).
+- Passwords: argon2id (19 MiB, 2 passes). Logins are rate limited per user name (8 per 10 minutes; 20 failed WebDAV sign-ins per 10 minutes). Successful WebDAV requests are not counted, so a desktop client can talk freely. WebDAV app passwords are hashed the same way, shown once, and can be revoked; the account password still works.
 - Sessions: random tokens, `HttpOnly`, `SameSite=Lax`, `Secure` behind HTTPS. API writes need the
   `X-Requested-With: artcraft` header (CSRF guard).
 - Paths are resolved inside the user's home; `..`, absolute paths and symlinks out are rejected.
@@ -347,7 +355,7 @@ to a same-origin parent.
 - More apps as their web builds gain the bridge (PhotoCraft, VectorCraft, DesignCraft…).
 - Live collaboration once ArtCraft has it beyond FigCraft (`figcraft-server` could run beside us).
 - WebDAV-backed Open/Save inside the apps, a real host file picker message, read-only sessions (see `docs/upstream-gaps.md`).
-- S3-compatible storage, quotas, app passwords for WebDAV.
+- S3-compatible storage, quotas.
 
 ## Development
 
