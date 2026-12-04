@@ -2,6 +2,7 @@
 (your own registry keys)	(собствени ключове на регистъра)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Преди всяка актуализация се прави копие на базата данни. Най-новите 5 се пазят на сървъра, в data/backups; файловете, които хората са съхранили, не са част от него, защото актуализациите не ги променят.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub собственик/хранилище с обичайните zip файлове на изданията или https адрес към манифест.
+A bucket has no fixed size, so no free space is shown.	Бакетът няма фиксиран размер, затова свободното място не се показва.
 Account	Профил
 Accounts	Профили
 Action	Действие
@@ -179,6 +180,10 @@ File types	Типове файлове
 File types for {app}	Типове файлове за {app}
 File types…	Типове файлове…
 Files	Файлове
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Файловете се съхраняват в S3 бакет ({place}), монтиран с rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Файловете се съхраняват в S3 бакет, монтиран с rclone.
+Files are kept on this server's disk.	Файловете се съхраняват на диска на този сървър.
+Files are kept on this server's disk. {free} free.	Файловете се съхраняват на диска на този сървър. {free} свободни.
 Filter by app	Филтриране по приложение
 Finished	Завършено
 Finished with problems: {error}	Приключи с проблеми: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Приложението отваря и запазва избрания от вас документ и може да създаде нов файл само там, където посочите в диалога за запазване. Не получава останалата част от диска ви, освен ако не го разрешите по-долу.
 The app registry is up to date.	Регистърът на приложенията е актуален.
 The app sent a save with no bytes.	Приложението изпрати запазване без данни.
+The bucket is not available: {problem}	Бакетът не е достъпен: {problem}
 The connection broke.	Връзката прекъсна.
 The current password is not right.	Текущата парола не е вярна.
 The drive and the apps that have this language use it.	Дискът и приложенията, които имат този език, го използват.

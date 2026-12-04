@@ -2,6 +2,7 @@
 (your own registry keys)	(własne klucze rejestru)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Przed każdą aktualizacją wykonywana jest kopia bazy danych. Najnowsze 5 są przechowywane na serwerze, w data/backups; pliki zapisane przez użytkowników nie są jej częścią, ponieważ aktualizacje ich nie zmieniają.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Właściciel/repozytorium GitHub ze zwykłymi plikami zip wydań albo adres https manifestu.
+A bucket has no fixed size, so no free space is shown.	Bucket nie ma stałego rozmiaru, więc wolne miejsce nie jest pokazywane.
 Account	Konto
 Accounts	Konta
 Action	Akcja
@@ -179,6 +180,10 @@ File types	Typy plików
 File types for {app}	Typy plików dla {app}
 File types…	Typy plików…
 Files	Pliki
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Pliki są przechowywane w buckecie S3 ({place}), zamontowanym za pomocą rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Pliki są przechowywane w buckecie S3, zamontowanym za pomocą rclone.
+Files are kept on this server's disk.	Pliki są przechowywane na dysku tego serwera.
+Files are kept on this server's disk. {free} free.	Pliki są przechowywane na dysku tego serwera. {free} wolne.
 Filter by app	Filtruj według aplikacji
 Finished	Zakończono
 Finished with problems: {error}	Zakończono z problemami: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Aplikacja otwiera i zapisuje wybrany dokument i może utworzyć nowy plik tylko tam, gdzie wskażesz w oknie zapisu. Nie dostaje reszty Twojego dysku, chyba że przyznasz to również poniżej.
 The app registry is up to date.	Rejestr aplikacji jest aktualny.
 The app sent a save with no bytes.	Aplikacja wysłała zapis bez bajtów.
+The bucket is not available: {problem}	Bucket jest niedostępny: {problem}
 The connection broke.	Połączenie zostało przerwane.
 The current password is not right.	Obecne hasło jest nieprawidłowe.
 The drive and the apps that have this language use it.	Używają go dysk i aplikacje, które mają ten język.

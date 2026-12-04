@@ -2,6 +2,7 @@
 (your own registry keys)	(jūsų paties registro raktai)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Prieš kiekvieną naujinimą sukuriama duomenų bazės kopija. Naujausios 5 laikomos serveryje, aplanke data/backups; žmonių saugomi failai į ją neįtraukiami, nes naujinimai jų nekeičia.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub savininkas/saugykla su įprastais leidimų zip failais arba manifesto https adresas.
+A bucket has no fixed size, so no free space is shown.	Bucketas neturi fiksuoto dydžio, todėl laisvos vietos nerodoma.
 Account	Paskyra
 Accounts	Paskyros
 Action	Veiksmas
@@ -179,6 +180,10 @@ File types	Failų tipai
 File types for {app}	{app} failų tipai
 File types…	Failų tipai…
 Files	Failai
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Failai laikomi S3 buckete ({place}), prijungtame naudojant rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Failai laikomi S3 buckete, prijungtame naudojant rclone.
+Files are kept on this server's disk.	Failai laikomi šio serverio diske.
+Files are kept on this server's disk. {free} free.	Failai laikomi šio serverio diske. {free} laisva.
 Filter by app	Filtruoti pagal programą
 Finished	Baigta
 Finished with problems: {error}	Baigta su problemomis: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Programa atidaro ir įrašo jūsų pasirinktą dokumentą ir gali sukurti naują failą tik ten, kur nurodysite įrašymo dialoge. Likusios disko dalies ji negauna, nebent tai leisite ir žemiau.
 The app registry is up to date.	Programų registras atnaujintas.
 The app sent a save with no bytes.	Programa atsiuntė įrašymą be baitų.
+The bucket is not available: {problem}	Bucketas neprieinamas: {problem}
 The connection broke.	Ryšys nutrūko.
 The current password is not right.	Dabartinis slaptažodis neteisingas.
 The drive and the apps that have this language use it.	Jį naudoja diskas ir programos, turinčios šią kalbą.

@@ -2,6 +2,7 @@
 (your own registry keys)	(sinu enda registrivõtmed)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Enne iga värskendust tehakse andmebaasist koopia. Uusimad 5 hoitakse serveris kaustas data/backups; inimeste salvestatud failid sinna ei kuulu, sest värskendused neid ei muuda.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHubi omanik/hoidla tavaliste väljalaske-zip-failidega või manifesti https-aadress.
+A bucket has no fixed size, so no free space is shown.	Bucketil pole kindlat suurust, seega vaba ruumi ei kuvata.
 Account	Konto
 Accounts	Kontod
 Action	Toiming
@@ -179,6 +180,10 @@ File types	Failitüübid
 File types for {app}	Rakenduse {app} failitüübid
 File types…	Failitüübid…
 Files	Failid
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Failid on S3-bucketis ({place}), haagitud rclone'iga.
+Files are kept in an S3 bucket, mounted with rclone.	Failid on S3-bucketis, haagitud rclone'iga.
+Files are kept on this server's disk.	Failid on selle serveri kettal.
+Files are kept on this server's disk. {free} free.	Failid on selle serveri kettal. {free} vaba.
 Filter by app	Filtreeri rakenduse järgi
 Finished	Lõpetatud
 Finished with problems: {error}	Lõpetatud probleemidega: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Rakendus avab ja salvestab sinu valitud dokumendi ning võib luua uue faili ainult kohta, mille salvestusdialoogis valid. Ülejäänud ketast ta ei saa, kui sa seda allpool ei luba.
 The app registry is up to date.	Rakenduste register on ajakohane.
 The app sent a save with no bytes.	Rakendus saatis salvestuse ilma baitideta.
+The bucket is not available: {problem}	Bucket pole saadaval: {problem}
 The connection broke.	Ühendus katkes.
 The current password is not right.	Praegune parool pole õige.
 The drive and the apps that have this language use it.	Seda kasutavad ketas ja rakendused, millel see keel on.

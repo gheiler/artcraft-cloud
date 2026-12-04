@@ -2,6 +2,7 @@
 (your own registry keys)	(vlastní klíče registru)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Před každou aktualizací se pořídí kopie databáze. Nejnovějších 5 se uchovává na serveru v data/backups; soubory, které lidé uložili, v ní nejsou, protože je aktualizace nemění.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub vlastník/repozitář s obvyklými zip soubory vydání, nebo https adresa manifestu.
+A bucket has no fixed size, so no free space is shown.	Bucket nemá pevnou velikost, takže volné místo se nezobrazuje.
 Account	Účet
 Accounts	Účty
 Action	Akce
@@ -179,6 +180,10 @@ File types	Typy souborů
 File types for {app}	Typy souborů pro {app}
 File types…	Typy souborů…
 Files	Soubory
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Soubory jsou uloženy v bucketu S3 ({place}), připojeném pomocí rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Soubory jsou uloženy v bucketu S3, připojeném pomocí rclone.
+Files are kept on this server's disk.	Soubory jsou uloženy na disku tohoto serveru.
+Files are kept on this server's disk. {free} free.	Soubory jsou uloženy na disku tohoto serveru. {free} volného místa.
 Filter by app	Filtrovat podle aplikace
 Finished	Dokončeno
 Finished with problems: {error}	Dokončeno s problémy: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Aplikace otevírá a ukládá dokument, který jste vybrali, a nový soubor může vytvořit jen tam, kam ho určíte v dialogu uložení. Zbytek vašeho disku nedostane, pokud to níže také nepovolíte.
 The app registry is up to date.	Registr aplikací je aktuální.
 The app sent a save with no bytes.	Aplikace poslala uložení bez dat.
+The bucket is not available: {problem}	Bucket není dostupný: {problem}
 The connection broke.	Spojení se přerušilo.
 The current password is not right.	Současné heslo není správné.
 The drive and the apps that have this language use it.	Používá ho disk a aplikace, které tento jazyk mají.

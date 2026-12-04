@@ -2,6 +2,7 @@
 (your own registry keys)	(omat rekisteriavaimesi)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Tietokannasta otetaan kopio ennen jokaista päivitystä. Uusimmat 5 säilytetään palvelimella kansiossa data/backups; ihmisten tallentamat tiedostot eivät kuulu siihen, koska päivitykset eivät muuta niitä.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub-omistaja/repo, jossa on tavalliset julkaisu-zipit, tai manifestin https-osoite.
+A bucket has no fixed size, so no free space is shown.	Bucketilla ei ole kiinteää kokoa, joten vapaata tilaa ei näytetä.
 Account	Tili
 Accounts	Tilit
 Action	Toiminto
@@ -179,6 +180,10 @@ File types	Tiedostotyypit
 File types for {app}	Sovelluksen {app} tiedostotyypit
 File types…	Tiedostotyypit…
 Files	Tiedostot
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Tiedostot ovat S3-bucketissa ({place}), liitettynä rclonella.
+Files are kept in an S3 bucket, mounted with rclone.	Tiedostot ovat S3-bucketissa, liitettynä rclonella.
+Files are kept on this server's disk.	Tiedostot ovat tämän palvelimen levyllä.
+Files are kept on this server's disk. {free} free.	Tiedostot ovat tämän palvelimen levyllä. {free} vapaana.
 Filter by app	Suodata sovelluksen mukaan
 Finished	Valmistunut
 Finished with problems: {error}	Valmistui ongelmin: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Sovellus avaa ja tallentaa valitsemasi asiakirjan ja voi luoda uuden tiedoston vain sinne, minne osoitat tallennusikkunassa. Se ei saa muuta levyäsi, ellet anna sitä myös alla.
 The app registry is up to date.	Sovellusrekisteri on ajan tasalla.
 The app sent a save with no bytes.	Sovellus lähetti tallennuksen ilman tavuja.
+The bucket is not available: {problem}	Bucket ei ole käytettävissä: {problem}
 The connection broke.	Yhteys katkesi.
 The current password is not right.	Nykyinen salasana ei ole oikein.
 The drive and the apps that have this language use it.	Levy ja sovellukset, joilla on tämä kieli, käyttävät sitä.

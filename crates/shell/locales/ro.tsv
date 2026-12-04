@@ -2,6 +2,7 @@
 (your own registry keys)	(propriile chei de registru)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Înainte de fiecare actualizare se face o copie a bazei de date. Cele mai noi 5 sunt păstrate pe server, în data/backups; fișierele stocate de oameni nu fac parte din ea, pentru că actualizările nu le modifică.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Un proprietar/depozit GitHub cu zip-urile obișnuite de versiuni sau un URL https către un manifest.
+A bucket has no fixed size, so no free space is shown.	Un bucket nu are o dimensiune fixă, deci spațiul liber nu este afișat.
 Account	Cont
 Accounts	Conturi
 Action	Acțiune
@@ -179,6 +180,10 @@ File types	Tipuri de fișiere
 File types for {app}	Tipuri de fișiere pentru {app}
 File types…	Tipuri de fișiere…
 Files	Fișiere
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Fișierele sunt păstrate într-un bucket S3 ({place}), montat cu rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Fișierele sunt păstrate într-un bucket S3, montat cu rclone.
+Files are kept on this server's disk.	Fișierele sunt păstrate pe discul acestui server.
+Files are kept on this server's disk. {free} free.	Fișierele sunt păstrate pe discul acestui server. {free} liberi.
 Filter by app	Filtrează după aplicație
 Finished	Terminat
 Finished with problems: {error}	Încheiat cu probleme: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Aplicația deschide și salvează documentul ales de dvs. și poate crea un fișier nou doar acolo unde indicați în dialogul de salvare. Nu primește restul unității dvs., decât dacă acordați și aceasta mai jos.
 The app registry is up to date.	Registrul de aplicații este la zi.
 The app sent a save with no bytes.	Aplicația a trimis o salvare fără octeți.
+The bucket is not available: {problem}	Bucketul nu este disponibil: {problem}
 The connection broke.	Conexiunea s-a întrerupt.
 The current password is not right.	Parola curentă nu este corectă.
 The drive and the apps that have this language use it.	Unitatea și aplicațiile care au această limbă o folosesc.

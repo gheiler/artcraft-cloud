@@ -2,6 +2,7 @@
 (your own registry keys)	(vlastiti ključevi registra)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Prije svakog ažuriranja izrađuje se kopija baze podataka. Najnovijih 5 čuva se na poslužitelju, u data/backups; datoteke koje su ljudi pohranili nisu dio nje jer ih ažuriranja ne mijenjaju.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub vlasnik/repozitorij s uobičajenim zip datotekama izdanja ili https adresa manifesta.
+A bucket has no fixed size, so no free space is shown.	Bucket nema fiksnu veličinu, pa se slobodan prostor ne prikazuje.
 Account	Račun
 Accounts	Računi
 Action	Radnja
@@ -179,6 +180,10 @@ File types	Vrste datoteka
 File types for {app}	Vrste datoteka za {app}
 File types…	Vrste datoteka…
 Files	Datoteke
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Datoteke se čuvaju u S3 bucketu ({place}), montiranom pomoću rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Datoteke se čuvaju u S3 bucketu, montiranom pomoću rclone.
+Files are kept on this server's disk.	Datoteke se čuvaju na disku ovog poslužitelja.
+Files are kept on this server's disk. {free} free.	Datoteke se čuvaju na disku ovog poslužitelja. {free} slobodno.
 Filter by app	Filtriraj po aplikaciji
 Finished	Završeno
 Finished with problems: {error}	Završeno s problemima: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Aplikacija otvara i sprema dokument koji ste odabrali te može stvoriti novu datoteku samo ondje gdje odaberete u dijalogu za spremanje. Ne dobiva ostatak vašeg diska osim ako to ne dopustite u nastavku.
 The app registry is up to date.	Registar aplikacija je ažuran.
 The app sent a save with no bytes.	Aplikacija je poslala spremanje bez bajtova.
+The bucket is not available: {problem}	Bucket nije dostupan: {problem}
 The connection broke.	Veza je prekinuta.
 The current password is not right.	Trenutačna lozinka nije točna.
 The drive and the apps that have this language use it.	Disk i aplikacije koje imaju ovaj jezik koriste ga.

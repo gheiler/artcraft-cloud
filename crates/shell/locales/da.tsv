@@ -2,6 +2,7 @@
 (your own registry keys)	(dine egne registreringsnøgler)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Før hver opdatering tages der en kopi af databasen. De nyeste 5 gemmes på serveren, i data/backups; filer, som folk har gemt, er ikke en del af den, fordi opdateringer ikke ændrer dem.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	En GitHub ejer/repo med de sædvanlige udgivelses-zipfiler eller en https-adresse til et manifest.
+A bucket has no fixed size, so no free space is shown.	En bucket har ikke en fast størrelse, så ledig plads vises ikke.
 Account	Konto
 Accounts	Konti
 Action	Handling
@@ -179,6 +180,10 @@ File types	Filtyper
 File types for {app}	Filtyper for {app}
 File types…	Filtyper…
 Files	Filer
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Filerne ligger i en S3-bucket ({place}), monteret med rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Filerne ligger i en S3-bucket, monteret med rclone.
+Files are kept on this server's disk.	Filerne ligger på denne servers disk.
+Files are kept on this server's disk. {free} free.	Filerne ligger på denne servers disk. {free} ledig.
 Filter by app	Filtrér efter app
 Finished	Afsluttet
 Finished with problems: {error}	Færdig med problemer: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Appen åbner og gemmer det dokument, du valgte, og kan kun oprette en ny fil dér, hvor du peger i gem-dialogen. Den får ikke resten af dit drev, medmindre du også giver det nedenfor.
 The app registry is up to date.	App-registeret er ajour.
 The app sent a save with no bytes.	Appen sendte en gem uden bytes.
+The bucket is not available: {problem}	Bucketen er ikke tilgængelig: {problem}
 The connection broke.	Forbindelsen blev afbrudt.
 The current password is not right.	Den nuværende adgangskode er ikke korrekt.
 The drive and the apps that have this language use it.	Drevet og de apps, der har dette sprog, bruger det.

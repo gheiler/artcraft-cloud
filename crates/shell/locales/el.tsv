@@ -2,6 +2,7 @@
 (your own registry keys)	(τα δικά σας κλειδιά μητρώου)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Πριν από κάθε ενημέρωση λαμβάνεται αντίγραφο της βάσης δεδομένων. Τα 5 νεότερα φυλάσσονται στον διακομιστή, στο data/backups· τα αρχεία που έχουν αποθηκεύσει οι χρήστες δεν περιλαμβάνονται, επειδή οι ενημερώσεις δεν τα αλλάζουν.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Ένα GitHub owner/repo με τα συνηθισμένα zip των εκδόσεων ή μια διεύθυνση https προς ένα manifest.
+A bucket has no fixed size, so no free space is shown.	Ένα bucket δεν έχει σταθερό μέγεθος, επομένως ο ελεύθερος χώρος δεν εμφανίζεται.
 Account	Λογαριασμός
 Accounts	Λογαριασμοί
 Action	Ενέργεια
@@ -179,6 +180,10 @@ File types	Τύποι αρχείων
 File types for {app}	Τύποι αρχείων για το {app}
 File types…	Τύποι αρχείων…
 Files	Αρχεία
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Τα αρχεία φυλάσσονται σε ένα bucket S3 ({place}), προσαρτημένο με rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Τα αρχεία φυλάσσονται σε ένα bucket S3, προσαρτημένο με rclone.
+Files are kept on this server's disk.	Τα αρχεία φυλάσσονται στον δίσκο αυτού του διακομιστή.
+Files are kept on this server's disk. {free} free.	Τα αρχεία φυλάσσονται στον δίσκο αυτού του διακομιστή. {free} ελεύθερα.
 Filter by app	Φιλτράρισμα ανά εφαρμογή
 Finished	Ολοκληρώθηκε
 Finished with problems: {error}	Ολοκληρώθηκε με προβλήματα: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Η εφαρμογή ανοίγει και αποθηκεύει το έγγραφο που επιλέξατε και μπορεί να δημιουργήσει νέο αρχείο μόνο εκεί που θα υποδείξετε στο παράθυρο αποθήκευσης. Δεν παίρνει τον υπόλοιπο δίσκο σας, εκτός αν το επιτρέψετε και παρακάτω.
 The app registry is up to date.	Το μητρώο εφαρμογών είναι ενημερωμένο.
 The app sent a save with no bytes.	Η εφαρμογή έστειλε αποθήκευση χωρίς byte.
+The bucket is not available: {problem}	Το bucket δεν είναι διαθέσιμο: {problem}
 The connection broke.	Η σύνδεση διακόπηκε.
 The current password is not right.	Ο τρέχων κωδικός δεν είναι σωστός.
 The drive and the apps that have this language use it.	Τη χρησιμοποιούν ο δίσκος και οι εφαρμογές που έχουν αυτήν τη γλώσσα.

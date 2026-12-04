@@ -2,6 +2,7 @@
 (your own registry keys)	(egna registernycklar)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Före varje uppdatering tas en kopia av databasen. De senaste 5 sparas på servern, i data/backups; filer som människor har lagrat ingår inte, eftersom uppdateringar inte ändrar dem.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	En GitHub-ägare/repo med de vanliga zip-filerna för utgåvor, eller en https-adress till ett manifest.
+A bucket has no fixed size, so no free space is shown.	En bucket har ingen fast storlek, så ledigt utrymme visas inte.
 Account	Konto
 Accounts	Konton
 Action	Åtgärd
@@ -179,6 +180,10 @@ File types	Filtyper
 File types for {app}	Filtyper för {app}
 File types…	Filtyper …
 Files	Filer
+Files are kept in an S3 bucket ({place}), mounted with rclone.	Filerna ligger i en S3-bucket ({place}), monterad med rclone.
+Files are kept in an S3 bucket, mounted with rclone.	Filerna ligger i en S3-bucket, monterad med rclone.
+Files are kept on this server's disk.	Filerna ligger på den här serverns disk.
+Files are kept on this server's disk. {free} free.	Filerna ligger på den här serverns disk. {free} ledigt.
 Filter by app	Filtrera efter app
 Finished	Slutförd
 Finished with problems: {error}	Klart med problem: {error}
@@ -501,6 +506,7 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Appen öppnar och sparar dokumentet du valde och kan skapa en ny fil bara där du pekar i sparadialogen. Den får inte resten av din enhet om du inte också ger det nedan.
 The app registry is up to date.	Appregistret är uppdaterat.
 The app sent a save with no bytes.	Appen skickade en sparning utan några byte.
+The bucket is not available: {problem}	Bucketen är inte tillgänglig: {problem}
 The connection broke.	Anslutningen bröts.
 The current password is not right.	Det nuvarande lösenordet är fel.
 The drive and the apps that have this language use it.	Enheten och de appar som har det här språket använder det.
