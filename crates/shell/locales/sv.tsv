@@ -124,6 +124,11 @@ Delete group	Ta bort grupp
 Delete link	Ta bort länk
 Delete mailbox and mail	Ta bort brevlåda och e-post
 Delete mailbox…	Ta bort brevlåda …
+Delete {name} forever	Ta bort {name} permanent
+Deleted for good in {n} days	Raderas permanent om {n} dagar
+Deleted for good today	Raderad permanent i dag
+Deleted for good tomorrow	Raderas permanent i morgon
+Deleted {date}	Raderad {date}
 Description	Beskrivning
 Details	Detaljer
 Disable	Inaktivera
@@ -224,6 +229,8 @@ Isolation	Isolering
 Isolation changed	Isolering ändrad
 Isolation for {app}	Isolering för {app}
 Isolation…	Isolering …
+Items stay here for {days} days, then they are deleted for good.	Objekt ligger kvar här i {days} dagar och raderas sedan permanent.
+Items stay here until you delete them.	Objekt ligger kvar här tills du raderar dem.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Håll artcraftCloud och dess appar uppdaterade i ett enda steg. Databasen säkerhetskopieras först, och den senaste uppdateringen kan rullas tillbaka.
 Language	Språk
 Last check	Senaste kontroll
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Ingen app 
 No app takes this from the drive yet.	Ingen app tar emot detta från enheten ännu.
 No backups yet.	Inga säkerhetskopior än.
 No files of that kind here.	Inga filer av den typen här.
+No files yet. The ones you add or change show up here.	Inga filer än. Filer du lägger till eller ändrar visas här.
 No folders inside.	Inga mappar inuti.
 No groups yet. Groups let you share with a team in one step.	Inga grupper ännu. Med grupper kan du dela med ett team i ett steg.
 No installed app opens {name}.	Ingen installerad app öppnar {name}.
@@ -317,6 +325,7 @@ Not listed yet	Inte listad än
 Not verified	Inte verifierad
 Nothing has been shared with you yet.	Ingenting har delats med dig ännu.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Inget här ännu. Släpp filer eller mappar var som helst på den här sidan, eller skapa ett dokument ovan.
+Nothing is starred yet. Star a file or folder to find it here.	Inget är stjärnmärkt än. Stjärnmärk en fil eller mapp för att hitta den här.
 Now in the official registry	Nu i det officiella registret
 Off	Av
 Older	Äldre
@@ -375,6 +384,7 @@ Publisher	Utgivare
 Purpose	Syfte
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopierar åt båda hållen. Första körningen behöver --resync. Kör därefter det andra kommandot (eller en schemalagd uppgift) för att hålla mappen och molnet synkroniserade. Om båda sidor ändrar samma fil behåller rclone båda och döper den ena med ett konfliktsuffix.
 Read from and write to the clipboard while the app is open.	Läsa från och skriva till urklipp medan appen är öppen.
+Recent	Senaste
 Recommended	Rekommenderas
 Regular (same origin)	Vanlig (samma ursprung)
 Remove	Ta bort
@@ -389,6 +399,8 @@ Rename {current}	Byt namn på {current}
 Reset password	Återställ lösenord
 Restarting…	Startar om …
 Restore	Återställ
+Restore {name}	Återställ {name}
+Restored to {path}.	Återställdes till {path}.
 Revoke	Återkalla
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Återkalla applösenordet ”{name}”? Den datorn kan inte längre ansluta förrän du lägger till ett nytt.
 Risk	Risk
@@ -437,6 +449,7 @@ Shared by me	Delat av mig
 Shared files	Delade filer
 Shared link	Delad länk
 Shared with me	Delat med mig
+Show in folder	Visa i mapp
 Shown next to your comments.	Visas bredvid dina kommentarer.
 Shown on comments, tracked changes and document properties.	Visas på kommentarer, spårade ändringar och dokumentegenskaper.
 Sign in	Logga in
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Stalwarts webbadress så som den här servern når den, t.ex. http://stalwart:8080 med e-postprofilen i compose.
 Star	Stjärnmärk
 Star {name}	Stjärnmärk {name}
+Starred	Stjärnmärkta
 Starred {n} items.	Stjärnmärkte {n} objekt.
 Starred.	Stjärnmärkt.
 Starting…	Startar …
 Status	Status
 Stop sharing	Sluta dela
+Storage	Lagring
 Stored encrypted and never shown. Leave empty to keep it.	Sparas krypterat och visas aldrig. Lämna tomt för att behålla det.
 Stored encrypted on this server and never shown again.	Sparas krypterat på den här servern och visas aldrig igen.
 Suggested	Föreslagen
@@ -631,4 +646,7 @@ Zip file	Zip-fil
 {n} in progress	{n} pågår
 {n} items	{n} objekt
 {n} selected	{n} markerade
+{size} free on this server	{size} ledigt på den här servern
+{size} in the trash	{size} i papperskorgen
+{size} used	{size} använt
 {when} by {who}	{when} av {who}

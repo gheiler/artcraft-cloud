@@ -124,6 +124,11 @@ Delete group	Изтриване на група
 Delete link	Изтриване на връзка
 Delete mailbox and mail	Изтриване на пощенската кутия и пощата
 Delete mailbox…	Изтриване на пощенска кутия…
+Delete {name} forever	Изтриване на {name} завинаги
+Deleted for good in {n} days	Ще бъде изтрито завинаги след {n} дни
+Deleted for good today	Изтрито завинаги днес
+Deleted for good tomorrow	Ще бъде изтрито завинаги утре
+Deleted {date}	Изтрито на {date}
 Description	Описание
 Details	Подробности
 Disable	Изключване
@@ -224,6 +229,8 @@ Isolation	Изолация
 Isolation changed	Изолацията е променена
 Isolation for {app}	Изолация за {app}
 Isolation…	Изолация…
+Items stay here for {days} days, then they are deleted for good.	Елементите остават тук {days} дни, след което се изтриват завинаги.
+Items stay here until you delete them.	Елементите остават тук, докато не ги изтриете.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Поддържайте artcraftCloud и приложенията му актуални с една стъпка. Първо се архивира базата данни, а последната актуализация може да бъде върната.
 Language	Език
 Last check	Последна проверка
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Никое
 No app takes this from the drive yet.	Все още няма приложение, което да приема това от диска.
 No backups yet.	Още няма резервни копия.
 No files of that kind here.	Тук няма файлове от този вид.
+No files yet. The ones you add or change show up here.	Все още няма файлове. Тук се показват файловете, които добавите или промените.
 No folders inside.	Няма папки вътре.
 No groups yet. Groups let you share with a team in one step.	Още няма групи. Групите ви позволяват да споделяте с екип с една стъпка.
 No installed app opens {name}.	Никое инсталирано приложение не отваря {name}.
@@ -317,6 +325,7 @@ Not listed yet	Още не е в списъка
 Not verified	Непроверено
 Nothing has been shared with you yet.	Все още нищо не е споделено с вас.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Още нищо няма тук. Пуснете файлове или папки навсякъде на тази страница или създайте документ по-горе.
+Nothing is starred yet. Star a file or folder to find it here.	Все още няма нищо със звезда. Маркирайте файл или папка със звезда, за да го намерите тук.
 Now in the official registry	Вече е в официалния регистър
 Off	Изключено
 Older	По-стара
@@ -375,6 +384,7 @@ Publisher	Издател
 Purpose	Цел
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync копира в двете посоки. Първото изпълнение изисква --resync. После изпълнявайте втората команда (или планирана задача), за да държите папката и облака синхронизирани. Ако и двете страни променят един и същ файл, rclone пази и двата и именува единия със суфикс за конфликт.
 Read from and write to the clipboard while the app is open.	Четене от и запис в клипборда, докато приложението е отворено.
+Recent	Скорошни
 Recommended	Препоръчително
 Regular (same origin)	Обикновен (същият произход)
 Remove	Премахване
@@ -389,6 +399,8 @@ Rename {current}	Преименуване на {current}
 Reset password	Нулиране на паролата
 Restarting…	Рестартиране…
 Restore	Възстановяване
+Restore {name}	Възстановяване на {name}
+Restored to {path}.	Възстановено в {path}.
 Revoke	Отмени
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Да се отмени ли паролата за приложение „{name}“? Този компютър повече няма да се свързва, докато не добавите нова.
 Risk	Риск
@@ -437,6 +449,7 @@ Shared by me	Споделени от мен
 Shared files	Споделени файлове
 Shared link	Споделена връзка
 Shared with me	Споделени с мен
+Show in folder	Показване в папката
 Shown next to your comments.	Показва се до коментарите ви.
 Shown on comments, tracked changes and document properties.	Показва се в коментари, проследени промени и свойства на документа.
 Sign in	Вход
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Уеб адресът на Stalwart, както го достига този сървър, напр. http://stalwart:8080 с профила mail на compose.
 Star	Със звезда
 Star {name}	Добавяне на звезда на {name}
+Starred	Със звезда
 Starred {n} items.	{n} елемента са отбелязани със звезда.
 Starred.	Отбелязано със звезда.
 Starting…	Стартиране…
 Status	Състояние
 Stop sharing	Спиране на споделянето
+Storage	Съхранение
 Stored encrypted and never shown. Leave empty to keep it.	Пази се криптирано и никога не се показва. Оставете празно, за да я запазите.
 Stored encrypted on this server and never shown again.	Пази се криптирано на този сървър и никога повече не се показва.
 Suggested	Предложено
@@ -631,4 +646,7 @@ Zip file	Zip файл
 {n} in progress	{n} в процес
 {n} items	{n} елемента
 {n} selected	{n} избрани
+{size} free on this server	{size} свободни на този сървър
+{size} in the trash	{size} в кошчето
+{size} used	{size} използвани
 {when} by {who}	{when} от {who}

@@ -124,6 +124,11 @@ Delete group	Șterge grupul
 Delete link	Șterge linkul
 Delete mailbox and mail	Șterge căsuța poștală și e-mailurile
 Delete mailbox…	Șterge căsuța poștală…
+Delete {name} forever	Șterge {name} definitiv
+Deleted for good in {n} days	Va fi șters definitiv peste {n} zile
+Deleted for good today	Șters definitiv azi
+Deleted for good tomorrow	Va fi șters definitiv mâine
+Deleted {date}	Șters {date}
 Description	Descriere
 Details	Detalii
 Disable	Dezactivează
@@ -224,6 +229,8 @@ Isolation	Izolare
 Isolation changed	Izolarea a fost schimbată
 Isolation for {app}	Izolarea pentru {app}
 Isolation…	Izolare…
+Items stay here for {days} days, then they are deleted for good.	Elementele rămân aici {days} zile, apoi sunt șterse definitiv.
+Items stay here until you delete them.	Elementele rămân aici până când le ștergeți.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Ține artcraftCloud și aplicațiile lui la zi dintr-un singur pas. Mai întâi se face o copie a bazei de date, iar ultima actualizare poate fi anulată.
 Language	Limbă
 Last check	Ultima verificare
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Nicio apli
 No app takes this from the drive yet.	Nicio aplicație nu preia încă acest lucru de pe unitate.
 No backups yet.	Încă nu există copii.
 No files of that kind here.	Nu există aici fișiere de acest fel.
+No files yet. The ones you add or change show up here.	Încă nu există fișiere. Aici apar fișierele pe care le adăugați sau le modificați.
 No folders inside.	Niciun dosar înăuntru.
 No groups yet. Groups let you share with a team in one step.	Nu există încă grupuri. Grupurile vă permit să partajați cu o echipă dintr-un singur pas.
 No installed app opens {name}.	Nicio aplicație instalată nu deschide {name}.
@@ -317,6 +325,7 @@ Not listed yet	Încă nelistată
 Not verified	Neverificat
 Nothing has been shared with you yet.	Nimic nu a fost partajat încă cu dvs.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Nimic aici încă. Trageți fișiere sau dosare oriunde pe această pagină sau creați un document mai sus.
+Nothing is starred yet. Star a file or folder to find it here.	Nimic nu este marcat cu stea încă. Marcați un fișier sau un dosar cu stea pentru a-l găsi aici.
 Now in the official registry	Acum în registrul oficial
 Off	Dezactivat
 Older	Mai veche
@@ -375,6 +384,7 @@ Publisher	Editor
 Purpose	Scop
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync copiază în ambele sensuri. Prima rulare are nevoie de --resync. După aceea, rulează a doua comandă (sau o sarcină programată) ca să ții folderul și norul sincronizate. Dacă ambele părți modifică același fișier, rclone le păstrează pe amândouă și numește unul cu un sufix de conflict.
 Read from and write to the clipboard while the app is open.	Citește din clipboard și scrie în el cât timp aplicația este deschisă.
+Recent	Recente
 Recommended	Recomandat
 Regular (same origin)	Obișnuit (aceeași origine)
 Remove	Elimină
@@ -389,6 +399,8 @@ Rename {current}	Redenumește {current}
 Reset password	Resetează parola
 Restarting…	Se repornește…
 Restore	Restaurează
+Restore {name}	Restaurare {name}
+Restored to {path}.	Restaurat în {path}.
 Revoke	Revocă
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Revoci parola de aplicație „{name}”? Acel computer nu se va mai conecta până nu adaugi una nouă.
 Risk	Risc
@@ -437,6 +449,7 @@ Shared by me	Partajate de mine
 Shared files	Fișiere partajate
 Shared link	Link partajat
 Shared with me	Partajate cu mine
+Show in folder	Afișare în dosar
 Shown next to your comments.	Afișat lângă comentariile dvs.
 Shown on comments, tracked changes and document properties.	Afișat la comentarii, modificări urmărite și proprietățile documentului.
 Sign in	Autentificare
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Adresa web a Stalwart așa cum o accesează acest server, de ex. http://stalwart:8080 cu profilul mail din compose.
 Star	Marchează cu stea
 Star {name}	Marchează {name} cu stea
+Starred	Marcate cu stea
 Starred {n} items.	{n} elemente marcate cu stea.
 Starred.	Marcat cu stea.
 Starting…	Se pornește…
 Status	Stare
 Stop sharing	Oprește partajarea
+Storage	Stocare
 Stored encrypted and never shown. Leave empty to keep it.	Stocată criptat și niciodată afișată. Lăsați gol pentru a o păstra.
 Stored encrypted on this server and never shown again.	Stocată criptat pe acest server și niciodată afișată din nou.
 Suggested	Sugerat
@@ -631,4 +646,7 @@ Zip file	Fișier zip
 {n} in progress	{n} în curs
 {n} items	{n} elemente
 {n} selected	{n} selectate
+{size} free on this server	{size} liberi pe acest server
+{size} in the trash	{size} în coș
+{size} used	{size} folosiți
 {when} by {who}	{when}, de {who}

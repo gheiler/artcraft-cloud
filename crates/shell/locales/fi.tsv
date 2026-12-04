@@ -124,6 +124,11 @@ Delete group	Poista ryhmä
 Delete link	Poista linkki
 Delete mailbox and mail	Poista postilaatikko ja posti
 Delete mailbox…	Poista postilaatikko…
+Delete {name} forever	Poista {name} pysyvästi
+Deleted for good in {n} days	Poistetaan pysyvästi {n} päivän kuluttua
+Deleted for good today	Poistettu pysyvästi tänään
+Deleted for good tomorrow	Poistetaan pysyvästi huomenna
+Deleted {date}	Poistettu {date}
 Description	Kuvaus
 Details	Tiedot
 Disable	Poista käytöstä
@@ -224,6 +229,8 @@ Isolation	Eristys
 Isolation changed	Eristystä muutettu
 Isolation for {app}	Sovelluksen {app} eristys
 Isolation…	Eristys…
+Items stay here for {days} days, then they are deleted for good.	Kohteet pysyvät täällä {days} päivää, minkä jälkeen ne poistetaan pysyvästi.
+Items stay here until you delete them.	Kohteet pysyvät täällä, kunnes poistat ne.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Pidä artcraftCloud ja sen sovellukset ajan tasalla yhdellä askeleella. Tietokannasta otetaan ensin varmuuskopio, ja viimeisen päivityksen voi perua.
 Language	Kieli
 Last check	Viimeisin tarkistus
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Mikään s
 No app takes this from the drive yet.	Mikään sovellus ei vielä ota tätä vastaan levyltä.
 No backups yet.	Ei vielä varmuuskopioita.
 No files of that kind here.	Täällä ei ole tämän tyyppisiä tiedostoja.
+No files yet. The ones you add or change show up here.	Ei tiedostoja vielä. Tänne ilmestyvät tiedostot, jotka lisäät tai muokkaat.
 No folders inside.	Ei kansioita sisällä.
 No groups yet. Groups let you share with a team in one step.	Ei vielä ryhmiä. Ryhmillä voit jakaa tiimille yhdellä kertaa.
 No installed app opens {name}.	Mikään asennettu sovellus ei avaa tiedostoa {name}.
@@ -317,6 +325,7 @@ Not listed yet	Ei vielä luettelossa
 Not verified	Vahvistamaton
 Nothing has been shared with you yet.	Kanssasi ei ole vielä jaettu mitään.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Täällä ei ole vielä mitään. Pudota tiedostoja tai kansioita mihin tahansa tällä sivulla tai luo asiakirja yllä.
+Nothing is starred yet. Star a file or folder to find it here.	Mitään ei ole vielä tähditetty. Lisää tiedostoon tai kansioon tähti löytääksesi sen täältä.
 Now in the official registry	Nyt virallisessa rekisterissä
 Off	Pois
 Older	Vanhempi
@@ -375,6 +384,7 @@ Publisher	Julkaisija
 Purpose	Tarkoitus
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopioi molempiin suuntiin. Ensimmäinen ajo tarvitsee --resync. Sen jälkeen aja toinen komento (tai ajastettu tehtävä), jotta kansio ja pilvi pysyvät synkronoituina. Jos molemmat osapuolet muuttavat samaa tiedostoa, rclone säilyttää molemmat ja antaa toiselle ristiriitapäätteen.
 Read from and write to the clipboard while the app is open.	Lue leikepöydältä ja kirjoita sinne, kun sovellus on auki.
+Recent	Viimeisimmät
 Recommended	Suositeltu
 Regular (same origin)	Tavallinen (sama alkuperä)
 Remove	Poista
@@ -389,6 +399,8 @@ Rename {current}	Nimeä uudelleen {current}
 Reset password	Nollaa salasana
 Restarting…	Käynnistetään uudelleen…
 Restore	Palauta
+Restore {name}	Palauta {name}
+Restored to {path}.	Palautettu kohteeseen {path}.
 Revoke	Peruuta
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Perutaanko sovellussalasana ”{name}”? Tämä tietokone ei voi enää yhdistää, ennen kuin lisäät uuden.
 Risk	Riski
@@ -437,6 +449,7 @@ Shared by me	Minun jakamani
 Shared files	Jaetut tiedostot
 Shared link	Jaettu linkki
 Shared with me	Kanssani jaetut
+Show in folder	Näytä kansiossa
 Shown next to your comments.	Näytetään kommenttiesi vieressä.
 Shown on comments, tracked changes and document properties.	Näytetään kommenteissa, seuratuissa muutoksissa ja asiakirjan ominaisuuksissa.
 Sign in	Kirjaudu sisään
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Stalwartin verkko-osoite sellaisena kuin tämä palvelin sen tavoittaa, esim. http://stalwart:8080 compose-profiililla mail.
 Star	Lisää tähti
 Star {name}	Lisää tähti kohteelle {name}
+Starred	Tähditetty
 Starred {n} items.	{n} kohdetta tähdellä.
 Starred.	Tähdellä merkitty.
 Starting…	Käynnistetään…
 Status	Tila
 Stop sharing	Lopeta jakaminen
+Storage	Tallennustila
 Stored encrypted and never shown. Leave empty to keep it.	Tallennetaan salattuna eikä näytetä koskaan. Jätä tyhjäksi säilyttääksesi sen.
 Stored encrypted on this server and never shown again.	Tallennetaan salattuna tälle palvelimelle eikä näytetä enää koskaan.
 Suggested	Ehdotettu
@@ -631,4 +646,7 @@ Zip file	Zip-tiedosto
 {n} in progress	{n} käynnissä
 {n} items	{n} kohdetta
 {n} selected	{n} valittu
+{size} free on this server	{size} vapaana tällä palvelimella
+{size} in the trash	{size} roskakorissa
+{size} used	{size} käytössä
 {when} by {who}	{when}, {who}

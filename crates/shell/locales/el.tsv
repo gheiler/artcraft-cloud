@@ -124,6 +124,11 @@ Delete group	Διαγραφή ομάδας
 Delete link	Διαγραφή συνδέσμου
 Delete mailbox and mail	Διαγραφή γραμματοκιβωτίου και αλληλογραφίας
 Delete mailbox…	Διαγραφή γραμματοκιβωτίου…
+Delete {name} forever	Οριστική διαγραφή του {name}
+Deleted for good in {n} days	Οριστική διαγραφή σε {n} ημέρες
+Deleted for good today	Διαγράφηκε οριστικά σήμερα
+Deleted for good tomorrow	Οριστική διαγραφή αύριο
+Deleted {date}	Διαγράφηκε {date}
 Description	Περιγραφή
 Details	Λεπτομέρειες
 Disable	Απενεργοποίηση
@@ -224,6 +229,8 @@ Isolation	Απομόνωση
 Isolation changed	Η απομόνωση άλλαξε
 Isolation for {app}	Απομόνωση για το {app}
 Isolation…	Απομόνωση…
+Items stay here for {days} days, then they are deleted for good.	Τα στοιχεία παραμένουν εδώ για {days} ημέρες και μετά διαγράφονται οριστικά.
+Items stay here until you delete them.	Τα στοιχεία παραμένουν εδώ μέχρι να τα διαγράψετε.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Κράτα το artcraftCloud και τις εφαρμογές του ενημερωμένα με ένα βήμα. Πρώτα δημιουργείται αντίγραφο της βάσης δεδομένων και η τελευταία ενημέρωση μπορεί να αναιρεθεί.
 Language	Γλώσσα
 Last check	Τελευταίος έλεγχος
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Καμία
 No app takes this from the drive yet.	Καμία εφαρμογή δεν παραλαμβάνει ακόμη αυτό από τον δίσκο.
 No backups yet.	Δεν υπάρχουν ακόμη αντίγραφα.
 No files of that kind here.	Δεν υπάρχουν αρχεία αυτού του είδους εδώ.
+No files yet. The ones you add or change show up here.	Δεν υπάρχουν αρχεία ακόμη. Εδώ εμφανίζονται τα αρχεία που προσθέτετε ή αλλάζετε.
 No folders inside.	Δεν υπάρχουν φάκελοι μέσα.
 No groups yet. Groups let you share with a team in one step.	Δεν υπάρχουν ακόμη ομάδες. Οι ομάδες σάς επιτρέπουν να μοιράζεστε με μια ομάδα εργασίας σε ένα βήμα.
 No installed app opens {name}.	Καμία εγκατεστημένη εφαρμογή δεν ανοίγει το {name}.
@@ -317,6 +325,7 @@ Not listed yet	Δεν έχει καταχωριστεί ακόμη
 Not verified	Μη επαληθευμένο
 Nothing has been shared with you yet.	Δεν έχει μοιραστεί ακόμη τίποτα μαζί σας.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Δεν υπάρχει τίποτα εδώ ακόμη. Αφήστε αρχεία ή φακέλους οπουδήποτε σε αυτήν τη σελίδα ή δημιουργήστε ένα έγγραφο παραπάνω.
+Nothing is starred yet. Star a file or folder to find it here.	Δεν έχει μπει αστέρι σε τίποτα ακόμη. Βάλτε αστέρι σε αρχείο ή φάκελο για να το βρείτε εδώ.
 Now in the official registry	Τώρα στο επίσημο μητρώο
 Off	Ανενεργό
 Older	Παλαιότερη
@@ -375,6 +384,7 @@ Publisher	Εκδότης
 Purpose	Σκοπός
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	Το rclone bisync αντιγράφει και προς τις δύο κατευθύνσεις. Η πρώτη εκτέλεση χρειάζεται --resync. Μετά, εκτέλεσε τη δεύτερη εντολή (ή μια προγραμματισμένη εργασία) για να μένουν συγχρονισμένοι ο φάκελος και το σύννεφο. Αν και οι δύο πλευρές αλλάξουν το ίδιο αρχείο, το rclone κρατά και τα δύο και ονομάζει το ένα με επίθημα σύγκρουσης.
 Read from and write to the clipboard while the app is open.	Ανάγνωση από και εγγραφή στο πρόχειρο όσο η εφαρμογή είναι ανοιχτή.
+Recent	Πρόσφατα
 Recommended	Συνιστάται
 Regular (same origin)	Κανονική (ίδια προέλευση)
 Remove	Αφαίρεση
@@ -389,6 +399,8 @@ Rename {current}	Μετονομασία του {current}
 Reset password	Επαναφορά κωδικού
 Restarting…	Επανεκκίνηση…
 Restore	Επαναφορά
+Restore {name}	Επαναφορά του {name}
+Restored to {path}.	Επαναφέρθηκε στο {path}.
 Revoke	Ανάκληση
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Να ανακληθεί ο κωδικός εφαρμογής «{name}»; Ο υπολογιστής αυτός δεν θα συνδέεται πλέον μέχρι να προσθέσεις νέο.
 Risk	Κίνδυνος
@@ -437,6 +449,7 @@ Shared by me	Κοινοποιήθηκαν από εμένα
 Shared files	Κοινόχρηστα αρχεία
 Shared link	Κοινόχρηστος σύνδεσμος
 Shared with me	Κοινοποιήθηκαν σε εμένα
+Show in folder	Εμφάνιση στον φάκελο
 Shown next to your comments.	Εμφανίζεται δίπλα στα σχόλιά σας.
 Shown on comments, tracked changes and document properties.	Εμφανίζεται στα σχόλια, στις παρακολουθούμενες αλλαγές και στις ιδιότητες του εγγράφου.
 Sign in	Σύνδεση
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Η διεύθυνση web του Stalwart όπως την προσεγγίζει αυτός ο διακομιστής, π.χ. http://stalwart:8080 με το προφίλ mail του compose.
 Star	Αστέρι
 Star {name}	Προσθήκη αστεριού στο {name}
+Starred	Με αστέρι
 Starred {n} items.	Προστέθηκε αστέρι σε {n} στοιχεία.
 Starred.	Προστέθηκε αστέρι.
 Starting…	Εκκίνηση…
 Status	Κατάσταση
 Stop sharing	Διακοπή κοινής χρήσης
+Storage	Αποθηκευτικός χώρος
 Stored encrypted and never shown. Leave empty to keep it.	Αποθηκεύεται κρυπτογραφημένο και δεν εμφανίζεται ποτέ. Αφήστε κενό για να διατηρηθεί.
 Stored encrypted on this server and never shown again.	Αποθηκεύεται κρυπτογραφημένο σε αυτόν τον διακομιστή και δεν εμφανίζεται ξανά.
 Suggested	Προτεινόμενο
@@ -631,4 +646,7 @@ Zip file	Αρχείο zip
 {n} in progress	{n} σε εξέλιξη
 {n} items	{n} στοιχεία
 {n} selected	{n} επιλεγμένα
+{size} free on this server	{size} ελεύθερα σε αυτόν τον διακομιστή
+{size} in the trash	{size} στον κάδο
+{size} used	{size} σε χρήση
 {when} by {who}	{when} από {who}

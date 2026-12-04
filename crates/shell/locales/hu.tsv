@@ -124,6 +124,11 @@ Delete group	Csoport törlése
 Delete link	Hivatkozás törlése
 Delete mailbox and mail	Postaláda és levelek törlése
 Delete mailbox…	Postaláda törlése…
+Delete {name} forever	{name} végleges törlése
+Deleted for good in {n} days	Véglegesen törlődik {n} nap múlva
+Deleted for good today	Ma véglegesen törölve
+Deleted for good tomorrow	Véglegesen törlődik holnap
+Deleted {date}	Törölve: {date}
 Description	Leírás
 Details	Részletek
 Disable	Letiltás
@@ -224,6 +229,8 @@ Isolation	Elkülönítés
 Isolation changed	Az elkülönítés módosult
 Isolation for {app}	{app} elkülönítése
 Isolation…	Elkülönítés…
+Items stay here for {days} days, then they are deleted for good.	Az elemek {days} napig maradnak itt, majd véglegesen törlődnek.
+Items stay here until you delete them.	Amíg nem törli őket, az elemek itt maradnak.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Tartsd naprakészen az artcraftCloudot és az alkalmazásait egyetlen lépéssel. Az adatbázisról előbb mentés készül, és az utolsó frissítés visszavonható.
 Language	Nyelv
 Last check	Utolsó ellenőrzés
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Egyetlen a
 No app takes this from the drive yet.	Egyetlen alkalmazás sem veszi még át ezt a meghajtóról.
 No backups yet.	Még nincs mentés.
 No files of that kind here.	Nincs ilyen típusú fájl itt.
+No files yet. The ones you add or change show up here.	Még nincsenek fájlok. Az itt megjelenő fájlok azok, amelyeket hozzáad vagy módosít.
 No folders inside.	Nincsenek mappák benne.
 No groups yet. Groups let you share with a team in one step.	Még nincsenek csoportok. A csoportokkal egy lépésben oszthatsz meg egy csapattal.
 No installed app opens {name}.	Egyetlen telepített alkalmazás sem nyitja meg ezt: {name}.
@@ -317,6 +325,7 @@ Not listed yet	Még nincs listázva
 Not verified	Nem ellenőrzött
 Nothing has been shared with you yet.	Még semmit nem osztottak meg veled.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Itt még nincs semmi. Engedj el fájlokat vagy mappákat bárhol az oldalon, vagy hozz létre dokumentumot fent.
+Nothing is starred yet. Star a file or folder to find it here.	Még semmi nincs csillagozva. Jelöljön meg csillaggal egy fájlt vagy mappát, hogy itt megtalálja.
 Now in the official registry	Most már a hivatalos nyilvántartásban
 Off	Ki
 Older	Régebbi
@@ -375,6 +384,7 @@ Publisher	Kiadó
 Purpose	Cél
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	Az rclone bisync mindkét irányba másol. Az első futtatáshoz --resync kell. Utána futtasd a második parancsot (vagy egy ütemezett feladatot), hogy a mappa és a felhő szinkronban maradjon. Ha mindkét oldal módosítja ugyanazt a fájlt, az rclone mindkettőt megtartja, és az egyiket ütközési utótaggal nevezi el.
 Read from and write to the clipboard while the app is open.	Olvasás a vágólapról és írás a vágólapra, amíg az alkalmazás nyitva van.
+Recent	Legutóbbi
 Recommended	Ajánlott
 Regular (same origin)	Szokásos (azonos eredet)
 Remove	Eltávolítás
@@ -389,6 +399,8 @@ Rename {current}	{current} átnevezése
 Reset password	Jelszó visszaállítása
 Restarting…	Újraindítás…
 Restore	Visszaállítás
+Restore {name}	{name} visszaállítása
+Restored to {path}.	Visszaállítva ide: {path}.
 Revoke	Visszavonás
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Visszavonod a(z) „{name}” alkalmazásjelszót? Az a számítógép többé nem tud csatlakozni, amíg újat nem adsz hozzá.
 Risk	Kockázat
@@ -437,6 +449,7 @@ Shared by me	Általam megosztott
 Shared files	Megosztott fájlok
 Shared link	Megosztott hivatkozás
 Shared with me	Velem megosztott
+Show in folder	Megjelenítés a mappában
 Shown next to your comments.	A megjegyzéseid mellett jelenik meg.
 Shown on comments, tracked changes and document properties.	Megjegyzéseken, követett módosításokon és dokumentumtulajdonságokon jelenik meg.
 Sign in	Bejelentkezés
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	A Stalwart webcíme úgy, ahogy ez a szerver eléri, pl. http://stalwart:8080 a compose mail profiljával.
 Star	Csillagozás
 Star {name}	{name} csillagozása
+Starred	Csillagozott
 Starred {n} items.	{n} elem csillagozva.
 Starred.	Csillagozva.
 Starting…	Indítás…
 Status	Állapot
 Stop sharing	Megosztás leállítása
+Storage	Tárhely
 Stored encrypted and never shown. Leave empty to keep it.	Titkosítva tároljuk, és soha nem jelenítjük meg. Hagyd üresen, hogy megmaradjon.
 Stored encrypted on this server and never shown again.	Titkosítva tároljuk ezen a szerveren, és soha többé nem jelenítjük meg.
 Suggested	Javasolt
@@ -631,4 +646,7 @@ Zip file	Zip-fájl
 {n} in progress	{n} folyamatban
 {n} items	{n} elem
 {n} selected	{n} kijelölve
+{size} free on this server	{size} szabad ezen a kiszolgálón
+{size} in the trash	{size} a kukában
+{size} used	{size} használatban
 {when} by {who}	{when}, {who}
