@@ -14,11 +14,12 @@ bump the version releases nothing.
 
 ## Steps
 
-1. In a PR: bump `version` in `Cargo.toml` (then `cargo check` to update `Cargo.lock`), the image
-   tag in the recipe (two places), and `version` / `appVersion` in
-   `deploy/helm/artcraft-cloud/Chart.yaml`; then `sh scripts/render-manifest.sh` (needs helm) for
-   `deploy/kubernetes/artcraft-cloud.yaml`. `deploy/cloud-init/check.sh` tells you
-   what you missed.
+1. In a PR: `sh scripts/bump-version.sh <version>` (e.g. `0.3.2`). It does all of step 1 for you:
+   `version` in `Cargo.toml` (and `Cargo.lock`), the image tag in the recipe (two places), the
+   update-test fixtures in `deploy/cloud-init/check.sh`, `version` / `appVersion` in
+   `deploy/helm/artcraft-cloud/Chart.yaml`, and `sh scripts/render-manifest.sh` for
+   `deploy/kubernetes/artcraft-cloud.yaml` (needs helm and cargo). It then verifies what
+   `deploy/cloud-init/check.sh` (CI) checks.
 2. Merge it. When CI is green, the Release workflow tags the merge commit and publishes the image
    in the same run — no manual tag, and no window where the recipe on `main` names an image that
    does not exist yet.
