@@ -10,8 +10,8 @@ save straight into it.
 - **One Rust binary** (axum + SQLite), files stored as plain folders on disk, about **8–12 MB of RAM** idle.
 - **A drive in Rust/wasm** (Leptos, no JavaScript framework): folders, upload (drag and drop
   anywhere, whole folders, progress, cancel), multi-select with bulk actions, folders and selections
-  downloaded as a streamed zip, rename, move, copy, star, trash, sharing, and an app launcher
-  ([details](docs/files.md)).
+  downloaded as a streamed zip, rename, move, copy, star, a trash that empties itself after 30 days,
+  Recent and Starred views, storage used, sharing, and an app launcher ([details](docs/files.md)).
 - **Multi-user**: argon2id passwords, cookie sessions, admins who create and disable accounts, and one
   super admin who alone makes or removes admins.
 - **Sharing**: with other users or groups (view or edit), a *Shared* view, and public links (view or
@@ -266,6 +266,7 @@ switch on the next request; no restart. No GitHub API calls are made, so no toke
 | `ARTCRAFT_COOKIE_SECURE` | `auto` | `1` / `0` to force |
 | `ARTCRAFT_SESSION_HOURS` | `336` | |
 | `ARTCRAFT_MAX_UPLOAD_MB` | `512` | |
+| `ARTCRAFT_TRASH_DAYS` | `30` | Days a deleted item stays in the trash before it is removed for good; `0` keeps it until someone deletes it ([docs/files.md](docs/files.md#trash)) |
 | `ARTCRAFT_SKIP_APP_SYNC` | | `1` skips the first-start download of the default apps |
 | `ARTCRAFT_REGISTRY_URL` | this repository's `registry/apps.json` on `main` | A mirror of the app registry; `<url>.sig` is fetched beside it ([docs/registry.md](docs/registry.md)) |
 | `ARTCRAFT_REGISTRY_KEYS` | the built-in keys | Comma-separated ed25519 public keys (base64) for a registry you sign yourself; replaces the built-in keys |

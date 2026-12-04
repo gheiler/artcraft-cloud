@@ -406,6 +406,9 @@ pub struct TrashEntry {
     pub is_dir: bool,
     pub size: u64,
     pub deleted_at: i64,
+    /// When the cleanup job removes it for good (seconds); 0 when the trash is never emptied by itself.
+    #[serde(default)]
+    pub expires_at: i64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

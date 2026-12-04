@@ -8,6 +8,7 @@ mod config;
 mod db;
 mod error;
 mod http;
+mod library;
 mod manifest;
 pub mod sideload;
 mod oidc;
@@ -44,6 +45,8 @@ pub async fn serve(state: AppState, listen: std::net::SocketAddr) -> Result<(), 
     tokio::spawn(http::mail::retry_loop(state.clone()));
     // The app registry, its blocks, auto-updates, and the default apps of a new install.
     tokio::spawn(http::apps::apps_loop(state.clone()));
+    // Items that have been in the trash longer than ARTCRAFT_TRASH_DAYS are removed for good.
+    tokio::spawn(library::trash_loop(state.clone()));
     axum::serve(listener, router(state)).with_graceful_shutdown(shutdown_signal()).await
 }
 

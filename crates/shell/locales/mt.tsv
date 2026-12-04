@@ -124,6 +124,11 @@ Delete group	Ħassar il-grupp
 Delete link	Ħassar il-link
 Delete mailbox and mail	Ħassar il-kaxxa postali u l-posta
 Delete mailbox…	Ħassar il-kaxxa postali…
+Delete {name} forever	Ħassar {name} għal dejjem
+Deleted for good in {n} days	Jinħassar għal dejjem fi {n} jiem
+Deleted for good today	Imħassar għal dejjem illum
+Deleted for good tomorrow	Jinħassar għal dejjem għada
+Deleted {date}	Imħassar {date}
 Description	Deskrizzjoni
 Details	Dettalji
 Disable	Iddiżattiva
@@ -224,6 +229,8 @@ Isolation	Iżolament
 Isolation changed	L-iżolament inbidel
 Isolation for {app}	Iżolament għal {app}
 Isolation…	Iżolament…
+Items stay here for {days} days, then they are deleted for good.	L-oġġetti jibqgħu hawn għal {days} jiem, imbagħad jinħassru għal dejjem.
+Items stay here until you delete them.	L-oġġetti jibqgħu hawn sakemm tħassarhom.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Żomm artcraftCloud u l-apps tiegħu aġġornati f'pass wieħed. L-ewwel isir backup tad-database, u l-aħħar aġġornament jista' jitreġġa' lura.
 Language	Lingwa
 Last check	L-aħħar kontroll
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	L-ebda app
 No app takes this from the drive yet.	L-ebda app għadha ma taċċetta dan mid-drive.
 No backups yet.	Għad m'hemmx backups.
 No files of that kind here.	M’hemm l-ebda fajls ta’ dak it-tip hawn.
+No files yet. The ones you add or change show up here.	M'hemmx fajls għaddejjin. Hawn jidhru l-fajls li żżid jew tibdel.
 No folders inside.	M’hemm l-ebda folders ġewwa.
 No groups yet. Groups let you share with a team in one step.	Għad m’hemm l-ebda gruppi. Il-gruppi jippermettulek taqsam ma’ tim f’pass wieħed.
 No installed app opens {name}.	L-ebda app installata ma tiftaħ {name}.
@@ -317,6 +325,7 @@ Not listed yet	Għadu mhux elenkat
 Not verified	Mhux ivverifikat
 Nothing has been shared with you yet.	Għad ma ġie maqsum xejn miegħek.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Għad m’hemm xejn hawn. Ħalli fajls jew folders kullimkien f’din il-paġna, jew oħloq dokument hawn fuq.
+Nothing is starred yet. Star a file or folder to find it here.	Xejn mmarkat bil-kewkba għaddejjin. Immarka bil-kewkba fajl jew folder biex issibu hawn.
 Now in the official registry	Issa fir-reġistru uffiċjali
 Off	Mitfi
 Older	Aktar qadim
@@ -375,6 +384,7 @@ Publisher	Pubblikatur
 Purpose	Skop
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync jikkopja fiż-żewġ direzzjonijiet. L-ewwel tħaddim jeħtieġ --resync. Wara, ħaddem it-tieni kmand (jew kompitu skedat) biex il-folder u l-cloud jibqgħu sinkronizzati. Jekk iż-żewġ naħat ibiddlu l-istess fajl, rclone iżomm it-tnejn u jsemmi wieħed b'suffiss ta' kunflitt.
 Read from and write to the clipboard while the app is open.	Aqra mill-clipboard u ikteb fiha waqt li l-app tkun miftuħa.
+Recent	Reċenti
 Recommended	Rakkomandat
 Regular (same origin)	Regolari (l-istess oriġini)
 Remove	Neħħi
@@ -389,6 +399,8 @@ Rename {current}	Semmi {current} mill-ġdid
 Reset password	Irrisettja l-password
 Restarting…	Qed jerġa' jibda…
 Restore	Irrestawra
+Restore {name}	Irrestawra {name}
+Restored to {path}.	Irrestawra fi {path}.
 Revoke	Revoka
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Tirrevoka l-password tal-app “{name}”? Dak il-kompjuter ma jibqax jikkonnettja sakemm iżżid waħda ġdida.
 Risk	Riskju
@@ -437,6 +449,7 @@ Shared by me	Maqsum minni
 Shared files	Fajls maqsuma
 Shared link	Link maqsum
 Shared with me	Maqsum miegħi
+Show in folder	Uri fil-folder
 Shown next to your comments.	Jidher maġenb il-kummenti tiegħek.
 Shown on comments, tracked changes and document properties.	Jidher fuq il-kummenti, il-bidliet segwiti u l-proprjetajiet tad-dokument.
 Sign in	Idħol
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	L-indirizz web ta’ Stalwart kif jilħaqha dan is-server, pereżempju http://stalwart:8080 bil-profil mail tal-compose.
 Star	Immarka bil-kewkba
 Star {name}	Immarka {name} bil-kewkba
+Starred	Mmarkati bil-kewkba
 Starred {n} items.	{n} oġġetti mmarkati bil-kewkba.
 Starred.	Immarkat bil-kewkba.
 Starting…	Qed jibda…
 Status	Stat
 Stop sharing	Waqqaf il-qsim
+Storage	Ħażna
 Stored encrypted and never shown. Leave empty to keep it.	Maħżun ikkriptat u qatt ma jintwera. Ħallih vojt biex iżommu.
 Stored encrypted on this server and never shown again.	Maħżun ikkriptat fuq dan is-server u qatt ma jintwera mill-ġdid.
 Suggested	Issuġġerit
@@ -631,4 +646,7 @@ Zip file	Fajl zip
 {n} in progress	{n} għaddejjin
 {n} items	{n} oġġetti
 {n} selected	{n} magħżula
+{size} free on this server	{size} bla flus fuq dan is-server
+{size} in the trash	{size} fl-iskart
+{size} used	{size} użati
 {when} by {who}	{when} minn {who}

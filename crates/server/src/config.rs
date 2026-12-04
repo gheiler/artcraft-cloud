@@ -22,6 +22,8 @@ pub struct Config {
     pub session_ttl_secs: i64,
     pub skip_app_sync: bool,
     pub max_upload_bytes: u64,
+    /// Days a deleted item stays in the trash (`ARTCRAFT_TRASH_DAYS`, 30); 0 keeps it until it is deleted by hand.
+    pub trash_days: u32,
     pub argon_memory_kib: u32,
     pub argon_time: u32,
     pub argon_parallelism: u32,
@@ -71,6 +73,7 @@ impl Config {
             .filter(|v| *v > 0)
             .map(|mb| mb.saturating_mul(1024 * 1024))
             .unwrap_or(512 * 1024 * 1024);
+        let trash_days = std::env::var("ARTCRAFT_TRASH_DAYS").ok().and_then(|v| v.trim().parse::<u32>().ok()).map(|d| d.min(3650)).unwrap_or(30);
         let oidc_issuer = std::env::var("ARTCRAFT_OIDC_ISSUER").ok().filter(|s| !s.is_empty());
         let mail_url = std::env::var("ARTCRAFT_MAIL_URL").ok().filter(|s| !s.is_empty());
         let mail_auto = !matches!(std::env::var("ARTCRAFT_MAIL_AUTO").ok().as_deref(), Some("0") | Some("false") | Some("no"));
@@ -87,6 +90,7 @@ impl Config {
             session_ttl_secs,
             skip_app_sync,
             max_upload_bytes,
+            trash_days,
             argon_memory_kib: 19 * 1024,
             argon_time: 2,
             argon_parallelism: 1,
@@ -112,6 +116,7 @@ impl Config {
             session_ttl_secs: 3600,
             skip_app_sync: true,
             max_upload_bytes: 8 * 1024 * 1024,
+            trash_days: 30,
             argon_memory_kib: 8,
             argon_time: 1,
             argon_parallelism: 1,

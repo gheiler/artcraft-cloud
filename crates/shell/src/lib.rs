@@ -14,6 +14,7 @@ mod people;
 mod picker;
 mod preferences;
 mod route;
+mod storage;
 mod settings;
 mod transfer;
 mod transfer_ui;
@@ -55,6 +56,7 @@ pub fn App() -> impl IntoView {
     install_history();
     install_escape();
     files::init();
+    storage::init();
     transfer::install();
     dropzone::install();
     ui.route.set(location_route());
@@ -290,6 +292,8 @@ fn Workspace() -> impl IntoView {
                 </div>
                 <nav>
                     {nav(t("My files"), Icon::Folder, Route::Files(String::new()))}
+                    {nav(t("Recent"), Icon::Clock, Route::Recent)}
+                    {nav(t("Starred"), Icon::Star, Route::Starred)}
                     {nav(t("Shared"), Icon::Shared, Route::Shared)}
                     {nav(t("Trash"), Icon::Trash, Route::Trash)}
                     {nav(t("Settings"), Icon::Settings, Route::Settings)}
@@ -302,6 +306,7 @@ fn Workspace() -> impl IntoView {
                         {nav(t("Updates"), Icon::Update, Route::Updates)}
                     </Show>
                 </nav>
+                <storage::StorageMeter />
                 <div class="sidebar-who">
                     <span class="avatar">{move || modal::initials(&ui.user.get().map(|u| u.display_name).unwrap_or_default())}</span>
                     <span class="nav-label who-name">

@@ -124,6 +124,11 @@ Delete group	Groep verwijderen
 Delete link	Link verwijderen
 Delete mailbox and mail	Mailbox en mail verwijderen
 Delete mailbox…	Mailbox verwijderen…
+Delete {name} forever	{name} definitief verwijderen
+Deleted for good in {n} days	Wordt over {n} dagen definitief verwijderd
+Deleted for good today	Vandaag definitief verwijderd
+Deleted for good tomorrow	Wordt morgen definitief verwijderd
+Deleted {date}	Verwijderd op {date}
 Description	Beschrijving
 Details	Details
 Disable	Uitschakelen
@@ -224,6 +229,8 @@ Isolation	Isolatie
 Isolation changed	Isolatie gewijzigd
 Isolation for {app}	Isolatie voor {app}
 Isolation…	Isolatie…
+Items stay here for {days} days, then they are deleted for good.	Items blijven hier {days} dagen en worden daarna definitief verwijderd.
+Items stay here until you delete them.	Items blijven hier totdat u ze verwijdert.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Houd artcraftCloud en de apps in één stap up-to-date. Eerst wordt een back-up van de database gemaakt en de laatste update kan worden teruggedraaid.
 Language	Taal
 Last check	Laatste controle
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Geen app o
 No app takes this from the drive yet.	Nog geen app neemt dit over van de schijf.
 No backups yet.	Nog geen back-ups.
 No files of that kind here.	Hier zijn geen bestanden van dat soort.
+No files yet. The ones you add or change show up here.	Nog geen bestanden. Bestanden die u toevoegt of wijzigen, verschijnen hier.
 No folders inside.	Geen mappen erin.
 No groups yet. Groups let you share with a team in one step.	Nog geen groepen. Met groepen deel je in één stap met een team.
 No installed app opens {name}.	Geen geïnstalleerde app opent {name}.
@@ -317,6 +325,7 @@ Not listed yet	Nog niet vermeld
 Not verified	Niet geverifieerd
 Nothing has been shared with you yet.	Er is nog niets met je gedeeld.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Hier is nog niets. Laat bestanden of mappen overal op deze pagina los, of maak hierboven een document.
+Nothing is starred yet. Star a file or folder to find it here.	Nog niets met een ster gemarkeerd. Markeer een bestand of map met een ster om het hier te vinden.
 Now in the official registry	Nu in het officiële register
 Off	Uit
 Older	Ouder
@@ -375,6 +384,7 @@ Publisher	Uitgever
 Purpose	Doel
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopieert in beide richtingen. De eerste keer is --resync nodig. Voer daarna de tweede opdracht uit (of een geplande taak) om de map en de cloud gesynchroniseerd te houden. Als beide kanten hetzelfde bestand wijzigen, bewaart rclone beide en geeft het er één een conflictachtervoegsel.
 Read from and write to the clipboard while the app is open.	Lezen van en schrijven naar het klembord terwijl de app geopend is.
+Recent	Recent
 Recommended	Aanbevolen
 Regular (same origin)	Gewoon (dezelfde oorsprong)
 Remove	Verwijderen
@@ -389,6 +399,8 @@ Rename {current}	{current} hernoemen
 Reset password	Wachtwoord opnieuw instellen
 Restarting…	Opnieuw starten…
 Restore	Herstellen
+Restore {name}	{name} herstellen
+Restored to {path}.	Hersteld naar {path}.
 Revoke	Intrekken
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	App-wachtwoord “{name}” intrekken? Die computer kan dan geen verbinding meer maken totdat je een nieuw wachtwoord toevoegt.
 Risk	Risico
@@ -437,6 +449,7 @@ Shared by me	Door mij gedeeld
 Shared files	Gedeelde bestanden
 Shared link	Gedeelde link
 Shared with me	Met mij gedeeld
+Show in folder	Weergeven in map
 Shown next to your comments.	Getoond naast je opmerkingen.
 Shown on comments, tracked changes and document properties.	Getoond bij opmerkingen, bijgehouden wijzigingen en documenteigenschappen.
 Sign in	Aanmelden
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Het webadres van Stalwart zoals deze server het bereikt, bijv. http://stalwart:8080 met het compose-profiel mail.
 Star	Ster toevoegen
 Star {name}	Ster toevoegen aan {name}
+Starred	Met ster
 Starred {n} items.	{n} items met een ster gemarkeerd.
 Starred.	Met ster gemarkeerd.
 Starting…	Starten…
 Status	Status
 Stop sharing	Delen stoppen
+Storage	Opslag
 Stored encrypted and never shown. Leave empty to keep it.	Versleuteld opgeslagen en nooit getoond. Laat leeg om het te behouden.
 Stored encrypted on this server and never shown again.	Versleuteld opgeslagen op deze server en nooit meer getoond.
 Suggested	Voorgesteld
@@ -631,4 +646,7 @@ Zip file	Zipbestand
 {n} in progress	{n} bezig
 {n} items	{n} items
 {n} selected	{n} geselecteerd
+{size} free on this server	{size} vrij op deze server
+{size} in the trash	{size} in de prullenbak
+{size} used	{size} gebruikt
 {when} by {who}	{when} door {who}

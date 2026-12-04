@@ -124,6 +124,11 @@ Delete group	Ištrinti grupę
 Delete link	Ištrinti nuorodą
 Delete mailbox and mail	Ištrinti pašto dėžutę ir laiškus
 Delete mailbox…	Ištrinti pašto dėžutę…
+Delete {name} forever	Ištrinti {name} visam laikui
+Deleted for good in {n} days	Ištrinta visam laikui po {n} dienų
+Deleted for good today	Šiandien ištrinta visam laikui
+Deleted for good tomorrow	Ištrinta visam laikui rytoj
+Deleted {date}	Ištrinta {date}
 Description	Aprašas
 Details	Išsami informacija
 Disable	Išjungti
@@ -224,6 +229,8 @@ Isolation	Izoliacija
 Isolation changed	Izoliacija pakeista
 Isolation for {app}	{app} izoliacija
 Isolation…	Izoliacija…
+Items stay here for {days} days, then they are deleted for good.	Elementai čia lieka {days} dienas, tada jie ištrinami visam laikui.
+Items stay here until you delete them.	Elementai čia lieka, kol juos ištrinate.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Laikyk „artcraftCloud“ ir jo programėles atnaujintas vienu žingsniu. Pirmiausia sukuriama duomenų bazės atsarginė kopija, o paskutinį naujinimą galima atšaukti.
 Language	Kalba
 Last check	Paskutinis patikrinimas
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Jokia prog
 No app takes this from the drive yet.	Jokia programa dar nepriima šito iš disko.
 No backups yet.	Atsarginių kopijų dar nėra.
 No files of that kind here.	Čia nėra tokio tipo failų.
+No files yet. The ones you add or change show up here.	Kol nėra failų. Čia rodomi failai, kuriuos įtraukiate arba keičiate.
 No folders inside.	Viduje nėra aplankų.
 No groups yet. Groups let you share with a team in one step.	Grupių dar nėra. Grupės leidžia bendrinti su komanda vienu žingsniu.
 No installed app opens {name}.	Jokia įdiegta programa neatidaro {name}.
@@ -317,6 +325,7 @@ Not listed yet	Dar nėra sąraše
 Not verified	Nepatikrinta
 Nothing has been shared with you yet.	Su jumis dar niekas nebendrinta.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Čia dar nieko nėra. Numeskite failus ar aplankus bet kur šiame puslapyje arba aukščiau sukurkite dokumentą.
+Nothing is starred yet. Star a file or folder to find it here.	Kol kas niekas nepažymėta žvaigždute. Pažymėkite failą arba aplanką žvaigždute, kad jį čia rastumėte.
 Now in the official registry	Dabar oficialiame registre
 Off	Išjungta
 Older	Senesnė
@@ -375,6 +384,7 @@ Publisher	Leidėjas
 Purpose	Paskirtis
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopijuoja abiem kryptimis. Pirmą kartą reikia --resync. Po to vykdyk antrąją komandą (arba suplanuotą užduotį), kad aplankas ir debesis liktų sinchronizuoti. Jei abi pusės pakeičia tą patį failą, rclone išsaugo abu ir vieną pavadina su konflikto priesaga.
 Read from and write to the clipboard while the app is open.	Skaityti iš iškarpinės ir rašyti į ją, kol programa atidaryta.
+Recent	Neseniai naudoti
 Recommended	Rekomenduojama
 Regular (same origin)	Įprasta (ta pati kilmė)
 Remove	Pašalinti
@@ -389,6 +399,8 @@ Rename {current}	Pervardyti {current}
 Reset password	Atstatyti slaptažodį
 Restarting…	Paleidžiama iš naujo…
 Restore	Atkurti
+Restore {name}	Atkurti {name}
+Restored to {path}.	Atkurta į {path}.
 Revoke	Atšaukti
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Atšaukti programėlės slaptažodį „{name}“? Tas kompiuteris nebegalės prisijungti, kol nepridėsi naujo.
 Risk	Rizika
@@ -437,6 +449,7 @@ Shared by me	Mano bendrinama
 Shared files	Bendrinami failai
 Shared link	Bendrinama nuoroda
 Shared with me	Bendrinama su manimi
+Show in folder	Rodyti aplanke
 Shown next to your comments.	Rodoma šalia jūsų komentarų.
 Shown on comments, tracked changes and document properties.	Rodoma komentaruose, sekamuose pakeitimuose ir dokumento ypatybėse.
 Sign in	Prisijungti
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Stalwart interneto adresas, kaip jį pasiekia šis serveris, pvz., http://stalwart:8080 su compose profiliu mail.
 Star	Pažymėti žvaigždute
 Star {name}	Pažymėti žvaigždute {name}
+Starred	Pažymėta žvaigždute
 Starred {n} items.	Žvaigždute pažymėta elementų: {n}.
 Starred.	Pažymėta žvaigždute.
 Starting…	Paleidžiama…
 Status	Būsena
 Stop sharing	Nustoti bendrinti
+Storage	Saugykla
 Stored encrypted and never shown. Leave empty to keep it.	Saugoma užšifruota ir niekada nerodoma. Palikite tuščią, kad išsaugotumėte.
 Stored encrypted on this server and never shown again.	Saugoma užšifruota šiame serveryje ir niekada daugiau nerodoma.
 Suggested	Siūloma
@@ -631,4 +646,7 @@ Zip file	Zip failas
 {n} in progress	Vykdoma: {n}
 {n} items	Elementų: {n}
 {n} selected	Pasirinkta: {n}
+{size} free on this server	{size} laisva šiame serveryje
+{size} in the trash	{size} šiukšlinėje
+{size} used	{size} naudojama
 {when} by {who}	{when}, {who}

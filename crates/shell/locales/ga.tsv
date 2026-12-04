@@ -124,6 +124,11 @@ Delete group	Scrios grúpa
 Delete link	Scrios nasc
 Delete mailbox and mail	Scrios an bosca poist agus an post
 Delete mailbox…	Scrios bosca poist…
+Delete {name} forever	Scrios {name} go deo
+Deleted for good in {n} days	Scriosfar go deo i gceann {n} lá
+Deleted for good today	Scriosadh go deo inniu
+Deleted for good tomorrow	Scriosfar go deo amárach
+Deleted {date}	Scriosadh {date}
 Description	Cur síos
 Details	Sonraí
 Disable	Díchumasaigh
@@ -224,6 +229,8 @@ Isolation	Leithlisiú
 Isolation changed	Athraíodh an leithlisiú
 Isolation for {app}	Leithlisiú do {app}
 Isolation…	Leithlisiú…
+Items stay here for {days} days, then they are deleted for good.	Fanann míreanna anseo ar feadh {days} lá, agus scriostar iad go deo ina dhiaidh sin.
+Items stay here until you delete them.	Fanann míreanna anseo go dtí go scriosann tú iad.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Coinnigh artcraftCloud agus a aipeanna cothrom le dáta i gcéim amháin. Cúltacaítear an bunachar sonraí ar dtús, agus is féidir an nuashonrú deireanach a chur ar ais.
 Language	Teanga
 Last check	Seiceáil dheireanach
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Ní oscla�
 No app takes this from the drive yet.	Ní ghlacann aon aip leis seo ón tiomántán go fóill.
 No backups yet.	Gan cúltaca ar bith go fóill.
 No files of that kind here.	Níl aon chomhaid den chineál sin anseo.
+No files yet. The ones you add or change show up here.	Níl aon chomhaid ann fós. Taispeántar anseo comhaid a chuireann tú leis nó a athraíonn tú.
 No folders inside.	Níl aon fhillteáin istigh.
 No groups yet. Groups let you share with a team in one step.	Níl aon ghrúpaí ann go fóill. Le grúpaí is féidir comhroinnt le foireann i gceann amháin.
 No installed app opens {name}.	Ní osclaíonn aon aip shuiteáilte {name}.
@@ -317,6 +325,7 @@ Not listed yet	Gan liostú go fóill
 Not verified	Neamhdheimhnithe
 Nothing has been shared with you yet.	Níor comhroinneadh aon rud leat go fóill.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Níl aon rud anseo go fóill. Scaoil comhaid nó fillteáin áit ar bith ar an leathanach seo, nó cruthaigh cáipéis thuas.
+Nothing is starred yet. Star a file or folder to find it here.	Níl aon réalta curtha le faic fós. Cuir réalta le comhad nó le fillteán chun é a aimsiú anseo.
 Now in the official registry	Anois sa chlárlann oifigiúil
 Off	As
 Older	Níos sine
@@ -375,6 +384,7 @@ Publisher	Foilsitheoir
 Purpose	Críoch
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	Cóipeálann rclone bisync sa dá threo. Teastaíonn --resync ón gcéad rith. Ina dhiaidh sin, rith an dara hordú (nó tasc sceidealaithe) chun an fillteán agus an scamall a choinneáil sioncronaithe. Má athraíonn an dá thaobh an comhad céanna, coinníonn rclone an dá cheann agus ainmníonn sé ceann acu le iarmhír coinbhleachta.
 Read from and write to the clipboard while the app is open.	Léigh ón ghearrthaisce agus scríobh chuige agus an aip oscailte.
+Recent	Le déanaí
 Recommended	Molta
 Regular (same origin)	Rialta (an bunús céanna)
 Remove	Bain
@@ -389,6 +399,8 @@ Rename {current}	Athainmnigh {current}
 Reset password	Athshocraigh an pasfhocal
 Restarting…	Á atosú…
 Restore	Athchóirigh
+Restore {name}	Athchóirigh {name}
+Restored to {path}.	Athchóiríodh go {path}.
 Revoke	Cuir ar ceal
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Cuir pasfhocal na haipe “{name}” ar ceal? Ní cheanglóidh an ríomhaire sin arís go dtí go gcuirfidh tú ceann nua leis.
 Risk	Riosca
@@ -437,6 +449,7 @@ Shared by me	Comhroinnte agamsa
 Shared files	Comhaid chomhroinnte
 Shared link	Nasc comhroinnte
 Shared with me	Comhroinnte liom
+Show in folder	Taispeáin sa fhillteán
 Shown next to your comments.	Taispeántar in aice le do thuairimí é.
 Shown on comments, tracked changes and document properties.	Taispeántar ar thuairimí, ar athruithe rianaithe agus ar airíonna na cáipéise é.
 Sign in	Sínigh isteach
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Seoladh gréasáin Stalwart mar a shroicheann an freastalaí seo é, m.sh. http://stalwart:8080 leis an bpróifíl mail de compose.
 Star	Réaltaigh
 Star {name}	Réaltaigh {name}
+Starred	Réaltaithe
 Starred {n} items.	Réaltaíodh {n} mír.
 Starred.	Réaltaithe.
 Starting…	Ag tosú…
 Status	Stádas
 Stop sharing	Stop de chomhroinnt
+Storage	Stóráil
 Stored encrypted and never shown. Leave empty to keep it.	Stóráiltear criptithe é agus ní thaispeántar riamh é. Fág folamh chun é a choinneáil.
 Stored encrypted on this server and never shown again.	Stóráiltear criptithe ar an bhfreastalaí seo é agus ní thaispeántar arís é.
 Suggested	Molta
@@ -631,4 +646,7 @@ Zip file	Comhad zip
 {n} in progress	{n} ar siúl
 {n} items	{n} mír
 {n} selected	{n} roghnaithe
+{size} free on this server	{size} saor ar an bhfreastalaí seo
+{size} in the trash	{size} sa bhruscar
+{size} used	{size} úsáidte
 {when} by {who}	{when} ag {who}

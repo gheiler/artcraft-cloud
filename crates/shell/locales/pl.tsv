@@ -124,6 +124,11 @@ Delete group	Usuń grupę
 Delete link	Usuń link
 Delete mailbox and mail	Usuń skrzynkę i pocztę
 Delete mailbox…	Usuń skrzynkę…
+Delete {name} forever	Usuń {name} na zawsze
+Deleted for good in {n} days	Zostanie usunięte na zawsze za {n} dni
+Deleted for good today	Usunięte dziś na zawsze
+Deleted for good tomorrow	Zostanie usunięte na zawsze jutro
+Deleted {date}	Usunięto {date}
 Description	Opis
 Details	Szczegóły
 Disable	Wyłącz
@@ -224,6 +229,8 @@ Isolation	Izolacja
 Isolation changed	Zmieniono izolację
 Isolation for {app}	Izolacja dla {app}
 Isolation…	Izolacja…
+Items stay here for {days} days, then they are deleted for good.	Elementy pozostają tutaj przez {days} dni, a następnie są usuwane na zawsze.
+Items stay here until you delete them.	Elementy pozostają tutaj, dopóki ich nie usuniesz.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Aktualizuj artcraftCloud i jego aplikacje jednym krokiem. Najpierw tworzona jest kopia bazy danych, a ostatnią aktualizację można cofnąć.
 Language	Język
 Last check	Ostatnie sprawdzenie
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Żadna apl
 No app takes this from the drive yet.	Żadna aplikacja jeszcze nie przyjmuje tego z dysku.
 No backups yet.	Brak kopii zapasowych.
 No files of that kind here.	Nie ma tu plików tego rodzaju.
+No files yet. The ones you add or change show up here.	Jeszcze nie ma plików. Pojawiają się tutaj pliki, które dodasz lub zmienisz.
 No folders inside.	Brak folderów w środku.
 No groups yet. Groups let you share with a team in one step.	Nie ma jeszcze grup. Grupy pozwalają udostępniać zespołowi jednym krokiem.
 No installed app opens {name}.	Żadna zainstalowana aplikacja nie otwiera {name}.
@@ -317,6 +325,7 @@ Not listed yet	Jeszcze nie na liście
 Not verified	Niezweryfikowane
 Nothing has been shared with you yet.	Nic jeszcze Ci nie udostępniono.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Nic tu jeszcze nie ma. Upuść pliki lub foldery w dowolnym miejscu tej strony albo utwórz dokument powyżej.
+Nothing is starred yet. Star a file or folder to find it here.	Jeszcze nic nie jest oznaczone gwiazdką. Oznacz gwiazdką plik lub folder, aby znaleźć go tutaj.
 Now in the official registry	Teraz w oficjalnym rejestrze
 Off	Wył.
 Older	Starsza
@@ -375,6 +384,7 @@ Publisher	Wydawca
 Purpose	Cel
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopiuje w obu kierunkach. Pierwsze uruchomienie wymaga --resync. Potem uruchamiaj drugie polecenie (lub zaplanowane zadanie), aby folder i chmura pozostawały zsynchronizowane. Jeśli obie strony zmienią ten sam plik, rclone zachowa oba i jeden z nich nazwie z przyrostkiem konfliktu.
 Read from and write to the clipboard while the app is open.	Odczyt ze schowka i zapis do niego, gdy aplikacja jest otwarta.
+Recent	Ostatnie
 Recommended	Zalecane
 Regular (same origin)	Zwykły (to samo pochodzenie)
 Remove	Usuń
@@ -389,6 +399,8 @@ Rename {current}	Zmień nazwę {current}
 Reset password	Zresetuj hasło
 Restarting…	Ponowne uruchamianie…
 Restore	Przywróć
+Restore {name}	Przywróć {name}
+Restored to {path}.	Przywrócono do {path}.
 Revoke	Unieważnij
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Unieważnić hasło aplikacji „{name}”? Ten komputer przestanie się łączyć, dopóki nie dodasz nowego.
 Risk	Ryzyko
@@ -437,6 +449,7 @@ Shared by me	Udostępnione przeze mnie
 Shared files	Udostępnione pliki
 Shared link	Udostępniony link
 Shared with me	Udostępnione mi
+Show in folder	Pokaż w folderze
 Shown next to your comments.	Wyświetlane obok Twoich komentarzy.
 Shown on comments, tracked changes and document properties.	Wyświetlane przy komentarzach, śledzonych zmianach i właściwościach dokumentu.
 Sign in	Zaloguj się
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Adres internetowy Stalwarta tak, jak widzi go ten serwer, np. http://stalwart:8080 z profilem mail w compose.
 Star	Oznacz gwiazdką
 Star {name}	Oznacz gwiazdką {name}
+Starred	Oznaczone gwiazdką
 Starred {n} items.	Oznaczono gwiazdką elementów: {n}.
 Starred.	Oznaczono gwiazdką.
 Starting…	Uruchamianie…
 Status	Stan
 Stop sharing	Przestań udostępniać
+Storage	Pamięć
 Stored encrypted and never shown. Leave empty to keep it.	Przechowywane w postaci zaszyfrowanej i nigdy nie wyświetlane. Zostaw puste, aby zachować.
 Stored encrypted on this server and never shown again.	Przechowywane w postaci zaszyfrowanej na tym serwerze i nigdy więcej nie wyświetlane.
 Suggested	Sugerowane
@@ -631,4 +646,7 @@ Zip file	Plik zip
 {n} in progress	W toku: {n}
 {n} items	Elementów: {n}
 {n} selected	Zaznaczono: {n}
+{size} free on this server	{size} wolne na tym serwerze
+{size} in the trash	{size} w koszu
+{size} used	{size} używane
 {when} by {who}	{when}, {who}

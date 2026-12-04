@@ -124,6 +124,11 @@ Delete group	Izbriši grupu
 Delete link	Izbriši poveznicu
 Delete mailbox and mail	Izbriši sandučić i poštu
 Delete mailbox…	Izbriši sandučić…
+Delete {name} forever	Izbriši {name} zauvijek
+Deleted for good in {n} days	Briše se zauvijek za {n} dana
+Deleted for good today	Izbrisano zauvijek danas
+Deleted for good tomorrow	Briše se zauvijek sutra
+Deleted {date}	Izbrisano {date}
 Description	Opis
 Details	Pojedinosti
 Disable	Onemogući
@@ -224,6 +229,8 @@ Isolation	Izolacija
 Isolation changed	Izolacija je promijenjena
 Isolation for {app}	Izolacija za {app}
 Isolation…	Izolacija…
+Items stay here for {days} days, then they are deleted for good.	Stavke ostaju ovdje {days} dana, a zatim se brišu zauvijek.
+Items stay here until you delete them.	Stavke ostaju ovdje dok ih ne izbrišete.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Održavaj artcraftCloud i njegove aplikacije ažurnima u jednom koraku. Prvo se izrađuje kopija baze podataka, a zadnje ažuriranje može se vratiti.
 Language	Jezik
 Last check	Posljednja provjera
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Nijedna ap
 No app takes this from the drive yet.	Nijedna aplikacija još ne preuzima ovo s diska.
 No backups yet.	Još nema sigurnosnih kopija.
 No files of that kind here.	Ovdje nema datoteka te vrste.
+No files yet. The ones you add or change show up here.	Još nema datoteka. Ovdje se prikazuju datoteke koje dodate ili izmijenite.
 No folders inside.	Unutra nema mapa.
 No groups yet. Groups let you share with a team in one step.	Još nema grupa. Grupe omogućuju dijeljenje s timom u jednom koraku.
 No installed app opens {name}.	Nijedna instalirana aplikacija ne otvara {name}.
@@ -317,6 +325,7 @@ Not listed yet	Još nije na popisu
 Not verified	Nije provjereno
 Nothing has been shared with you yet.	Još ništa nije podijeljeno s vama.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Ovdje još nema ničega. Ispustite datoteke ili mape bilo gdje na ovoj stranici ili stvorite dokument iznad.
+Nothing is starred yet. Star a file or folder to find it here.	Ništa još nije označeno zvjezdicom. Označite datoteku ili mapu zvjezdicom da biste je pronašli ovdje.
 Now in the official registry	Sada u službenom registru
 Off	Isključeno
 Older	Starija
@@ -375,6 +384,7 @@ Publisher	Izdavač
 Purpose	Svrha
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopira u oba smjera. Prvo pokretanje treba --resync. Nakon toga pokreni drugu naredbu (ili zakazani zadatak) kako bi mapa i oblak ostali sinkronizirani. Ako obje strane promijene istu datoteku, rclone zadržava obje i jednu imenuje sufiksom sukoba.
 Read from and write to the clipboard while the app is open.	Čitanje iz međuspremnika i pisanje u njega dok je aplikacija otvorena.
+Recent	Nedavno
 Recommended	Preporučeno
 Regular (same origin)	Uobičajeno (isto podrijetlo)
 Remove	Ukloni
@@ -389,6 +399,8 @@ Rename {current}	Preimenuj {current}
 Reset password	Ponovno postavi lozinku
 Restarting…	Ponovno pokretanje…
 Restore	Vrati
+Restore {name}	Vrati {name}
+Restored to {path}.	Vraćeno u {path}.
 Revoke	Opozovi
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Opozvati lozinku aplikacije „{name}”? To se računalo više neće moći povezati dok ne dodaš novu.
 Risk	Rizik
@@ -437,6 +449,7 @@ Shared by me	Podijelio sam
 Shared files	Dijeljene datoteke
 Shared link	Dijeljena poveznica
 Shared with me	Podijeljeno sa mnom
+Show in folder	Prikaži u mapi
 Shown next to your comments.	Prikazuje se uz vaše komentare.
 Shown on comments, tracked changes and document properties.	Prikazuje se na komentarima, praćenim promjenama i svojstvima dokumenta.
 Sign in	Prijava
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Web adresa Stalwarta kako je ovaj poslužitelj doseže, npr. http://stalwart:8080 uz compose profil mail.
 Star	Zvjezdica
 Star {name}	Označi zvjezdicom {name}
+Starred	S zvjezdicom
 Starred {n} items.	Označeno zvjezdicom stavki: {n}.
 Starred.	Označeno zvjezdicom.
 Starting…	Pokretanje…
 Status	Status
 Stop sharing	Prestani dijeliti
+Storage	Pohrana
 Stored encrypted and never shown. Leave empty to keep it.	Pohranjeno šifrirano i nikad prikazano. Ostavite prazno da ostane.
 Stored encrypted on this server and never shown again.	Pohranjeno šifrirano na ovom poslužitelju i nikad više prikazano.
 Suggested	Predloženo
@@ -631,4 +646,7 @@ Zip file	Zip datoteka
 {n} in progress	U tijeku: {n}
 {n} items	Stavki: {n}
 {n} selected	Odabrano: {n}
+{size} free on this server	{size} slobodno na ovom poslužitelju
+{size} in the trash	{size} u smeću
+{size} used	{size} iskorišćeno
 {when} by {who}	{when}, {who}

@@ -38,3 +38,16 @@ pub struct ZipInfo {
     /// The name the download will have.
     pub name: String,
 }
+
+/// What an account stores: `GET /api/files/usage`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Usage {
+    /// Bytes in the account's files (not the trash).
+    pub used: u64,
+    pub files: u64,
+    pub folders: u64,
+    /// Bytes still in the trash, which also take room on the disk.
+    pub trash: u64,
+    /// Free bytes on the disk that holds the data, when it can be read.
+    pub available: Option<u64>,
+}

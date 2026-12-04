@@ -124,6 +124,11 @@ Delete group	Dzēst grupu
 Delete link	Dzēst saiti
 Delete mailbox and mail	Dzēst pastkasti un pastu
 Delete mailbox…	Dzēst pastkasti…
+Delete {name} forever	Dzēst {name} neatgriezeniski
+Deleted for good in {n} days	Tiks dzēsts neatgriezeniski pēc {n} dienām
+Deleted for good today	Šodien dzēsts neatgriezeniski
+Deleted for good tomorrow	Tiks dzēsts neatgriezeniski rīt
+Deleted {date}	Dzēsts {date}
 Description	Apraksts
 Details	Informācija
 Disable	Atspējot
@@ -224,6 +229,8 @@ Isolation	Izolācija
 Isolation changed	Izolācija mainīta
 Isolation for {app}	{app} izolācija
 Isolation…	Izolācija…
+Items stay here for {days} days, then they are deleted for good.	Vienumi šeit paliek {days} dienas, pēc tam tie tiek dzēsti neatgriezeniski.
+Items stay here until you delete them.	Vienumi šeit paliek, līdz jūs tos dzēšat.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Uzturi artcraftCloud un tā lietotnes atjauninātas vienā solī. Vispirms tiek izveidota datubāzes rezerves kopija, un pēdējo atjauninājumu var atcelt.
 Language	Valoda
 Last check	Pēdējā pārbaude
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Neviena li
 No app takes this from the drive yet.	Neviena lietotne vēl to nepieņem no diska.
 No backups yet.	Rezerves kopiju vēl nav.
 No files of that kind here.	Šeit nav šāda veida failu.
+No files yet. The ones you add or change show up here.	Vēl nav failu. Šeit tiek rādīti faili, kurus pievienojat vai maināt.
 No folders inside.	Iekšā nav mapju.
 No groups yet. Groups let you share with a team in one step.	Grupu vēl nav. Ar grupām var dalīties ar komandu vienā solī.
 No installed app opens {name}.	Neviena instalētā lietotne neatver {name}.
@@ -317,6 +325,7 @@ Not listed yet	Vēl nav sarakstā
 Not verified	Nepārbaudīts
 Nothing has been shared with you yet.	Ar jums vēl nekas nav kopīgots.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Šeit vēl nekā nav. Nometiet failus vai mapes jebkur šajā lapā vai izveidojiet dokumentu augstāk.
+Nothing is starred yet. Star a file or folder to find it here.	Vēl nekas nav atzīmēts ar zvaigznīti. Atzīmējiet failu vai mapi ar zvaigznīti, lai to atrastu šeit.
 Now in the official registry	Tagad oficiālajā reģistrā
 Off	Izslēgts
 Older	Vecāka
@@ -375,6 +384,7 @@ Publisher	Izdevējs
 Purpose	Mērķis
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopē abos virzienos. Pirmajā reizē vajag --resync. Pēc tam palaid otro komandu (vai ieplānotu uzdevumu), lai mape un mākonis paliktu sinhronizēti. Ja abas puses maina vienu failu, rclone saglabā abus un vienu nosauc ar konflikta piedēkli.
 Read from and write to the clipboard while the app is open.	Lasīt no starpliktuves un rakstīt tajā, kamēr lietotne ir atvērta.
+Recent	Nesenie
 Recommended	Ieteicams
 Regular (same origin)	Parasts (tā pati izcelsme)
 Remove	Noņemt
@@ -389,6 +399,8 @@ Rename {current}	Pārdēvēt {current}
 Reset password	Atiestatīt paroli
 Restarting…	Notiek restartēšana…
 Restore	Atjaunot
+Restore {name}	Atjaunot {name}
+Restored to {path}.	Atjaunots mapē {path}.
 Revoke	Atsaukt
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Vai atsaukt lietotnes paroli „{name}”? Šis dators vairs nevarēs savienoties, kamēr nepievienosi jaunu.
 Risk	Risks
@@ -437,6 +449,7 @@ Shared by me	Manis kopīgotie
 Shared files	Kopīgotie faili
 Shared link	Kopīgota saite
 Shared with me	Ar mani kopīgotie
+Show in folder	Rādīt mapē
 Shown next to your comments.	Tiek rādīts blakus jūsu komentāriem.
 Shown on comments, tracked changes and document properties.	Tiek rādīts komentāros, izsekotajās izmaiņās un dokumenta rekvizītos.
 Sign in	Pierakstīties
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Stalwart tīmekļa adrese, kā to sasniedz šis serveris, piem., http://stalwart:8080 ar compose profilu mail.
 Star	Atzīmēt ar zvaigznīti
 Star {name}	Atzīmēt ar zvaigznīti {name}
+Starred	Ar zvaigznīti
 Starred {n} items.	Ar zvaigznīti atzīmēti {n} vienumi.
 Starred.	Atzīmēts ar zvaigznīti.
 Starting…	Notiek palaišana…
 Status	Statuss
 Stop sharing	Beigt kopīgošanu
+Storage	Glabašanas vieta
 Stored encrypted and never shown. Leave empty to keep it.	Tiek glabāta šifrēta un nekad netiek rādīta. Atstājiet tukšu, lai paturētu.
 Stored encrypted on this server and never shown again.	Tiek glabāta šifrēta šajā serverī un nekad vairs netiek rādīta.
 Suggested	Ieteikts
@@ -631,4 +646,7 @@ Zip file	Zip fails
 {n} in progress	{n} norisē
 {n} items	{n} vienumi
 {n} selected	{n} atlasīti
+{size} free on this server	{size} brīvs šajā serverī
+{size} in the trash	{size} atkritnē
+{size} used	{size} izmantots
 {when} by {who}	{when}, {who}

@@ -124,6 +124,11 @@ Delete group	Kustuta rühm
 Delete link	Kustuta link
 Delete mailbox and mail	Kustuta postkast ja meilid
 Delete mailbox…	Kustuta postkast…
+Delete {name} forever	Kustuta {name} jäädavalt
+Deleted for good in {n} days	Kustutatakse jäädavalt {n} päeva pärast
+Deleted for good today	Kustutati täna jäädavalt
+Deleted for good tomorrow	Kustutatakse homme jäädavalt
+Deleted {date}	Kustutatud {date}
 Description	Kirjeldus
 Details	Üksikasjad
 Disable	Keela
@@ -224,6 +229,8 @@ Isolation	Isolatsioon
 Isolation changed	Isolatsiooni muudeti
 Isolation for {app}	Rakenduse {app} isolatsioon
 Isolation…	Isolatsioon…
+Items stay here for {days} days, then they are deleted for good.	Üksused jäävad siia {days} päevaks, seejärel kustutatakse need jäädavalt.
+Items stay here until you delete them.	Üksused jäävad siia, kuni sa need kustutad.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Hoia artcraftCloud ja selle rakendused ajakohasena ühe sammuga. Andmebaas varundatakse esmalt ja viimase värskenduse saab tagasi võtta.
 Language	Keel
 Last check	Viimane kontroll
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Ükski rak
 No app takes this from the drive yet.	Ükski rakendus ei võta seda veel kettalt vastu.
 No backups yet.	Varukoopiaid veel pole.
 No files of that kind here.	Siin pole sedalaadi faile.
+No files yet. The ones you add or change show up here.	Faile veel ei ole. Siin näidatakse faile, mida lisad või muudad.
 No folders inside.	Sees pole kaustu.
 No groups yet. Groups let you share with a team in one step.	Rühmi veel pole. Rühmadega saab jagada tiimiga ühe sammuga.
 No installed app opens {name}.	Ükski paigaldatud rakendus ei ava faili {name}.
@@ -317,6 +325,7 @@ Not listed yet	Veel nimekirjas pole
 Not verified	Kontrollimata
 Nothing has been shared with you yet.	Sinuga pole veel midagi jagatud.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Siin pole veel midagi. Lase failid või kaustad lahti kuhu tahes sellel lehel või loo ülal dokument.
+Nothing is starred yet. Star a file or folder to find it here.	Mitut üksust pole veel tähega märgitud. Märgi fail või kaust tähega, et leida see siit.
 Now in the official registry	Nüüd ametlikus registris
 Off	Väljas
 Older	Vanem
@@ -375,6 +384,7 @@ Publisher	Avaldaja
 Purpose	Otstarve
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopeerib mõlemas suunas. Esimesel korral on vaja --resync. Pärast seda käivita teine käsk (või ajastatud tegevus), et kaust ja pilv püsiksid sünkroonis. Kui mõlemad pooled muudavad sama faili, jätab rclone mõlemad alles ja annab ühele konfliktiliite.
 Read from and write to the clipboard while the app is open.	Loe lõikelauast ja kirjuta sinna, kui rakendus on avatud.
+Recent	Hiljutised
 Recommended	Soovitatav
 Regular (same origin)	Tavaline (sama päritolu)
 Remove	Eemalda
@@ -389,6 +399,8 @@ Rename {current}	Nimeta ümber {current}
 Reset password	Lähtesta parool
 Restarting…	Taaskäivitamine…
 Restore	Taasta
+Restore {name}	Taasta {name}
+Restored to {path}.	Taastati asukohta {path}.
 Revoke	Tühista
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Kas tühistada rakenduse parool „{name}“? See arvuti ei saa enam ühenduda, kuni lisad uue.
 Risk	Risk
@@ -437,6 +449,7 @@ Shared by me	Minu jagatud
 Shared files	Jagatud failid
 Shared link	Jagatud link
 Shared with me	Minuga jagatud
+Show in folder	Näita kaustas
 Shown next to your comments.	Kuvatakse sinu kommentaaride kõrval.
 Shown on comments, tracked changes and document properties.	Kuvatakse kommentaaridel, jälgitud muudatustel ja dokumendi omadustes.
 Sign in	Logi sisse
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Stalwarti veebiaadress, nagu see server seda kätte saab, nt http://stalwart:8080 compose'i profiiliga mail.
 Star	Märgi tähega
 Star {name}	Märgi tähega {name}
+Starred	Tähega märgitud
 Starred {n} items.	{n} üksust märgiti tähega.
 Starred.	Märgitud tähega.
 Starting…	Käivitan…
 Status	Olek
 Stop sharing	Lõpeta jagamine
+Storage	Salvestusruum
 Stored encrypted and never shown. Leave empty to keep it.	Salvestatakse krüptituna ja ei kuvata kunagi. Jäta tühjaks, et säilitada.
 Stored encrypted on this server and never shown again.	Salvestatakse krüptituna sellel serveril ja ei kuvata enam kunagi.
 Suggested	Soovitatud
@@ -631,4 +646,7 @@ Zip file	Zip-fail
 {n} in progress	{n} pooleli
 {n} items	{n} üksust
 {n} selected	{n} valitud
+{size} free on this server	{size} vaba sellel serveril
+{size} in the trash	{size} prügikastis
+{size} used	{size} kasutusel
 {when} by {who}	{when}, {who}

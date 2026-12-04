@@ -124,6 +124,9 @@ pub fn Drive() -> impl IntoView {
                     </Show>
                 </div>
             </header>
+            <Show when=move || ui.route.with(|r| r.lists_my_files() || matches!(r, Route::Trash))>
+                <crate::storage::StorageMeter inline=true />
+            </Show>
             <Show when=move || matches!(ui.route.get(), Route::Files(_))>
                 <NewCards />
             </Show>
@@ -136,13 +139,18 @@ pub fn Drive() -> impl IntoView {
             <Show when=move || matches!(ui.route.get(), Route::Trash)>
                 <TrashList rows=trash />
             </Show>
-            <Show when=move || matches!(ui.route.get(), Route::Files(_) | Route::Share(_, _) | Route::Public(_)) && !public_needs_password.try_get().unwrap_or(true)>
+            <Show when=move || matches!(ui.route.get(), Route::Files(_) | Route::Share(_, _) | Route::Public(_) | Route::Recent | Route::Starred) && !public_needs_password.try_get().unwrap_or(true)>
                 <section class="card files">
                     <div class="files-head">
-                        <h2>{move || if matches!(ui.route.get(), Route::Files(_)) { t("Files") } else { t("Shared files") }}</h2>
+                        <h2>{move || match ui.route.get() {
+                            Route::Files(_) => t("Files"),
+                            Route::Recent => t("Recent"),
+                            Route::Starred => t("Starred"),
+                            _ => t("Shared files"),
+                        }}</h2>
                         <Filters entries=entries filter=filter />
                     </div>
-                    <Show when=move || matches!(ui.route.get(), Route::Files(_))>
+                    <Show when=move || ui.route.with(Route::lists_my_files)>
                         <BulkBar entries=entries />
                     </Show>
                     <FileTable entries=entries permission=public_permission filter=filter />
@@ -166,6 +174,8 @@ fn Crumbs() -> impl IntoView {
             ),
             Route::Share(id, folder) => (t("Shared"), Route::Shared, folder.clone(), Some(*id)),
             Route::Shared => (t("Shared"), Route::Shared, String::new(), None),
+            Route::Recent => (t("Recent"), Route::Recent, String::new(), None),
+            Route::Starred => (t("Starred"), Route::Starred, String::new(), None),
             Route::Trash => (t("Trash"), Route::Trash, String::new(), None),
             Route::People => (t("People"), Route::People, String::new(), None),
             Route::Settings => (t("Settings"), Route::Settings, String::new(), None),
@@ -336,6 +346,16 @@ async fn load(
             }
             let _ = entries.try_set(list);
         }
+        Route::Recent | Route::Starred => {
+            let list = if route == Route::Recent { api::recent().await? } else { api::starred().await? };
+            // The stars of the whole drive, so every row shows its own.
+            let stars = if route == Route::Recent { api::starred().await.map(|l| l.into_iter().map(|e| e.path).collect()).unwrap_or_default() } else { list.iter().map(|e| e.path.clone()).collect::<std::collections::BTreeSet<_>>() };
+            let _ = files().starred.try_set(stars);
+            // Recent keeps the server's order (newest first); Starred is folders then names.
+            let _ = entries.try_set(list);
+            let _ = permission.try_set("edit".into());
+            let _ = needs_password.try_set(false);
+        }
         Route::Shared => {
             let _ = shares_in.try_set(api::shares(true).await?);
             let _ = shares_out.try_set(api::shares(false).await?);
@@ -390,7 +410,7 @@ fn FileTable(
         let paths: Vec<String> = visible().into_iter().map(|e| e.path).collect();
         let _ = state.visible.try_set(paths);
     });
-    let selectable = move || matches!(ui.route.get(), Route::Files(_));
+    let selectable = move || ui.route.with(Route::lists_my_files);
     let all_selected = move || {
         state.visible.with(|rows| !rows.is_empty() && state.selected.with(|set| rows.iter().all(|p| set.contains(p))))
     };
@@ -432,7 +452,11 @@ fn FileTable(
                     <FileRow entry=entry permission=permission />
                 </For>
                 <Show when=move || visible().is_empty()>
-                    <tr><td colspan=colspan() class="empty">{move || if filter.get().is_some() { t("No files of that kind here.") } else { t("Nothing here yet. Drop files or folders anywhere on this page, or create a document above.") }}</td></tr>
+                    <tr><td colspan=colspan() class="empty">{move || if filter.get().is_some() { t("No files of that kind here.") } else { match ui.route.get() {
+                        Route::Recent => t("No files yet. The ones you add or change show up here."),
+                        Route::Starred => t("Nothing is starred yet. Star a file or folder to find it here."),
+                        _ => t("Nothing here yet. Drop files or folders anywhere on this page, or create a document above."),
+                    } }}</td></tr>
                 </Show>
             </tbody>
         </table>
@@ -483,27 +507,28 @@ fn BulkBar(entries: RwSignal<Vec<FileEntry>>) -> impl IntoView {
     let any = move || count() > 0;
     let paths = move || state.selected.get_untracked().into_iter().collect::<Vec<_>>();
     let all_starred = move || state.starred.with(|stars| state.selected.with(|set| !set.is_empty() && set.iter().all(|p| stars.contains(p))));
-    let folder = move || match ui.route.get_untracked() {
-        Route::Files(folder) => folder,
-        _ => String::new(),
-    };
     view! {
         <Show when=any>
             <div class="bulk-bar" role="toolbar" aria-label=t("Selected items")>
                 <strong class="bulk-count">{move || tf("{n} selected", &[("n", &count().to_string())])}</strong>
                 <button type="button" class="button small" on:click=move |_| {
-                    let picked = paths();
-                    let dir = folder();
-                    let entries_named: Vec<String> = picked.iter().map(|p| file_name(p)).collect();
-                    // One plain file goes straight; anything else is zipped on the server.
-                    let single = if picked.len() == 1 {
-                        entries.with_untracked(|list| list.iter().find(|e| e.path == picked[0] && !e.is_dir).map(|e| e.size as f64))
-                    } else {
-                        None
-                    };
-                    match single {
-                        Some(size) => transfer::download_file(api::home_content(&picked[0]), entries_named[0].clone(), size),
-                        None => transfer::download_zip(dir, entries_named),
+                    // Items of one folder go as one zip (a single plain file as itself). Recent and
+                    // Starred mix folders, so each folder's items go on their own.
+                    let mut by_folder: std::collections::BTreeMap<String, Vec<String>> = std::collections::BTreeMap::new();
+                    for path in paths() {
+                        by_folder.entry(parent_folder(&path)).or_default().push(path);
+                    }
+                    for (dir, picked) in by_folder {
+                        let names: Vec<String> = picked.iter().map(|p| file_name(p)).collect();
+                        let single = if picked.len() == 1 {
+                            entries.with_untracked(|list| list.iter().find(|e| e.path == picked[0] && !e.is_dir).map(|e| e.size as f64))
+                        } else {
+                            None
+                        };
+                        match single {
+                            Some(size) => transfer::download_file(api::home_content(&picked[0]), names[0].clone(), size),
+                            None => transfer::download_zip(dir, names),
+                        }
                     }
                 }>{icon(Icon::Download)}<span>{t("Download")}</span></button>
                 <button type="button" class="button small" on:click=move |_| run_bulk(if all_starred() { "unstar" } else { "star" }, paths(), None)>
@@ -580,10 +605,13 @@ fn FileRow(entry: FileEntry, permission: RwSignal<String>) -> impl IntoView {
     // `permission` belongs to the drive, which may be gone by the time a route change reaches
     // this row: read it with try_get.
     let can_edit = move || {
-        matches!(ui.route.get(), Route::Files(_))
+        ui.route.with(Route::lists_my_files)
             && permission.try_get().is_some_and(|p| p != "view")
     };
-    let is_home = move || matches!(ui.route.get(), Route::Files(_));
+    let is_home = move || ui.route.with(Route::lists_my_files);
+    // Recent and Starred mix folders: say where each row lives.
+    let in_library = move || matches!(ui.route.get(), Route::Recent | Route::Starred);
+    let folder = parent_folder(&path);
     let state = files();
     let row_path = path.clone();
     let is_selected = move || state.selected.with(|set| set.contains(&row_path));
@@ -611,6 +639,12 @@ fn FileRow(entry: FileEntry, permission: RwSignal<String>) -> impl IntoView {
                     }}</span>
                     <span class="label">{name.clone()}</span>
                 </button>
+                <Show when=in_library>
+                    <button type="button" class="where" title=t("Show in folder") on:click={
+                        let folder = folder.clone();
+                        move |_| ui.go(Route::Files(folder.clone()))
+                    }>{if folder.is_empty() { t("My files").to_string() } else { folder.clone() }}</button>
+                </Show>
             </div></td>
             <td class="muted">{format_date(modified)}</td>
             <td class="muted">{if is_dir { "—".to_string() } else { format_size(size) }}</td>
@@ -650,7 +684,7 @@ fn open_entry(entry: FileEntry) {
     let route = ui.route.get_untracked();
     if entry.is_dir {
         match route {
-            Route::Files(_) => ui.go(Route::Files(entry.path)),
+            Route::Files(_) | Route::Recent | Route::Starred => ui.go(Route::Files(entry.path)),
             Route::Share(id, _) => ui.go(Route::Share(id, entry.path)),
             _ => {}
         }
@@ -658,7 +692,7 @@ fn open_entry(entry: FileEntry) {
     }
     ui.from_drive.set(true);
     match route {
-        Route::Files(_) => ui.go(Route::Open {
+        Route::Files(_) | Route::Recent | Route::Starred => ui.go(Route::Open {
             share: None,
             path: entry.path,
             app: None,
@@ -784,7 +818,7 @@ pub fn open_file(kind: SaveKind, path: String, name: String, app: Option<String>
 
 fn download_href(route: &Route, path: &str) -> String {
     match route {
-        Route::Files(_) => api::home_content(path),
+        Route::Files(_) | Route::Recent | Route::Starred => api::home_content(path),
         Route::Share(id, _) => api::share_content(*id, path),
         Route::Public(token) => api::public_content(token, path),
         _ => "#".into(),
@@ -854,9 +888,33 @@ pub fn share_target(share: &Share) -> String {
     }
 }
 
+/// Whole days until `expires_at` (a Unix time), at least 0.
+fn days_left(expires_at: i64) -> i64 {
+    #[cfg(target_arch = "wasm32")]
+    let now = (js_sys::Date::now() / 1000.0) as i64;
+    #[cfg(not(target_arch = "wasm32"))]
+    let now = 0;
+    ((expires_at - now).max(0) + 86_399) / 86_400
+}
+
+fn expires_label(expires_at: i64) -> String {
+    if expires_at == 0 {
+        return String::new();
+    }
+    match days_left(expires_at) {
+        0 => t("Deleted for good today").to_string(),
+        1 => t("Deleted for good tomorrow").to_string(),
+        n => tf("Deleted for good in {n} days", &[("n", &n.to_string())]),
+    }
+}
+
 #[component]
 fn TrashList(rows: RwSignal<Vec<TrashEntry>>) -> impl IntoView {
     let ui = ui();
+    // What the cleanup job does, from the first row (every row carries the same window).
+    let retention = move || {
+        rows.with(|list| list.first().map(|row| if row.expires_at == 0 { 0 } else { (row.expires_at - row.deleted_at) / 86_400 }))
+    };
     view! {
         <section class="card">
             <div class="files-head">
@@ -865,30 +923,40 @@ fn TrashList(rows: RwSignal<Vec<TrashEntry>>) -> impl IntoView {
                     <button type="button" class="button danger" on:click=move |_| ui.open_modal(Modal::Purge { id: None })>{icon(Icon::Trash)}<span>{t("Empty trash")}</span></button>
                 </Show>
             </div>
+            <Show when=move || retention().is_some()>
+                <p class="muted trash-note">{move || match retention() {
+                    Some(days) if days > 0 => tf("Items stay here for {days} days, then they are deleted for good.", &[("days", &days.to_string())]),
+                    _ => t("Items stay here until you delete them.").to_string(),
+                }}</p>
+            </Show>
             <Show when=move || rows.get().is_empty()><p class="empty">{t("The trash is empty.")}</p></Show>
-            <table class="file-table">
+            <table class="trash-table">
                 <tbody>
                     <For each=move || rows.get() key=|row| row.id.clone() let(row)>
                         <tr class="row">
                             <td class="name-col"><span class="file-name static">
                                 <span class="file-icon">{if row.is_dir { icon(Icon::Folder).into_any() } else { match app_of_name(&row.name) { Some(app) => app_icon(app, "app-icon").into_any(), None => icon(Icon::File).into_any() } }}</span>
-                                <span class="label">{row.original_path.clone()}</span>
+                                <span class="who">
+                                    <span class="label">{row.original_path.clone()}</span>
+                                    <span class="muted">{tf("Deleted {date}", &[("date", &format_date(row.deleted_at))])}{if row.expires_at > 0 { format!(" · {}", expires_label(row.expires_at)) } else { String::new() }}</span>
+                                </span>
                             </span></td>
-                            <td class="muted">{format!("Deleted {}", format_date(row.deleted_at))}</td>
+                            <td class="muted size-col">{if row.is_dir { "—".to_string() } else { format_size(row.size) }}</td>
                             <td class="row-actions">
-                                <button type="button" class="icon-button" title=t("Restore") aria-label=t("Restore") on:click={
+                                <button type="button" class="icon-button" title=t("Restore") aria-label=tf("Restore {name}", &[("name", &row.name)]) on:click={
                                     let id = row.id.clone();
                                     move |_| {
                                         let id = id.clone();
                                         wasm_bindgen_futures::spawn_local(async move {
-                                            if let Err(err) = api::post_empty(&format!("/api/trash/{id}/restore")).await {
-                                                ui.say(err);
+                                            match api::json::<FileEntry>("POST", &format!("/api/trash/{id}/restore"), &serde_json::json!({})).await {
+                                                Ok(entry) => ui.say(tf("Restored to {path}.", &[("path", &entry.path)])),
+                                                Err(err) => ui.say(err),
                                             }
                                             ui.refresh();
                                         });
                                     }
                                 }>{icon(Icon::Restore)}</button>
-                                <button type="button" class="icon-button danger" title=t("Delete forever") aria-label=t("Delete forever") on:click={
+                                <button type="button" class="icon-button danger" title=t("Delete forever") aria-label=tf("Delete {name} forever", &[("name", &row.name)]) on:click={
                                     let id = row.id.clone();
                                     move |_| ui.open_modal(Modal::Purge { id: Some(id.clone()) })
                                 }>{icon(Icon::Trash)}</button>

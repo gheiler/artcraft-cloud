@@ -124,6 +124,11 @@ Delete group	Odstrániť skupinu
 Delete link	Odstrániť odkaz
 Delete mailbox and mail	Odstrániť schránku a poštu
 Delete mailbox…	Odstrániť schránku…
+Delete {name} forever	Odstrániť {name} natrvalo
+Deleted for good in {n} days	Natrvalo odstránené o {n} dní
+Deleted for good today	Dnes odstránené natrvalo
+Deleted for good tomorrow	Natrvalo odstránené zajtra
+Deleted {date}	Odstránené {date}
 Description	Popis
 Details	Podrobnosti
 Disable	Zakázať
@@ -224,6 +229,8 @@ Isolation	Izolácia
 Isolation changed	Izolácia zmenená
 Isolation for {app}	Izolácia pre {app}
 Isolation…	Izolácia…
+Items stay here for {days} days, then they are deleted for good.	Položky zostávajú tu {days} dní, potom sa natrvalo odstránia.
+Items stay here until you delete them.	Položky zostávajú tu, kým ich neodstránite.
 Keep artcraftCloud and its apps up to date in one step. The database is backed up first, and the last update can be rolled back.	Udržuj artcraftCloud a jeho aplikácie aktuálne jediným krokom. Databáza sa najprv zálohuje a poslednú aktualizáciu možno vrátiť späť.
 Language	Jazyk
 Last check	Posledná kontrola
@@ -298,6 +305,7 @@ No app opens this kind of file by its name. Pick one, or download it.	Žiadna ap
 No app takes this from the drive yet.	Žiadna aplikácia to zatiaľ neprevezme z disku.
 No backups yet.	Zatiaľ žiadne zálohy.
 No files of that kind here.	Nie sú tu žiadne súbory tohto druhu.
+No files yet. The ones you add or change show up here.	Zatiaľ žiadne súbory. Zobrazujú sa tu súbory, ktoré pridáte alebo zmeníte.
 No folders inside.	Vnútri nie sú žiadne priečinky.
 No groups yet. Groups let you share with a team in one step.	Zatiaľ žiadne skupiny. Skupiny umožňujú zdieľať s tímom jedným krokom.
 No installed app opens {name}.	Žiadna nainštalovaná aplikácia neotvorí {name}.
@@ -317,6 +325,7 @@ Not listed yet	Zatiaľ nie je v zozname
 Not verified	Neoverené
 Nothing has been shared with you yet.	Zatiaľ s vami nikto nič nezdieľal.
 Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Zatiaľ tu nič nie je. Pustite súbory alebo priečinky kdekoľvek na tejto stránke alebo vyššie vytvorte dokument.
+Nothing is starred yet. Star a file or folder to find it here.	Zatiaľ nie je nič označené hviezdičkou. Označte súbor alebo priečinok hviezdičkou a nájdete ho tu.
 Now in the official registry	Teraz v oficiálnom registri
 Off	Vypnuté
 Older	Staršia
@@ -375,6 +384,7 @@ Publisher	Vydavateľ
 Purpose	Účel
 rclone bisync copies both ways. The first run needs --resync. After that, run the second command (or a scheduled task) to keep the folder and the cloud in sync. If both sides change the same file, rclone keeps both and names one with a conflict suffix.	rclone bisync kopíruje oboma smermi. Prvé spustenie potrebuje --resync. Potom spúšťaj druhý príkaz (alebo naplánovanú úlohu), aby priečinok a cloud zostali synchronizované. Ak obe strany zmenia ten istý súbor, rclone ponechá oba a jeden pomenuje s príponou konfliktu.
 Read from and write to the clipboard while the app is open.	Čítanie zo schránky a zápis do nej, kým je aplikácia otvorená.
+Recent	Nedávne
 Recommended	Odporúčané
 Regular (same origin)	Bežný (rovnaký pôvod)
 Remove	Odstrániť
@@ -389,6 +399,8 @@ Rename {current}	Premenovať {current}
 Reset password	Obnoviť heslo
 Restarting…	Reštartuje sa…
 Restore	Obnoviť
+Restore {name}	Obnoviť {name}
+Restored to {path}.	Obnovené do {path}.
 Revoke	Zrušiť
 Revoke the app password “{name}”? That computer will no longer connect until you add a new one.	Zrušiť heslo aplikácie „{name}“? Tento počítač sa už nepripojí, kým nepridáš nové.
 Risk	Riziko
@@ -437,6 +449,7 @@ Shared by me	Zdieľané mnou
 Shared files	Zdieľané súbory
 Shared link	Zdieľaný odkaz
 Shared with me	Zdieľané so mnou
+Show in folder	Zobraziť v priečinku
 Shown next to your comments.	Zobrazuje sa pri vašich komentároch.
 Shown on comments, tracked changes and document properties.	Zobrazuje sa pri komentároch, sledovaných zmenách a vlastnostiach dokumentu.
 Sign in	Prihlásiť sa
@@ -460,11 +473,13 @@ Stalwart's own administrator, e.g. admin@example.com. It is not your artcraftClo
 Stalwart's web address as this server reaches it, e.g. http://stalwart:8080 with the compose mail profile.	Webová adresa Stalwartu tak, ako ju dosiahne tento server, napr. http://stalwart:8080 s profilom mail v compose.
 Star	Označiť hviezdičkou
 Star {name}	Označiť hviezdičkou {name}
+Starred	S hviezdičkou
 Starred {n} items.	Označených hviezdičkou: {n} položiek.
 Starred.	Označené hviezdičkou.
 Starting…	Spúšťa sa…
 Status	Stav
 Stop sharing	Prestať zdieľať
+Storage	Úložisko
 Stored encrypted and never shown. Leave empty to keep it.	Uložené zašifrované a nikdy sa nezobrazí. Ak ho chcete zachovať, nechajte prázdne.
 Stored encrypted on this server and never shown again.	Uložené zašifrované na tomto serveri a už sa nikdy nezobrazí.
 Suggested	Navrhované
@@ -631,4 +646,7 @@ Zip file	Súbor zip
 {n} in progress	Prebieha: {n}
 {n} items	Položiek: {n}
 {n} selected	Vybrané: {n}
+{size} free on this server	{size} voľné na tomto serveri
+{size} in the trash	{size} v koši
+{size} used	{size} využité
 {when} by {who}	{when}, {who}

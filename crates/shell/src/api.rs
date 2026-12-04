@@ -189,6 +189,18 @@ pub async fn trash() -> Result<Vec<TrashEntry>, String> {
     get_json("/api/trash").await
 }
 
+pub async fn recent() -> Result<Vec<artcraft_cloud_types::FileEntry>, String> {
+    get_json("/api/files/recent?limit=60").await
+}
+
+pub async fn starred() -> Result<Vec<artcraft_cloud_types::FileEntry>, String> {
+    get_json("/api/files/starred").await
+}
+
+pub async fn usage() -> Result<artcraft_cloud_types::files::Usage, String> {
+    get_json("/api/files/usage").await
+}
+
 pub async fn shares(incoming: bool) -> Result<Vec<Share>, String> {
     let which = if incoming { "in" } else { "out" };
     get_json(&format!("/api/shares?box={which}")).await
