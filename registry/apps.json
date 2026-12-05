@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "serial": 26,
-  "issued": 1796391114,
-  "expires": 1806759114,
+  "issued": 1796460965,
+  "expires": 1806828965,
   "apps": [
     {
       "id": "wordcraft",
@@ -32,7 +32,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.20.0",
+      "recommended": "0.20.1",
       "versions": [
         {
           "version": "0.18.0",
@@ -62,11 +62,11 @@
           "status": "ok"
         },
         {
-          "version": "0.20.0",
-          "tag": "v0.20.0",
-          "asset": "wordcraft-web-0.20.0.zip",
-          "sha256": "9a3844d9e7da72a835156cb6bcdef892620950940ec4d29e71cc42fbcddb6598",
-          "size": 41754468,
+          "version": "0.20.1",
+          "tag": "v0.20.1",
+          "asset": "wordcraft-web-0.20.1.zip",
+          "sha256": "e35eda1534317c41ba40d3680a5a59bc9d52e28dd91237298401404d60205081",
+          "size": 41742652,
           "signed": "openpgp",
           "status": "ok"
         }
