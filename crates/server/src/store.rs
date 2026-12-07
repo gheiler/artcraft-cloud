@@ -475,6 +475,7 @@ impl Store {
     }
 
     /// Copies every object under `from` to `dest`, deleting the originals when `move` is set.
+    #[allow(clippy::too_many_arguments)]
     fn s3_clone_tree(&self, client: &S3Client, storage: &StorageRow, owner: i64, from: &RelPath, dest: &RelPath, entry: &FileEntry, delete: bool) -> Result<(), Error> {
         if entry.is_dir {
             let src_base = Self::dir_prefix(storage, owner, from);
@@ -494,7 +495,7 @@ impl Store {
                 }
             }
             if empty {
-                self.s3call(client.put_bytes(&format!("{dest_base}"), b""))?;
+                self.s3call(client.put_bytes(&dest_base, b""))?;
             }
         } else {
             let src_key = Self::key_of(storage, owner, from);

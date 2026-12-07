@@ -36,7 +36,7 @@ impl Store {
                 .take(WALK_LIMIT as usize)
                 .map(|object| (object.modified, object.key, object.size))
                 .collect();
-            found.sort_by(|a, b| b.0.cmp(&a.0));
+            found.sort_by_key(|e| Reverse(e.0));
             let mut out = Vec::new();
             for (modified, key, size) in found.into_iter().take(limit) {
                 let Some(rel) = key.strip_prefix(&Self::user_prefix(storage, owner)) else { continue };
@@ -79,7 +79,7 @@ impl Store {
             }
         }
         let mut found: Vec<(i64, String)> = heap.into_iter().map(|Reverse(pair)| pair).collect();
-        found.sort_by(|a, b| b.cmp(&a).then_with(|| a.1.cmp(&b.1)));
+        found.sort_by(|a, b| b.cmp(a).then_with(|| a.1.cmp(&b.1)));
         let mut out = Vec::new();
         for (_, path) in found {
             if let Ok(rel) = RelPath::parse(&path) {

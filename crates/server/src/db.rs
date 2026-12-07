@@ -984,6 +984,7 @@ impl Db {
         })
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn insert_trash(&self, id: &str, owner: i64, storage_id: i64, original: &str, name: &str, is_dir: bool, size: u64) -> Result<(), Error> {
         self.with(|c| {
             c.execute(

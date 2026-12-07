@@ -179,10 +179,10 @@ write_files:
       ufw allow 22/tcp
       ufw allow 80/tcp
       ufw allow 443
-      profile=
+      compose=(docker compose)
       if [ "${ARTCRAFT_MAIL:-0}" = "1" ]; then
         ufw allow 25/tcp; ufw allow 465/tcp; ufw allow 993/tcp
-        profile="--profile mail"
+        compose+=(--profile mail)
       fi
       ufw --force enable
 
@@ -197,8 +197,8 @@ write_files:
         fi
       fi
 
-      docker compose $profile pull
-      docker compose $profile up -d --remove-orphans
+      "${compose[@]}" pull
+      "${compose[@]}" up -d --remove-orphans
 
       if [ "$mail_setup" = "1" ]; then
         bash "$root/mail-setup.sh" || echo "Mail is not connected yet; run bash $root/mail-setup.sh again, or connect it in artcraftCloud under Mail."

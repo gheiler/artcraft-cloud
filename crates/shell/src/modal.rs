@@ -43,7 +43,7 @@ pub fn Modals() -> impl IntoView {
             }
             Modal::Purge { id: Some(id) } => view! { <ConfirmDialog title=t("Delete forever?").into() body=t("This cannot be undone.").into() confirm=t("Delete forever").into() danger=true
                 on_ok=Callback::new(move |_| run(api::req("DELETE", format!("/api/trash/{id}"), None), None)) /> }.into_any(),
-            Modal::DeleteStorage { id, name } => view! { <ConfirmDialog title=tf("Remove {name}?", &[("name", &name)]).into() body=t("The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.").into() confirm=t("Remove storage").into() danger=true
+            Modal::DeleteStorage { id, name } => view! { <ConfirmDialog title=tf("Remove {name}?", &[("name", &name)]) body=t("The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.").into() confirm=t("Remove storage").into() danger=true
                 on_ok=Callback::new(move |_| run(api::req("DELETE", format!("/api/admin/storages/{id}"), None), None)) /> }.into_any(),
             Modal::Purge { id: None } => view! { <ConfirmDialog title=t("Empty the trash?").into() body=t("Everything in the trash is deleted for good. This cannot be undone.").into() confirm=t("Empty trash").into() danger=true
                 on_ok=Callback::new(move |_| run(api::req("DELETE", "/api/trash", None), None)) /> }.into_any(),

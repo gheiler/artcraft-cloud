@@ -218,6 +218,7 @@ impl S3Client {
         (full_url, host_header, canonical_uri, canonical_query)
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn signed_headers(
         &self,
         method: &Method,

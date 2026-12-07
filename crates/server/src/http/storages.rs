@@ -22,7 +22,10 @@ fn validated(body: &SaveStorageRequest) -> Result<(String, String, String, Strin
     Ok((endpoint, body.region.trim().to_string(), bucket, prefix))
 }
 
-fn sealed_keys(state: &AppState, body: &SaveStorageRequest) -> Result<(Option<Vec<u8>>, Option<Vec<u8>>), ApiError> {
+/// The access and secret keys, sealed; `None` means keep the ones already saved.
+type SealedKeys = (Option<Vec<u8>>, Option<Vec<u8>>);
+
+fn sealed_keys(state: &AppState, body: &SaveStorageRequest) -> Result<SealedKeys, ApiError> {
     let access = body.access_key_id.trim();
     let secret = body.secret_access_key.trim();
     if access.is_empty() && secret.is_empty() {
@@ -124,7 +127,7 @@ pub async fn create(State(state): State<AppState>, AuthUser(user): AuthUser, Jso
             enabled: body.enabled,
         })
         .map_err(ApiError::from)?;
-    grant(&state, storage.id, &body).map_err(ApiError::from)?;
+    grant(&state, storage.id, &body)?;
     let user_ids = state.db.storage_users(storage.id).map_err(ApiError::from)?;
     Ok((StatusCode::CREATED, Json(admin_view(&state, &storage, user_ids))))
 }
@@ -147,7 +150,7 @@ pub async fn update(State(state): State<AppState>, AuthUser(user): AuthUser, Pat
         .map_err(ApiError::from)?;
     // The client cached for the old address or keys must not answer for the new ones.
     state.store.invalidate_s3(id);
-    grant(&state, id, &body).map_err(ApiError::from)?;
+    grant(&state, id, &body)?;
     let user_ids = state.db.storage_users(id).map_err(ApiError::from)?;
     Ok(Json(admin_view(&state, &storage, user_ids)))
 }
