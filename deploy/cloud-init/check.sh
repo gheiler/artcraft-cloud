@@ -186,7 +186,7 @@ PY
 # Stalwart's administrator was renamed so artcraftCloud's admin can have admin@<domain>.
 [ -e "$work/renamed" ]
 grep -qx 'user: mailadmin@cloud.example.eu' "$work/mail-admin"
-[ "$(stat -f %Lp "$work/mail-admin" 2> /dev/null || stat -c %a "$work/mail-admin")" = 600 ]
+[ "$(stat -c %a "$work/mail-admin" 2> /dev/null || stat -f %Lp "$work/mail-admin")" = 600 ]
 grep -qx 'Gen3rated' "$work/stdin"
 grep -q 'mail connect --url http://stalwart:8080 --admin mailadmin@cloud.example.eu --public-host mail.cloud.example.eu' "$work/calls"
 grep -q 'compose --profile mail up -d stalwart' "$work/calls"
