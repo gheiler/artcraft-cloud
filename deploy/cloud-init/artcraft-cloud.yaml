@@ -399,7 +399,7 @@ write_files:
       }
       wait_for() { # wait_for CREDENTIAL PERMISSION
         for _ in $(seq 1 "$tries"); do
-          if perms "$1" | grep -qx "$2"; then return 0; fi
+          if grep -qx "$2" <<< "$(perms "$1")"; then return 0; fi
           sleep "$pause"
         done
         return 1
@@ -458,7 +458,7 @@ write_files:
         exit 1
       fi
       recovery=${STALWART_RECOVERY_ADMIN:-}
-      if [ -n "$recovery" ] && perms "$recovery" | grep -qx sysBootstrapUpdate; then
+      if [ -n "$recovery" ] && grep -qx sysBootstrapUpdate <<< "$(perms "$recovery")"; then
         echo "Setting up Stalwart for $domain (mail host $host) ..."
         # ARTCRAFT_STALWART_DATA only for check.sh; the container's default is its data volume.
         body=$(python3 -c '
