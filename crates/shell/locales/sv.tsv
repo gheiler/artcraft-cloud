@@ -2,7 +2,6 @@
 (your own registry keys)	(egna registernycklar)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Före varje uppdatering tas en kopia av databasen. De senaste 5 sparas på servern, i data/backups; filer som människor har lagrat ingår inte, eftersom uppdateringar inte ändrar dem.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	En GitHub-ägare/repo med de vanliga zip-filerna för utgåvor, eller en https-adress till ett manifest.
-A bucket has no fixed size, so no free space is shown.	En bucket har ingen fast storlek, så ledigt utrymme visas inte.
 Account	Konto
 Accounts	Konton
 Action	Åtgärd
@@ -180,10 +179,6 @@ File types	Filtyper
 File types for {app}	Filtyper för {app}
 File types…	Filtyper …
 Files	Filer
-Files are kept in an S3 bucket ({place}), mounted with rclone.	Filerna ligger i en S3-bucket ({place}), monterad med rclone.
-Files are kept in an S3 bucket, mounted with rclone.	Filerna ligger i en S3-bucket, monterad med rclone.
-Files are kept on this server's disk.	Filerna ligger på den här serverns disk.
-Files are kept on this server's disk. {free} free.	Filerna ligger på den här serverns disk. {free} ledigt.
 Filter by app	Filtrera efter app
 Finished	Slutförd
 Finished with problems: {error}	Klart med problem: {error}
@@ -506,7 +501,6 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Appen öppnar och sparar dokumentet du valde och kan skapa en ny fil bara där du pekar i sparadialogen. Den får inte resten av din enhet om du inte också ger det nedan.
 The app registry is up to date.	Appregistret är uppdaterat.
 The app sent a save with no bytes.	Appen skickade en sparning utan några byte.
-The bucket is not available: {problem}	Bucketen är inte tillgänglig: {problem}
 The connection broke.	Anslutningen bröts.
 The current password is not right.	Det nuvarande lösenordet är fel.
 The drive and the apps that have this language use it.	Enheten och de appar som har det här språket använder det.
@@ -659,3 +653,42 @@ Zip file	Zip-fil
 {size} in the trash	{size} i papperskorgen
 {size} used	{size} använt
 {when} by {who}	{when} av {who}
+Access key	Åtkomstnyckel
+Add a storage	Lägg till en lagring
+Address buckets in the path (path-style); leave out for most providers	Adressera buckets i sökvägen (path-style); låt vara av för de flesta leverantörer
+Bucket	Bucket
+Built in	Inbyggd
+Configured storages	Konfigurerade lagringar
+Default	Standard
+Edit	Redigera
+Edit storage	Redigera lagring
+Enabled: people may put files here	Aktiverad: personer får spara filer här
+Endpoint	Slutpunkt
+Everyone	Alla
+Everyone may use this storage	Alla får använda den här lagringen
+Hetzner bucket	Hetzner-bucket
+Leave out to keep the saved key	Lämna tomt för att behålla den sparade nyckeln
+New people start here (their home storage)	Nya personer börjar här (deras hemlagring)
+Not available	Otillgänglig
+Prefix (optional)	Prefix (valfritt)
+Region (optional)	Region (valfri)
+Remove storage	Ta bort lagring
+Remove {name}?	Ta bort {name}?
+S3 bucket	S3-bucket
+Secret key	Hemlig nyckel
+Storages	Lagringar
+Test	Testa
+The bucket did not answer: {message}	Bucket svarade inte: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Lagringen och alla filer i den tas bort för gott. Personer som använde den går tillbaka till serverns disk. Detta kan inte ångras.
+The storage did not answer	Lagringen svarade inte
+The storage was added.	Lagringen har lagts till.
+The storage was saved.	Lagringen har sparats.
+This server's disk	Denna servers disk
+This server's disk ({free} free)	Denna servers disk ({free} fritt)
+Where	Var
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Var filer finns. Serverns disk är inbyggd; buckets läggs till här och används från Drive utan SSH. Tar man bort en lagring tas dess filer bort också.
+Who may use it	Vem får använda den
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	lagringsproblem
+{n} people	{n} personer

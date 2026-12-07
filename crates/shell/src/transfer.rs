@@ -200,12 +200,12 @@ fn set_handlers(xhr: &web_sys::XmlHttpRequest, handler: Option<&js_sys::Function
 }
 
 async fn make_folder(path: &str) -> Result<(), String> {
-    let body = serde_json::json!({ "path": path });
+    let body = serde_json::json!({ "path": path, "storage_id": crate::storage::current().get_untracked() });
     api::call("POST", "/api/files/mkdir?parents=1", Some(&body)).await
 }
 
 fn upload_url(dir: &str) -> String {
-    format!("/api/files/upload?path={}&parents=1", api::enc(dir))
+    crate::storage::with_storage(&format!("/api/files/upload?path={}&parents=1", api::enc(dir)))
 }
 
 struct Progress {
@@ -492,7 +492,7 @@ pub fn download_file(url: String, name: String, size: f64) {
 }
 
 fn zip_url(dir: &str, names: &[String], info: bool) -> String {
-    let mut url = format!("/api/files/zip?path={}", api::enc(dir));
+    let mut url = crate::storage::with_storage(&format!("/api/files/zip?path={}", api::enc(dir)));
     for name in names {
         url.push_str(&format!("&name={}", api::enc(name)));
     }

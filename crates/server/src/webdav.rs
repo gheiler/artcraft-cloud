@@ -290,10 +290,11 @@ fn collect(
     if out.len() > 10_000 {
         return Err(Error::TooLarge);
     }
-    let entry = state.store.stat(owner, rel)?;
+    let storage = state.store.local_storage();
+    let entry = state.store.stat(owner, &storage, rel)?;
     out.push((href(rel, entry.is_dir), entry.clone()));
     if depth > 0 && entry.is_dir {
-        for child in state.store.list(owner, rel)? {
+        for child in state.store.list(owner, &storage, rel)? {
             let child_rel = RelPath::parse(&child.path)?;
             if depth == 1 {
                 out.push((href(&child_rel, child.is_dir), child));
@@ -327,11 +328,12 @@ async fn get_file(
     rel: &RelPath,
     head: bool,
 ) -> Result<Response, Error> {
-    let entry = state.store.stat(owner, rel)?;
+    let storage = state.store.local_storage();
+    let entry = state.store.stat(owner, &storage, rel)?;
     if entry.is_dir {
         return Ok(method_not_allowed());
     }
-    let (path, entry) = state.store.open_path(owner, rel)?;
+    let (path, entry) = state.store.open_path(owner, &storage, rel)?;
     let mut response = if head {
         Response::new(Body::empty())
     } else {
@@ -372,12 +374,13 @@ async fn put_file(
         .map(str::to_string);
     // WebDAV PUT overwrites unless If-Match says otherwise. `*` matches any current etag.
     let guard = if_match.or_else(|| Some("*".to_string()));
-    let existed = state.store.stat(owner, rel).is_ok();
+    let storage = state.store.local_storage();
+    let existed = state.store.stat(owner, &storage, rel).is_ok();
     let store = state.store.clone();
     let rel = rel.clone();
     let tmp_for_task = tmp.clone();
     let entry = match tokio::task::spawn_blocking(move || {
-        store.write_file(owner, &rel, &tmp_for_task, guard.as_deref())
+        store.write_file(owner, &storage, &rel, &tmp_for_task, guard.as_deref())
     })
     .await
     {
@@ -425,13 +428,13 @@ pub(crate) async fn write_body(path: &Path, body: Body, max: u64) -> Result<(), 
 }
 
 fn delete_path(state: &AppState, owner: i64, rel: &RelPath) -> Result<Response, Error> {
-    state.store.trash(owner, rel)?;
+    state.store.trash(owner, &state.store.local_storage(), rel)?;
     state.dav_locks.drop_path_and_children(owner, rel);
     Ok(StatusCode::NO_CONTENT.into_response())
 }
 
 fn mkcol(state: &AppState, owner: i64, rel: &RelPath) -> Result<Response, Error> {
-    state.store.mkdir(owner, rel)?;
+    state.store.mkdir(owner, &state.store.local_storage(), rel)?;
     Ok(StatusCode::CREATED.into_response())
 }
 
@@ -458,7 +461,7 @@ fn transfer(
     };
     let dest = dav_rel(&path)?;
     if dest.as_str() == from.as_str() {
-        return Err(Error::Forbidden);
+        return Err(Error::Forbidden("forbidden".into()));
     }
     if let Err(response) = require_write(&state.dav_locks, owner, &dest, headers) {
         return Ok(response);
@@ -467,20 +470,21 @@ fn transfer(
         .get("overwrite")
         .and_then(|v| v.to_str().ok())
         .unwrap_or("T");
-    if overwrite.eq_ignore_ascii_case("F") && state.store.stat(owner, &dest).is_ok() {
+    let storage = state.store.local_storage();
+    if overwrite.eq_ignore_ascii_case("F") && state.store.stat(owner, &storage, &dest).is_ok() {
         return Err(Error::Conflict {
             etag: String::new(),
         });
     }
-    if state.store.stat(owner, &dest).is_ok() {
-        state.store.trash(owner, &dest)?;
+    if state.store.stat(owner, &storage, &dest).is_ok() {
+        state.store.trash(owner, &storage, &dest)?;
     }
     let name = dest.name().ok_or(Error::BadPath)?.to_string();
     let parent = dest.parent();
     if copy {
-        state.store.copy(owner, from, &parent, Some(&name))?;
+        state.store.copy(owner, &storage, from, &parent, Some(&name))?;
     } else {
-        state.store.move_into(owner, from, &parent, Some(&name))?;
+        state.store.move_into(owner, &storage, from, &parent, Some(&name))?;
         state.dav_locks.drop_path_and_children(owner, from);
     }
     Ok(StatusCode::CREATED.into_response())

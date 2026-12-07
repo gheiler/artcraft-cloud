@@ -2,7 +2,7 @@
 //! the server enforces it, the page only hides what would be refused.
 
 use crate::i18n::{t, tf};
-use artcraft_cloud_types::{Group, PasswordChanged, StorageInfo, User};
+use artcraft_cloud_types::{Group, PasswordChanged, User};
 use leptos::prelude::*;
 
 use crate::api;
@@ -50,21 +50,11 @@ pub fn People() -> impl IntoView {
     let reload = move || {
         let _ = tick.try_update(|n| *n += 1);
     };
-    let storage = RwSignal::new(None::<StorageInfo>);
-    Effect::new(move |_| {
-        wasm_bindgen_futures::spawn_local(async move {
-            // Read-only and informative: a failure only leaves the card out.
-            if let Ok(info) = api::get_json::<StorageInfo>("/api/admin/storage").await {
-                let _ = storage.try_set(Some(info));
-            }
-        });
-    });
     let me = move || ui.user.get();
     let is_super = move || me().is_some_and(|u| u.super_admin);
     view! {
         <div class="drive people">
             <header class="toolbar"><nav class="crumbs"><span class="crumb">{t("People")}</span></nav></header>
-            {move || storage.get().map(|info| view! { <StorageCard info /> })}
             <section class="card">
                 <h2>{t("Add a person")}</h2>
                 <form class="form-row person-form" on:submit=move |ev| {
@@ -324,30 +314,4 @@ fn set_role(id: i64, role: &'static str, reload: impl Fn() + 'static) {
         }
         reload();
     });
-}
-
-/// Where files are kept: this server's disk, or an S3 bucket mounted on it. Read-only; it is set
-/// when the server is installed (docs/storage.md).
-#[component]
-fn StorageCard(info: StorageInfo) -> impl IntoView {
-    let bucket = info.kind == "s3";
-    let line = if !bucket {
-        match info.free_bytes {
-            Some(free) => tf("Files are kept on this server's disk. {free} free.", &[("free", &crate::drive::format_size(free))]),
-            None => t("Files are kept on this server's disk.").to_string(),
-        }
-    } else {
-        match info.label.as_deref() {
-            Some(label) => tf("Files are kept in an S3 bucket ({place}), mounted with rclone.", &[("place", label)]),
-            None => t("Files are kept in an S3 bucket, mounted with rclone.").to_string(),
-        }
-    };
-    view! {
-        <section class="card storage-card">
-            <h2>{t("Storage")}</h2>
-            <p data-storage=info.kind.clone()>{line}</p>
-            {bucket.then(|| view! { <p class="muted">{t("A bucket has no fixed size, so no free space is shown.")}</p> })}
-            {info.problem.clone().map(|problem| view! { <p class="form-error">{tf("The bucket is not available: {problem}", &[("problem", &problem)])}</p> })}
-        </section>
-    }
 }

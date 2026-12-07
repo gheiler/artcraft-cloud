@@ -15,6 +15,7 @@ mod picker;
 mod preferences;
 mod route;
 mod storage;
+mod storages_admin;
 mod settings;
 mod transfer;
 mod transfer_ui;
@@ -65,6 +66,7 @@ pub fn App() -> impl IntoView {
     wasm_bindgen_futures::spawn_local(async move {
         if let Ok(me) = api::me().await {
             editor.author.set(me.display_name.clone());
+            let _ = storage::refresh().await;
             let prefs = api::preferences().await;
             let super_admin = me.super_admin;
             ui.user.set(Some(me));
@@ -336,6 +338,7 @@ fn Workspace() -> impl IntoView {
                     {nav(t("Settings"), Icon::Settings, Route::Settings)}
                     <Show when=move || ui.is_admin()>
                         {nav(t("People"), Icon::People, Route::People)}
+                        {nav(t("Storages"), Icon::Folder, Route::Storages)}
                     </Show>
                     <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin))>
                         {nav(t("Mail"), Icon::Mail, Route::Mail)}
@@ -378,7 +381,7 @@ fn Workspace() -> impl IntoView {
                 <apps_admin::AppAlerts />
                 <Show when=move || matches!(ui.route.get(), Route::Settings) fallback=move || view! {
                     <Show when=move || matches!(ui.route.get(), Route::Connect) fallback=move || view! {
-                    <Show when=move || matches!(ui.route.get(), Route::People) fallback=move || view! {
+                    <Show when=move || matches!(ui.route.get(), Route::People | Route::Storages) fallback=move || view! {
                         <Show when=move || matches!(ui.route.get(), Route::Mail) fallback=move || view! {
                             <Show when=move || matches!(ui.route.get(), Route::Apps) fallback=move || view! {
                                 <Show when=move || matches!(ui.route.get(), Route::Updates) fallback=|| view! { <Drive /> }>
@@ -398,7 +401,9 @@ fn Workspace() -> impl IntoView {
                         </Show>
                     }>
                         <Show when=move || ui.is_admin() fallback=|| view! { <p class="empty">{t("Only admins manage people.")}</p> }>
-                            <People />
+                            <Show when=move || matches!(ui.route.get(), Route::Storages) fallback=move || view! { <People /> }>
+                                <storages_admin::StoragesPage />
+                            </Show>
                         </Show>
                     </Show>
                     }>

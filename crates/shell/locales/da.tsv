@@ -2,7 +2,6 @@
 (your own registry keys)	(dine egne registreringsnøgler)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Før hver opdatering tages der en kopi af databasen. De nyeste 5 gemmes på serveren, i data/backups; filer, som folk har gemt, er ikke en del af den, fordi opdateringer ikke ændrer dem.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	En GitHub ejer/repo med de sædvanlige udgivelses-zipfiler eller en https-adresse til et manifest.
-A bucket has no fixed size, so no free space is shown.	En bucket har ikke en fast størrelse, så ledig plads vises ikke.
 Account	Konto
 Accounts	Konti
 Action	Handling
@@ -180,10 +179,6 @@ File types	Filtyper
 File types for {app}	Filtyper for {app}
 File types…	Filtyper…
 Files	Filer
-Files are kept in an S3 bucket ({place}), mounted with rclone.	Filerne ligger i en S3-bucket ({place}), monteret med rclone.
-Files are kept in an S3 bucket, mounted with rclone.	Filerne ligger i en S3-bucket, monteret med rclone.
-Files are kept on this server's disk.	Filerne ligger på denne servers disk.
-Files are kept on this server's disk. {free} free.	Filerne ligger på denne servers disk. {free} ledig.
 Filter by app	Filtrér efter app
 Finished	Afsluttet
 Finished with problems: {error}	Færdig med problemer: {error}
@@ -506,7 +501,6 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Appen åbner og gemmer det dokument, du valgte, og kan kun oprette en ny fil dér, hvor du peger i gem-dialogen. Den får ikke resten af dit drev, medmindre du også giver det nedenfor.
 The app registry is up to date.	App-registeret er ajour.
 The app sent a save with no bytes.	Appen sendte en gem uden bytes.
-The bucket is not available: {problem}	Bucketen er ikke tilgængelig: {problem}
 The connection broke.	Forbindelsen blev afbrudt.
 The current password is not right.	Den nuværende adgangskode er ikke korrekt.
 The drive and the apps that have this language use it.	Drevet og de apps, der har dette sprog, bruger det.
@@ -659,3 +653,42 @@ Zip file	Zip-fil
 {size} in the trash	{size} i papirkurven
 {size} used	{size} brugt
 {when} by {who}	{when} af {who}
+Access key	Adgangsnøgle
+Add a storage	Tilføj et lager
+Address buckets in the path (path-style); leave out for most providers	Adressér buckets i stien (path-style); lad det være slået fra hos de fleste udbydere
+Bucket	Bucket
+Built in	Indbygget
+Configured storages	Konfigurerede lagre
+Default	Standard
+Edit	Redigér
+Edit storage	Redigér lager
+Enabled: people may put files here	Aktiveret: folk må lægge filer her
+Endpoint	Endpoint
+Everyone	Alle
+Everyone may use this storage	Alle må bruge dette lager
+Hetzner bucket	Hetzner-bucket
+Leave out to keep the saved key	Lad stå tomt for at beholde den gemte nøgle
+New people start here (their home storage)	Nye folk starter her (deres hjemmelager)
+Not available	Ikke tilgængelig
+Prefix (optional)	Præfiks (valgfrit)
+Region (optional)	Region (valgfri)
+Remove storage	Fjern lager
+Remove {name}?	Fjern {name}?
+S3 bucket	S3-bucket
+Secret key	Hemmelig nøgle
+Storages	Lagre
+Test	Test
+The bucket did not answer: {message}	Bucketen svarede ikke: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Lageret og alle filer i det slettes for altid. Folk, der brugte det, falder tilbage til serverens disk. Dette kan ikke fortrydes.
+The storage did not answer	Lageret svarede ikke
+The storage was added.	Lageret blev tilføjet.
+The storage was saved.	Lageret blev gemt.
+This server's disk	Denne servers disk
+This server's disk ({free} free)	Denne servers disk ({free} ledig)
+Where	Hvor
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Hvor filer opbevares. Serverens disk er indbygget; buckets tilføjes her og bruges fra Drive uden SSH. Fjerner man et lager, fjernes dets filer også.
+Who may use it	Hvem må bruge det
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	lagerproblem
+{n} people	{n} personer

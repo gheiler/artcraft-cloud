@@ -264,7 +264,7 @@ switch on the next request; no restart. No GitHub API calls are made, so no toke
 | `ARTCRAFT_APPS_URL` | unset | Optional second origin for sideloads set to separate-domain isolation. See [docs/sideloaded-apps.md](docs/sideloaded-apps.md) |
 | `ARTCRAFT_ADMIN_USER` / `ARTCRAFT_ADMIN_PASSWORD` | `admin` / generated | Only used when the database has no users yet |
 | `ARTCRAFT_COOKIE_SECURE` | `auto` | `1` / `0` to force |
-| `ARTCRAFT_STORAGE` / `ARTCRAFT_STORAGE_DIR` | `local` / under `ARTCRAFT_DATA` | `s3` keeps `files/`, `trash/` and `tmp/` in a folder that must be an rclone/FUSE mount of an S3 bucket (the server refuses to start otherwise); see [docs/storage.md](docs/storage.md) |
+| `ARTCRAFT_STORAGE_DIR` | under `ARTCRAFT_DATA` | Where people's files are kept, when the host has another disk mounted. S3 buckets are added in the app (Storages, SigV4 over HTTPS); see [docs/storage.md](docs/storage.md) |
 | `ARTCRAFT_SESSION_HOURS` | `336` | |
 | `ARTCRAFT_MAX_UPLOAD_MB` | `512` | |
 | `ARTCRAFT_TRASH_DAYS` | `30` | Days a deleted item stays in the trash before it is removed for good; `0` keeps it until someone deletes it ([docs/files.md](docs/files.md#trash)) |
@@ -356,7 +356,7 @@ to a same-origin parent.
 - More apps as their web builds gain the bridge (PhotoCraft, VectorCraft, DesignCraft…).
 - Live collaboration once ArtCraft has it beyond FigCraft (`figcraft-server` could run beside us).
 - WebDAV-backed Open/Save inside the apps, a real host file picker message, read-only sessions (see `docs/upstream-gaps.md`).
-- S3-compatible storage, quotas.
+- Quotas per storage.
 
 ## Development
 

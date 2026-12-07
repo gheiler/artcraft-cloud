@@ -11,6 +11,43 @@ pub struct Db {
     conn: Arc<Mutex<Connection>>,
 }
 
+pub const LOCAL_STORAGE_ID: i64 = 1;
+
+/// The name the built-in storage row starts with. Boot renames it to the host's
+/// `ARTCRAFT_STORAGE_LABEL` when there is one (docs/storage.md); this constant is how boot
+/// tells an untouched row from a name an admin chose in the Storages page.
+pub const LOCAL_STORAGE_NAME: &str = "Server disk";
+
+#[derive(Debug, Clone)]
+pub struct StorageRow {
+    pub id: i64,
+    pub name: String,
+    pub kind: String,
+    pub endpoint: String,
+    pub region: String,
+    pub bucket: String,
+    pub prefix: String,
+    pub path_style: bool,
+    pub access_key_id: Option<Vec<u8>>,
+    pub secret_access_key: Option<Vec<u8>>,
+    pub is_default: bool,
+    pub enabled: bool,
+    pub created_at: i64,
+}
+
+pub struct NewStorage<'a> {
+    pub name: &'a str,
+    pub endpoint: &'a str,
+    pub region: &'a str,
+    pub bucket: &'a str,
+    pub prefix: &'a str,
+    pub path_style: bool,
+    pub access_key_id: &'a [u8],
+    pub secret_access_key: &'a [u8],
+    pub is_default: bool,
+    pub enabled: bool,
+}
+
 #[derive(Debug, Clone)]
 pub struct Account {
     pub id: i64,
@@ -20,6 +57,8 @@ pub struct Account {
     pub disabled: bool,
     pub password_hash: String,
     pub is_super: bool,
+    pub home_storage_id: Option<i64>,
+    pub storage_ids: Vec<i64>,
 }
 
 impl Account {
@@ -41,6 +80,8 @@ impl Account {
             mail_suspended: false,
             mail_access_error: None,
             apps_origin: None,
+            home_storage_id: self.home_storage_id,
+            storage_ids: self.storage_ids.clone(),
         }
     }
 }
@@ -107,6 +148,8 @@ pub struct Meta {
 #[derive(Debug, Clone)]
 pub struct TrashRow {
     pub id: String,
+    pub storage_id: i64,
+    pub storage_name: String,
     pub original_path: String,
     pub name: String,
     pub is_dir: bool,
@@ -116,6 +159,7 @@ pub struct TrashRow {
 
 pub struct NewShare<'a> {
     pub owner: i64,
+    pub storage_id: i64,
     pub path: &'a str,
     pub grantee: Option<i64>,
     pub group: Option<i64>,
@@ -130,6 +174,8 @@ pub struct ShareRow {
     pub id: i64,
     pub owner_id: i64,
     pub owner_name: String,
+    pub storage_id: i64,
+    pub storage_name: String,
     pub path: String,
     pub grantee_id: Option<i64>,
     pub grantee_name: Option<String>,
@@ -191,11 +237,26 @@ impl Db {
 
     pub fn insert_user(&self, username: &str, password_hash: &str, role: &str, display_name: &str) -> Result<Account, Error> {
         self.with(|c| {
+            let default_storage: Option<i64> = c
+                .query_row(
+                    "SELECT id FROM storages WHERE enabled = 1 ORDER BY is_default DESC, id ASC LIMIT 1",
+                    [],
+                    |row| row.get(0),
+                )
+                .optional()?;
             c.execute(
-                "INSERT INTO users (username, password_hash, role, disabled, display_name, created_at) VALUES (?1, ?2, ?3, 0, ?4, ?5)",
-                params![username, password_hash, role, display_name, now_secs()],
+                "INSERT INTO users (username, password_hash, role, disabled, display_name, created_at, home_storage_id) VALUES (?1, ?2, ?3, 0, ?4, ?5, ?6)",
+                params![username, password_hash, role, display_name, now_secs(), default_storage],
             )?;
             let id = c.last_insert_rowid();
+            let mut storage_ids = Vec::new();
+            if let Some(sid) = default_storage {
+                c.execute(
+                    "INSERT OR IGNORE INTO storage_access (storage_id, user_id) VALUES (?1, ?2)",
+                    params![sid, id],
+                )?;
+                storage_ids.push(sid);
+            }
             ensure_super(c)?;
             let is_super: bool = c.query_row("SELECT is_super FROM users WHERE id = ?1", params![id], |row| row.get::<_, i64>(0))? != 0;
             Ok(Account {
@@ -206,39 +267,54 @@ impl Db {
                 disabled: false,
                 password_hash: password_hash.to_string(),
                 is_super,
+                home_storage_id: default_storage,
+                storage_ids,
             })
         })
     }
 
     pub fn user_by_username(&self, username: &str) -> Result<Option<Account>, Error> {
         self.with(|c| {
-            c.query_row(
-                "SELECT id, username, display_name, role, disabled, password_hash, is_super FROM users WHERE username = ?1 COLLATE NOCASE",
-                params![username],
-                map_account,
-            )
-            .optional()
-            .map_err(Error::from)
+            let Some(mut acc) = c
+                .query_row(
+                    "SELECT id, username, display_name, role, disabled, password_hash, is_super, home_storage_id FROM users WHERE username = ?1 COLLATE NOCASE",
+                    params![username],
+                    map_account,
+                )
+                .optional()?
+            else {
+                return Ok(None);
+            };
+            acc.storage_ids = load_user_storage_ids(c, acc.id)?;
+            Ok(Some(acc))
         })
     }
 
     pub fn user_by_id(&self, id: i64) -> Result<Option<Account>, Error> {
         self.with(|c| {
-            c.query_row(
-                "SELECT id, username, display_name, role, disabled, password_hash, is_super FROM users WHERE id = ?1",
-                params![id],
-                map_account,
-            )
-            .optional()
-            .map_err(Error::from)
+            let Some(mut acc) = c
+                .query_row(
+                    "SELECT id, username, display_name, role, disabled, password_hash, is_super, home_storage_id FROM users WHERE id = ?1",
+                    params![id],
+                    map_account,
+                )
+                .optional()?
+            else {
+                return Ok(None);
+            };
+            acc.storage_ids = load_user_storage_ids(c, acc.id)?;
+            Ok(Some(acc))
         })
     }
 
     pub fn list_users(&self) -> Result<Vec<Account>, Error> {
         self.with(|c| {
-            let mut stmt = c.prepare("SELECT id, username, display_name, role, disabled, password_hash, is_super FROM users ORDER BY username")?;
-            let rows = stmt.query_map([], map_account)?;
-            rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
+            let mut stmt = c.prepare("SELECT id, username, display_name, role, disabled, password_hash, is_super, home_storage_id FROM users ORDER BY username")?;
+            let mut accounts: Vec<Account> = stmt.query_map([], map_account)?.collect::<Result<Vec<_>, _>>()?;
+            for acc in &mut accounts {
+                acc.storage_ids = load_user_storage_ids(c, acc.id)?;
+            }
+            Ok(accounts)
         })
     }
 
@@ -477,7 +553,7 @@ impl Db {
         self.with(|c| {
             let row = c
                 .query_row(
-                    "SELECT u.id, u.username, u.display_name, u.role, u.disabled, u.password_hash, s.expires_at, u.is_super
+                    "SELECT u.id, u.username, u.display_name, u.role, u.disabled, u.password_hash, s.expires_at, u.is_super, u.home_storage_id
                      FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?1",
                     params![hash],
                     |row| {
@@ -490,19 +566,22 @@ impl Db {
                                 disabled: row.get::<_, i64>(4)? != 0,
                                 password_hash: row.get(5)?,
                                 is_super: row.get::<_, i64>(7)? != 0,
+                                home_storage_id: row.get(8)?,
+                                storage_ids: Vec::new(),
                             },
                             row.get::<_, i64>(6)?,
                         ))
                     },
                 )
                 .optional()?;
-            let Some((account, expires)) = row else {
+            let Some((mut account, expires)) = row else {
                 return Ok(None);
             };
             if expires < now {
                 c.execute("DELETE FROM sessions WHERE token_hash = ?1", params![hash])?;
                 return Ok(None);
             }
+            account.storage_ids = load_user_storage_ids(c, account.id)?;
             Ok(Some(account))
         })
     }
@@ -515,78 +594,401 @@ impl Db {
         })
     }
 
-    pub fn meta(&self, owner: i64, path: &str) -> Result<Option<Meta>, Error> {
-        self.with(|c| meta_of(c, owner, path))
+    pub fn list_storages(&self) -> Result<Vec<StorageRow>, Error> {
+        self.with(|c| {
+            let mut stmt = c.prepare(
+                "SELECT id, name, kind, endpoint, region, bucket, prefix, path_style, access_key_id, secret_access_key, is_default, enabled, created_at
+                 FROM storages ORDER BY id ASC",
+            )?;
+            let rows = stmt.query_map([], map_storage)?;
+            rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
+        })
     }
 
-    pub fn upsert_meta(&self, owner: i64, path: &str, is_dir: bool, rev: i64, etag: &str) -> Result<(), Error> {
+    pub fn get_storage(&self, id: i64) -> Result<Option<StorageRow>, Error> {
         self.with(|c| {
+            c.query_row(
+                "SELECT id, name, kind, endpoint, region, bucket, prefix, path_style, access_key_id, secret_access_key, is_default, enabled, created_at
+                 FROM storages WHERE id = ?1",
+                params![id],
+                map_storage,
+            )
+            .optional()
+            .map_err(Error::from)
+        })
+    }
+
+    pub fn insert_s3_storage(&self, storage: NewStorage<'_>) -> Result<StorageRow, Error> {
+        self.with(|c| {
+            if storage.is_default {
+                c.execute("UPDATE storages SET is_default = 0", [])?;
+            }
+            let now = now_secs();
             c.execute(
-                "INSERT INTO file_meta (owner_id, path, etag, rev, is_dir) VALUES (?1, ?2, ?3, ?4, ?5)
-                 ON CONFLICT(owner_id, path) DO UPDATE SET etag = excluded.etag, rev = excluded.rev, is_dir = excluded.is_dir",
-                params![owner, path, etag, rev, is_dir as i64],
+                "INSERT INTO storages (name, kind, endpoint, region, bucket, prefix, path_style, access_key_id, secret_access_key, is_default, enabled, created_at)
+                 VALUES (?1, 's3', ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
+                params![
+                    storage.name,
+                    storage.endpoint,
+                    storage.region,
+                    storage.bucket,
+                    storage.prefix,
+                    storage.path_style as i64,
+                    storage.access_key_id,
+                    storage.secret_access_key,
+                    storage.is_default as i64,
+                    storage.enabled as i64,
+                    now
+                ],
+            )?;
+            let id = c.last_insert_rowid();
+            c.query_row(
+                "SELECT id, name, kind, endpoint, region, bucket, prefix, path_style, access_key_id, secret_access_key, is_default, enabled, created_at
+                 FROM storages WHERE id = ?1",
+                params![id],
+                map_storage,
+            )
+            .map_err(Error::from)
+        })
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn update_storage(
+        &self,
+        id: i64,
+        name: &str,
+        endpoint: &str,
+        region: &str,
+        bucket: &str,
+        prefix: &str,
+        path_style: bool,
+        access_key_id: Option<&[u8]>,
+        secret_access_key: Option<&[u8]>,
+        is_default: bool,
+        enabled: bool,
+    ) -> Result<StorageRow, Error> {
+        self.with(|c| {
+            let existing = c
+                .query_row(
+                    "SELECT id, name, kind, endpoint, region, bucket, prefix, path_style, access_key_id, secret_access_key, is_default, enabled, created_at
+                     FROM storages WHERE id = ?1",
+                    params![id],
+                    map_storage,
+                )
+                .optional()?
+                .ok_or(Error::NotFound)?;
+            if is_default {
+                if !enabled {
+                    return Err(Error::Invalid("a disabled storage cannot be the default".into()));
+                }
+                c.execute("UPDATE storages SET is_default = 0", [])?;
+            }
+            if existing.kind == "local" {
+                c.execute(
+                    "UPDATE storages SET name = ?1, is_default = ?2, enabled = ?3 WHERE id = ?4",
+                    params![name, is_default as i64, enabled as i64, id],
+                )?;
+            } else {
+                let ak = access_key_id.or(existing.access_key_id.as_deref());
+                let sk = secret_access_key.or(existing.secret_access_key.as_deref());
+                c.execute(
+                    "UPDATE storages SET name = ?1, endpoint = ?2, region = ?3, bucket = ?4, prefix = ?5, path_style = ?6,
+                     access_key_id = ?7, secret_access_key = ?8, is_default = ?9, enabled = ?10 WHERE id = ?11",
+                    params![
+                        name,
+                        endpoint,
+                        region,
+                        bucket,
+                        prefix,
+                        path_style as i64,
+                        ak,
+                        sk,
+                        is_default as i64,
+                        enabled as i64,
+                        id
+                    ],
+                )?;
+            }
+            c.query_row(
+                "SELECT id, name, kind, endpoint, region, bucket, prefix, path_style, access_key_id, secret_access_key, is_default, enabled, created_at
+                 FROM storages WHERE id = ?1",
+                params![id],
+                map_storage,
+            )
+            .map_err(Error::from)
+        })
+    }
+
+    /// The built-in storage backs whatever the host keeps at the storage folder (docs/storage.md):
+    /// a plain disk, or a bucket an rclone container mounted there. When cloud-init mounted a
+    /// bucket, the install writes where into `ARTCRAFT_STORAGE_LABEL`, and boot renames the row so
+    /// people see the bucket instead of "Server disk". A name an admin chose in the Storages page
+    /// is kept.
+    pub fn rename_local_storage_if_untouched(&self, label: &str) -> Result<(), Error> {
+        self.with(|c| {
+            let untouched: bool = c.query_row(
+                "SELECT EXISTS(SELECT 1 FROM storages WHERE id = ?1 AND name = ?2)",
+                params![LOCAL_STORAGE_ID, LOCAL_STORAGE_NAME],
+                |r| r.get(0),
+            )?;
+            if untouched {
+                c.execute(
+                    "UPDATE storages SET name = ?1 WHERE id = ?2",
+                    params![label, LOCAL_STORAGE_ID],
+                )?;
+            }
+            Ok(())
+        })
+    }
+
+    pub fn delete_storage(&self, id: i64) -> Result<(), Error> {
+        if id == LOCAL_STORAGE_ID {
+            return Err(Error::Invalid("the built-in server disk storage cannot be deleted".into()));
+        }        self.with(|c| {
+            let changed = c.execute("DELETE FROM storages WHERE id = ?1", params![id])?;
+            if changed == 0 {
+                return Err(Error::NotFound);
+            }
+            c.execute("DELETE FROM file_meta WHERE storage_id = ?1", params![id])?;
+            c.execute("DELETE FROM file_stars WHERE storage_id = ?1", params![id])?;
+            c.execute("DELETE FROM trash WHERE storage_id = ?1", params![id])?;
+            c.execute("DELETE FROM shares WHERE storage_id = ?1", params![id])?;
+            // If we deleted the default storage, fall back to local storage.
+            let has_default: bool = c.query_row("SELECT EXISTS(SELECT 1 FROM storages WHERE is_default = 1)", [], |r| r.get(0))?;
+            if !has_default {
+                c.execute("UPDATE storages SET is_default = 1 WHERE id = ?1", params![LOCAL_STORAGE_ID])?;
+            }
+            Ok(())
+        })
+    }
+
+    pub fn storage_users(&self, storage_id: i64) -> Result<Vec<i64>, Error> {
+        self.with(|c| {
+            let mut stmt = c.prepare("SELECT user_id FROM storage_access WHERE storage_id = ?1 ORDER BY user_id")?;
+            let rows = stmt.query_map(params![storage_id], |r| r.get(0))?;
+            rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
+        })
+    }
+
+    pub fn set_storage_users(&self, storage_id: i64, user_ids: &[i64]) -> Result<(), Error> {
+        self.with(|c| {
+            let exists: bool = c.query_row("SELECT EXISTS(SELECT 1 FROM storages WHERE id = ?1)", params![storage_id], |r| r.get(0))?;
+            if !exists {
+                return Err(Error::NotFound);
+            }
+            c.execute("DELETE FROM storage_access WHERE storage_id = ?1", params![storage_id])?;
+            for &uid in user_ids {
+                c.execute("INSERT OR IGNORE INTO storage_access (storage_id, user_id) VALUES (?1, ?2)", params![storage_id, uid])?;
+            }
+            // Clear home_storage_id for users who lost access to this storage.
+            c.execute(
+                "UPDATE users SET home_storage_id = NULL WHERE home_storage_id = ?1
+                 AND id NOT IN (SELECT user_id FROM storage_access WHERE storage_id = ?1)",
+                params![storage_id],
             )?;
             Ok(())
         })
     }
 
-    pub fn next_file_etag(&self, owner: i64, path: &str, is_dir: bool) -> Result<String, Error> {
+    pub fn grant_storage_to_all_users(&self, storage_id: i64) -> Result<(), Error> {
         self.with(|c| {
-            let current = meta_of(c, owner, path)?;
+            c.execute(
+                "INSERT OR IGNORE INTO storage_access (storage_id, user_id) SELECT ?1, id FROM users",
+                params![storage_id],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn set_user_storages(&self, user_id: i64, storage_ids: &[i64], home_storage_id: Option<i64>) -> Result<(), Error> {
+        self.with(|c| {
+            let exists: bool = c.query_row("SELECT EXISTS(SELECT 1 FROM users WHERE id = ?1)", params![user_id], |r| r.get(0))?;
+            if !exists {
+                return Err(Error::NotFound);
+            }
+            if let Some(home) = home_storage_id {
+                if !storage_ids.contains(&home) {
+                    return Err(Error::Invalid("home storage must be one of the user's permitted storages".into()));
+                }
+            }
+            c.execute("DELETE FROM storage_access WHERE user_id = ?1", params![user_id])?;
+            for &sid in storage_ids {
+                let s_exists: bool = c.query_row("SELECT EXISTS(SELECT 1 FROM storages WHERE id = ?1)", params![sid], |r| r.get(0))?;
+                if !s_exists {
+                    return Err(Error::Invalid(format!("unknown storage {sid}")));
+                }
+                c.execute("INSERT OR IGNORE INTO storage_access (storage_id, user_id) VALUES (?1, ?2)", params![sid, user_id])?;
+            }
+            let effective_home = home_storage_id.or_else(|| storage_ids.first().copied());
+            c.execute("UPDATE users SET home_storage_id = ?1 WHERE id = ?2", params![effective_home, user_id])?;
+            Ok(())
+        })
+    }
+
+    pub fn user_storages(&self, user_id: i64) -> Result<Vec<StorageRow>, Error> {
+        self.with(|c| {
+            let mut stmt = c.prepare(
+                "SELECT s.id, s.name, s.kind, s.endpoint, s.region, s.bucket, s.prefix, s.path_style,
+                        s.access_key_id, s.secret_access_key, s.is_default, s.enabled, s.created_at
+                 FROM storages s
+                 JOIN storage_access a ON a.storage_id = s.id
+                 WHERE a.user_id = ?1 AND s.enabled = 1
+                 ORDER BY s.is_default DESC, s.id ASC",
+            )?;
+            let rows = stmt.query_map(params![user_id], map_storage)?;
+            rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
+        })
+    }
+
+    pub fn user_can_access_storage(&self, user_id: i64, storage_id: i64) -> Result<bool, Error> {
+        self.with(|c| {
+            Ok(c.query_row(
+                "SELECT EXISTS(
+                    SELECT 1 FROM storage_access a
+                    JOIN storages s ON s.id = a.storage_id
+                    WHERE a.user_id = ?1 AND a.storage_id = ?2 AND s.enabled = 1
+                 )",
+                params![user_id, storage_id],
+                |r| r.get::<_, i64>(0),
+            )? != 0)
+        })
+    }
+
+    /// Resolves either the explicitly requested `storage_id` (checking permission & enabled)
+    /// or the user's `home_storage_id` / first permitted enabled storage.
+    pub fn resolve_user_storage(&self, user_id: i64, requested: Option<i64>) -> Result<StorageRow, Error> {
+        self.with(|c| {
+            if let Some(sid) = requested {
+                let row = c
+                    .query_row(
+                        "SELECT id, name, kind, endpoint, region, bucket, prefix, path_style, access_key_id, secret_access_key, is_default, enabled, created_at
+                         FROM storages WHERE id = ?1",
+                        params![sid],
+                        map_storage,
+                    )
+                    .optional()?
+                    .ok_or(Error::NotFound)?;
+                if !row.enabled {
+                    return Err(Error::Forbidden("this storage is disabled".into()));
+                }
+                let allowed: bool = c.query_row(
+                    "SELECT EXISTS(SELECT 1 FROM storage_access WHERE storage_id = ?1 AND user_id = ?2)",
+                    params![sid, user_id],
+                    |r| r.get::<_, i64>(0),
+                )? != 0;
+                if !allowed {
+                    return Err(Error::Forbidden("you do not have permission to use this storage".into()));
+                }
+                return Ok(row);
+            }
+            let home_id: Option<i64> = c
+                .query_row("SELECT home_storage_id FROM users WHERE id = ?1", params![user_id], |r| r.get(0))
+                .optional()?
+                .flatten();
+            if let Some(hid) = home_id {
+                if let Some(row) = c
+                    .query_row(
+                        "SELECT s.id, s.name, s.kind, s.endpoint, s.region, s.bucket, s.prefix, s.path_style,
+                                s.access_key_id, s.secret_access_key, s.is_default, s.enabled, s.created_at
+                         FROM storages s
+                         JOIN storage_access a ON a.storage_id = s.id
+                         WHERE s.id = ?1 AND a.user_id = ?2 AND s.enabled = 1",
+                        params![hid, user_id],
+                        map_storage,
+                    )
+                    .optional()?
+                {
+                    return Ok(row);
+                }
+            }
+            c.query_row(
+                "SELECT s.id, s.name, s.kind, s.endpoint, s.region, s.bucket, s.prefix, s.path_style,
+                        s.access_key_id, s.secret_access_key, s.is_default, s.enabled, s.created_at
+                 FROM storages s
+                 JOIN storage_access a ON a.storage_id = s.id
+                 WHERE a.user_id = ?1 AND s.enabled = 1
+                 ORDER BY s.is_default DESC, s.id ASC
+                 LIMIT 1",
+                params![user_id],
+                map_storage,
+            )
+            .optional()?
+            .ok_or_else(|| Error::Forbidden("you do not have access to any storage".into()))
+        })
+    }
+
+    pub fn meta(&self, owner: i64, storage_id: i64, path: &str) -> Result<Option<Meta>, Error> {
+        self.with(|c| meta_of(c, owner, storage_id, path))
+    }
+
+    pub fn upsert_meta(&self, owner: i64, storage_id: i64, path: &str, is_dir: bool, rev: i64, etag: &str) -> Result<(), Error> {
+        self.with(|c| {
+            c.execute(
+                "INSERT INTO file_meta (owner_id, storage_id, path, etag, rev, is_dir) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+                 ON CONFLICT(owner_id, storage_id, path) DO UPDATE SET etag = excluded.etag, rev = excluded.rev, is_dir = excluded.is_dir",
+                params![owner, storage_id, path, etag, rev, is_dir as i64],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn next_file_etag(&self, owner: i64, storage_id: i64, path: &str, is_dir: bool) -> Result<String, Error> {
+        self.with(|c| {
+            let current = meta_of(c, owner, storage_id, path)?;
             let rev = current.map(|m| m.rev.saturating_add(1)).unwrap_or(1);
             let etag = mint_etag(rev);
             c.execute(
-                "INSERT INTO file_meta (owner_id, path, etag, rev, is_dir) VALUES (?1, ?2, ?3, ?4, ?5)
-                 ON CONFLICT(owner_id, path) DO UPDATE SET etag = excluded.etag, rev = excluded.rev, is_dir = excluded.is_dir",
-                params![owner, path, etag, rev, is_dir as i64],
+                "INSERT INTO file_meta (owner_id, storage_id, path, etag, rev, is_dir) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+                 ON CONFLICT(owner_id, storage_id, path) DO UPDATE SET etag = excluded.etag, rev = excluded.rev, is_dir = excluded.is_dir",
+                params![owner, storage_id, path, etag, rev, is_dir as i64],
             )?;
             Ok(etag)
         })
     }
 
-    pub fn ensure_etag(&self, owner: i64, path: &str, is_dir: bool) -> Result<String, Error> {
+    pub fn ensure_etag(&self, owner: i64, storage_id: i64, path: &str, is_dir: bool) -> Result<String, Error> {
         self.with(|c| {
-            if let Some(meta) = meta_of(c, owner, path)? {
+            if let Some(meta) = meta_of(c, owner, storage_id, path)? {
                 return Ok(meta.etag);
             }
             let etag = mint_etag(1);
             c.execute(
-                "INSERT INTO file_meta (owner_id, path, etag, rev, is_dir) VALUES (?1, ?2, ?3, 1, ?4)",
-                params![owner, path, etag, is_dir as i64],
+                "INSERT INTO file_meta (owner_id, storage_id, path, etag, rev, is_dir) VALUES (?1, ?2, ?3, ?4, 1, ?5)",
+                params![owner, storage_id, path, etag, is_dir as i64],
             )?;
             Ok(etag)
         })
     }
 
-    pub fn delete_meta_tree(&self, owner: i64, path: &str) -> Result<(), Error> {
+    pub fn delete_meta_tree(&self, owner: i64, storage_id: i64, path: &str) -> Result<(), Error> {
         self.with(|c| {
             if path.is_empty() {
                 return Err(Error::BadPath);
             }
             c.execute(
-                "DELETE FROM file_meta WHERE owner_id = ?1 AND (path = ?2 OR path LIKE ?3)",
-                params![owner, path, format!("{path}/%")],
+                "DELETE FROM file_meta WHERE owner_id = ?1 AND storage_id = ?2 AND (path = ?3 OR path LIKE ?4)",
+                params![owner, storage_id, path, format!("{path}/%")],
             )?;
             Ok(())
         })
     }
 
-    pub fn rewrite_meta_prefix(&self, owner: i64, from: &str, to: &str) -> Result<(), Error> {
+    pub fn rewrite_meta_prefix(&self, owner: i64, storage_id: i64, from: &str, to: &str) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
                 "UPDATE file_meta SET path = ?1 || substr(path, length(?2) + 1)
-                 WHERE owner_id = ?3 AND (path = ?2 OR path LIKE ?4)",
-                params![to, from, owner, format!("{from}/%")],
+                 WHERE owner_id = ?3 AND storage_id = ?4 AND (path = ?2 OR path LIKE ?5)",
+                params![to, from, owner, storage_id, format!("{from}/%")],
             )?;
             Ok(())
         })
     }
 
-    pub fn insert_trash(&self, id: &str, owner: i64, original: &str, name: &str, is_dir: bool, size: u64) -> Result<(), Error> {
+    pub fn insert_trash(&self, id: &str, owner: i64, storage_id: i64, original: &str, name: &str, is_dir: bool, size: u64) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
-                "INSERT INTO trash (id, owner_id, original_path, name, is_dir, size, deleted_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
-                params![id, owner, original, name, is_dir as i64, size as i64, now_secs()],
+                "INSERT INTO trash (id, owner_id, storage_id, original_path, name, is_dir, size, deleted_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+                params![id, owner, storage_id, original, name, is_dir as i64, size as i64, now_secs()],
             )?;
             Ok(())
         })
@@ -595,16 +997,22 @@ impl Db {
     pub fn list_trash(&self, owner: i64) -> Result<Vec<TrashRow>, Error> {
         self.with(|c| {
             let mut stmt = c.prepare(
-                "SELECT id, original_path, name, is_dir, size, deleted_at FROM trash WHERE owner_id = ?1 ORDER BY deleted_at DESC",
+                "SELECT t.id, t.storage_id, COALESCE(s.name, ''), t.original_path, t.name, t.is_dir, t.size, t.deleted_at
+                 FROM trash t
+                 LEFT JOIN storages s ON s.id = t.storage_id
+                 WHERE t.owner_id = ?1
+                 ORDER BY t.deleted_at DESC",
             )?;
             let rows = stmt.query_map(params![owner], |row| {
                 Ok(TrashRow {
                     id: row.get(0)?,
-                    original_path: row.get(1)?,
-                    name: row.get(2)?,
-                    is_dir: row.get::<_, i64>(3)? != 0,
-                    size: row.get::<_, i64>(4)? as u64,
-                    deleted_at: row.get(5)?,
+                    storage_id: row.get(1)?,
+                    storage_name: row.get(2)?,
+                    original_path: row.get(3)?,
+                    name: row.get(4)?,
+                    is_dir: row.get::<_, i64>(5)? != 0,
+                    size: row.get::<_, i64>(6)? as u64,
+                    deleted_at: row.get(7)?,
                 })
             })?;
             rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
@@ -614,16 +1022,21 @@ impl Db {
     pub fn trash(&self, owner: i64, id: &str) -> Result<Option<TrashRow>, Error> {
         self.with(|c| {
             c.query_row(
-                "SELECT id, original_path, name, is_dir, size, deleted_at FROM trash WHERE owner_id = ?1 AND id = ?2",
+                "SELECT t.id, t.storage_id, COALESCE(s.name, ''), t.original_path, t.name, t.is_dir, t.size, t.deleted_at
+                 FROM trash t
+                 LEFT JOIN storages s ON s.id = t.storage_id
+                 WHERE t.owner_id = ?1 AND t.id = ?2",
                 params![owner, id],
                 |row| {
                     Ok(TrashRow {
                         id: row.get(0)?,
-                        original_path: row.get(1)?,
-                        name: row.get(2)?,
-                        is_dir: row.get::<_, i64>(3)? != 0,
-                        size: row.get::<_, i64>(4)? as u64,
-                        deleted_at: row.get(5)?,
+                        storage_id: row.get(1)?,
+                        storage_name: row.get(2)?,
+                        original_path: row.get(3)?,
+                        name: row.get(4)?,
+                        is_dir: row.get::<_, i64>(5)? != 0,
+                        size: row.get::<_, i64>(6)? as u64,
+                        deleted_at: row.get(7)?,
                     })
                 },
             )
@@ -639,10 +1052,10 @@ impl Db {
         })
     }
 
-    pub fn trash_ids(&self, owner: i64) -> Result<Vec<String>, Error> {
+    pub fn trash_ids(&self, owner: i64) -> Result<Vec<(i64, String)>, Error> {
         self.with(|c| {
-            let mut stmt = c.prepare("SELECT id FROM trash WHERE owner_id = ?1")?;
-            let rows = stmt.query_map(params![owner], |row| row.get(0))?;
+            let mut stmt = c.prepare("SELECT storage_id, id FROM trash WHERE owner_id = ?1")?;
+            let rows = stmt.query_map(params![owner], |row| Ok((row.get(0)?, row.get(1)?)))?;
             rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
         })
     }
@@ -650,9 +1063,9 @@ impl Db {
     pub fn insert_share(&self, share: NewShare<'_>) -> Result<i64, Error> {
         self.with(|c| {
             c.execute(
-                "INSERT INTO shares (owner_id, path, grantee_id, permission, token, password_hash, expires_at, created_at, group_id)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
-                params![share.owner, share.path, share.grantee, share.permission, share.token, share.password_hash, share.expires_at, now_secs(), share.group],
+                "INSERT INTO shares (owner_id, storage_id, path, grantee_id, permission, token, password_hash, expires_at, created_at, group_id)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+                params![share.owner, share.storage_id, share.path, share.grantee, share.permission, share.token, share.password_hash, share.expires_at, now_secs(), share.group],
             )?;
             Ok(c.last_insert_rowid())
         })
@@ -665,11 +1078,11 @@ impl Db {
         })
     }
 
-    pub fn find_user_share(&self, owner: i64, path: &str, grantee: i64) -> Result<Option<i64>, Error> {
+    pub fn find_user_share(&self, owner: i64, storage_id: i64, path: &str, grantee: i64) -> Result<Option<i64>, Error> {
         self.with(|c| {
             c.query_row(
-                "SELECT id FROM shares WHERE owner_id = ?1 AND path = ?2 AND grantee_id = ?3",
-                params![owner, path, grantee],
+                "SELECT id FROM shares WHERE owner_id = ?1 AND storage_id = ?2 AND path = ?3 AND grantee_id = ?4",
+                params![owner, storage_id, path, grantee],
                 |row| row.get(0),
             )
             .optional()
@@ -694,11 +1107,15 @@ impl Db {
         })
     }
 
-    pub fn find_group_share(&self, owner: i64, path: &str, group: i64) -> Result<Option<i64>, Error> {
+    pub fn find_group_share(&self, owner: i64, storage_id: i64, path: &str, group: i64) -> Result<Option<i64>, Error> {
         self.with(|c| {
-            c.query_row("SELECT id FROM shares WHERE owner_id = ?1 AND path = ?2 AND group_id = ?3", params![owner, path, group], |row| row.get(0))
-                .optional()
-                .map_err(Error::from)
+            c.query_row(
+                "SELECT id FROM shares WHERE owner_id = ?1 AND storage_id = ?2 AND path = ?3 AND group_id = ?4",
+                params![owner, storage_id, path, group],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(Error::from)
         })
     }
 
@@ -817,73 +1234,76 @@ impl Db {
         })
     }
 
-    pub fn delete_share_tree(&self, owner: i64, path: &str) -> Result<(), Error> {
+    pub fn delete_share_tree(&self, owner: i64, storage_id: i64, path: &str) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
-                "DELETE FROM shares WHERE owner_id = ?1 AND (path = ?2 OR path LIKE ?3)",
-                params![owner, path, format!("{path}/%")],
+                "DELETE FROM shares WHERE owner_id = ?1 AND storage_id = ?2 AND (path = ?3 OR path LIKE ?4)",
+                params![owner, storage_id, path, format!("{path}/%")],
             )?;
             Ok(())
         })
     }
 
     /// Star or unstar `path` (a file or a folder of this person's drive).
-    pub fn set_star(&self, owner: i64, path: &str, on: bool) -> Result<(), Error> {
+    pub fn set_star(&self, owner: i64, storage_id: i64, path: &str, on: bool) -> Result<(), Error> {
         self.with(|c| {
             if on {
                 c.execute(
-                    "INSERT OR IGNORE INTO file_stars (owner_id, path, starred_at) VALUES (?1, ?2, ?3)",
-                    params![owner, path, now_secs()],
+                    "INSERT OR IGNORE INTO file_stars (owner_id, storage_id, path, starred_at) VALUES (?1, ?2, ?3, ?4)",
+                    params![owner, storage_id, path, now_secs()],
                 )?;
             } else {
-                c.execute("DELETE FROM file_stars WHERE owner_id = ?1 AND path = ?2", params![owner, path])?;
+                c.execute(
+                    "DELETE FROM file_stars WHERE owner_id = ?1 AND storage_id = ?2 AND path = ?3",
+                    params![owner, storage_id, path],
+                )?;
             }
             Ok(())
         })
     }
 
     /// The starred paths directly inside `dir` (`""` is the top).
-    pub fn starred_in(&self, owner: i64, dir: &str) -> Result<Vec<String>, Error> {
+    pub fn starred_in(&self, owner: i64, storage_id: i64, dir: &str) -> Result<Vec<String>, Error> {
         self.with(|c| {
             let prefix = if dir.is_empty() { String::new() } else { format!("{dir}/") };
             let mut stmt = c.prepare(
-                "SELECT path FROM file_stars WHERE owner_id = ?1 AND substr(path, 1, length(?2)) = ?2",
+                "SELECT path FROM file_stars WHERE owner_id = ?1 AND storage_id = ?2 AND substr(path, 1, length(?3)) = ?3",
             )?;
-            let rows = stmt.query_map(params![owner, prefix], |row| row.get::<_, String>(0))?;
+            let rows = stmt.query_map(params![owner, storage_id, prefix], |row| row.get::<_, String>(0))?;
             let all = rows.collect::<Result<Vec<_>, _>>()?;
             Ok(all.into_iter().filter(|path| !path[prefix.len()..].contains('/')).collect())
         })
     }
 
     /// Forget the stars of `path` and of everything inside it (it moved to the trash).
-    pub fn delete_star_tree(&self, owner: i64, path: &str) -> Result<(), Error> {
+    pub fn delete_star_tree(&self, owner: i64, storage_id: i64, path: &str) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
-                "DELETE FROM file_stars WHERE owner_id = ?1 AND (path = ?2 OR substr(path, 1, length(?2) + 1) = ?2 || '/')",
-                params![owner, path],
+                "DELETE FROM file_stars WHERE owner_id = ?1 AND storage_id = ?2 AND (path = ?3 OR substr(path, 1, length(?3) + 1) = ?3 || '/')",
+                params![owner, storage_id, path],
             )?;
             Ok(())
         })
     }
 
     /// Stars follow a rename or move of `from` (and everything inside it) to `to`.
-    pub fn rewrite_star_prefix(&self, owner: i64, from: &str, to: &str) -> Result<(), Error> {
+    pub fn rewrite_star_prefix(&self, owner: i64, storage_id: i64, from: &str, to: &str) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
                 "UPDATE file_stars SET path = ?1 || substr(path, length(?2) + 1)
-                 WHERE owner_id = ?3 AND (path = ?2 OR substr(path, 1, length(?2) + 1) = ?2 || '/')",
-                params![to, from, owner],
+                 WHERE owner_id = ?3 AND storage_id = ?4 AND (path = ?2 OR substr(path, 1, length(?2) + 1) = ?2 || '/')",
+                params![to, from, owner, storage_id],
             )?;
             Ok(())
         })
     }
 
-    pub fn rewrite_share_prefix(&self, owner: i64, from: &str, to: &str) -> Result<(), Error> {
+    pub fn rewrite_share_prefix(&self, owner: i64, storage_id: i64, from: &str, to: &str) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
                 "UPDATE shares SET path = ?1 || substr(path, length(?2) + 1)
-                 WHERE owner_id = ?3 AND (path = ?2 OR path LIKE ?4)",
-                params![to, from, owner, format!("{from}/%")],
+                 WHERE owner_id = ?3 AND storage_id = ?4 AND (path = ?2 OR path LIKE ?5)",
+                params![to, from, owner, storage_id, format!("{from}/%")],
             )?;
             Ok(())
         })
@@ -1028,26 +1448,69 @@ fn map_account(row: &rusqlite::Row<'_>) -> rusqlite::Result<Account> {
         disabled: row.get::<_, i64>(4)? != 0,
         password_hash: row.get(5)?,
         is_super: row.get::<_, i64>(6)? != 0,
+        home_storage_id: row.get(7)?,
+        storage_ids: Vec::new(),
     })
 }
 
-pub fn read_meta(c: &Connection, owner: i64, path: &str) -> Result<Option<Meta>, Error> {
-    meta_of(c, owner, path)
+fn load_user_storage_ids(c: &Connection, user_id: i64) -> Result<Vec<i64>, Error> {
+    let mut stmt = c.prepare("SELECT storage_id FROM storage_access WHERE user_id = ?1 ORDER BY storage_id")?;
+    let rows = stmt.query_map(params![user_id], |r| r.get(0))?;
+    rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
 }
 
-pub fn write_meta(c: &Connection, owner: i64, path: &str, is_dir: bool, rev: i64, etag: &str) -> Result<(), Error> {
+fn map_storage(row: &rusqlite::Row<'_>) -> rusqlite::Result<StorageRow> {
+    Ok(StorageRow {
+        id: row.get(0)?,
+        name: row.get(1)?,
+        kind: row.get(2)?,
+        endpoint: row.get(3)?,
+        region: row.get(4)?,
+        bucket: row.get(5)?,
+        prefix: row.get(6)?,
+        path_style: row.get::<_, i64>(7)? != 0,
+        access_key_id: row.get(8)?,
+        secret_access_key: row.get(9)?,
+        is_default: row.get::<_, i64>(10)? != 0,
+        enabled: row.get::<_, i64>(11)? != 0,
+        created_at: row.get(12)?,
+    })
+}
+
+impl StorageRow {
+    /// Where the files are, for people to see: never a key.
+    pub fn label(&self) -> String {
+        if self.kind == "local" {
+            return self.name.clone();
+        }
+        let host = self.endpoint.trim_start_matches("https://").trim_start_matches("http://").trim_end_matches('/');
+        let mut label = format!("{host}/{}", self.bucket);
+        let prefix = self.prefix.trim_matches('/');
+        if !prefix.is_empty() {
+            label.push('/');
+            label.push_str(prefix);
+        }
+        label
+    }
+}
+
+pub fn read_meta(c: &Connection, owner: i64, storage_id: i64, path: &str) -> Result<Option<Meta>, Error> {
+    meta_of(c, owner, storage_id, path)
+}
+
+pub fn write_meta(c: &Connection, owner: i64, storage_id: i64, path: &str, is_dir: bool, rev: i64, etag: &str) -> Result<(), Error> {
     c.execute(
-        "INSERT INTO file_meta (owner_id, path, etag, rev, is_dir) VALUES (?1, ?2, ?3, ?4, ?5)
-         ON CONFLICT(owner_id, path) DO UPDATE SET etag = excluded.etag, rev = excluded.rev, is_dir = excluded.is_dir",
-        params![owner, path, etag, rev, is_dir as i64],
+        "INSERT INTO file_meta (owner_id, storage_id, path, etag, rev, is_dir) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+         ON CONFLICT(owner_id, storage_id, path) DO UPDATE SET etag = excluded.etag, rev = excluded.rev, is_dir = excluded.is_dir",
+        params![owner, storage_id, path, etag, rev, is_dir as i64],
     )?;
     Ok(())
 }
 
-fn meta_of(c: &Connection, owner: i64, path: &str) -> Result<Option<Meta>, Error> {
+fn meta_of(c: &Connection, owner: i64, storage_id: i64, path: &str) -> Result<Option<Meta>, Error> {
     c.query_row(
-        "SELECT etag, rev, is_dir FROM file_meta WHERE owner_id = ?1 AND path = ?2",
-        params![owner, path],
+        "SELECT etag, rev, is_dir FROM file_meta WHERE owner_id = ?1 AND storage_id = ?2 AND path = ?3",
+        params![owner, storage_id, path],
         |row| {
             Ok(Meta { etag: row.get(0)?, rev: row.get(1)?, is_dir: row.get::<_, i64>(2)? != 0 })
         },
@@ -1058,10 +1521,11 @@ fn meta_of(c: &Connection, owner: i64, path: &str) -> Result<Option<Meta>, Error
 
 fn share_select(filter: &str) -> String {
     format!(
-        "SELECT s.id, s.owner_id, ou.username, s.path, s.grantee_id, gu.username, s.permission, s.token,
+        "SELECT s.id, s.owner_id, ou.username, s.storage_id, COALESCE(st.name, ''), s.path, s.grantee_id, gu.username, s.permission, s.token,
                 s.password_hash, s.expires_at, s.group_id, g.name
          FROM shares s
          JOIN users ou ON ou.id = s.owner_id
+         LEFT JOIN storages st ON st.id = s.storage_id
          LEFT JOIN users gu ON gu.id = s.grantee_id
          LEFT JOIN groups g ON g.id = s.group_id
          WHERE {filter}"
@@ -1080,15 +1544,17 @@ fn map_share(row: &rusqlite::Row<'_>) -> rusqlite::Result<ShareRow> {
         id: row.get(0)?,
         owner_id: row.get(1)?,
         owner_name: row.get(2)?,
-        path: row.get(3)?,
-        grantee_id: row.get(4)?,
-        grantee_name: row.get(5)?,
-        permission: row.get(6)?,
-        token: row.get(7)?,
-        password_hash: row.get(8)?,
-        expires_at: row.get(9)?,
-        group_id: row.get(10)?,
-        group_name: row.get(11)?,
+        storage_id: row.get(3)?,
+        storage_name: row.get(4)?,
+        path: row.get(5)?,
+        grantee_id: row.get(6)?,
+        grantee_name: row.get(7)?,
+        permission: row.get(8)?,
+        token: row.get(9)?,
+        password_hash: row.get(10)?,
+        expires_at: row.get(11)?,
+        group_id: row.get(12)?,
+        group_name: row.get(13)?,
     })
 }
 
@@ -1124,23 +1590,47 @@ CREATE TABLE IF NOT EXISTS sessions (
     created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS storages (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK (kind IN ('local', 's3')),
+    endpoint TEXT NOT NULL DEFAULT '',
+    region TEXT NOT NULL DEFAULT '',
+    bucket TEXT NOT NULL DEFAULT '',
+    prefix TEXT NOT NULL DEFAULT '',
+    path_style INTEGER NOT NULL DEFAULT 1,
+    access_key_id BLOB,
+    secret_access_key BLOB,
+    is_default INTEGER NOT NULL DEFAULT 0,
+    enabled INTEGER NOT NULL DEFAULT 1,
+    created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS storage_access (
+    storage_id INTEGER NOT NULL REFERENCES storages(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    PRIMARY KEY (storage_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_storage_access_user ON storage_access(user_id);
 CREATE TABLE IF NOT EXISTS file_meta (
     owner_id INTEGER NOT NULL,
+    storage_id INTEGER NOT NULL DEFAULT 1,
     path TEXT NOT NULL,
     etag TEXT NOT NULL,
     rev INTEGER NOT NULL,
     is_dir INTEGER NOT NULL,
-    PRIMARY KEY (owner_id, path)
+    PRIMARY KEY (owner_id, storage_id, path)
 );
 CREATE TABLE IF NOT EXISTS file_stars (
     owner_id INTEGER NOT NULL,
+    storage_id INTEGER NOT NULL DEFAULT 1,
     path TEXT NOT NULL,
     starred_at INTEGER NOT NULL,
-    PRIMARY KEY (owner_id, path)
+    PRIMARY KEY (owner_id, storage_id, path)
 );
 CREATE TABLE IF NOT EXISTS trash (
     id TEXT PRIMARY KEY,
     owner_id INTEGER NOT NULL,
+    storage_id INTEGER NOT NULL DEFAULT 1,
     original_path TEXT NOT NULL,
     name TEXT NOT NULL,
     is_dir INTEGER NOT NULL,
@@ -1295,7 +1785,88 @@ fn migrate(c: &Connection) -> Result<(), Error> {
     last_used_at INTEGER
 )")?;
     c.execute_batch("CREATE INDEX IF NOT EXISTS idx_webdav_passwords_user ON webdav_passwords(user_id)")?;
+    c.execute_batch(
+        "CREATE TABLE IF NOT EXISTS storages (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL,
+            kind TEXT NOT NULL CHECK (kind IN ('local', 's3')),
+            endpoint TEXT NOT NULL DEFAULT '',
+            region TEXT NOT NULL DEFAULT '',
+            bucket TEXT NOT NULL DEFAULT '',
+            prefix TEXT NOT NULL DEFAULT '',
+            path_style INTEGER NOT NULL DEFAULT 1,
+            access_key_id BLOB,
+            secret_access_key BLOB,
+            is_default INTEGER NOT NULL DEFAULT 0,
+            enabled INTEGER NOT NULL DEFAULT 1,
+            created_at INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS storage_access (
+            storage_id INTEGER NOT NULL REFERENCES storages(id) ON DELETE CASCADE,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            PRIMARY KEY (storage_id, user_id)
+        );
+        CREATE INDEX IF NOT EXISTS idx_storage_access_user ON storage_access(user_id);",
+    )?;
+    // Seed built-in local disk storage (id = 1) if missing. It backs whatever the host keeps at
+    // the storage folder, a plain disk or an rclone-mounted bucket (docs/storage.md).
+    c.execute(
+        "INSERT OR IGNORE INTO storages (id, name, kind, is_default, enabled, created_at)
+         VALUES (1, ?1, 'local', 1, 1, ?2)",
+        params![LOCAL_STORAGE_NAME, now_secs()],
+    )?;
+    if !has_column(c, "users", "home_storage_id")? {
+        c.execute_batch("ALTER TABLE users ADD COLUMN home_storage_id INTEGER REFERENCES storages(id) ON DELETE SET NULL")?;
+        c.execute("UPDATE users SET home_storage_id = 1 WHERE home_storage_id IS NULL", [])?;
+        c.execute("INSERT OR IGNORE INTO storage_access (storage_id, user_id) SELECT 1, id FROM users", [])?;
+    }
+    if has_table(c, "file_meta")? && !has_column(c, "file_meta", "storage_id")? {
+        c.execute_batch(
+            "ALTER TABLE file_meta RENAME TO file_meta_old;
+             CREATE TABLE file_meta (
+                 owner_id INTEGER NOT NULL,
+                 storage_id INTEGER NOT NULL DEFAULT 1,
+                 path TEXT NOT NULL,
+                 etag TEXT NOT NULL,
+                 rev INTEGER NOT NULL,
+                 is_dir INTEGER NOT NULL,
+                 PRIMARY KEY (owner_id, storage_id, path)
+             );
+             INSERT INTO file_meta (owner_id, storage_id, path, etag, rev, is_dir)
+             SELECT owner_id, 1, path, etag, rev, is_dir FROM file_meta_old;
+             DROP TABLE file_meta_old;",
+        )?;
+    }
+    if has_table(c, "file_stars")? && !has_column(c, "file_stars", "storage_id")? {
+        c.execute_batch(
+            "ALTER TABLE file_stars RENAME TO file_stars_old;
+             CREATE TABLE file_stars (
+                 owner_id INTEGER NOT NULL,
+                 storage_id INTEGER NOT NULL DEFAULT 1,
+                 path TEXT NOT NULL,
+                 starred_at INTEGER NOT NULL,
+                 PRIMARY KEY (owner_id, storage_id, path)
+             );
+             INSERT INTO file_stars (owner_id, storage_id, path, starred_at)
+             SELECT owner_id, 1, path, starred_at FROM file_stars_old;
+             DROP TABLE file_stars_old;",
+        )?;
+    }
+    if has_table(c, "trash")? && !has_column(c, "trash", "storage_id")? {
+        c.execute_batch("ALTER TABLE trash ADD COLUMN storage_id INTEGER NOT NULL DEFAULT 1")?;
+    }
+    if has_table(c, "shares")? && !has_column(c, "shares", "storage_id")? {
+        c.execute_batch("ALTER TABLE shares ADD COLUMN storage_id INTEGER NOT NULL DEFAULT 1")?;
+    }
     ensure_super(c)
+}
+
+fn has_table(c: &Connection, table: &str) -> Result<bool, Error> {
+    Ok(c.query_row(
+        "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?1)",
+        params![table],
+        |r| r.get::<_, i64>(0),
+    )? != 0)
 }
 
 

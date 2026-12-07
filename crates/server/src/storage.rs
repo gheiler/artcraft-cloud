@@ -1,9 +1,11 @@
 //! Where people's files live: the data folder's disk (default), or an S3-compatible bucket that
-//! rclone mounts on `ARTCRAFT_STORAGE_DIR` (docs/storage.md). The server never talks to the
-//! bucket; it reads and writes files in that folder like anywhere else, so ownership, shares,
-//! trash and WebDAV keep their rules. What it adds is a guard: with `ARTCRAFT_STORAGE=s3` it
-//! refuses to run while no FUSE filesystem is mounted on the folder, because writing into the
-//! empty folder underneath would quietly fill the host's disk instead of the bucket.
+//! rclone mounts on `ARTCRAFT_STORAGE_DIR`. The mount is the legacy deployment mode (recipes
+//! before buckets were managed in the Storages page, docs/storage.md) and still works: the server
+//! never talks to the bucket, it reads and writes files in that folder like anywhere else, so
+//! ownership, shares, trash and WebDAV keep their rules. What the setting adds is a guard: with
+//! `ARTCRAFT_STORAGE=s3` the server refuses to run while no FUSE filesystem is mounted on the
+//! folder, because writing into the empty folder underneath would quietly fill the host's disk
+//! instead of the bucket.
 
 use std::fs;
 use std::path::Path;

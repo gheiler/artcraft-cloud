@@ -68,7 +68,7 @@ async fn starred_lists_everything_starred_and_forgets_what_is_gone() {
     std::fs::remove_file(env.state.store.home(1).join("top.txt")).unwrap();
     let list: Vec<FileEntry> = get(&env, "/api/files/starred").await;
     assert_eq!(list.len(), 2);
-    assert_eq!(env.state.db.all_starred(1).unwrap().len(), 2);
+    assert_eq!(env.state.db.all_starred(1, crate::db::LOCAL_STORAGE_ID).unwrap().len(), 2);
     // Trashing unstars.
     assert_eq!(post(&env, "/api/files/bulk", r#"{"op":"trash","paths":["docs"]}"#).await, StatusCode::OK);
     let list: Vec<FileEntry> = get(&env, "/api/files/starred").await;

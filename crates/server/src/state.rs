@@ -55,19 +55,33 @@ pub fn bootstrap(config: &Config) -> Result<Boot, Error> {
     fs::create_dir_all(config.data_dir.join("tmp"))?;
     fs::create_dir_all(config.data_dir.join("apps"))?;
     let db = Db::open(&config.data_dir.join("db.sqlite"))?;
+    // The built-in storage is the host's storage folder: when the install mounted a bucket there
+    // (cloud-init, docs/storage.md), its label says where, so the row shows the bucket, not the
+    // disk. Nothing else comes from the environment: the keys stay with the rclone container, the
+    // app never sees them, and further storages are added live in the Storages page.
+    if let Some(label) = &config.storage_label {
+        db.rename_local_storage_if_untouched(label)?;
+    }
     let secret = Arc::new(load_secret(&config.data_dir)?);
+    // A small runtime of its own: file work runs on blocking threads, and the S3 storages
+    // answer over HTTPS, which needs somewhere to await the responses. ManuallyDrop keeps it
+    // alive for the whole process (store.rs): shutting a runtime down from inside another
+    // runtime's context would panic.
+    let rt = std::mem::ManuallyDrop::new(Arc::new(tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().build().map_err(|err| Error::Invalid(format!("could not start the storage runtime: {err}")))?));
     let dummy_hash = Arc::new(hash_password(
         "artcraft-cloud-timing-pad",
         config.argon_memory_kib,
         config.argon_time,
         config.argon_parallelism,
     )?);
-    let store = Store {
-        db: db.clone(),
-        files_root: storage.join("files"),
-        trash_root: storage.join("trash"),
-        tmp_root: storage.join("tmp"),
-    };
+    let store = Store::new(
+        db.clone(),
+        storage.join("files"),
+        storage.join("trash"),
+        storage.join("tmp"),
+        rt,
+        secret.clone(),
+    );
     let mut generated = None;
     if db.user_count()? == 0 {
         let username = normalize_username(&config.admin_user)?;

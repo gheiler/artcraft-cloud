@@ -2,7 +2,6 @@
 (your own registry keys)	(jūsu paša reģistra atslēgas)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Pirms katras atjaunināšanas tiek izveidota datubāzes kopija. Jaunākās 5 tiek glabātas serverī mapē data/backups; cilvēku saglabātie faili tajā neietilpst, jo atjauninājumi tos nemaina.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub īpašnieks/repozitorijs ar parastajiem laidienu zip failiem vai manifesta https adrese.
-A bucket has no fixed size, so no free space is shown.	Bucketam nav fiksēta izmēra, tāpēc brīvā vieta netiek rādīta.
 Account	Konts
 Accounts	Konti
 Action	Darbība
@@ -180,10 +179,6 @@ File types	Failu tipi
 File types for {app}	{app} failu tipi
 File types…	Failu tipi…
 Files	Faili
-Files are kept in an S3 bucket ({place}), mounted with rclone.	Faili tiek glabāti S3 bucketā ({place}), kas ir piemontēts ar rclone.
-Files are kept in an S3 bucket, mounted with rclone.	Faili tiek glabāti S3 bucketā, kas ir piemontēts ar rclone.
-Files are kept on this server's disk.	Faili tiek glabāti šī servera diskā.
-Files are kept on this server's disk. {free} free.	Faili tiek glabāti šī servera diskā. {free} brīvi.
 Filter by app	Filtrēt pēc lietotnes
 Finished	Pabeigts
 Finished with problems: {error}	Pabeigts ar problēmām: {error}
@@ -506,7 +501,6 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Lietotne atver un saglabā jūsu izvēlēto dokumentu, un jaunu failu var izveidot tikai tur, kur norādāt saglabāšanas dialogā. Tā nesaņem pārējo jūsu disku, ja vien to neatļaujat arī tālāk.
 The app registry is up to date.	Lietotņu reģistrs ir atjaunināts.
 The app sent a save with no bytes.	Lietotne nosūtīja saglabāšanu bez baitiem.
-The bucket is not available: {problem}	Bucket nav pieejams: {problem}
 The connection broke.	Savienojums tika pārtraukts.
 The current password is not right.	Pašreizējā parole nav pareiza.
 The drive and the apps that have this language use it.	To izmanto disks un lietotnes, kurām ir šī valoda.
@@ -659,3 +653,42 @@ Zip file	Zip fails
 {size} in the trash	{size} atkritnē
 {size} used	{size} izmantots
 {when} by {who}	{when}, {who}
+Access key	Pieejas atslēga
+Add a storage	Pievienot krātuvi
+Address buckets in the path (path-style); leave out for most providers	Bucketu adresēšana ceļā (path-style); lielākajai daļai pakalpojumu sniedzēju atstājiet izslēgtu
+Bucket	Bucket
+Built in	Iebūvēts
+Configured storages	Konfigurētās krātuves
+Default	Noklusējums
+Edit	Rediģēt
+Edit storage	Rediģēt krātuvi
+Enabled: people may put files here	Ieslēgts: cilvēki šeit var glabāt failus
+Endpoint	Galapunkts (endpoint)
+Everyone	Visi
+Everyone may use this storage	Visi drīkst izmantot šo krātuvi
+Hetzner bucket	Hetznera bucket
+Leave out to keep the saved key	Atstājiet tukšu, lai paturētu saglabāto atslēgu
+New people start here (their home storage)	Jaunie cilvēki sāk šeit (viņu pamatkrātuve)
+Not available	Nav pieejams
+Prefix (optional)	Prefikss (pēc izvēles)
+Region (optional)	Reģions (pēc izvēles)
+Remove storage	Noņemt krātuvi
+Remove {name}?	Noņemt {name}?
+S3 bucket	S3 bucket
+Secret key	Slepenā atslēga
+Storages	Krātuves
+Test	Pārbaudīt
+The bucket did not answer: {message}	Bucket neatbildēja: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Krātuve un visi tajā esošie faili tiek neatgriezeniski dzēsti. Cilvēki, kas to izmantoja, atgriežas servera diskā. To nevar atsaukt.
+The storage did not answer	Krātuve neatbildēja
+The storage was added.	Krātuve pievienota.
+The storage was saved.	Krātuve saglabāta.
+This server's disk	Šī servera disks
+This server's disk ({free} free)	Šī servera disks ({free} brīvi)
+Where	Kur
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Kur tiek glabāti faili. Servera disks ir iebūvēts; bucketi tiek pievienoti šeit un tiek lietoti no Drive bez SSH. Noņemot krātuvi, tiek noņemti arī tās faili.
+Who may use it	Kas drīkst to lietot
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	krātuves problēma
+{n} people	{n} cilvēki

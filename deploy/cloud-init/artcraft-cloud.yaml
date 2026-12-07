@@ -13,10 +13,9 @@
 #                            administrator login is saved to /root/artcraft-mail-admin.txt.
 #
 # Optional: keep everyone's files in an S3-compatible bucket (Hetzner Object Storage, Backblaze B2,
-# Wasabi, MinIO, AWS) instead of the server's disk (read docs/storage.md first). Set
-# ARTCRAFT_STORAGE=s3 and the five ARTCRAFT_S3_* values in .env: ENDPOINT, REGION, BUCKET and the
-# two keys. The keys stay in /opt/artcraft/.env (root only) and are never logged. An rclone
-# container mounts the bucket; artcraftCloud itself never sees the keys.
+# Wasabi, MinIO, AWS) instead of the server's disk. No SSH or .env needed: sign in once, open
+# Storages under the admin menu, and add the bucket there (docs/storage.md). The keys are sealed in
+# the database and never sent to the browser.
 #
 # What it does: installs Docker, opens ports 22/80/443 (+25/465/993 for mail) in ufw, and starts
 # artcraftCloud behind Caddy, which gets the HTTPS certificate on its own (the apps need https).
@@ -41,18 +40,9 @@ write_files:
       ARTCRAFT_ADMIN_PASSWORD=
       ARTCRAFT_MAIL=0
       ARTCRAFT_IMAGE=ghcr.io/gheiler/artcraft-cloud:0.3.1
-      # Files in an S3 bucket instead of this disk (docs/storage.md): set ARTCRAFT_STORAGE=s3 and
-      # fill these in. Region and prefix are optional; ARTCRAFT_S3_PROVIDER stays empty unless
-      # rclone needs to know it (AWS is recognised from its endpoint).
-      ARTCRAFT_STORAGE=local
-      ARTCRAFT_S3_ENDPOINT=
-      ARTCRAFT_S3_REGION=
-      ARTCRAFT_S3_BUCKET=
-      ARTCRAFT_S3_PREFIX=
-      ARTCRAFT_S3_ACCESS_KEY_ID=
-      ARTCRAFT_S3_SECRET_ACCESS_KEY=
-      ARTCRAFT_S3_PROVIDER=
-      ARTCRAFT_S3_CACHE_SIZE=5G
+      # Where people's files are kept instead of the data folder, when the host has another disk
+      # mounted (advanced; normally left empty). S3 buckets are added in the app, Storages.
+      ARTCRAFT_STORAGE_DIR=
 
   - path: /opt/artcraft/compose.yaml
     permissions: "0644"
@@ -72,25 +62,11 @@ write_files:
             ARTCRAFT_COOKIE_SECURE: "1"
             ARTCRAFT_MAIL_URL: http://stalwart:8080
             ARTCRAFT_APP_CACHE: /cache
-            # Files in an S3 bucket (install.sh sets these from .env); local storage leaves them empty.
-            ARTCRAFT_STORAGE: ${ARTCRAFT_STORAGE:-local}
+            # Where people's files are kept, when the host has another disk mounted (advanced).
             ARTCRAFT_STORAGE_DIR: ${ARTCRAFT_STORAGE_DIR:-}
-            ARTCRAFT_STORAGE_LABEL: ${ARTCRAFT_STORAGE_LABEL:-}
           volumes:
             - /opt/artcraft/data:/data
             - artcraft-app-cache:/cache
-            # Where the storage container mounts the bucket (/mnt/storage). rslave: a mount made
-            # there later, for example after the storage container restarts, shows up here too.
-            - type: bind
-              source: /opt/artcraft/mnt
-              target: /mnt
-              bind:
-                propagation: rslave
-                create_host_path: true
-          depends_on:
-            storage:
-              condition: service_healthy
-              required: false
           mem_limit: 128m
           read_only: true
           tmpfs: [/tmp]
@@ -127,115 +103,13 @@ write_files:
             STALWART_RECOVERY_ADMIN: ${STALWART_RECOVERY_ADMIN:-}
           mem_limit: 256m
 
-        # Optional S3 bucket as the files folder (docs/storage.md). Started only when
-        # ARTCRAFT_STORAGE=s3. rclone needs FUSE (SYS_ADMIN, /dev/fuse) to mount the bucket; this is
-        # the only container that has them, and the only one that holds the bucket keys.
-        storage:
-          profiles: ["s3"]
-          image: docker.io/rclone/rclone:1.76.0
-          container_name: artcraft-storage
-          restart: unless-stopped
-          entrypoint: ["sh", "/usr/local/bin/storage-mount.sh"]
-          environment:
-            RCLONE_CONFIG_S3_TYPE: s3
-            RCLONE_CONFIG_S3_PROVIDER: ${ARTCRAFT_S3_PROVIDER:-Other}
-            RCLONE_CONFIG_S3_ENDPOINT: ${ARTCRAFT_S3_ENDPOINT:-}
-            RCLONE_CONFIG_S3_REGION: ${ARTCRAFT_S3_REGION:-}
-            RCLONE_CONFIG_S3_ACCESS_KEY_ID: ${ARTCRAFT_S3_ACCESS_KEY_ID:-}
-            RCLONE_CONFIG_S3_SECRET_ACCESS_KEY: ${ARTCRAFT_S3_SECRET_ACCESS_KEY:-}
-            ARTCRAFT_S3_BUCKET: ${ARTCRAFT_S3_BUCKET:-}
-            ARTCRAFT_S3_PREFIX: ${ARTCRAFT_S3_PREFIX:-}
-            ARTCRAFT_S3_CACHE_SIZE: ${ARTCRAFT_S3_CACHE_SIZE:-5G}
-            GOMEMLIMIT: 192MiB
-          cap_add: [SYS_ADMIN]
-          devices: ["/dev/fuse:/dev/fuse"]
-          security_opt: ["apparmor:unconfined"]
-          volumes:
-            - type: bind
-              source: /opt/artcraft/mnt
-              target: /mnt
-              bind:
-                propagation: rshared
-                create_host_path: true
-            - artcraft-storage-cache:/cache
-            - /opt/artcraft/storage-mount.sh:/usr/local/bin/storage-mount.sh:ro
-          # A pause of up to two minutes lets rclone finish uploads it still holds in its cache.
-          stop_grace_period: 2m
-          mem_limit: 256m
-          healthcheck:
-            test: ["CMD-SHELL", "awk '$$5 == \"/mnt/storage\" { l = $$0 } END { exit !(l ~ / - fuse/) }' /proc/self/mountinfo"]
-            interval: 10s
-            timeout: 5s
-            retries: 6
-            start_period: 30s
-
       volumes:
         artcraft-app-cache:
           name: artcraft-app-cache
-        artcraft-storage-cache:
         caddy-data:
         caddy-config:
         stalwart-config:
         stalwart-data:
-
-  - path: /opt/artcraft/storage-mount.sh
-    permissions: "0755"
-    content: |
-      #!/bin/sh
-      # Runs inside the rclone container (docs/storage.md): mounts the bucket on /mnt/storage, a folder
-      # inside /mnt, which the host shares with this container (rshared) and with artcraftCloud
-      # (rslave). Mounting in a subfolder rather than on /mnt itself is what lets this script clean up
-      # after a crash. The bucket and its keys come from the environment (RCLONE_CONFIG_S3_*).
-      set -eu
-      : "${ARTCRAFT_S3_BUCKET:?ARTCRAFT_S3_BUCKET is not set}"
-      dir=/mnt/storage
-      # A mount rclone left behind when it was killed (the newest one on the folder, and a FUSE one)
-      # makes every access fail with "Transport endpoint is not connected". Detach it; as the mount is
-      # below /mnt, which is shared, that detaches it on the host and for artcraftCloud too.
-      if awk -v d="$dir" '$5 == d { line = $0 } END { exit !(line ~ / - fuse/) }' /proc/self/mountinfo; then
-        echo "Detaching a stale mount on $dir"
-        fusermount3 -uz "$dir" || true
-      fi
-      mkdir -p "$dir"
-      # rclone's remote control, on this container's loopback only and behind a password nobody keeps:
-      # the stop handler below asks it whether uploads are still waiting.
-      rc_url=http://127.0.0.1:5572
-      rc_user=artcraft
-      rc_pass=$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')
-      # --vfs-cache-mode full: files are written and read through a cache on the host's disk, so
-      # renames, WebDAV and zip downloads see an ordinary file system. --s3-directory-markers keeps
-      # empty folders. --use-server-modtime avoids one request per file when listing a folder.
-      rclone mount "s3:${ARTCRAFT_S3_BUCKET}${ARTCRAFT_S3_PREFIX:+/${ARTCRAFT_S3_PREFIX#/}}" "$dir" \
-        --allow-other --uid 10001 --gid 10001 --umask 077 \
-        --vfs-cache-mode full --cache-dir /cache \
-        --vfs-cache-max-size "${ARTCRAFT_S3_CACHE_SIZE:-5G}" --vfs-cache-min-free-space 1G --vfs-cache-max-age 24h \
-        --vfs-write-back 5s --dir-cache-time 5m \
-        --s3-directory-markers --use-server-modtime --s3-no-check-bucket \
-        --buffer-size 8M --transfers 4 --log-level NOTICE \
-        --rc --rc-addr 127.0.0.1:5572 --rc-user "$rc_user" --rc-pass "$rc_pass" &
-      pid=$!
-
-      # On a stop, rclone alone would unmount at once and leave files it has not uploaded yet in its
-      # cache until the next start. Wait (up to 110 s, inside the 2 minute stop grace period) until the
-      # upload queue is empty, then stop it.
-      stop=0
-      trap 'stop=1' TERM INT
-      status=0
-      wait "$pid" || status=$?
-      if [ "$stop" = 1 ]; then
-        waited=0
-        while [ "$waited" -lt 110 ]; do
-          queue=$(rclone rc vfs/queue --url "$rc_url" --user "$rc_user" --pass "$rc_pass" 2> /dev/null | tr -d ' \n') || queue=
-          case "$queue" in *'"queue":[]'*) break ;; esac
-          [ -n "$queue" ] && echo "Waiting for uploads to finish before unmounting..."
-          waited=$((waited + 2))
-          sleep 2
-        done
-        kill -TERM "$pid" 2> /dev/null || true
-        wait "$pid" 2> /dev/null || true
-        status=0
-      fi
-      exit "$status"
 
   - path: /opt/artcraft/install.sh
     permissions: "0700"
@@ -276,54 +150,6 @@ write_files:
       printf 'https://%s\nuser: admin\npassword: %s\n' "$ARTCRAFT_DOMAIN" "$ARTCRAFT_ADMIN_PASSWORD" \
         > "$secret_file"
 
-      # Optional S3 bucket for everyone's files (docs/storage.md). Checked first, so a typo is
-      # found before anything is installed. Only variable names are ever printed, never values.
-      s3=0
-      if [ "${ARTCRAFT_STORAGE:-local}" = "s3" ]; then
-        s3=1
-        for var in ARTCRAFT_S3_ENDPOINT ARTCRAFT_S3_BUCKET ARTCRAFT_S3_ACCESS_KEY_ID ARTCRAFT_S3_SECRET_ACCESS_KEY; do
-          if [ -z "${!var:-}" ]; then
-            echo "ARTCRAFT_STORAGE=s3 needs $var in $root/.env (see docs/storage.md); fix it and run: bash $root/install.sh"
-            exit 1
-          fi
-        done
-        # .env is read by the shell and by Docker Compose, so the keys may only use characters both
-        # take literally. Real access keys do.
-        for var in ARTCRAFT_S3_ACCESS_KEY_ID ARTCRAFT_S3_SECRET_ACCESS_KEY; do
-          if ! [[ "${!var}" =~ ^[A-Za-z0-9+/=_.@-]+$ ]]; then
-            echo "$var has a character other than letters, digits and + / = _ . @ - ; it cannot be kept in .env safely."
-            exit 1
-          fi
-        done
-        if ! [[ "$ARTCRAFT_S3_BUCKET" =~ ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$ ]]; then
-          echo "ARTCRAFT_S3_BUCKET is not a valid bucket name (lowercase letters, digits, dots and dashes, 3 to 63 characters)."
-          exit 1
-        fi
-        # The endpoint may be given with or without https://. http:// is kept for a MinIO on a
-        # private network, where nothing but the server can reach it.
-        scheme=https
-        endpoint=${ARTCRAFT_S3_ENDPOINT#https://}
-        case "$endpoint" in http://*) scheme=http; endpoint=${endpoint#http://} ;; esac
-        endpoint=${endpoint%/}
-        if [[ "$endpoint" == *://* || "$endpoint" == */* || "$endpoint" == *[[:space:]]* ]]; then
-          echo "ARTCRAFT_S3_ENDPOINT must be a host name such as s3.example.com (https:// is added)."
-          exit 1
-        fi
-        setenv ARTCRAFT_S3_ENDPOINT "$scheme://$endpoint"
-        if [ -z "${ARTCRAFT_S3_PROVIDER:-}" ]; then
-          case "$endpoint" in
-            *.amazonaws.com) setenv ARTCRAFT_S3_PROVIDER AWS ;;
-            *) setenv ARTCRAFT_S3_PROVIDER Other ;;
-          esac
-        fi
-        # What the admin page shows next to "S3 bucket": where, never a key. (No spaces: .env is
-        # also read by the shell.)
-        setenv ARTCRAFT_STORAGE_DIR /mnt/storage
-        setenv ARTCRAFT_STORAGE_LABEL "$endpoint/$ARTCRAFT_S3_BUCKET${ARTCRAFT_S3_PREFIX:+/${ARTCRAFT_S3_PREFIX#/}}"
-      else
-        setenv ARTCRAFT_STORAGE_DIR ""
-        setenv ARTCRAFT_STORAGE_LABEL ""
-      fi
       # Reload what was just written.
       set -a
       # shellcheck source=/dev/null
@@ -353,10 +179,10 @@ write_files:
       ufw allow 22/tcp
       ufw allow 80/tcp
       ufw allow 443
-      profile=()
+      profile=
       if [ "${ARTCRAFT_MAIL:-0}" = "1" ]; then
         ufw allow 25/tcp; ufw allow 465/tcp; ufw allow 993/tcp
-        profile=(--profile mail)
+        profile="--profile mail"
       fi
       ufw --force enable
 
@@ -371,40 +197,8 @@ write_files:
         fi
       fi
 
-      if [ "$s3" = "1" ]; then
-        profile+=(--profile s3)
-        # The storage container mounts the bucket inside /opt/artcraft/mnt and the mount has to
-        # reach the host and artcraftCloud, which needs shared mount propagation (the default
-        # with systemd) and FUSE.
-        modprobe fuse > /dev/null 2>&1 || true
-        # umask is 077 here; the folder must be traversable by artcraftCloud's unprivileged user.
-        mkdir -p "$root/mnt"
-        chmod 755 "$root/mnt"
-        if [ "$(findmnt -no PROPAGATION / 2> /dev/null || echo shared)" != "shared" ]; then
-          mount --make-rshared /
-        fi
-        # Files saved on this disk before the bucket was switched on stay where they are.
-        if [ -d "$root/data/files" ] && [ -n "$(find "$root/data/files" -type f -print -quit 2> /dev/null)" ]; then
-          echo "Warning: $root/data/files already holds files. They stay on this disk and will not show up"
-          echo "in the bucket; copy them over first (docs/storage.md, \"Moving existing files\")."
-        fi
-        # One read and one write on the bucket before anything starts: wrong keys, a wrong
-        # endpoint, a missing bucket or read-only keys are reported here, in plain words.
-        if ! docker compose "${profile[@]}" run --rm --no-deps --entrypoint sh storage -c '
-          set -e
-          dest="s3:$ARTCRAFT_S3_BUCKET${ARTCRAFT_S3_PREFIX:+/${ARTCRAFT_S3_PREFIX#/}}"
-          rclone lsf "$dest" --max-depth 1 --s3-no-check-bucket > /dev/null
-          rclone touch "$dest/.artcraft-write-test" --s3-no-check-bucket
-          rclone deletefile "$dest/.artcraft-write-test" --s3-no-check-bucket
-        '; then
-          echo "The S3 bucket cannot be used with the values in $root/.env (see the lines above; the keys are not shown)."
-          echo "Check ARTCRAFT_S3_ENDPOINT, ARTCRAFT_S3_REGION, ARTCRAFT_S3_BUCKET and the keys, then run: bash $root/install.sh"
-          exit 1
-        fi
-        echo "S3 bucket ready: files will be kept in $ARTCRAFT_STORAGE_LABEL"
-      fi
-      docker compose "${profile[@]}" pull
-      docker compose "${profile[@]}" up -d --remove-orphans
+      docker compose $profile pull
+      docker compose $profile up -d --remove-orphans
 
       if [ "$mail_setup" = "1" ]; then
         bash "$root/mail-setup.sh" || echo "Mail is not connected yet; run bash $root/mail-setup.sh again, or connect it in artcraftCloud under Mail."
@@ -634,7 +428,7 @@ write_files:
               sys.exit("Stalwart did not rename its administrator: %s" % json.dumps(done)[:300])
       PY
         then
-          sed -i "s/^user: .*/user: $new/" "$admin_file"
+          sed -i.bak "s/^user: .*/user: $new/" "$admin_file" && rm -f "$admin_file.bak"
           echo "Stalwart's administrator is now $new (admin@${user#*@} is for artcraftCloud's admin)."
         else
           echo "Could not rename Stalwart's administrator; artcraftCloud's admin gets no mailbox until it is."

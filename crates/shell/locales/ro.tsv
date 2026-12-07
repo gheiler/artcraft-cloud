@@ -2,7 +2,6 @@
 (your own registry keys)	(propriile chei de registru)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Înainte de fiecare actualizare se face o copie a bazei de date. Cele mai noi 5 sunt păstrate pe server, în data/backups; fișierele stocate de oameni nu fac parte din ea, pentru că actualizările nu le modifică.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Un proprietar/depozit GitHub cu zip-urile obișnuite de versiuni sau un URL https către un manifest.
-A bucket has no fixed size, so no free space is shown.	Un bucket nu are o dimensiune fixă, deci spațiul liber nu este afișat.
 Account	Cont
 Accounts	Conturi
 Action	Acțiune
@@ -180,10 +179,6 @@ File types	Tipuri de fișiere
 File types for {app}	Tipuri de fișiere pentru {app}
 File types…	Tipuri de fișiere…
 Files	Fișiere
-Files are kept in an S3 bucket ({place}), mounted with rclone.	Fișierele sunt păstrate într-un bucket S3 ({place}), montat cu rclone.
-Files are kept in an S3 bucket, mounted with rclone.	Fișierele sunt păstrate într-un bucket S3, montat cu rclone.
-Files are kept on this server's disk.	Fișierele sunt păstrate pe discul acestui server.
-Files are kept on this server's disk. {free} free.	Fișierele sunt păstrate pe discul acestui server. {free} liberi.
 Filter by app	Filtrează după aplicație
 Finished	Terminat
 Finished with problems: {error}	Încheiat cu probleme: {error}
@@ -506,7 +501,6 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Aplicația deschide și salvează documentul ales de dvs. și poate crea un fișier nou doar acolo unde indicați în dialogul de salvare. Nu primește restul unității dvs., decât dacă acordați și aceasta mai jos.
 The app registry is up to date.	Registrul de aplicații este la zi.
 The app sent a save with no bytes.	Aplicația a trimis o salvare fără octeți.
-The bucket is not available: {problem}	Bucketul nu este disponibil: {problem}
 The connection broke.	Conexiunea s-a întrerupt.
 The current password is not right.	Parola curentă nu este corectă.
 The drive and the apps that have this language use it.	Unitatea și aplicațiile care au această limbă o folosesc.
@@ -659,3 +653,42 @@ Zip file	Fișier zip
 {size} in the trash	{size} în coș
 {size} used	{size} folosiți
 {when} by {who}	{when}, de {who}
+Access key	Cheie de acces
+Add a storage	Adaugă un spațiu de stocare
+Address buckets in the path (path-style); leave out for most providers	Adresează bucketurile în cale (path-style); lasă dezactivat la majoritatea furnizorilor
+Bucket	Bucket
+Built in	Încorporat
+Configured storages	Spațiile de stocare configurate
+Default	Implicit
+Edit	Editează
+Edit storage	Editează spațiul de stocare
+Enabled: people may put files here	Activat: oamenii pot salva fișiere aici
+Endpoint	Punct final (endpoint)
+Everyone	Toată lumea
+Everyone may use this storage	Toată lumea poate folosi acest spațiu de stocare
+Hetzner bucket	Bucket Hetzner
+Leave out to keep the saved key	Lasă gol pentru a păstra cheia salvată
+New people start here (their home storage)	Persoanele noi încep aici (spațiul lor principal)
+Not available	Indisponibil
+Prefix (optional)	Prefix (opțional)
+Region (optional)	Regiune (opțională)
+Remove storage	Elimină spațiul de stocare
+Remove {name}?	Elimini {name}?
+S3 bucket	Bucket S3
+Secret key	Cheie secretă
+Storages	Spații de stocare
+Test	Testează
+The bucket did not answer: {message}	Bucketul nu a răspuns: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Spațiul de stocare și toate fișierele din el se șterg definitiv. Persoanele care îl foloseau revin la discul serverului. Aceasta nu poate fi anulat.
+The storage did not answer	Spațiul de stocare nu a răspuns
+The storage was added.	Spațiul de stocare a fost adăugat.
+The storage was saved.	Spațiul de stocare a fost salvat.
+This server's disk	Discul acestui server
+This server's disk ({free} free)	Discul acestui server ({free} liberi)
+Where	Unde
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Unde sunt păstrate fișierele. Discul serverului este încorporat; bucketurile se adaugă aici și se folosesc din Drive fără SSH. Eliminarea unui spațiu de stocare le elimină și fișierele.
+Who may use it	Cine îl poate folosi
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	problemă de stocare
+{n} people	{n} oameni

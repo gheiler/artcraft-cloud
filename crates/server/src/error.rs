@@ -11,8 +11,8 @@ pub enum Error {
     Exists,
     #[error("etag conflict")]
     Conflict { etag: String },
-    #[error("forbidden")]
-    Forbidden,
+    #[error("forbidden: {0}")]
+    Forbidden(String),
     #[error("invalid path")]
     BadPath,
     #[error("{0}")]
@@ -63,7 +63,7 @@ impl From<Error> for ApiError {
                 code: None,
                 conflicts: Vec::new(),
             },
-            Error::Forbidden => Self::new(StatusCode::FORBIDDEN, "forbidden"),
+            Error::Forbidden(message) => Self::new(StatusCode::FORBIDDEN, message),
             Error::BadPath => Self::new(StatusCode::BAD_REQUEST, "invalid path"),
             Error::Invalid(message) => Self::new(StatusCode::BAD_REQUEST, message),
             Error::TooLarge => Self::new(StatusCode::PAYLOAD_TOO_LARGE, "file is too large"),

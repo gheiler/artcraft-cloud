@@ -256,6 +256,7 @@ select.field { padding-right: var(--space-8); }
 .crumbs .crumb:not(:last-child) { color: var(--text-2); }
 .sep { color: var(--black-20); display: inline-flex; }
 .tools { display: flex; align-items: center; gap: var(--space-8); }
+.storages-picker { max-width: 280px; }
 .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--primary-soft); border-top-color: var(--primary-strong); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 

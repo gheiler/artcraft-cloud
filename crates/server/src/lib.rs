@@ -15,6 +15,7 @@ mod oidc;
 mod password;
 mod paths;
 pub mod registry;
+pub mod s3;
 mod state;
 mod sniff;
 mod storage;

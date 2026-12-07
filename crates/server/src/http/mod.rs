@@ -4,6 +4,7 @@ mod files;
 pub(crate) mod mail;
 mod session;
 mod shares;
+mod storages;
 mod library;
 mod transfer;
 pub(crate) mod updates;
@@ -75,7 +76,12 @@ pub fn router(state: AppState) -> Router {
         .route("/api/files/delete", post(files::delete_path))
         .route("/api/files/bulk", post(transfer::bulk))
         .route("/api/files/zip", get(transfer::zip))
-        .route("/api/admin/storage", get(files::admin_storage))
+        .route("/api/storages", get(storages::list_mine))
+        .route("/api/admin/storages", get(storages::list_admin).post(storages::create))
+        .route("/api/admin/storages/test", post(storages::test_new))
+        .route("/api/admin/storages/{id}", axum::routing::put(storages::update).delete(storages::delete))
+        .route("/api/admin/storages/{id}/test", post(storages::test_saved))
+        .route("/api/users/{id}/storages", axum::routing::put(storages::set_user_storages))
         .route("/api/files/recent", get(library::recent))
         .route("/api/files/starred", get(library::starred))
         .route("/api/files/usage", get(library::usage))
@@ -191,7 +197,7 @@ async fn ready(State(state): State<AppState>) -> Result<Json<HealthBody>, ApiErr
     let config = state.config.clone();
     let storage = tokio::task::spawn_blocking(move || crate::storage::check(&config)).await.unwrap_or_else(|_| Err("worker failed".into()));
     storage.map_err(|problem| {
-        // The details are for the log and for admins (`/api/admin/storage`), not for anyone who asks.
+        // The details are for the log, not for anyone who asks.
         tracing::warn!(%problem, "storage is not available");
         ApiError::new(StatusCode::SERVICE_UNAVAILABLE, "storage is not available")
     })?;

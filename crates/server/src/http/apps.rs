@@ -950,8 +950,9 @@ pub async fn issue_capability(
         }
         let store = state.store.clone();
         let owner = user.id;
+        let storage = store.local_storage();
         let rel2 = rel.clone();
-        blocking(move || store.open_path(owner, &rel2)).await?;
+        blocking(move || store.open_path(owner, &storage, &rel2)).await?;
         Some(rel.as_str().to_string())
     };
     Ok(Json(state.capabilities.issue(user.id, &id, path)))

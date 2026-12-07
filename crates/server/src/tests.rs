@@ -904,18 +904,12 @@ async fn files_trash_and_scratch_live_in_the_storage_folder() {
 }
 
 #[tokio::test]
-async fn admin_storage_says_where_files_are() {
+async fn the_legacy_server_wide_storage_endpoint_is_gone() {
     let env = Env::boot().await;
-    let (status, _, body) = env.call(Request::builder().uri("/api/admin/storage").body(Body::empty()).unwrap()).await;
-    assert_eq!(status, StatusCode::OK);
-    let info: artcraft_cloud_types::StorageInfo = json(&body);
-    assert_eq!((info.kind.as_str(), info.ok), ("local", true));
-    assert!(info.free_bytes.is_some_and(|free| free > 0));
-    let (status, _, _) = env.call(Request::builder().method("POST").uri("/api/users").body(Body::from(r#"{"username":"ada","password":"ada-password","role":"user"}"#)).unwrap()).await;
-    assert_eq!(status, StatusCode::CREATED);
-    let ada = env.login("ada", "ada-password").await;
-    let (status, _, _) = env.call(req("GET", "/api/admin/storage", "", Some(&ada))).await;
-    assert_eq!(status, StatusCode::FORBIDDEN);
+    // Buckets are managed in the Storages page (`/api/admin/storages`); the rclone-era
+    // `/api/admin/storage` has no reason to exist any more, for admins and users alike.
+    let (status, _, _) = env.call(Request::builder().uri("/api/admin/storage").body(Body::empty()).unwrap()).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
     let (status, _, _) = env.call(Request::builder().uri("/readyz").body(Body::empty()).unwrap()).await;
     assert_eq!(status, StatusCode::OK);
 }

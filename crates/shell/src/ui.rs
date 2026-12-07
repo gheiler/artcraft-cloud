@@ -60,6 +60,11 @@ pub enum Modal {
         id: i64,
         username: String,
     },
+    /// Storages › remove: a storage and every file in it go away for good.
+    DeleteStorage {
+        id: i64,
+        name: String,
+    },
     /// People › Email: the person's address and mailbox.
     UserEmail {
         id: i64,

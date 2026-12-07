@@ -62,6 +62,7 @@ pub fn Drive() -> impl IntoView {
     Effect::new(move |_| {
         ui.tick.get();
         let current = ui.route.get();
+        crate::storage::current().track();
         if current.is_doc() {
             return;
         }
@@ -89,6 +90,7 @@ pub fn Drive() -> impl IntoView {
             <header class="toolbar">
                 <Crumbs />
                 <div class="tools">
+                    <crate::storage::StoragePicker />
                     <Show when=move || busy.get()><span class="spinner" aria-label=t("Loading")></span></Show>
                     <Show when=move || matches!(ui.route.get(), Route::Files(_))>
                         <label class="button">
@@ -178,6 +180,7 @@ fn Crumbs() -> impl IntoView {
             Route::Starred => (t("Starred"), Route::Starred, String::new(), None),
             Route::Trash => (t("Trash"), Route::Trash, String::new(), None),
             Route::People => (t("People"), Route::People, String::new(), None),
+            Route::Storages => (t("Storages"), Route::Storages, String::new(), None),
             Route::Settings => (t("Settings"), Route::Settings, String::new(), None),
             Route::Public(_) => (t("Shared link"), route.clone(), String::new(), None),
             _ => (
@@ -294,7 +297,7 @@ async fn load(
     }
     match route {
         Route::Files(path) => {
-            let listing = api::list_dir(&path).await?;
+            let listing = api::list_dir(&path, crate::storage::current().get_untracked()).await?;
             let _ = files().starred.try_set(listing.starred.into_iter().collect());
             let _ = entries.try_set(sorted(listing.entries));
             let _ = permission.try_set("edit".into());
@@ -343,6 +346,8 @@ async fn load(
                     etag: String::new(),
                     modified: 0,
                     rev: 0,
+                    storage_id: 0,
+                    storage_name: None,
                 });
             }
             let _ = entries.try_set(list);
@@ -365,6 +370,7 @@ async fn load(
             let _ = trash.try_set(api::trash().await?);
         }
         Route::People
+        | Route::Storages
         | Route::Apps
         | Route::Updates
         | Route::Mail
@@ -469,7 +475,7 @@ pub fn run_bulk(op: &'static str, paths: Vec<String>, to_dir: Option<String>) {
     let ui = ui();
     wasm_bindgen_futures::spawn_local(async move {
         let total = paths.len();
-        let body = serde_json::json!({"op": op, "paths": paths, "to_dir": to_dir});
+        let body = serde_json::json!({"op": op, "paths": paths, "to_dir": to_dir, "storage_id": crate::storage::current().get_untracked()});
         match api::json::<artcraft_cloud_types::files::BulkResult>("POST", "/api/files/bulk", &body).await {
             Ok(result) => {
                 let failed: std::collections::BTreeSet<&str> = result.failed.iter().map(|f| f.path.as_str()).collect();
@@ -527,7 +533,7 @@ fn BulkBar(entries: RwSignal<Vec<FileEntry>>) -> impl IntoView {
                             None
                         };
                         match single {
-                            Some(size) => transfer::download_file(api::home_content(&picked[0]), names[0].clone(), size),
+                            Some(size) => transfer::download_file(crate::storage::with_storage(&api::home_content(&picked[0])), names[0].clone(), size),
                             None => transfer::download_zip(dir, names),
                         }
                     }
@@ -864,7 +870,7 @@ pub fn open_file(kind: SaveKind, path: String, name: String, app: Option<String>
             && matches!(kind, SaveKind::Home)
             && chosen.as_deref().is_none_or(|id| id == "lightcraft")
         {
-            if let Ok(found) = api::file_kind(&path).await {
+            if let Ok(found) = api::file_kind(&crate::storage::with_storage(&format!("/api/files/kind?path={}", api::enc(&path)))).await {
                 if found.app.as_deref() == Some("lightcraft") {
                     chosen = Some("lightcraft".into());
                 }
@@ -899,7 +905,7 @@ pub fn open_file(kind: SaveKind, path: String, name: String, app: Option<String>
         // A LightCraft backup is restored through LightCraft's own menu, not opened as a photo.
         let restore = app_id == "lightcraft" && is_zip;
         let url = match &kind {
-            SaveKind::Home => api::home_content(&path),
+            SaveKind::Home => crate::storage::with_storage(&api::home_content(&path)),
             SaveKind::Share(id) => api::share_content(*id, &path),
             SaveKind::Public(token) => api::public_content(token, &path),
         };
@@ -942,7 +948,7 @@ pub fn open_file(kind: SaveKind, path: String, name: String, app: Option<String>
 
 fn download_href(route: &Route, path: &str) -> String {
     match route {
-        Route::Files(_) | Route::Recent | Route::Starred => api::home_content(path),
+        Route::Files(_) | Route::Recent | Route::Starred => crate::storage::with_storage(&api::home_content(path)),
         Route::Share(id, _) => api::share_content(*id, path),
         Route::Public(token) => api::public_content(token, path),
         _ => "#".into(),

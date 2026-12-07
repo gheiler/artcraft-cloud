@@ -31,6 +31,11 @@ pub async fn bulk(State(state): State<AppState>, AuthUser(user): AuthUser, Json(
         "move" => Some(RelPath::parse(body.to_dir.as_deref().ok_or_else(|| ApiError::new(StatusCode::BAD_REQUEST, "missing destination folder"))?).map_err(ApiError::from)?),
         _ => None,
     };
+    let storage = state.db.resolve_user_storage(user.id, body.storage_id).map_err(ApiError::from)?;
+    let to_storage = match body.to_storage_id {
+        Some(id) if id != storage.id => Some(state.db.resolve_user_storage(user.id, Some(id)).map_err(ApiError::from)?),
+        _ => None,
+    };
     let store = state.store.clone();
     let owner = user.id;
     let op = body.op.clone();
@@ -44,17 +49,24 @@ pub async fn bulk(State(state): State<AppState>, AuthUser(user): AuthUser, Json(
                     return Err(Error::BadPath);
                 }
                 match op.as_str() {
-                    "trash" => store.trash(owner, &rel),
+                    "trash" => store.trash(owner, &storage, &rel),
                     "move" => {
                         let to_dir = to_dir.as_ref().ok_or(Error::BadPath)?;
-                        if rel.parent().as_str() == to_dir.as_str() {
+                        if rel.parent().as_str() == to_dir.as_str() && to_storage.is_none() {
                             return Ok(());
                         }
-                        store.move_into(owner, &rel, to_dir, None).map(|_| ())
+                        match &to_storage {
+                            Some(target) => {
+                                // Cross-storage: copy over, then take the original away.
+                                store.copy_between(owner, &storage, &rel, target, to_dir, None)?;
+                                store.trash(owner, &storage, &rel)
+                            }
+                            None => store.move_into(owner, &storage, &rel, to_dir, None).map(|_| ()),
+                        }
                     }
                     _ => {
-                        store.stat(owner, &rel)?;
-                        store.db.set_star(owner, rel.as_str(), op == "star")
+                        store.stat(owner, &storage, &rel)?;
+                        store.db.set_star(owner, storage.id, rel.as_str(), op == "star")
                     }
                 }
             })();
@@ -74,19 +86,27 @@ pub struct ZipQuery {
     /// The folder the names are in (`""`: the top).
     #[serde(default)]
     path: String,
+    /// Which storage to zip from (`None`: the person's home storage).
+    #[serde(default)]
+    storage: Option<i64>,
 }
 
 /// What `GET /api/files/zip` was asked for: items of one folder, or the folder itself.
 struct Plan {
     items: Vec<(String, std::path::PathBuf)>,
     name: String,
+    /// Scratch folder to remove after the archive was written (bucket storage only).
+    staging: Option<std::path::PathBuf>,
 }
 
 fn query_values(raw: &str, key: &str) -> Vec<String> {
     url::form_urlencoded::parse(raw.as_bytes()).filter(|(k, _)| k == key).map(|(_, v)| v.into_owned()).collect()
 }
 
-fn plan(state: &AppState, owner: i64, dir: &RelPath, names: &[String]) -> Result<Plan, Error> {
+fn plan(state: &AppState, owner: i64, storage: &crate::db::StorageRow, dir: &RelPath, names: &[String]) -> Result<Plan, Error> {
+    if storage.kind == "s3" {
+        return stage(state, owner, storage, dir, names);
+    }
     let root = state.store.ensure_home(owner)?;
     let (dir_fs, dir_meta) = crate::paths::contained_existing(&root, dir)?;
     if !dir_meta.is_dir() {
@@ -94,7 +114,7 @@ fn plan(state: &AppState, owner: i64, dir: &RelPath, names: &[String]) -> Result
     }
     let dir_name = dir.name().map(str::to_string).unwrap_or_else(|| "My files".to_string());
     if names.is_empty() {
-        return Ok(Plan { items: vec![(String::new(), dir_fs)], name: format!("{dir_name}.zip") });
+        return Ok(Plan { items: vec![(String::new(), dir_fs)], name: format!("{dir_name}.zip"), staging: None });
     }
     let mut items = Vec::new();
     let mut single_folder = None;
@@ -110,7 +130,68 @@ fn plan(state: &AppState, owner: i64, dir: &RelPath, names: &[String]) -> Result
         (1, Some(folder)) => format!("{folder}.zip"),
         _ => format!("{dir_name}.zip"),
     };
-    Ok(Plan { items, name })
+    Ok(Plan { items, name, staging: None })
+}
+
+/// For a bucket storage the selection is downloaded to scratch files first, and zipped from
+/// there like any folder. `staging` is what the caller removes afterwards.
+fn stage(state: &AppState, owner: i64, storage: &crate::db::StorageRow, dir: &RelPath, names: &[String]) -> Result<Plan, Error> {
+    let store = &state.store;
+    let staging = store.tmp_root.join(format!("zip-{}", crate::paths::random_id()));
+    std::fs::create_dir_all(&staging)?;
+    let entries = store.enumerate(owner, storage, dir)?;
+    let mut wanted: Vec<(String, bool)> = Vec::new();
+    for (rel, is_dir, _size) in &entries {
+        let keep = if names.is_empty() {
+            true
+        } else {
+            let top = rel.split('/').next().unwrap_or_default().to_string();
+            names.iter().any(|name| name == &top)
+        };
+        if keep {
+            wanted.push((rel.clone(), *is_dir));
+        }
+    }
+    if wanted.is_empty() {
+        let _ = std::fs::remove_dir_all(&staging);
+        return Err(Error::NotFound);
+    }
+    for (rel, is_dir) in &wanted {
+        let at = staging.join(rel.replace('/', std::path::MAIN_SEPARATOR_STR));
+        if *is_dir {
+            std::fs::create_dir_all(&at)?;
+        }
+    }
+    for (rel, is_dir) in &wanted {
+        if *is_dir {
+            continue;
+        }
+        let src = dir.join_rel(&RelPath::parse(rel)?)?;
+        let (scratch, entry) = store.open_path(owner, storage, &src)?;
+        let at = staging.join(rel.replace('/', std::path::MAIN_SEPARATOR_STR));
+        std::fs::copy(&scratch, &at)?;
+        if storage.kind == "s3" {
+            let _ = std::fs::remove_file(&scratch);
+        }
+        let _ = entry;
+    }
+    let dir_name = dir.name().map(str::to_string).unwrap_or_else(|| "My files".to_string());
+    if names.is_empty() {
+        return Ok(Plan { items: vec![(String::new(), staging.clone())], name: format!("{dir_name}.zip"), staging: Some(staging) });
+    }
+    let single_folder = names.len() == 1 && wanted.iter().any(|(rel, is_dir)| rel.split('/').next() == Some(names[0].as_str()) && *is_dir);
+    let name = match (names.len(), single_folder) {
+        (1, true) => format!("{}.zip", names[0]),
+        _ => format!("{dir_name}.zip"),
+    };
+    let items = names
+        .iter()
+        .filter_map(|name| {
+            let at = staging.join(name.replace('/', std::path::MAIN_SEPARATOR_STR));
+            at.exists().then(|| (name.clone(), at))
+        })
+        .collect();
+    Ok(Plan { items, name, staging: Some(staging) })
 }
 
 /// Every file and folder of the plan, in the order the archive will list them.
@@ -154,12 +235,13 @@ pub async fn zip(State(state): State<AppState>, AuthUser(user): AuthUser, Query(
     let names = query_values(&raw, "name");
     let info = query_values(&raw, "info").first().is_some_and(|v| v == "1");
     let dir = RelPath::parse(&query.path).map_err(ApiError::from)?;
+    let storage = state.db.resolve_user_storage(user.id, query.storage).map_err(ApiError::from)?;
     let owner = user.id;
     let st = state.clone();
-    let (items, name) = blocking(move || {
-        let plan = plan(&st, owner, &dir, &names)?;
+    let (items, name, staging) = blocking(move || {
+        let plan = plan(&st, owner, &storage, &dir, &names)?;
         let items = collect(&plan, archive::MAX_ENTRIES)?;
-        Ok((items, plan.name))
+        Ok((items, plan.name, plan.staging))
     })
     .await?;
     if info {
@@ -181,6 +263,10 @@ pub async fn zip(State(state): State<AppState>, AuthUser(user): AuthUser, Query(
                 // short archive that looks complete.
                 let _ = tx.blocking_send(Err(err));
             }
+        }
+        // The downloaded bucket objects were only needed for the archive.
+        if let Some(staging) = staging {
+            let _ = std::fs::remove_dir_all(staging);
         }
     });
     let stream = futures_util::stream::poll_fn(move |cx| rx.poll_recv(cx));

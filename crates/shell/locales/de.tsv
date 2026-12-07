@@ -1,7 +1,6 @@
 # artcraftCloud shell, de: English<TAB>translation. Keep {placeholders}.
 (your own registry keys)	(eigene Registry-Schlüssel)
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Ein GitHub-owner/repo mit den üblichen Release-Zips oder eine https-URL zu einem Manifest.
-A bucket has no fixed size, so no free space is shown.	Ein Bucket hat keine feste Größe, darum wird kein freier Speicher angezeigt.
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Vor jedem Update wird eine Kopie der Datenbank angelegt. Die neuesten 5 bleiben auf dem Server, in data/backups; gespeicherte Dateien gehören nicht dazu, weil Updates sie nicht verändern.
 Address for Finder and Linux	Adresse für Finder und Linux
 Android	Android
@@ -176,10 +175,6 @@ File types	Dateitypen
 File types for {app}	Dateitypen für {app}
 File types…	Dateitypen…
 Files	Dateien
-Files are kept in an S3 bucket ({place}), mounted with rclone.	Dateien liegen in einem S3-Bucket ({place}), eingebunden mit rclone.
-Files are kept in an S3 bucket, mounted with rclone.	Dateien liegen in einem S3-Bucket, eingebunden mit rclone.
-Files are kept on this server's disk.	Dateien liegen auf der Festplatte dieses Servers.
-Files are kept on this server's disk. {free} free.	Dateien liegen auf der Festplatte dieses Servers. {free} frei.
 Filter by app	Nach App filtern
 Finished	Fertig
 Finished with problems: {error}	Mit Problemen abgeschlossen: {error}
@@ -492,7 +487,6 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Die App öffnet und speichert das von Ihnen gewählte Dokument und kann eine neue Datei nur dort anlegen, wo Sie es im Speicherndialog festlegen. Den Rest des Laufwerks erhält sie nur, wenn Sie das unten zusätzlich gewähren.
 The app registry is up to date.	Die App-Registry ist aktuell.
 The app sent a save with no bytes.	Die App hat eine leere Speicherung gesendet.
-The bucket is not available: {problem}	Der Bucket ist nicht verfügbar: {problem}
 The connection broke.	Die Verbindung wurde unterbrochen.
 The current password is not right.	Das aktuelle Passwort ist nicht richtig.
 The drive and the apps that have this language use it.	Das Drive und die Apps, die diese Sprache haben, verwenden sie.
@@ -659,3 +653,42 @@ serial {serial}	Seriennummer {serial}
 {size} in the trash	{size} im Papierkorb
 {size} used	{size} belegt
 {when} by {who}	{when} von {who}
+Access key	Zugriffsschlüssel
+Add a storage	Speicher hinzufügen
+Address buckets in the path (path-style); leave out for most providers	Buckets in der Adresse ansprechen (Path-Style); für die meisten Anbieter ausgeschaltet lassen
+Bucket	Bucket
+Built in	Eingebaut
+Configured storages	Konfigurierte Speicher
+Default	Standard
+Edit	Bearbeiten
+Edit storage	Speicher bearbeiten
+Enabled: people may put files here	Aktiviert: Personen dürfen Dateien hier ablegen
+Endpoint	Endpunkt
+Everyone	Alle
+Everyone may use this storage	Alle dürfen diesen Speicher benutzen
+Hetzner bucket	Hetzner-Bucket
+Leave out to keep the saved key	Frei lassen, um den gespeicherten Schlüssel zu behalten
+New people start here (their home storage)	Neue Personen starten hier (ihr Heimspeicher)
+Not available	Nicht verfügbar
+Prefix (optional)	Präfix (optional)
+Region (optional)	Region (optional)
+Remove storage	Speicher entfernen
+Remove {name}?	{name} entfernen?
+S3 bucket	S3-Bucket
+Secret key	Geheimschlüssel
+Storages	Speicher
+Test	Testen
+The bucket did not answer: {message}	Der Bucket hat nicht geantwortet: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Der Speicher und jede Datei darin werden endgültig gelöscht. Personen, die ihn benutzt haben, fallen auf die Festplatte des Servers zurück. Das kann nicht rückgängig gemacht werden.
+The storage did not answer	Der Speicher hat nicht geantwortet
+The storage was added.	Der Speicher wurde hinzugefügt.
+The storage was saved.	Der Speicher wurde gespeichert.
+This server's disk	Festplatte dieses Servers
+This server's disk ({free} free)	Festplatte dieses Servers ({free} frei)
+Where	Wo
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Wo Dateien liegen. Die Festplatte des Servers ist eingebaut; Buckets werden hier hinzugefügt und ohne SSH aus der Drive benutzt. Wird ein Speicher entfernt, werden auch seine Dateien entfernt.
+Who may use it	Wer ihn benutzen darf
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	Speicherproblem
+{n} people	{n} Personen

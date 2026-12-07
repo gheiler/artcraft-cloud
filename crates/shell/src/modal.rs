@@ -21,12 +21,12 @@ pub fn Modals() -> impl IntoView {
         ui.modal.get().map(|modal| match modal {
             Modal::NewFolder { dir } => view! { <NameDialog title=t("New folder").into() label=t("Folder name").into() initial=String::new() confirm=t("Create").into() on_ok=Callback::new(move |name: String| {
                 let path = if dir.is_empty() { name } else { format!("{dir}/{name}") };
-                run(api::req("POST", "/api/files/mkdir", Some(serde_json::json!({"path": path}))), None);
+                run(api::req("POST", "/api/files/mkdir", Some(serde_json::json!({"path": path, "storage_id": crate::storage::current().get_untracked()}))), None);
             }) /> }.into_any(),
             Modal::Rename { path } => {
                 let current = file_name(&path);
                 view! { <NameDialog title=tf("Rename {current}", &[("current", &current)]) label=t("New name").into() initial=current confirm=t("Rename").into() on_ok=Callback::new(move |name: String| {
-                    run(api::req("POST", "/api/files/rename", Some(serde_json::json!({"path": path, "name": name}))), None);
+                    run(api::req("POST", "/api/files/rename", Some(serde_json::json!({"path": path, "name": name, "storage_id": crate::storage::current().get_untracked()}))), None);
                 }) /> }.into_any()
             }
             Modal::Transfer { path, copy } => view! { <FolderDialog paths=vec![path] copy=copy /> }.into_any(),
@@ -39,10 +39,12 @@ pub fn Modals() -> impl IntoView {
             Modal::Trash { path } => {
                 let name = file_name(&path);
                 view! { <ConfirmDialog title=tf("Move {name} to the trash?", &[("name", &name)]) body=t("You can restore it from the trash later.").into() confirm=t("Move to trash").into() danger=true
-                    on_ok=Callback::new(move |_| run(api::req("POST", "/api/files/delete", Some(serde_json::json!({"path": path}))), Some(t("Moved to the trash.")))) /> }.into_any()
+                    on_ok=Callback::new(move |_| run(api::req("POST", "/api/files/delete", Some(serde_json::json!({"path": path, "storage_id": crate::storage::current().get_untracked()}))), Some(t("Moved to the trash.")))) /> }.into_any()
             }
             Modal::Purge { id: Some(id) } => view! { <ConfirmDialog title=t("Delete forever?").into() body=t("This cannot be undone.").into() confirm=t("Delete forever").into() danger=true
                 on_ok=Callback::new(move |_| run(api::req("DELETE", format!("/api/trash/{id}"), None), None)) /> }.into_any(),
+            Modal::DeleteStorage { id, name } => view! { <ConfirmDialog title=tf("Remove {name}?", &[("name", &name)]).into() body=t("The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.").into() confirm=t("Remove storage").into() danger=true
+                on_ok=Callback::new(move |_| run(api::req("DELETE", format!("/api/admin/storages/{id}"), None), None)) /> }.into_any(),
             Modal::Purge { id: None } => view! { <ConfirmDialog title=t("Empty the trash?").into() body=t("Everything in the trash is deleted for good. This cannot be undone.").into() confirm=t("Empty trash").into() danger=true
                 on_ok=Callback::new(move |_| run(api::req("DELETE", "/api/trash", None), None)) /> }.into_any(),
             Modal::Discard { then } => view! { <ConfirmDialog title=t("Discard unsaved changes?").into() body=t("Your latest changes to this document have not been saved to the drive.").into() confirm=t("Discard changes").into() danger=true
@@ -224,7 +226,7 @@ fn FolderDialog(paths: Vec<String>, copy: bool) -> impl IntoView {
     Effect::new(move |_| {
         let at = folder.get();
         wasm_bindgen_futures::spawn_local(async move {
-            match api::list_dir(&at).await {
+            match api::list_dir(&at, None).await {
                 Ok(listing) => {
                     let mut list: Vec<FileEntry> =
                         listing.entries.into_iter().filter(|e| e.is_dir).collect();
@@ -283,7 +285,7 @@ fn FolderDialog(paths: Vec<String>, copy: bool) -> impl IntoView {
                             return;
                         }
                         let url = if copy { "/api/files/copy" } else { "/api/files/move" };
-                        let body = serde_json::json!({"from": source[0], "to_dir": to_dir});
+                        let body = serde_json::json!({"from": source[0], "to_dir": to_dir, "storage_id": crate::storage::current().get_untracked()});
                         run(async move { api::call("POST", url, Some(&body)).await }, Some(if copy { t("Copied.") } else { t("Moved.") }));
                     }>{if copy { t("Copy here") } else { t("Move here") }}</button>
                 </footer>
@@ -664,7 +666,7 @@ fn PickDialog(id: u32, accept: String, multiple: bool) -> impl IntoView {
         let at = folder.get();
         let accept = accept_list.clone();
         wasm_bindgen_futures::spawn_local(async move {
-            match api::list_dir(&at).await {
+            match api::list_dir(&at, None).await {
                 Ok(listing) => {
                     let mut list: Vec<FileEntry> = listing
                         .entries
@@ -807,7 +809,7 @@ fn SaveAsDialog() -> impl IntoView {
     Effect::new(move |_| {
         let at = folder.get();
         wasm_bindgen_futures::spawn_local(async move {
-            match api::list_dir(&at).await {
+            match api::list_dir(&at, None).await {
                 Ok(listing) => {
                     let mut list: Vec<FileEntry> =
                         listing.entries.into_iter().filter(|e| e.is_dir).collect();

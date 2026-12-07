@@ -2,7 +2,6 @@
 (your own registry keys)	(lastni ključi registra)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Pred vsako posodobitvijo se naredi kopija zbirke podatkov. Najnovejših 5 se hrani na strežniku, v data/backups; datoteke, ki so jih shranili ljudje, niso del nje, ker jih posodobitve ne spreminjajo.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub lastnik/repozitorij z običajnimi zip datotekami izdaj ali https naslov manifesta.
-A bucket has no fixed size, so no free space is shown.	Bucket nima določene velikosti, zato se prostega prostora ne prikaže.
 Account	Račun
 Accounts	Računi
 Action	Dejanje
@@ -180,10 +179,6 @@ File types	Vrste datotek
 File types for {app}	Vrste datotek za {app}
 File types…	Vrste datotek …
 Files	Datoteke
-Files are kept in an S3 bucket ({place}), mounted with rclone.	Datoteke so v bucketu S3 ({place}), priklopljenem z rclone.
-Files are kept in an S3 bucket, mounted with rclone.	Datoteke so v bucketu S3, priklopljenem z rclone.
-Files are kept on this server's disk.	Datoteke so na disku tega strežnika.
-Files are kept on this server's disk. {free} free.	Datoteke so na disku tega strežnika. {free} prostega.
 Filter by app	Filtriraj po aplikaciji
 Finished	Končano
 Finished with problems: {error}	Končano s težavami: {error}
@@ -506,7 +501,6 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Aplikacija odpre in shrani dokument, ki ste ga izbrali, in lahko ustvari novo datoteko samo tam, kamor pokažete v pogovornem oknu za shranjevanje. Preostalega diska ne dobi, razen če to dovolite tudi spodaj.
 The app registry is up to date.	Register aplikacij je posodobljen.
 The app sent a save with no bytes.	Aplikacija je poslala shranjevanje brez bajtov.
-The bucket is not available: {problem}	Bucket ni na voljo: {problem}
 The connection broke.	Povezava se je prekinila.
 The current password is not right.	Trenutno geslo ni pravilno.
 The drive and the apps that have this language use it.	Uporabljata ga disk in aplikacije, ki imajo ta jezik.
@@ -659,3 +653,42 @@ Zip file	Datoteka zip
 {size} in the trash	{size} v košu
 {size} used	{size} porabljeno
 {when} by {who}	{when}, {who}
+Access key	Dostopni ključ
+Add a storage	Dodaj shrambo
+Address buckets in the path (path-style); leave out for most providers	Naslavljanje bucketov v poti (path-style); za večino ponudnikov pustite izklopljeno
+Bucket	Bucket
+Built in	Vgrajeno
+Configured storages	Nastavljene shrambe
+Default	Privzeto
+Edit	Uredi
+Edit storage	Uredi shrambo
+Enabled: people may put files here	Omogočeno: ljudje smejo sem shranjevati datoteke
+Endpoint	Končna točka (endpoint)
+Everyone	Vsi
+Everyone may use this storage	Vsi smejo uporabljati to shrambo
+Hetzner bucket	Hetznerjev bucket
+Leave out to keep the saved key	Pustite prazno, da ostane shranjeni ključ
+New people start here (their home storage)	Novi ljudje začnejo tu (njihova domača shramba)
+Not available	Nedosegljivo
+Prefix (optional)	Predpona (neobvezno)
+Region (optional)	Regija (neobvezno)
+Remove storage	Odstrani shrambo
+Remove {name}?	Odstranim {name}?
+S3 bucket	Bucket S3
+Secret key	Skrivni ključ
+Storages	Shrambe
+Test	Preizkusi
+The bucket did not answer: {message}	Bucket ni odgovoril: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Shramba in vse datoteke v njej so trajno izbrisane. Ljudje, ki so jo uporabljali, spet uporabljajo disk strežnika. Tega ni mogoče razveljaviti.
+The storage did not answer	Shramba ni odgovorila
+The storage was added.	Shramba je bila dodana.
+The storage was saved.	Shramba je bila shranjena.
+This server's disk	Disk tega strežnika
+This server's disk ({free} free)	Disk tega strežnika ({free} prosto)
+Where	Kje
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Kje so shranjene datoteke. Disk strežnika je vgrajen; buckete dodajate tu in jih uporabljate iz Drive brez SSH. Odstranitev shrambe odstrani tudi njene datoteke.
+Who may use it	Kdo ga sme uporabljati
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	težava s shrambo
+{n} people	{n} ljudi

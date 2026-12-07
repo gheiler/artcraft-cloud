@@ -148,6 +148,12 @@ pub struct User {
     /// Origin isolated apps are served from (`ARTCRAFT_APPS_URL`), when configured.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub apps_origin: Option<String>,
+    /// The storage id used for this person's default "My files" drive.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub home_storage_id: Option<i64>,
+    /// Storages this person is permitted to access (admins see all in People).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub storage_ids: Vec<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -178,6 +184,11 @@ pub struct CreateUserRequest {
     /// Create the mailbox on the mail server when the address's domain is served there.
     #[serde(default)]
     pub create_mailbox: bool,
+    /// Optional explicit storage permissions; empty grants the default storage.
+    #[serde(default)]
+    pub storage_ids: Option<Vec<i64>>,
+    #[serde(default)]
+    pub home_storage_id: Option<i64>,
 }
 
 /// `GET /api/mail/config` (super admin): the mail server connection, without its secret.
@@ -347,7 +358,7 @@ pub struct PasswordChanged {
     pub error: Option<String>,
 }
 
-/// Where files are kept (admins only, `GET /api/admin/storage`).
+/// Where files are kept (the legacy rclone mount; the readiness check reports on it).
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct StorageInfo {
     /// `local` (the server's disk) or `s3` (a bucket mounted with rclone).
@@ -362,9 +373,96 @@ pub struct StorageInfo {
     /// The mount's file system type, for example `fuse.rclone`.
     #[serde(default)]
     pub fs_type: Option<String>,
-    /// Free room on the disk. Empty for a bucket, which has no limit the server could trust.
+/// Free room on the disk. Empty for a bucket, which has no limit the server could trust.
     #[serde(default)]
     pub free_bytes: Option<u64>,
+}
+
+/// A configured storage backend visible to a permitted signed-in user (`GET /api/storages`).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct StorageSummary {
+    pub id: i64,
+    pub name: String,
+    /// `local` or `s3`.
+    pub kind: String,
+    /// User-friendly location (e.g. `Server disk` or `fsn1.your-objectstorage.com/my-bucket`), never keys.
+    pub label: String,
+    pub is_home: bool,
+    #[serde(default)]
+    pub available: Option<u64>,
+    #[serde(default)]
+    pub problem: Option<String>,
+}
+
+/// Full storage configuration for admins (`GET /api/admin/storages`), never exposing secrets.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct AdminStorage {
+    pub id: i64,
+    pub name: String,
+    pub kind: String,
+    pub endpoint: String,
+    pub region: String,
+    pub bucket: String,
+    pub prefix: String,
+    pub path_style: bool,
+    pub has_keys: bool,
+    pub is_default: bool,
+    pub enabled: bool,
+    pub builtin: bool,
+    pub ok: bool,
+    #[serde(default)]
+    pub problem: Option<String>,
+    #[serde(default)]
+    pub free_bytes: Option<u64>,
+    #[serde(default)]
+    pub user_ids: Vec<i64>,
+}
+
+/// `POST /api/admin/storages`, `PUT /api/admin/storages/{id}`, and `POST /api/admin/storages/test`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct SaveStorageRequest {
+    pub name: String,
+    #[serde(default)]
+    pub endpoint: String,
+    #[serde(default)]
+    pub region: String,
+    #[serde(default)]
+    pub bucket: String,
+    #[serde(default)]
+    pub prefix: String,
+    #[serde(default)]
+    pub access_key_id: String,
+    #[serde(default)]
+    pub secret_access_key: String,
+    #[serde(default = "default_true")]
+    pub path_style: bool,
+    #[serde(default = "default_true")]
+    pub enabled: bool,
+    #[serde(default)]
+    pub is_default: bool,
+    #[serde(default)]
+    pub user_ids: Vec<i64>,
+    #[serde(default)]
+    pub grant_all: bool,
+}
+
+fn default_true() -> bool {
+    true
+}
+
+/// `POST /api/admin/storages/{id}/test` and `POST /api/admin/storages/test`.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct StorageTestResponse {
+    pub ok: bool,
+    pub message: String,
+}
+
+/// `PUT /api/users/{id}/storages`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct SetUserStorages {
+    pub storage_ids: Vec<i64>,
+    #[serde(default)]
+    pub home_storage_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -378,6 +476,10 @@ pub struct FileEntry {
     /// Monotonic revision from which `etag` is minted (`{rev}-…`).
     #[serde(default)]
     pub rev: i64,
+    #[serde(default)]
+    pub storage_id: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storage_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -387,6 +489,14 @@ pub struct DirListing {
     /// Paths of the entries the person starred (My files only).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub starred: Vec<String>,
+    #[serde(default)]
+    pub storage_id: i64,
+    #[serde(default)]
+    pub storage_name: String,
+    #[serde(default)]
+    pub storage_kind: String,
+    #[serde(default)]
+    pub storage_label: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -398,17 +508,23 @@ pub struct WriteResult {
     /// Monotonic revision from which `etag` is minted (`{rev}-…`).
     #[serde(default)]
     pub rev: i64,
+    #[serde(default)]
+    pub storage_id: i64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PathBody {
     pub path: String,
+    #[serde(default)]
+    pub storage_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RenameBody {
     pub path: String,
     pub name: String,
+    #[serde(default)]
+    pub storage_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -416,6 +532,10 @@ pub struct TransferBody {
     pub from: String,
     pub to_dir: String,
     pub name: Option<String>,
+    #[serde(default)]
+    pub storage_id: Option<i64>,
+    #[serde(default)]
+    pub to_storage_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -429,6 +549,10 @@ pub struct TrashEntry {
     /// When the cleanup job removes it for good (seconds); 0 when the trash is never emptied by itself.
     #[serde(default)]
     pub expires_at: i64,
+    #[serde(default)]
+    pub storage_id: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storage_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -445,6 +569,8 @@ pub struct CreateShareRequest {
     /// Name of a group to share with (instead of `grantee`).
     #[serde(default)]
     pub group: Option<String>,
+    #[serde(default)]
+    pub storage_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -462,6 +588,10 @@ pub struct Share {
     /// Set when the share is with a group rather than one person.
     #[serde(default)]
     pub group: Option<String>,
+    #[serde(default)]
+    pub storage_id: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storage_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

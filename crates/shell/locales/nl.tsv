@@ -2,7 +2,6 @@
 (your own registry keys)	(je eigen registersleutels)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Vóór elke update wordt een kopie van de database gemaakt. De nieuwste 5 blijven op de server bewaard, in data/backups; bestanden die mensen hebben opgeslagen horen er niet bij, omdat updates die niet wijzigen.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Een GitHub-eigenaar/repo met de gebruikelijke release-zips, of een https-URL naar een manifest.
-A bucket has no fixed size, so no free space is shown.	Een bucket heeft geen vaste grootte, dus er wordt geen vrije ruimte getoond.
 Account	Account
 Accounts	Accounts
 Action	Actie
@@ -180,10 +179,6 @@ File types	Bestandstypen
 File types for {app}	Bestandstypen voor {app}
 File types…	Bestandstypen…
 Files	Bestanden
-Files are kept in an S3 bucket ({place}), mounted with rclone.	Bestanden staan in een S3-bucket ({place}), aangekoppeld met rclone.
-Files are kept in an S3 bucket, mounted with rclone.	Bestanden staan in een S3-bucket, aangekoppeld met rclone.
-Files are kept on this server's disk.	Bestanden staan op de schijf van deze server.
-Files are kept on this server's disk. {free} free.	Bestanden staan op de schijf van deze server. {free} vrij.
 Filter by app	Filteren op app
 Finished	Voltooid
 Finished with problems: {error}	Voltooid met problemen: {error}
@@ -506,7 +501,6 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	De app opent en slaat het document op dat je hebt gekozen en kan alleen een nieuw bestand maken op de plek die je in het opslagdialoogvenster kiest. Hij krijgt de rest van je schijf niet, tenzij je dat hieronder ook toestaat.
 The app registry is up to date.	Het app-register is up-to-date.
 The app sent a save with no bytes.	De app stuurde een opslag zonder bytes.
-The bucket is not available: {problem}	De bucket is niet beschikbaar: {problem}
 The connection broke.	De verbinding werd verbroken.
 The current password is not right.	Het huidige wachtwoord is onjuist.
 The drive and the apps that have this language use it.	De schijf en de apps die deze taal hebben, gebruiken hem.
@@ -659,3 +653,42 @@ Zip file	Zipbestand
 {size} in the trash	{size} in de prullenbak
 {size} used	{size} gebruikt
 {when} by {who}	{when} door {who}
+Access key	Toegangssleutel
+Add a storage	Opslag toevoegen
+Address buckets in the path (path-style); leave out for most providers	Buckets in het pad addresseren (path-style); laat dit uit voor de meeste providers
+Bucket	Bucket
+Built in	Ingebouwd
+Configured storages	Geconfigureerde opslag
+Default	Standaard
+Edit	Bewerken
+Edit storage	Opslag bewerken
+Enabled: people may put files here	Ingeschakeld: mensen mogen hier bestanden opslaan
+Endpoint	Endpoint
+Everyone	Iedereen
+Everyone may use this storage	Iedereen mag deze opslag gebruiken
+Hetzner bucket	Hetzner-bucket
+Leave out to keep the saved key	Laat leeg om de opgeslagen sleutel te houden
+New people start here (their home storage)	Nieuwe mensen beginnen hier (hun thuisopslag)
+Not available	Niet beschikbaar
+Prefix (optional)	Voorvoegsel (optioneel)
+Region (optional)	Regio (optioneel)
+Remove storage	Opslag verwijderen
+Remove {name}?	{name} verwijderen?
+S3 bucket	S3-bucket
+Secret key	Geheime sleutel
+Storages	Opslag
+Test	Testen
+The bucket did not answer: {message}	De bucket reageerde niet: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	De opslag en elk bestand erin worden definitief verwijderd. Mensen die het gebruikten vallen terug op de schijf van de server. Dit kan niet ongedaan worden gemaakt.
+The storage did not answer	De opslag reageerde niet
+The storage was added.	De opslag is toegevoegd.
+The storage was saved.	De opslag is opgeslagen.
+This server's disk	Schijf van deze server
+This server's disk ({free} free)	Schijf van deze server ({free} vrij)
+Where	Waar
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Waar bestanden staan. De schijf van de server is ingebouwd; buckets worden hier toegevoegd en zonder SSH vanuit Drive gebruikt. Opslag verwijderen verwijdert ook de bestanden.
+Who may use it	Wie mag het gebruiken
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	opslagprobleem
+{n} people	{n} mensen

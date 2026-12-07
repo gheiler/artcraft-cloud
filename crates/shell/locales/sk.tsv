@@ -2,7 +2,6 @@
 (your own registry keys)	(vlastné kľúče registra)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Pred každou aktualizáciou sa vytvorí kópia databázy. Najnovších 5 sa uchováva na serveri v data/backups; súbory, ktoré ľudia uložili, v nej nie sú, pretože ich aktualizácie nemenia.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	Vlastník/repozitár na GitHube s bežnými zip súbormi vydaní alebo https adresa manifestu.
-A bucket has no fixed size, so no free space is shown.	Bucket nemá pevnú veľkosť, takže voľné miesto sa nezobrazuje.
 Account	Účet
 Accounts	Účty
 Action	Akcia
@@ -180,10 +179,6 @@ File types	Typy súborov
 File types for {app}	Typy súborov pre {app}
 File types…	Typy súborov…
 Files	Súbory
-Files are kept in an S3 bucket ({place}), mounted with rclone.	Súbory sú uložené v buckete S3 ({place}), pripojenom pomocou rclone.
-Files are kept in an S3 bucket, mounted with rclone.	Súbory sú uložené v buckete S3, pripojenom pomocou rclone.
-Files are kept on this server's disk.	Súbory sú uložené na disku tohto servera.
-Files are kept on this server's disk. {free} free.	Súbory sú uložené na disku tohto servera. {free} voľného miesta.
 Filter by app	Filtrovať podľa aplikácie
 Finished	Dokončené
 Finished with problems: {error}	Dokončené s problémami: {error}
@@ -506,7 +501,6 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Aplikácia otvorí a uloží dokument, ktorý ste vybrali, a nový súbor môže vytvoriť iba tam, kam ukážete v dialógu ukladania. Zvyšok vášho disku nedostane, ak to nepovolíte aj nižšie.
 The app registry is up to date.	Register aplikácií je aktuálny.
 The app sent a save with no bytes.	Aplikácia poslala uloženie bez bajtov.
-The bucket is not available: {problem}	Bucket nie je dostupný: {problem}
 The connection broke.	Spojenie sa prerušilo.
 The current password is not right.	Aktuálne heslo nie je správne.
 The drive and the apps that have this language use it.	Používa ho disk a aplikácie, ktoré tento jazyk majú.
@@ -659,3 +653,42 @@ Zip file	Súbor zip
 {size} in the trash	{size} v koši
 {size} used	{size} využité
 {when} by {who}	{when}, {who}
+Access key	Prístupový kľúč
+Add a storage	Pridať úložisko
+Address buckets in the path (path-style); leave out for most providers	Adresovať buckety v ceste (path-style); pri väčšine poskytovateľov nechajte vypnuté
+Bucket	Bucket
+Built in	Vstavané
+Configured storages	Nastavené úložiská
+Default	Predvolené
+Edit	Upraviť
+Edit storage	Upraviť úložisko
+Enabled: people may put files here	Zapnuté: ľudia sem môžu ukladať súbory
+Endpoint	Koncový bod (endpoint)
+Everyone	Všetci
+Everyone may use this storage	Všetci môžu toto úložisko používať
+Hetzner bucket	Bucket Hetzner
+Leave out to keep the saved key	Nechajte prázdne, aby zostal uložený kľúč
+New people start here (their home storage)	Noví ľudia začínajú tu (ich domáce úložisko)
+Not available	Nedostupné
+Prefix (optional)	Predpona (voliteľné)
+Region (optional)	Region (voliteľné)
+Remove storage	Odstrániť úložisko
+Remove {name}?	Odstrániť {name}?
+S3 bucket	Bucket S3
+Secret key	Tajný kľúč
+Storages	Úložiská
+Test	Otestovať
+The bucket did not answer: {message}	Bucket neodpovedal: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Úložisko a všetky súbory v ňom sa natrvalo vymažú. Ľudia, ktorí ho používali, sa vrátia na disk servera. Tohle sa nedá vrátiť späť.
+The storage did not answer	Úložisko neodpovedalo
+The storage was added.	Úložisko bolo pridané.
+The storage was saved.	Úložisko bolo uložené.
+This server's disk	Disk tohto servera
+This server's disk ({free} free)	Disk tohto servera ({free} voľné)
+Where	Kde
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Kde sa ukladajú súbory. Disk servera je vstavaný; buckety sa pridávajú tu a používajú z Drive bez SSH. Odstránenie úložiska odstráni aj jeho súbory.
+Who may use it	Kto ho smie používať
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	problém úložiska
+{n} people	{n} ľudí

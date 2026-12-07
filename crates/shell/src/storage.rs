@@ -1,15 +1,20 @@
-//! What the account stores, in the sidebar (and under the title on a phone).
+//! What the account stores, in the sidebar (and under the title on a phone), and which storage
+//! the Drive is looking at right now.
 
 use artcraft_cloud_types::files::Usage;
+use artcraft_cloud_types::StorageSummary;
 use leptos::prelude::*;
 
 use crate::api;
 use crate::drive::format_size;
 use crate::i18n::{t, tf};
+use crate::route::Route;
 use crate::ui::ui;
 
 thread_local! {
     static USAGE: std::cell::Cell<Option<RwSignal<Option<Usage>>>> = const { std::cell::Cell::new(None) };
+    static STORAGES: std::cell::Cell<Option<RwSignal<Vec<StorageSummary>>>> = const { std::cell::Cell::new(None) };
+    static CURRENT: std::cell::Cell<Option<RwSignal<Option<i64>>>> = const { std::cell::Cell::new(None) };
 }
 
 /// Create the shared reading once, from `App`, so no page owns it.
@@ -19,10 +24,45 @@ pub fn init() {
             slot.set(Some(RwSignal::new(None)));
         }
     });
+    STORAGES.with(|slot| {
+        if slot.get().is_none() {
+            slot.set(Some(RwSignal::new(Vec::new())));
+        }
+    });
+    CURRENT.with(|slot| {
+        if slot.get().is_none() {
+            slot.set(Some(RwSignal::new(None)));
+        }
+    });
 }
 
 fn usage() -> RwSignal<Option<Usage>> {
     USAGE.with(|slot| slot.get()).expect("App creates the storage reading first")
+}
+
+/// Every storage the signed-in person may use (the Drive sidebar, the pickers).
+pub fn storages() -> RwSignal<Vec<StorageSummary>> {
+    STORAGES.with(|slot| slot.get()).expect("App creates the storage list first")
+}
+
+/// The storage the Drive is looking at (`None`: the person's home storage).
+pub fn current() -> RwSignal<Option<i64>> {
+    CURRENT.with(|slot| slot.get()).expect("App creates the storage reading first")
+}
+
+/// Reads the storages the person may use. After an admin changes them, call again.
+pub async fn refresh() -> Result<(), String> {
+    let list = api::storages().await?;
+    let _ = storages().try_set(list);
+    Ok(())
+}
+
+/// Appends `storage=` to a files URL when the Drive is not on the home storage.
+pub fn with_storage(url: &str) -> String {
+    match current().get_untracked() {
+        Some(id) => format!("{url}{}storage={id}", if url.contains('?') { "&" } else { "?" }),
+        None => url.to_string(),
+    }
 }
 
 /// Share of the room used, in percent: what is stored (trash included, it takes room too) out of
@@ -37,6 +77,41 @@ fn percent(usage: &Usage) -> Option<u32> {
     let share = (used as f64 / total as f64 * 100.0).round() as u32;
     // A little is never shown as nothing.
     Some(if used > 0 { share.clamp(1, 100) } else { 0 })
+}
+
+/// The storage the Drive is looking at: a select in the toolbar, shown in My files when the
+/// person may use more than one storage. `None` in [`current`] means "the home storage", so that
+/// is what the select shows until something else is picked.
+#[component]
+pub fn StoragePicker() -> impl IntoView {
+    let ui = ui();
+    let picked = move || {
+        current()
+            .get()
+            .or_else(|| storages().get_untracked().into_iter().find(|s| s.is_home).map(|s| s.id))
+    };
+    view! {
+        <Show when=move || {
+            ui.route.get();
+            storages().with(|list| list.len() > 1)
+        }>
+            <select class="field storages-picker" aria-label=t("Storage")
+                prop:value=move || picked().map(|id| id.to_string()).unwrap_or_default()
+                on:change=move |ev| {
+                    let id = event_target_value(&ev).parse::<i64>().ok();
+                    current().set(id);
+                    // Every storage root starts at the top.
+                    if matches!(ui.route.get_untracked(), Route::Files(_)) {
+                        ui.go(Route::Files(String::new()));
+                    }
+                }>
+                {move || storages().get().into_iter().map(|s| {
+                    let label = if s.label.is_empty() { s.name.clone() } else { format!("{} · {}", s.name, s.label) };
+                    view! { <option value=s.id.to_string()>{label}</option> }
+                }).collect_view()}
+            </select>
+        </Show>
+    }
 }
 
 /// `inline` is the copy under a page title; it is only shown on narrow screens, where the
@@ -81,7 +156,7 @@ mod tests {
     use super::*;
 
     fn usage(used: u64, trash: u64, available: Option<u64>) -> Usage {
-        Usage { used, files: 1, folders: 0, trash, available }
+        Usage { used, files: 1, folders: 0, trash, available, storage_id: 0, storage_name: String::new(), storage_kind: String::new(), storage_label: String::new() }
     }
 
     #[test]

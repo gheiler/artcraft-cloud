@@ -2,7 +2,6 @@
 (your own registry keys)	(omat rekisteriavaimesi)
 A copy of the database is taken before every update. The newest 5 are kept on the server, in data/backups; files people stored are not part of it, because updates do not change them.	Tietokannasta otetaan kopio ennen jokaista päivitystä. Uusimmat 5 säilytetään palvelimella kansiossa data/backups; ihmisten tallentamat tiedostot eivät kuulu siihen, koska päivitykset eivät muuta niitä.
 A GitHub owner/repo with the usual release zips, or an https URL to a manifest.	GitHub-omistaja/repo, jossa on tavalliset julkaisu-zipit, tai manifestin https-osoite.
-A bucket has no fixed size, so no free space is shown.	Bucketilla ei ole kiinteää kokoa, joten vapaata tilaa ei näytetä.
 Account	Tili
 Accounts	Tilit
 Action	Toiminto
@@ -180,10 +179,6 @@ File types	Tiedostotyypit
 File types for {app}	Sovelluksen {app} tiedostotyypit
 File types…	Tiedostotyypit…
 Files	Tiedostot
-Files are kept in an S3 bucket ({place}), mounted with rclone.	Tiedostot ovat S3-bucketissa ({place}), liitettynä rclonella.
-Files are kept in an S3 bucket, mounted with rclone.	Tiedostot ovat S3-bucketissa, liitettynä rclonella.
-Files are kept on this server's disk.	Tiedostot ovat tämän palvelimen levyllä.
-Files are kept on this server's disk. {free} free.	Tiedostot ovat tämän palvelimen levyllä. {free} vapaana.
 Filter by app	Suodata sovelluksen mukaan
 Finished	Valmistunut
 Finished with problems: {error}	Valmistui ongelmin: {error}
@@ -506,7 +501,6 @@ The app can open or insert other files you pick in the shell's file dialog. Only
 The app opens and saves the document you chose, and can create a new file only where you pick in the save dialog. It does not get the rest of your drive unless you also grant that below.	Sovellus avaa ja tallentaa valitsemasi asiakirjan ja voi luoda uuden tiedoston vain sinne, minne osoitat tallennusikkunassa. Se ei saa muuta levyäsi, ellet anna sitä myös alla.
 The app registry is up to date.	Sovellusrekisteri on ajan tasalla.
 The app sent a save with no bytes.	Sovellus lähetti tallennuksen ilman tavuja.
-The bucket is not available: {problem}	Bucket ei ole käytettävissä: {problem}
 The connection broke.	Yhteys katkesi.
 The current password is not right.	Nykyinen salasana ei ole oikein.
 The drive and the apps that have this language use it.	Levy ja sovellukset, joilla on tämä kieli, käyttävät sitä.
@@ -659,3 +653,42 @@ Zip file	Zip-tiedosto
 {size} in the trash	{size} roskakorissa
 {size} used	{size} käytössä
 {when} by {who}	{when}, {who}
+Access key	Pääsyavain
+Add a storage	Lisää tallennustila
+Address buckets in the path (path-style); leave out for most providers	Osoita bucketit polussa (path-style); jätä pois useimpien palveluntarjoajien kohdalla
+Bucket	Bucket
+Built in	Sisäänrakennettu
+Configured storages	Määritetyt tallennustilat
+Default	Oletus
+Edit	Muokkaa
+Edit storage	Muokkaa tallennustilaa
+Enabled: people may put files here	Käytössä: ihmiset saavat tallentaa tiedostoja tänne
+Endpoint	Päätepiste
+Everyone	Kaikki
+Everyone may use this storage	Kaikki saavat käyttää tätä tallennustilaa
+Hetzner bucket	Hetzner-bucket
+Leave out to keep the saved key	Jätä tyhjäksi säilyttääksesi tallennetun avaimen
+New people start here (their home storage)	Uudet ihmiset aloittavat tästä (heidän kotitallennustilansa)
+Not available	Ei käytettävissä
+Prefix (optional)	Etuliite (valinnainen)
+Region (optional)	Alue (valinnainen)
+Remove storage	Poista tallennustila
+Remove {name}?	Poistetaanko {name}?
+S3 bucket	S3-bucket
+Secret key	Salainen avain
+Storages	Tallennustilat
+Test	Kokeile
+The bucket did not answer: {message}	Bucket ei vastannut: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Tallennustila ja kaikki sen tiedostot poistetaan pysyvästi. Ihmiset, jotka käyttivät sitä, palaavat palvelimen levylle. Tätä ei voi kumota.
+The storage did not answer	Tallennustila ei vastannut
+The storage was added.	Tallennustila lisättiin.
+The storage was saved.	Tallennustila tallennettiin.
+This server's disk	Tämän palvelimen levy
+This server's disk ({free} free)	Tämän palvelimen levy ({free} vapaana)
+Where	Missä
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Missä tiedostot säilytetään. Palvelimen levy on sisäänrakennettu; bucketit lisätään tässä ja niitä käytetään Drivesta ilman SSH:ta. Tallennustilan poistaminen poistaa myös sen tiedostot.
+Who may use it	Ketkä saavat käyttää sitä
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	tallennustilaongelma
+{n} people	{n} henkilöä
