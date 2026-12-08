@@ -20,20 +20,40 @@ const MAX_BULK: usize = 5_000;
 
 /// `POST /api/files/bulk`: trash, move, star or unstar several paths. It carries on after a
 /// failure and reports each one, so a single name clash does not stop the rest.
-pub async fn bulk(State(state): State<AppState>, AuthUser(user): AuthUser, Json(body): Json<BulkRequest>) -> Result<Json<BulkResult>, ApiError> {
+pub async fn bulk(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+    Json(body): Json<BulkRequest>,
+) -> Result<Json<BulkResult>, ApiError> {
     if body.paths.is_empty() || body.paths.len() > MAX_BULK {
-        return Err(ApiError::new(StatusCode::BAD_REQUEST, "choose between 1 and 5000 items"));
+        return Err(ApiError::new(
+            StatusCode::BAD_REQUEST,
+            "choose between 1 and 5000 items",
+        ));
     }
     if !matches!(body.op.as_str(), "trash" | "move" | "star" | "unstar") {
         return Err(ApiError::new(StatusCode::BAD_REQUEST, "unknown action"));
     }
     let to_dir = match body.op.as_str() {
-        "move" => Some(RelPath::parse(body.to_dir.as_deref().ok_or_else(|| ApiError::new(StatusCode::BAD_REQUEST, "missing destination folder"))?).map_err(ApiError::from)?),
+        "move" => Some(
+            RelPath::parse(body.to_dir.as_deref().ok_or_else(|| {
+                ApiError::new(StatusCode::BAD_REQUEST, "missing destination folder")
+            })?)
+            .map_err(ApiError::from)?,
+        ),
         _ => None,
     };
-    let storage = state.db.resolve_user_storage(user.id, body.storage_id).map_err(ApiError::from)?;
+    let storage = state
+        .db
+        .resolve_user_storage(user.id, body.storage_id)
+        .map_err(ApiError::from)?;
     let to_storage = match body.to_storage_id {
-        Some(id) if id != storage.id => Some(state.db.resolve_user_storage(user.id, Some(id)).map_err(ApiError::from)?),
+        Some(id) if id != storage.id => Some(
+            state
+                .db
+                .resolve_user_storage(user.id, Some(id))
+                .map_err(ApiError::from)?,
+        ),
         _ => None,
     };
     let store = state.store.clone();
@@ -61,18 +81,25 @@ pub async fn bulk(State(state): State<AppState>, AuthUser(user): AuthUser, Json(
                                 store.copy_between(owner, &storage, &rel, target, to_dir, None)?;
                                 store.trash(owner, &storage, &rel)
                             }
-                            None => store.move_into(owner, &storage, &rel, to_dir, None).map(|_| ()),
+                            None => store
+                                .move_into(owner, &storage, &rel, to_dir, None)
+                                .map(|_| ()),
                         }
                     }
                     _ => {
                         store.stat(owner, &storage, &rel)?;
-                        store.db.set_star(owner, storage.id, rel.as_str(), op == "star")
+                        store
+                            .db
+                            .set_star(owner, storage.id, rel.as_str(), op == "star")
                     }
                 }
             })();
             match outcome {
                 Ok(()) => result.done += 1,
-                Err(err) => result.failed.push(BulkFailure { path, error: ApiError::from(err).message }),
+                Err(err) => result.failed.push(BulkFailure {
+                    path,
+                    error: ApiError::from(err).message,
+                }),
             }
         }
         Ok(result)
@@ -100,10 +127,19 @@ struct Plan {
 }
 
 fn query_values(raw: &str, key: &str) -> Vec<String> {
-    url::form_urlencoded::parse(raw.as_bytes()).filter(|(k, _)| k == key).map(|(_, v)| v.into_owned()).collect()
+    url::form_urlencoded::parse(raw.as_bytes())
+        .filter(|(k, _)| k == key)
+        .map(|(_, v)| v.into_owned())
+        .collect()
 }
 
-fn plan(state: &AppState, owner: i64, storage: &crate::db::StorageRow, dir: &RelPath, names: &[String]) -> Result<Plan, Error> {
+fn plan(
+    state: &AppState,
+    owner: i64,
+    storage: &crate::db::StorageRow,
+    dir: &RelPath,
+    names: &[String],
+) -> Result<Plan, Error> {
     if storage.kind == "s3" {
         return stage(state, owner, storage, dir, names);
     }
@@ -112,9 +148,16 @@ fn plan(state: &AppState, owner: i64, storage: &crate::db::StorageRow, dir: &Rel
     if !dir_meta.is_dir() {
         return Err(Error::Invalid("not a folder".into()));
     }
-    let dir_name = dir.name().map(str::to_string).unwrap_or_else(|| "My files".to_string());
+    let dir_name = dir
+        .name()
+        .map(str::to_string)
+        .unwrap_or_else(|| "My files".to_string());
     if names.is_empty() {
-        return Ok(Plan { items: vec![(String::new(), dir_fs)], name: format!("{dir_name}.zip"), staging: None });
+        return Ok(Plan {
+            items: vec![(String::new(), dir_fs)],
+            name: format!("{dir_name}.zip"),
+            staging: None,
+        });
     }
     let mut items = Vec::new();
     let mut single_folder = None;
@@ -130,14 +173,26 @@ fn plan(state: &AppState, owner: i64, storage: &crate::db::StorageRow, dir: &Rel
         (1, Some(folder)) => format!("{folder}.zip"),
         _ => format!("{dir_name}.zip"),
     };
-    Ok(Plan { items, name, staging: None })
+    Ok(Plan {
+        items,
+        name,
+        staging: None,
+    })
 }
 
 /// For a bucket storage the selection is downloaded to scratch files first, and zipped from
 /// there like any folder. `staging` is what the caller removes afterwards.
-fn stage(state: &AppState, owner: i64, storage: &crate::db::StorageRow, dir: &RelPath, names: &[String]) -> Result<Plan, Error> {
+fn stage(
+    state: &AppState,
+    owner: i64,
+    storage: &crate::db::StorageRow,
+    dir: &RelPath,
+    names: &[String],
+) -> Result<Plan, Error> {
     let store = &state.store;
-    let staging = store.tmp_root.join(format!("zip-{}", crate::paths::random_id()));
+    let staging = store
+        .tmp_root
+        .join(format!("zip-{}", crate::paths::random_id()));
     std::fs::create_dir_all(&staging)?;
     let entries = store.enumerate(owner, storage, dir)?;
     let mut wanted: Vec<(String, bool)> = Vec::new();
@@ -175,11 +230,21 @@ fn stage(state: &AppState, owner: i64, storage: &crate::db::StorageRow, dir: &Re
         }
         let _ = entry;
     }
-    let dir_name = dir.name().map(str::to_string).unwrap_or_else(|| "My files".to_string());
+    let dir_name = dir
+        .name()
+        .map(str::to_string)
+        .unwrap_or_else(|| "My files".to_string());
     if names.is_empty() {
-        return Ok(Plan { items: vec![(String::new(), staging.clone())], name: format!("{dir_name}.zip"), staging: Some(staging) });
+        return Ok(Plan {
+            items: vec![(String::new(), staging.clone())],
+            name: format!("{dir_name}.zip"),
+            staging: Some(staging),
+        });
     }
-    let single_folder = names.len() == 1 && wanted.iter().any(|(rel, is_dir)| rel.split('/').next() == Some(names[0].as_str()) && *is_dir);
+    let single_folder = names.len() == 1
+        && wanted
+            .iter()
+            .any(|(rel, is_dir)| rel.split('/').next() == Some(names[0].as_str()) && *is_dir);
     let name = match (names.len(), single_folder) {
         (1, true) => format!("{}.zip", names[0]),
         _ => format!("{dir_name}.zip"),
@@ -191,7 +256,11 @@ fn stage(state: &AppState, owner: i64, storage: &crate::db::StorageRow, dir: &Re
             at.exists().then(|| (name.clone(), at))
         })
         .collect();
-    Ok(Plan { items, name, staging: Some(staging) })
+    Ok(Plan {
+        items,
+        name,
+        staging: Some(staging),
+    })
 }
 
 /// Every file and folder of the plan, in the order the archive will list them.
@@ -200,7 +269,9 @@ fn collect(plan: &Plan, limit: u64) -> Result<Vec<Item>, Error> {
     for (name, path) in &plan.items {
         let mut visit = |item: Item| {
             if out.len() as u64 >= limit {
-                return Err(Error::Invalid("too many files for one zip; download a smaller selection".into()));
+                return Err(Error::Invalid(
+                    "too many files for one zip; download a smaller selection".into(),
+                ));
             }
             out.push(item);
             Ok(())
@@ -210,9 +281,16 @@ fn collect(plan: &Plan, limit: u64) -> Result<Vec<Item>, Error> {
             let mut children = Vec::new();
             for entry in std::fs::read_dir(path)? {
                 let entry = entry?;
-                children.push((entry.file_name().to_string_lossy().to_string(), entry.path()));
+                children.push((
+                    entry.file_name().to_string_lossy().to_string(),
+                    entry.path(),
+                ));
             }
-            children.sort_by(|a, b| a.0.to_lowercase().cmp(&b.0.to_lowercase()).then_with(|| a.0.cmp(&b.0)));
+            children.sort_by(|a, b| {
+                a.0.to_lowercase()
+                    .cmp(&b.0.to_lowercase())
+                    .then_with(|| a.0.cmp(&b.0))
+            });
             for (child, child_path) in children {
                 if child.ends_with(".artcraft-partial") {
                     continue;
@@ -230,12 +308,20 @@ fn collect(plan: &Plan, limit: u64) -> Result<Vec<Item>, Error> {
 /// `path` (or the whole folder when there is no name) as one zip, streamed while it is built.
 /// With `info=1`: how many files and bytes it holds, as JSON, so the page can decide how to
 /// download it.
-pub async fn zip(State(state): State<AppState>, AuthUser(user): AuthUser, Query(query): Query<ZipQuery>, RawQuery(raw): RawQuery) -> Result<Response, ApiError> {
+pub async fn zip(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+    Query(query): Query<ZipQuery>,
+    RawQuery(raw): RawQuery,
+) -> Result<Response, ApiError> {
     let raw = raw.unwrap_or_default();
     let names = query_values(&raw, "name");
     let info = query_values(&raw, "info").first().is_some_and(|v| v == "1");
     let dir = RelPath::parse(&query.path).map_err(ApiError::from)?;
-    let storage = state.db.resolve_user_storage(user.id, query.storage).map_err(ApiError::from)?;
+    let storage = state
+        .db
+        .resolve_user_storage(user.id, query.storage)
+        .map_err(ApiError::from)?;
     let owner = user.id;
     let st = state.clone();
     let (items, name, staging) = blocking(move || {
@@ -246,9 +332,20 @@ pub async fn zip(State(state): State<AppState>, AuthUser(user): AuthUser, Query(
     .await?;
     if info {
         let files = items.iter().filter(|i| !i.is_dir).count() as u64;
-        return Ok(Json(ZipInfo { files, folders: items.len() as u64 - files, bytes: items.iter().map(|i| i.size).sum(), name }).into_response());
+        return Ok(Json(ZipInfo {
+            files,
+            folders: items.len() as u64 - files,
+            bytes: items.iter().map(|i| i.size).sum(),
+            name,
+        })
+        .into_response());
     }
-    let slot = archive::Slot::take().ok_or_else(|| ApiError::new(StatusCode::TOO_MANY_REQUESTS, "other archives are being prepared; try again in a moment"))?;
+    let slot = archive::Slot::take().ok_or_else(|| {
+        ApiError::new(
+            StatusCode::TOO_MANY_REQUESTS,
+            "other archives are being prepared; try again in a moment",
+        )
+    })?;
     let (tx, mut rx) = tokio::sync::mpsc::channel::<Result<bytes::Bytes, std::io::Error>>(4);
     tokio::task::spawn_blocking(move || {
         let _slot = slot;
@@ -272,11 +369,17 @@ pub async fn zip(State(state): State<AppState>, AuthUser(user): AuthUser, Query(
     let stream = futures_util::stream::poll_fn(move |cx| rx.poll_recv(cx));
     let mut response = Response::new(axum::body::Body::from_stream(stream));
     let headers = response.headers_mut();
-    headers.insert(header::CONTENT_TYPE, HeaderValue::from_static("application/zip"));
+    headers.insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static("application/zip"),
+    );
     if let Ok(value) = HeaderValue::from_str(&attachment_disposition(&name)) {
         headers.insert(header::CONTENT_DISPOSITION, value);
     }
     headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
-    headers.insert(header::X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff"));
+    headers.insert(
+        header::X_CONTENT_TYPE_OPTIONS,
+        HeaderValue::from_static("nosniff"),
+    );
     Ok(response)
 }

@@ -66,7 +66,12 @@ impl RegistryCloud {
             .as_deref()
             .and_then(|r| self.version(r))
             .filter(|v| v.status == VersionStatus::Ok)
-            .or_else(|| self.versions.iter().filter(|v| v.status == VersionStatus::Ok).max_by(|a, b| compare_versions(&a.version, &b.version)))
+            .or_else(|| {
+                self.versions
+                    .iter()
+                    .filter(|v| v.status == VersionStatus::Ok)
+                    .max_by(|a, b| compare_versions(&a.version, &b.version))
+            })
     }
 
     /// `ghcr.io/gheiler/artcraft-cloud:<version>@sha256:…`: the tag for people, the digest for docker.
@@ -77,7 +82,11 @@ impl RegistryCloud {
 
 /// `sha256:` and 64 lower-case hex.
 pub fn valid_digest(d: &str) -> bool {
-    d.strip_prefix("sha256:").is_some_and(|h| h.len() == 64 && h.chars().all(|c| c.is_ascii_digit() || ('a'..='f').contains(&c)))
+    d.strip_prefix("sha256:").is_some_and(|h| {
+        h.len() == 64
+            && h.chars()
+                .all(|c| c.is_ascii_digit() || ('a'..='f').contains(&c))
+    })
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -173,8 +182,13 @@ pub enum VersionStatus {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Verdict {
     Allowed,
-    Blocked { reason: String, security: bool },
-    Incompatible { reason: String },
+    Blocked {
+        reason: String,
+        security: bool,
+    },
+    Incompatible {
+        reason: String,
+    },
     /// Not in the registry (installed before, or by hand).
     Unlisted,
 }
@@ -195,7 +209,9 @@ impl Verdict {
 
     pub fn reason(&self) -> Option<String> {
         match self {
-            Verdict::Blocked { reason, .. } | Verdict::Incompatible { reason } => Some(reason.clone()),
+            Verdict::Blocked { reason, .. } | Verdict::Incompatible { reason } => {
+                Some(reason.clone())
+            }
             _ => None,
         }
     }
@@ -214,7 +230,10 @@ impl Registry {
     /// made (`registry verify`, CI) and by every server before it trusts the file.
     pub fn validate(&self) -> Result<(), String> {
         if self.schema != REGISTRY_SCHEMA {
-            return Err(format!("registry schema {} is not {REGISTRY_SCHEMA}", self.schema));
+            return Err(format!(
+                "registry schema {} is not {REGISTRY_SCHEMA}",
+                self.schema
+            ));
         }
         if self.expires <= self.issued {
             return Err("registry expires before it is issued".into());
@@ -236,8 +255,13 @@ impl Registry {
                 }
             }
             if let Some(icon) = &app.icon {
-                if !valid_sha256(&icon.sha256) || !(icon.url.starts_with("https://") || is_loopback_http(&icon.url)) {
-                    return Err(format!("{}: the icon needs an https URL and a sha256", app.id));
+                if !valid_sha256(&icon.sha256)
+                    || !(icon.url.starts_with("https://") || is_loopback_http(&icon.url))
+                {
+                    return Err(format!(
+                        "{}: the icon needs an https URL and a sha256",
+                        app.id
+                    ));
                 }
             }
             let mut versions = std::collections::BTreeSet::new();
@@ -249,17 +273,33 @@ impl Registry {
                 if !valid_sha256(&v.sha256) {
                     return Err(format!("{at}: sha256 must be 64 hex"));
                 }
-                if v.asset.is_empty() || v.asset.contains(['/', '\\']) || v.tag.is_empty() || v.tag.contains(['/', '\\', '?', '#']) {
+                if v.asset.is_empty()
+                    || v.asset.contains(['/', '\\'])
+                    || v.tag.is_empty()
+                    || v.tag.contains(['/', '\\', '?', '#'])
+                {
                     return Err(format!("{at}: bad tag or asset"));
                 }
                 match v.signed.as_str() {
-                    "ed25519" if app.keys.ed25519.is_empty() => return Err(format!("{at}: signed with ed25519 but the app lists no ed25519 key")),
-                    "openpgp" if app.keys.openpgp.is_empty() => return Err(format!("{at}: signed with OpenPGP but the app lists no fingerprint")),
+                    "ed25519" if app.keys.ed25519.is_empty() => {
+                        return Err(format!(
+                            "{at}: signed with ed25519 but the app lists no ed25519 key"
+                        ))
+                    }
+                    "openpgp" if app.keys.openpgp.is_empty() => {
+                        return Err(format!(
+                            "{at}: signed with OpenPGP but the app lists no fingerprint"
+                        ))
+                    }
                     "ed25519" | "openpgp" | "none" => {}
                     other => return Err(format!("{at}: unknown signature kind {other:?}")),
                 }
-                if v.status != VersionStatus::Ok && v.reason.as_deref().is_none_or(|r| r.trim().is_empty()) {
-                    return Err(format!("{at}: a blocked or incompatible version needs a reason"));
+                if v.status != VersionStatus::Ok
+                    && v.reason.as_deref().is_none_or(|r| r.trim().is_empty())
+                {
+                    return Err(format!(
+                        "{at}: a blocked or incompatible version needs a reason"
+                    ));
                 }
                 for bound in [&v.min_cloud, &v.max_cloud].into_iter().flatten() {
                     if !valid_version(bound) {
@@ -288,10 +328,18 @@ impl Registry {
                     return Err(format!("cloud {}: bad or repeated version", v.version));
                 }
                 if !valid_digest(&v.digest) {
-                    return Err(format!("cloud {}: the digest must be sha256:<64 hex>", v.version));
+                    return Err(format!(
+                        "cloud {}: the digest must be sha256:<64 hex>",
+                        v.version
+                    ));
                 }
-                if v.status != VersionStatus::Ok && v.reason.as_deref().is_none_or(|r| r.trim().is_empty()) {
-                    return Err(format!("cloud {}: a blocked version needs a reason", v.version));
+                if v.status != VersionStatus::Ok
+                    && v.reason.as_deref().is_none_or(|r| r.trim().is_empty())
+                {
+                    return Err(format!(
+                        "cloud {}: a blocked version needs a reason",
+                        v.version
+                    ));
                 }
             }
             if let Some(rec) = &cloud.recommended {
@@ -318,17 +366,29 @@ impl RegistryApp {
 
     /// The newest version this artcraftCloud may install.
     pub fn latest_allowed(&self, cloud: &str) -> Option<&RegistryVersion> {
-        self.versions.iter().filter(|v| v.verdict(cloud).allowed()).max_by(|a, b| compare_versions(&a.version, &b.version))
+        self.versions
+            .iter()
+            .filter(|v| v.verdict(cloud).allowed())
+            .max_by(|a, b| compare_versions(&a.version, &b.version))
     }
 
     /// The recommended version when it is allowed here, else the newest allowed one.
     pub fn target(&self, cloud: &str) -> Option<&RegistryVersion> {
-        self.recommended.as_deref().and_then(|rec| self.version(rec)).filter(|v| v.verdict(cloud).allowed()).or_else(|| self.latest_allowed(cloud))
+        self.recommended
+            .as_deref()
+            .and_then(|rec| self.version(rec))
+            .filter(|v| v.verdict(cloud).allowed())
+            .or_else(|| self.latest_allowed(cloud))
     }
 
     /// The release archive's download address.
     pub fn download_url(&self, v: &RegistryVersion) -> String {
-        v.url.clone().unwrap_or_else(|| format!("https://github.com/{}/{}/releases/download/{}/{}", self.owner, self.repo, v.tag, v.asset))
+        v.url.clone().unwrap_or_else(|| {
+            format!(
+                "https://github.com/{}/{}/releases/download/{}/{}",
+                self.owner, self.repo, v.tag, v.asset
+            )
+        })
     }
 
     /// The address of another file of the same release (`SHA256SUMS.txt` and its signature).
@@ -345,19 +405,30 @@ impl RegistryVersion {
     pub fn verdict(&self, cloud: &str) -> Verdict {
         match self.status {
             VersionStatus::Blocked => {
-                return Verdict::Blocked { reason: self.reason.clone().unwrap_or_default(), security: self.security };
+                return Verdict::Blocked {
+                    reason: self.reason.clone().unwrap_or_default(),
+                    security: self.security,
+                };
             }
-            VersionStatus::Incompatible => return Verdict::Incompatible { reason: self.reason.clone().unwrap_or_default() },
+            VersionStatus::Incompatible => {
+                return Verdict::Incompatible {
+                    reason: self.reason.clone().unwrap_or_default(),
+                }
+            }
             VersionStatus::Ok => {}
         }
         if let Some(min) = &self.min_cloud {
             if compare_versions(cloud, min) == Ordering::Less {
-                return Verdict::Incompatible { reason: format!("needs artcraftCloud {min} or newer") };
+                return Verdict::Incompatible {
+                    reason: format!("needs artcraftCloud {min} or newer"),
+                };
             }
         }
         if let Some(max) = &self.max_cloud {
             if compare_versions(cloud, max) == Ordering::Greater {
-                return Verdict::Incompatible { reason: format!("works up to artcraftCloud {max}") };
+                return Verdict::Incompatible {
+                    reason: format!("works up to artcraftCloud {max}"),
+                };
             }
         }
         Verdict::Allowed
@@ -421,15 +492,29 @@ pub fn compare_versions(a: &str, b: &str) -> Ordering {
 }
 
 pub fn valid_id(id: &str) -> bool {
-    !id.is_empty() && id.len() <= 40 && id.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-') && !id.starts_with('-')
+    !id.is_empty()
+        && id.len() <= 40
+        && id
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+        && !id.starts_with('-')
 }
 
 pub fn valid_version(v: &str) -> bool {
-    !v.is_empty() && v.len() <= 40 && v.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+')) && !v.starts_with('.') && !v.contains("..")
+    !v.is_empty()
+        && v.len() <= 40
+        && v.chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+'))
+        && !v.starts_with('.')
+        && !v.contains("..")
 }
 
 fn valid_slug(s: &str) -> bool {
-    !s.is_empty() && s.len() <= 100 && s.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.')) && !s.starts_with('.')
+    !s.is_empty()
+        && s.len() <= 100
+        && s.chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+        && !s.starts_with('.')
 }
 
 pub fn valid_sha256(s: &str) -> bool {
@@ -438,7 +523,15 @@ pub fn valid_sha256(s: &str) -> bool {
 
 /// `http://` is accepted only to this computer (a test mirror).
 pub fn is_loopback_http(url: &str) -> bool {
-    ["http://127.0.0.1:", "http://127.0.0.1/", "http://localhost:", "http://localhost/", "http://[::1]:"].iter().any(|p| url.starts_with(p))
+    [
+        "http://127.0.0.1:",
+        "http://127.0.0.1/",
+        "http://localhost:",
+        "http://localhost/",
+        "http://[::1]:",
+    ]
+    .iter()
+    .any(|p| url.starts_with(p))
 }
 
 #[cfg(test)]
@@ -487,7 +580,10 @@ mod tests {
         assert_eq!(compare_versions("0.10.0", "0.9.2"), Ordering::Greater);
         assert_eq!(compare_versions("v1.2", "1.2.0"), Ordering::Equal);
         assert_eq!(compare_versions("1.0.0-rc.1", "1.0.0"), Ordering::Less);
-        assert_eq!(compare_versions("1.0.0-rc.2", "1.0.0-rc.10"), Ordering::Less);
+        assert_eq!(
+            compare_versions("1.0.0-rc.2", "1.0.0-rc.10"),
+            Ordering::Less
+        );
         assert_eq!(compare_versions("0.2.0", "0.15.0"), Ordering::Less);
     }
 
@@ -501,22 +597,51 @@ mod tests {
         needs_newer.min_cloud = Some("0.2.0".into());
         let mut too_old = version("0.9.0");
         too_old.max_cloud = Some("0.0.9".into());
-        let mut a = app(vec![version("1.0.0"), version("1.1.0"), blocked, needs_newer, too_old]);
+        let mut a = app(vec![
+            version("1.0.0"),
+            version("1.1.0"),
+            blocked,
+            needs_newer,
+            too_old,
+        ]);
         assert_eq!(a.latest_allowed("0.1.0").unwrap().version, "1.1.0");
-        assert!(matches!(a.verdict("1.2.0", "0.1.0"), Verdict::Blocked { security: true, .. }));
-        assert!(matches!(a.verdict("1.3.0", "0.1.0"), Verdict::Incompatible { .. }));
-        assert!(a.verdict("1.3.0", "0.2.0").allowed(), "allowed once artcraftCloud is new enough");
-        assert!(matches!(a.verdict("0.9.0", "0.1.0"), Verdict::Incompatible { .. }));
+        assert!(matches!(
+            a.verdict("1.2.0", "0.1.0"),
+            Verdict::Blocked { security: true, .. }
+        ));
+        assert!(matches!(
+            a.verdict("1.3.0", "0.1.0"),
+            Verdict::Incompatible { .. }
+        ));
+        assert!(
+            a.verdict("1.3.0", "0.2.0").allowed(),
+            "allowed once artcraftCloud is new enough"
+        );
+        assert!(matches!(
+            a.verdict("0.9.0", "0.1.0"),
+            Verdict::Incompatible { .. }
+        ));
         assert_eq!(a.verdict("7.0.0", "0.1.0"), Verdict::Unlisted);
         a.recommended = Some("1.0.0".into());
         assert_eq!(a.target("0.1.0").unwrap().version, "1.0.0");
         a.recommended = Some("1.2.0".into());
-        assert_eq!(a.target("0.1.0").unwrap().version, "1.1.0", "a blocked recommendation falls back");
+        assert_eq!(
+            a.target("0.1.0").unwrap().version,
+            "1.1.0",
+            "a blocked recommendation falls back"
+        );
     }
 
     #[test]
     fn validation_catches_mistakes() {
-        let mut reg = Registry { schema: REGISTRY_SCHEMA, serial: 1, issued: 1, expires: 2, apps: vec![app(vec![version("1.0.0")])], cloud: None };
+        let mut reg = Registry {
+            schema: REGISTRY_SCHEMA,
+            serial: 1,
+            issued: 1,
+            expires: 2,
+            apps: vec![app(vec![version("1.0.0")])],
+            cloud: None,
+        };
         reg.validate().unwrap();
         reg.apps[0].versions[0].signed = "ed25519".into();
         assert!(reg.validate().is_err(), "ed25519 without keys");
@@ -532,7 +657,10 @@ mod tests {
         assert!(reg.validate().is_err(), "plain http only to loopback");
         reg.apps[0].versions[0].url = Some("http://127.0.0.1:9000/x.zip".into());
         reg.validate().unwrap();
-        assert_eq!(reg.apps[0].release_file_url(&reg.apps[0].versions[0], "SHA256SUMS.txt"), "http://127.0.0.1:9000/SHA256SUMS.txt");
+        assert_eq!(
+            reg.apps[0].release_file_url(&reg.apps[0].versions[0], "SHA256SUMS.txt"),
+            "http://127.0.0.1:9000/SHA256SUMS.txt"
+        );
         reg.apps[0].recommended = Some("2.0.0".into());
         assert!(reg.validate().is_err());
         reg.apps[0].recommended = None;
@@ -546,15 +674,41 @@ mod tests {
     #[test]
     fn cloud_releases_name_only_the_official_image_by_digest() {
         let digest = format!("sha256:{}", "a".repeat(64));
-        let mut reg = Registry { schema: REGISTRY_SCHEMA, serial: 1, issued: 1, expires: 2, apps: vec![], cloud: None };
-        let v = |version: &str, status: VersionStatus| CloudVersion { version: version.into(), digest: digest.clone(), status, reason: (status != VersionStatus::Ok).then(|| "broken".into()) };
-        reg.cloud = Some(RegistryCloud { image: CLOUD_IMAGE.into(), recommended: None, versions: vec![v("0.2.0", VersionStatus::Ok), v("0.3.0", VersionStatus::Ok), v("0.4.0", VersionStatus::Blocked)] });
+        let mut reg = Registry {
+            schema: REGISTRY_SCHEMA,
+            serial: 1,
+            issued: 1,
+            expires: 2,
+            apps: vec![],
+            cloud: None,
+        };
+        let v = |version: &str, status: VersionStatus| CloudVersion {
+            version: version.into(),
+            digest: digest.clone(),
+            status,
+            reason: (status != VersionStatus::Ok).then(|| "broken".into()),
+        };
+        reg.cloud = Some(RegistryCloud {
+            image: CLOUD_IMAGE.into(),
+            recommended: None,
+            versions: vec![
+                v("0.2.0", VersionStatus::Ok),
+                v("0.3.0", VersionStatus::Ok),
+                v("0.4.0", VersionStatus::Blocked),
+            ],
+        });
         reg.validate().unwrap();
         let cloud = reg.cloud.as_ref().unwrap();
         assert_eq!(cloud.target().unwrap().version, "0.3.0", "newest allowed");
-        assert_eq!(cloud.reference(cloud.target().unwrap()), format!("ghcr.io/gheiler/artcraft-cloud:0.3.0@{digest}"));
+        assert_eq!(
+            cloud.reference(cloud.target().unwrap()),
+            format!("ghcr.io/gheiler/artcraft-cloud:0.3.0@{digest}")
+        );
         reg.cloud.as_mut().unwrap().recommended = Some("0.2.0".into());
-        assert_eq!(reg.cloud.as_ref().unwrap().target().unwrap().version, "0.2.0");
+        assert_eq!(
+            reg.cloud.as_ref().unwrap().target().unwrap().version,
+            "0.2.0"
+        );
         reg.cloud.as_mut().unwrap().image = "docker.io/evil/artcraft-cloud".into();
         assert!(reg.validate().is_err(), "another image");
         reg.cloud.as_mut().unwrap().image = CLOUD_IMAGE.into();

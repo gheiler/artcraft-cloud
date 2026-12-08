@@ -26,22 +26,42 @@ const PARTIAL: &str = ".artcraft-partial";
 
 impl Store {
     /// The files changed last, newest first (folders are not listed).
-    pub fn recent(&self, owner: i64, storage: &StorageRow, limit: usize) -> Result<Vec<FileEntry>, Error> {
+    pub fn recent(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        limit: usize,
+    ) -> Result<Vec<FileEntry>, Error> {
         if storage.kind == "s3" {
             let client = self.s3_client(storage)?;
-            let objects = self.rt.block_on(client.list_all(&Self::user_prefix(storage, owner)))?;
+            let objects = self
+                .rt
+                .block_on(client.list_all(&Self::user_prefix(storage, owner)))?;
             let mut found: Vec<(i64, String, u64)> = objects
                 .into_iter()
-                .filter(|object| !object.key.ends_with('/') && !object.key.rsplit('/').next().is_some_and(|name| name.ends_with(PARTIAL)))
+                .filter(|object| {
+                    !object.key.ends_with('/')
+                        && !object
+                            .key
+                            .rsplit('/')
+                            .next()
+                            .is_some_and(|name| name.ends_with(PARTIAL))
+                })
                 .take(WALK_LIMIT as usize)
                 .map(|object| (object.modified, object.key, object.size))
                 .collect();
             found.sort_by_key(|e| Reverse(e.0));
             let mut out = Vec::new();
             for (modified, key, size) in found.into_iter().take(limit) {
-                let Some(rel) = key.strip_prefix(&Self::user_prefix(storage, owner)) else { continue };
-                let Ok(rel) = RelPath::parse(rel) else { continue };
-                let etag = self.db.ensure_etag(owner, storage.id, rel.as_str(), false)?;
+                let Some(rel) = key.strip_prefix(&Self::user_prefix(storage, owner)) else {
+                    continue;
+                };
+                let Ok(rel) = RelPath::parse(rel) else {
+                    continue;
+                };
+                let etag = self
+                    .db
+                    .ensure_etag(owner, storage.id, rel.as_str(), false)?;
                 let mut entry = crate::store::entry_of(&rel, false, size, &etag, storage);
                 entry.modified = modified;
                 out.push(entry);
@@ -53,7 +73,9 @@ impl Store {
         let mut seen = 0u64;
         let mut stack = vec![(root.clone(), String::new())];
         while let Some((dir, rel)) = stack.pop() {
-            let Ok(read) = fs::read_dir(&dir) else { continue };
+            let Ok(read) = fs::read_dir(&dir) else {
+                continue;
+            };
             for item in read.flatten() {
                 seen += 1;
                 if seen > WALK_LIMIT {
@@ -67,7 +89,11 @@ impl Store {
                 if meta.file_type().is_symlink() {
                     continue;
                 }
-                let child = if rel.is_empty() { name } else { format!("{rel}/{name}") };
+                let child = if rel.is_empty() {
+                    name
+                } else {
+                    format!("{rel}/{name}")
+                };
                 if meta.is_dir() {
                     stack.push((item.path(), child));
                 } else {
@@ -96,13 +122,19 @@ impl Store {
     pub fn starred(&self, owner: i64, storage: &StorageRow) -> Result<Vec<FileEntry>, Error> {
         let mut out = Vec::new();
         for path in self.db.all_starred(owner, storage.id)? {
-            let found = RelPath::parse(&path).ok().and_then(|rel| self.stat(owner, storage, &rel).ok());
+            let found = RelPath::parse(&path)
+                .ok()
+                .and_then(|rel| self.stat(owner, storage, &rel).ok());
             match found {
                 Some(entry) => out.push(entry),
                 None => self.db.delete_star_tree(owner, storage.id, &path)?,
             }
         }
-        out.sort_by(|a, b| b.is_dir.cmp(&a.is_dir).then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase())));
+        out.sort_by(|a, b| {
+            b.is_dir
+                .cmp(&a.is_dir)
+                .then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
+        });
         Ok(out)
     }
 
@@ -112,7 +144,12 @@ impl Store {
         let mut usage = Usage::default();
         if storage.kind == "s3" {
             let client = self.s3_client(storage)?;
-            for object in self.rt.block_on(client.list_all(&Self::user_prefix(storage, owner)))?.into_iter().take(WALK_LIMIT as usize) {
+            for object in self
+                .rt
+                .block_on(client.list_all(&Self::user_prefix(storage, owner)))?
+                .into_iter()
+                .take(WALK_LIMIT as usize)
+            {
                 if object.key.ends_with('/') {
                     usage.folders += 1;
                 } else {
@@ -127,7 +164,9 @@ impl Store {
         let mut seen = 0u64;
         let mut stack = vec![root.clone()];
         while let Some(dir) = stack.pop() {
-            let Ok(read) = fs::read_dir(&dir) else { continue };
+            let Ok(read) = fs::read_dir(&dir) else {
+                continue;
+            };
             for item in read.flatten() {
                 seen += 1;
                 if seen > WALK_LIMIT {
@@ -175,7 +214,11 @@ impl crate::db::Db {
 
     pub fn trash_bytes(&self, owner: i64, storage_id: i64) -> Result<u64, Error> {
         self.with_conn(|c| {
-            let total: i64 = c.query_row("SELECT COALESCE(SUM(size), 0) FROM trash WHERE owner_id = ?1 AND storage_id = ?2", params![owner, storage_id], |row| row.get(0))?;
+            let total: i64 = c.query_row(
+                "SELECT COALESCE(SUM(size), 0) FROM trash WHERE owner_id = ?1 AND storage_id = ?2",
+                params![owner, storage_id],
+                |row| row.get(0),
+            )?;
             Ok(total.max(0) as u64)
         })
     }
@@ -183,8 +226,12 @@ impl crate::db::Db {
     /// `(owner, id)` of everything deleted at or before `cutoff`.
     pub fn expired_trash(&self, cutoff: i64) -> Result<Vec<(i64, String)>, Error> {
         self.with_conn(|c| {
-            let mut stmt = c.prepare("SELECT owner_id, id FROM trash WHERE deleted_at <= ?1 ORDER BY deleted_at")?;
-            let rows = stmt.query_map(params![cutoff], |row| Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?)))?;
+            let mut stmt = c.prepare(
+                "SELECT owner_id, id FROM trash WHERE deleted_at <= ?1 ORDER BY deleted_at",
+            )?;
+            let rows = stmt.query_map(params![cutoff], |row| {
+                Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?))
+            })?;
             rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
         })
     }

@@ -13,7 +13,8 @@ const VERSION: u8 = 1;
 
 fn cipher(secret: &[u8]) -> Result<ChaCha20Poly1305, Error> {
     use hmac::Mac;
-    let mut mac = <hmac::Hmac<sha2::Sha256> as hmac::Mac>::new_from_slice(secret).map_err(|_| Error::Invalid("secret".into()))?;
+    let mut mac = <hmac::Hmac<sha2::Sha256> as hmac::Mac>::new_from_slice(secret)
+        .map_err(|_| Error::Invalid("secret".into()))?;
     mac.update(b"artcraft-cloud vault v1");
     let key = mac.finalize().into_bytes();
     Ok(ChaCha20Poly1305::new(Key::from_slice(&key)))
@@ -24,7 +25,13 @@ pub fn seal(secret: &[u8], context: &str, plain: &str) -> Result<Vec<u8>, Error>
     let mut nonce = [0u8; 12];
     rand::rngs::OsRng.fill_bytes(&mut nonce);
     let sealed = cipher(secret)?
-        .encrypt(Nonce::from_slice(&nonce), Payload { msg: plain.as_bytes(), aad: context.as_bytes() })
+        .encrypt(
+            Nonce::from_slice(&nonce),
+            Payload {
+                msg: plain.as_bytes(),
+                aad: context.as_bytes(),
+            },
+        )
         .map_err(|_| Error::Invalid("could not seal a secret".into()))?;
     let mut out = Vec::with_capacity(1 + 12 + sealed.len());
     out.push(VERSION);
@@ -38,8 +45,16 @@ pub fn open(secret: &[u8], context: &str, sealed: &[u8]) -> Result<String, Error
         return Err(Error::Invalid("a stored secret is damaged".into()));
     }
     let plain = cipher(secret)?
-        .decrypt(Nonce::from_slice(&sealed[1..13]), Payload { msg: &sealed[13..], aad: context.as_bytes() })
-        .map_err(|_| Error::Invalid("a stored secret cannot be read with this secret.key".into()))?;
+        .decrypt(
+            Nonce::from_slice(&sealed[1..13]),
+            Payload {
+                msg: &sealed[13..],
+                aad: context.as_bytes(),
+            },
+        )
+        .map_err(|_| {
+            Error::Invalid("a stored secret cannot be read with this secret.key".into())
+        })?;
     String::from_utf8(plain).map_err(|_| Error::Invalid("a stored secret is damaged".into()))
 }
 
@@ -53,12 +68,25 @@ mod tests {
         let sealed = seal(&key, "mailbox:3", "s3cret").unwrap();
         assert!(!sealed.windows(6).any(|w| w == b"s3cret"));
         assert_eq!(open(&key, "mailbox:3", &sealed).unwrap(), "s3cret");
-        assert!(open(&key, "mailbox:4", &sealed).is_err(), "bound to its context");
-        assert!(open(&[8u8; 32], "mailbox:3", &sealed).is_err(), "bound to the key");
+        assert!(
+            open(&key, "mailbox:4", &sealed).is_err(),
+            "bound to its context"
+        );
+        assert!(
+            open(&[8u8; 32], "mailbox:3", &sealed).is_err(),
+            "bound to the key"
+        );
         let mut bent = sealed.clone();
         let last = bent.len() - 1;
         bent[last] ^= 1;
-        assert!(open(&key, "mailbox:3", &bent).is_err(), "tampering is caught");
-        assert_ne!(seal(&key, "mailbox:3", "s3cret").unwrap(), sealed, "fresh nonce each time");
+        assert!(
+            open(&key, "mailbox:3", &bent).is_err(),
+            "tampering is caught"
+        );
+        assert_ne!(
+            seal(&key, "mailbox:3", "s3cret").unwrap(),
+            sealed,
+            "fresh nonce each time"
+        );
     }
 }

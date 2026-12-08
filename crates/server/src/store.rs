@@ -17,7 +17,10 @@ use artcraft_cloud_types::FileEntry;
 
 use crate::db::{self, Db, StorageRow};
 use crate::error::Error;
-use crate::paths::{self, contained_existing, contained_parent, mint_etag, modified_secs, random_id, single_name, RelPath};
+use crate::paths::{
+    self, contained_existing, contained_parent, mint_etag, modified_secs, random_id, single_name,
+    RelPath,
+};
 use crate::s3::{S3Client, S3Config};
 
 /// Most objects one operation may look at, so a huge bucket cannot hold a thread.
@@ -39,8 +42,23 @@ pub struct Store {
 }
 
 impl Store {
-    pub fn new(db: Db, files_root: PathBuf, trash_root: PathBuf, tmp_root: PathBuf, rt: std::mem::ManuallyDrop<Arc<tokio::runtime::Runtime>>, secret: Arc<Vec<u8>>) -> Store {
-        Store { db, files_root, trash_root, tmp_root, rt, secret, s3_clients: Arc::new(Mutex::new(HashMap::new())) }
+    pub fn new(
+        db: Db,
+        files_root: PathBuf,
+        trash_root: PathBuf,
+        tmp_root: PathBuf,
+        rt: std::mem::ManuallyDrop<Arc<tokio::runtime::Runtime>>,
+        secret: Arc<Vec<u8>>,
+    ) -> Store {
+        Store {
+            db,
+            files_root,
+            trash_root,
+            tmp_root,
+            rt,
+            secret,
+            s3_clients: Arc::new(Mutex::new(HashMap::new())),
+        }
     }
 
     /// The built-in local storage, whose id and shape never change.
@@ -84,20 +102,32 @@ impl Store {
         if let Some(client) = self.s3_clients.lock().expect("s3 clients").get(&storage.id) {
             return Ok(client.clone());
         }
-        let sealed_access = storage.access_key_id.as_deref().ok_or_else(|| Error::Invalid("this storage has no access key".into()))?;
-        let sealed_secret = storage.secret_access_key.as_deref().ok_or_else(|| Error::Invalid("this storage has no secret key".into()))?;
+        let sealed_access = storage
+            .access_key_id
+            .as_deref()
+            .ok_or_else(|| Error::Invalid("this storage has no access key".into()))?;
+        let sealed_secret = storage
+            .secret_access_key
+            .as_deref()
+            .ok_or_else(|| Error::Invalid("this storage has no secret key".into()))?;
         let access = crate::vault::open(&self.secret, "storage", sealed_access)?;
         let secret = crate::vault::open(&self.secret, "storage", sealed_secret)?;
-        let client = S3Client::new(reqwest::Client::new(), S3Config {
-            endpoint: storage.endpoint.clone(),
-            region: storage.region.clone(),
-            bucket: storage.bucket.clone(),
-            prefix: storage.prefix.trim_matches('/').to_string(),
-            access_key_id: access,
-            secret_access_key: secret,
-            path_style: storage.path_style,
-        })?;
-        self.s3_clients.lock().expect("s3 clients").insert(storage.id, client.clone());
+        let client = S3Client::new(
+            reqwest::Client::new(),
+            S3Config {
+                endpoint: storage.endpoint.clone(),
+                region: storage.region.clone(),
+                bucket: storage.bucket.clone(),
+                prefix: storage.prefix.trim_matches('/').to_string(),
+                access_key_id: access,
+                secret_access_key: secret,
+                path_style: storage.path_style,
+            },
+        )?;
+        self.s3_clients
+            .lock()
+            .expect("s3 clients")
+            .insert(storage.id, client.clone());
         Ok(client)
     }
 
@@ -106,7 +136,10 @@ impl Store {
         self.s3_clients.lock().expect("s3 clients").remove(&id);
     }
 
-    fn s3call<T>(&self, fut: impl std::future::Future<Output = Result<T, Error>>) -> Result<T, Error> {
+    fn s3call<T>(
+        &self,
+        fut: impl std::future::Future<Output = Result<T, Error>>,
+    ) -> Result<T, Error> {
         self.rt.block_on(fut)
     }
 
@@ -135,7 +168,12 @@ impl Store {
 
     // ----- listing and reading -----
 
-    pub fn list(&self, owner: i64, storage: &StorageRow, rel: &RelPath) -> Result<Vec<FileEntry>, Error> {
+    pub fn list(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        rel: &RelPath,
+    ) -> Result<Vec<FileEntry>, Error> {
         if Self::is_local(storage) {
             let root = self.ensure_home(owner)?;
             let (dir, meta) = contained_existing(&root, rel)?;
@@ -156,24 +194,34 @@ impl Store {
                 let child = rel.join_name(&name)?;
                 let is_dir = meta.is_dir();
                 let size = if is_dir { 0 } else { meta.len() };
-                let etag = self.db.ensure_etag(owner, storage.id, child.as_str(), is_dir)?;
+                let etag = self
+                    .db
+                    .ensure_etag(owner, storage.id, child.as_str(), is_dir)?;
                 let mut entry = entry_of(&child, is_dir, size, &etag, storage);
                 entry.modified = modified_secs(&meta);
                 entries.push(entry);
             }
-            entries.sort_by(|a, b| b.is_dir.cmp(&a.is_dir).then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase())));
+            entries.sort_by(|a, b| {
+                b.is_dir
+                    .cmp(&a.is_dir)
+                    .then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
+            });
             return Ok(entries);
         }
         let client = self.s3_client(storage)?;
         let prefix = Self::dir_prefix(storage, owner, rel);
         let (folders, objects) = self.s3call(client.list_dir(&prefix))?;
         if objects.len() + folders.len() > OBJECT_LIMIT {
-            return Err(Error::Invalid("this folder holds too many items to list".into()));
+            return Err(Error::Invalid(
+                "this folder holds too many items to list".into(),
+            ));
         }
         let mut entries = Vec::new();
         for name in folders {
             let child = rel.join_name(&name)?;
-            let etag = self.db.ensure_etag(owner, storage.id, child.as_str(), true)?;
+            let etag = self
+                .db
+                .ensure_etag(owner, storage.id, child.as_str(), true)?;
             entries.push(entry_of(&child, true, 0, &etag, storage));
         }
         for object in objects {
@@ -181,21 +229,34 @@ impl Store {
             if object.key.ends_with('/') {
                 continue;
             }
-            let Some(name) = object.key.strip_prefix(&prefix) else { continue };
+            let Some(name) = object.key.strip_prefix(&prefix) else {
+                continue;
+            };
             if name.contains('/') || name.is_empty() {
                 continue;
             }
             let child = rel.join_name(name)?;
-            let etag = self.db.ensure_etag(owner, storage.id, child.as_str(), false)?;
+            let etag = self
+                .db
+                .ensure_etag(owner, storage.id, child.as_str(), false)?;
             let mut entry = entry_of(&child, false, object.size, &etag, storage);
             entry.modified = object.modified;
             entries.push(entry);
         }
-        entries.sort_by(|a, b| b.is_dir.cmp(&a.is_dir).then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase())));
+        entries.sort_by(|a, b| {
+            b.is_dir
+                .cmp(&a.is_dir)
+                .then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
+        });
         Ok(entries)
     }
 
-    pub fn stat(&self, owner: i64, storage: &StorageRow, rel: &RelPath) -> Result<FileEntry, Error> {
+    pub fn stat(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        rel: &RelPath,
+    ) -> Result<FileEntry, Error> {
         if Self::is_local(storage) {
             let root = self.ensure_home(owner)?;
             let (_path, meta) = contained_existing(&root, rel)?;
@@ -203,9 +264,16 @@ impl Store {
             let etag = if rel.is_root() {
                 self.db.ensure_etag(owner, storage.id, "", true)?
             } else {
-                self.db.ensure_etag(owner, storage.id, rel.as_str(), is_dir)?
+                self.db
+                    .ensure_etag(owner, storage.id, rel.as_str(), is_dir)?
             };
-            let mut entry = entry_of(rel, is_dir, if is_dir { 0 } else { meta.len() }, &etag, storage);
+            let mut entry = entry_of(
+                rel,
+                is_dir,
+                if is_dir { 0 } else { meta.len() },
+                &etag,
+                storage,
+            );
             entry.modified = modified_secs(&meta);
             return Ok(entry);
         }
@@ -216,7 +284,9 @@ impl Store {
         }
         let key = Self::key_of(storage, owner, rel);
         if let Some(meta) = self.s3call(client.head(&key))? {
-            let etag = self.db.ensure_etag(owner, storage.id, rel.as_str(), false)?;
+            let etag = self
+                .db
+                .ensure_etag(owner, storage.id, rel.as_str(), false)?;
             let mut entry = entry_of(rel, false, meta.size, &etag, storage);
             entry.modified = meta.modified;
             return Ok(entry);
@@ -236,7 +306,12 @@ impl Store {
 
     /// Opens a file for streaming. For a bucket storage the object is downloaded to a scratch
     /// file first; the caller removes it once the response has been sent (`scratch` to clean up).
-    pub fn open_path(&self, owner: i64, storage: &StorageRow, rel: &RelPath) -> Result<(PathBuf, FileEntry), Error> {
+    pub fn open_path(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        rel: &RelPath,
+    ) -> Result<(PathBuf, FileEntry), Error> {
         let entry = self.stat(owner, storage, rel)?;
         if entry.is_dir {
             return Err(Error::Invalid("not a file".into()));
@@ -254,7 +329,12 @@ impl Store {
 
     // ----- writing -----
 
-    pub fn mkdir(&self, owner: i64, storage: &StorageRow, rel: &RelPath) -> Result<FileEntry, Error> {
+    pub fn mkdir(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        rel: &RelPath,
+    ) -> Result<FileEntry, Error> {
         if rel.is_root() {
             return Err(Error::BadPath);
         }
@@ -271,7 +351,9 @@ impl Store {
                     Error::Io(err)
                 }
             })?;
-            let etag = self.db.next_file_etag(owner, storage.id, rel.as_str(), true)?;
+            let etag = self
+                .db
+                .next_file_etag(owner, storage.id, rel.as_str(), true)?;
             return Ok(entry_of(rel, true, 0, &etag, storage));
         }
         let client = self.s3_client(storage)?;
@@ -280,12 +362,20 @@ impl Store {
             return Err(Error::Exists);
         }
         self.s3call(client.put_bytes(&format!("{key}/"), b""))?;
-        let etag = self.db.next_file_etag(owner, storage.id, rel.as_str(), true)?;
+        let etag = self
+            .db
+            .next_file_etag(owner, storage.id, rel.as_str(), true)?;
         Ok(entry_of(rel, true, 0, &etag, storage))
     }
 
     /// `Ok(())` when a file or folder already sits at `rel` on the bucket.
-    fn s3_exists(&self, client: &S3Client, storage: &StorageRow, owner: i64, rel: &RelPath) -> Result<bool, Error> {
+    fn s3_exists(
+        &self,
+        client: &S3Client,
+        storage: &StorageRow,
+        owner: i64,
+        rel: &RelPath,
+    ) -> Result<bool, Error> {
         let key = Self::key_of(storage, owner, rel);
         if self.s3call(client.head(&key))?.is_some() {
             return Ok(true);
@@ -298,7 +388,14 @@ impl Store {
         Ok(!folders.is_empty() || objects.iter().any(|object| object.key != format!("{key}/")))
     }
 
-    pub fn write_file(&self, owner: i64, storage: &StorageRow, rel: &RelPath, tmp: &Path, if_match: Option<&str>) -> Result<FileEntry, Error> {
+    pub fn write_file(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        rel: &RelPath,
+        tmp: &Path,
+        if_match: Option<&str>,
+    ) -> Result<FileEntry, Error> {
         if rel.is_root() {
             return Err(Error::BadPath);
         }
@@ -347,7 +444,8 @@ impl Store {
         self.s3call(client.put_file(&key, tmp))?;
         let rev = current.map(|m| m.rev.saturating_add(1)).unwrap_or(1);
         let etag = mint_etag(rev);
-        self.db.upsert_meta(owner, storage.id, rel.as_str(), false, rev, &etag)?;
+        self.db
+            .upsert_meta(owner, storage.id, rel.as_str(), false, rev, &etag)?;
         Ok(entry_of(rel, false, size, &etag, storage))
     }
 
@@ -367,9 +465,14 @@ impl Store {
                         // Parallel uploads into the same new folder race here: losing is fine.
                         match fs::create_dir(&dest) {
                             Ok(()) => {
-                                self.db.next_file_etag(owner, storage.id, at.as_str(), true)?;
+                                self.db
+                                    .next_file_etag(owner, storage.id, at.as_str(), true)?;
                             }
-                            Err(err) if err.kind() == io::ErrorKind::AlreadyExists && fs::symlink_metadata(&dest).map(|m| m.is_dir()).unwrap_or(false) => {}
+                            Err(err)
+                                if err.kind() == io::ErrorKind::AlreadyExists
+                                    && fs::symlink_metadata(&dest)
+                                        .map(|m| m.is_dir())
+                                        .unwrap_or(false) => {}
                             Err(err) => return Err(Error::Io(err)),
                         }
                     }
@@ -389,7 +492,8 @@ impl Store {
             // Losing the race against a parallel upload is fine: the marker then exists.
             match self.s3call(client.put_bytes(&marker, b"")) {
                 Ok(()) => {
-                    self.db.next_file_etag(owner, storage.id, at.as_str(), true)?;
+                    self.db
+                        .next_file_etag(owner, storage.id, at.as_str(), true)?;
                 }
                 Err(Error::Exists) => {}
                 Err(err) => return Err(err),
@@ -399,7 +503,13 @@ impl Store {
     }
 
     /// `name` if nothing in `dir` has it, else `name (1)`, `name (2)`… (before the extension).
-    pub fn free_name(&self, owner: i64, storage: &StorageRow, dir: &RelPath, name: &str) -> Result<String, Error> {
+    pub fn free_name(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        dir: &RelPath,
+        name: &str,
+    ) -> Result<String, Error> {
         let (base, ext) = match name.rfind('.') {
             Some(at) if at > 0 => (&name[..at], &name[at..]),
             _ => (name, ""),
@@ -424,13 +534,26 @@ impl Store {
 
     // ----- moving and copying -----
 
-    pub fn rename(&self, owner: i64, storage: &StorageRow, from: &RelPath, new_name: &str) -> Result<FileEntry, Error> {
+    pub fn rename(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        from: &RelPath,
+        new_name: &str,
+    ) -> Result<FileEntry, Error> {
         let name = single_name(new_name)?;
         let dest = from.parent().join_name(&name)?;
         self.move_to(owner, storage, from, &dest)
     }
 
-    pub fn move_into(&self, owner: i64, storage: &StorageRow, from: &RelPath, to_dir: &RelPath, name: Option<&str>) -> Result<FileEntry, Error> {
+    pub fn move_into(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        from: &RelPath,
+        to_dir: &RelPath,
+        name: Option<&str>,
+    ) -> Result<FileEntry, Error> {
         let name = match name {
             Some(name) => single_name(name)?,
             None => from.name().ok_or(Error::BadPath)?.to_string(),
@@ -439,7 +562,13 @@ impl Store {
         self.move_to(owner, storage, from, &dest)
     }
 
-    fn move_to(&self, owner: i64, storage: &StorageRow, from: &RelPath, dest: &RelPath) -> Result<FileEntry, Error> {
+    fn move_to(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        from: &RelPath,
+        dest: &RelPath,
+    ) -> Result<FileEntry, Error> {
         if from.is_root() || dest.is_root() {
             return Err(Error::BadPath);
         }
@@ -454,10 +583,15 @@ impl Store {
                 return Err(Error::Exists);
             }
             fs::rename(&src, &dst)?;
-            self.db.rewrite_meta_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
-            self.db.rewrite_share_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
-            self.db.rewrite_star_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
-            let etag = self.db.ensure_etag(owner, storage.id, dest.as_str(), meta.is_dir())?;
+            self.db
+                .rewrite_meta_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
+            self.db
+                .rewrite_share_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
+            self.db
+                .rewrite_star_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
+            let etag = self
+                .db
+                .ensure_etag(owner, storage.id, dest.as_str(), meta.is_dir())?;
             let size = if meta.is_dir() { 0 } else { meta.len() };
             return Ok(entry_of(dest, meta.is_dir(), size, &etag, storage));
         }
@@ -467,22 +601,38 @@ impl Store {
             return Err(Error::Exists);
         }
         self.s3_clone_tree(&client, storage, owner, from, dest, &entry, true)?;
-        self.db.rewrite_meta_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
-        self.db.rewrite_share_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
-        self.db.rewrite_star_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
-        let etag = self.db.ensure_etag(owner, storage.id, dest.as_str(), entry.is_dir)?;
+        self.db
+            .rewrite_meta_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
+        self.db
+            .rewrite_share_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
+        self.db
+            .rewrite_star_prefix(owner, storage.id, from.as_str(), dest.as_str())?;
+        let etag = self
+            .db
+            .ensure_etag(owner, storage.id, dest.as_str(), entry.is_dir)?;
         Ok(entry_of(dest, entry.is_dir, entry.size, &etag, storage))
     }
 
     /// Copies every object under `from` to `dest`, deleting the originals when `move` is set.
     #[allow(clippy::too_many_arguments)]
-    fn s3_clone_tree(&self, client: &S3Client, storage: &StorageRow, owner: i64, from: &RelPath, dest: &RelPath, entry: &FileEntry, delete: bool) -> Result<(), Error> {
+    fn s3_clone_tree(
+        &self,
+        client: &S3Client,
+        storage: &StorageRow,
+        owner: i64,
+        from: &RelPath,
+        dest: &RelPath,
+        entry: &FileEntry,
+        delete: bool,
+    ) -> Result<(), Error> {
         if entry.is_dir {
             let src_base = Self::dir_prefix(storage, owner, from);
             let dest_base = Self::dir_prefix(storage, owner, dest);
             let objects = self.s3call(client.list_all(&src_base))?;
             if objects.len() > OBJECT_LIMIT {
-                return Err(Error::Invalid("this folder holds too many items to move or copy".into()));
+                return Err(Error::Invalid(
+                    "this folder holds too many items to move or copy".into(),
+                ));
             }
             // An empty folder has no objects, only its marker: carry it across.
             let empty = objects.is_empty();
@@ -508,7 +658,14 @@ impl Store {
         Ok(())
     }
 
-    pub fn copy(&self, owner: i64, storage: &StorageRow, from: &RelPath, to_dir: &RelPath, name: Option<&str>) -> Result<FileEntry, Error> {
+    pub fn copy(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        from: &RelPath,
+        to_dir: &RelPath,
+        name: Option<&str>,
+    ) -> Result<FileEntry, Error> {
         if from.is_root() {
             return Err(Error::BadPath);
         }
@@ -529,8 +686,14 @@ impl Store {
             }
             copy_tree(&src, &dst)?;
             index_new_tree(&self.db, owner, storage.id, &dest, &dst)?;
-            let etag = self.db.ensure_etag(owner, storage.id, dest.as_str(), meta.is_dir())?;
-            let size = if meta.is_dir() { 0 } else { fs::metadata(&dst)?.len() };
+            let etag = self
+                .db
+                .ensure_etag(owner, storage.id, dest.as_str(), meta.is_dir())?;
+            let size = if meta.is_dir() {
+                0
+            } else {
+                fs::metadata(&dst)?.len()
+            };
             return Ok(entry_of(&dest, meta.is_dir(), size, &etag, storage));
         }
         let client = self.s3_client(storage)?;
@@ -539,12 +702,22 @@ impl Store {
             return Err(Error::Exists);
         }
         self.s3_clone_tree(&client, storage, owner, from, &dest, &entry, false)?;
-        let etag = self.db.ensure_etag(owner, storage.id, dest.as_str(), entry.is_dir)?;
+        let etag = self
+            .db
+            .ensure_etag(owner, storage.id, dest.as_str(), entry.is_dir)?;
         Ok(entry_of(&dest, entry.is_dir, entry.size, &etag, storage))
     }
 
     /// Copies between two different storages through scratch files on the server's disk.
-    pub fn copy_between(&self, owner: i64, from_storage: &StorageRow, from: &RelPath, to_storage: &StorageRow, to_dir: &RelPath, name: Option<&str>) -> Result<FileEntry, Error> {
+    pub fn copy_between(
+        &self,
+        owner: i64,
+        from_storage: &StorageRow,
+        from: &RelPath,
+        to_storage: &StorageRow,
+        to_dir: &RelPath,
+        name: Option<&str>,
+    ) -> Result<FileEntry, Error> {
         if from.is_root() {
             return Err(Error::BadPath);
         }
@@ -588,7 +761,12 @@ impl Store {
     }
 
     /// `(relative path under `from`, is_dir, size)` for everything inside a folder.
-    pub(crate) fn enumerate(&self, owner: i64, storage: &StorageRow, dir: &RelPath) -> Result<Vec<(String, bool, u64)>, Error> {
+    pub(crate) fn enumerate(
+        &self,
+        owner: i64,
+        storage: &StorageRow,
+        dir: &RelPath,
+    ) -> Result<Vec<(String, bool, u64)>, Error> {
         let mut out = Vec::new();
         if Self::is_local(storage) {
             let root = self.ensure_home(owner)?;
@@ -608,7 +786,11 @@ impl Store {
                     if meta.file_type().is_symlink() {
                         continue;
                     }
-                    let child = if rel.is_empty() { name } else { format!("{rel}/{name}") };
+                    let child = if rel.is_empty() {
+                        name
+                    } else {
+                        format!("{rel}/{name}")
+                    };
                     if meta.is_dir() {
                         out.push((child.clone(), true, 0));
                         stack.push((item.path(), child));
@@ -616,7 +798,9 @@ impl Store {
                         out.push((child, false, meta.len()));
                     }
                     if out.len() > OBJECT_LIMIT {
-                        return Err(Error::Invalid("this folder holds too many items to copy".into()));
+                        return Err(Error::Invalid(
+                            "this folder holds too many items to copy".into(),
+                        ));
                     }
                 }
             }
@@ -627,7 +811,9 @@ impl Store {
                 if object.key.ends_with('/') {
                     continue;
                 }
-                let Some(rest) = object.key.strip_prefix(&base) else { continue };
+                let Some(rest) = object.key.strip_prefix(&base) else {
+                    continue;
+                };
                 if rest.is_empty() {
                     continue;
                 }
@@ -638,7 +824,9 @@ impl Store {
                 }
                 out.push((rest.to_string(), false, object.size));
                 if out.len() > OBJECT_LIMIT {
-                    return Err(Error::Invalid("this folder holds too many items to copy".into()));
+                    return Err(Error::Invalid(
+                        "this folder holds too many items to copy".into(),
+                    ));
                 }
             }
         }
@@ -646,7 +834,14 @@ impl Store {
     }
 
     /// One file across storages, through a scratch file on the server's disk.
-    fn transfer_file(&self, owner: i64, from_storage: &StorageRow, from: &RelPath, to_storage: &StorageRow, dest: &RelPath) -> Result<(), Error> {
+    fn transfer_file(
+        &self,
+        owner: i64,
+        from_storage: &StorageRow,
+        from: &RelPath,
+        to_storage: &StorageRow,
+        dest: &RelPath,
+    ) -> Result<(), Error> {
         let (scratch, keep) = if Self::is_local(from_storage) {
             let root = self.ensure_home(owner)?;
             let (path, _) = contained_existing(&root, from)?;
@@ -660,7 +855,8 @@ impl Store {
             let dest_path = contained_parent(&root, dest)?;
             match fs::copy(&scratch, &dest_path) {
                 Ok(_) => {
-                    self.db.next_file_etag(owner, to_storage.id, dest.as_str(), false)?;
+                    self.db
+                        .next_file_etag(owner, to_storage.id, dest.as_str(), false)?;
                     Ok(())
                 }
                 Err(err) => Err(Error::Io(err)),
@@ -668,7 +864,8 @@ impl Store {
         } else {
             let client = self.s3_client(to_storage)?;
             self.s3call(client.put_file(&Self::key_of(to_storage, owner, dest), &scratch))?;
-            self.db.next_file_etag(owner, to_storage.id, dest.as_str(), false)?;
+            self.db
+                .next_file_etag(owner, to_storage.id, dest.as_str(), false)?;
             Ok(())
         };
         if keep {
@@ -691,8 +888,20 @@ impl Store {
             let bucket = self.trash_root.join(owner.to_string()).join(&id);
             fs::create_dir_all(&bucket)?;
             fs::rename(&src, bucket.join(name))?;
-            let size = if meta.is_dir() { tree_size(&bucket) } else { meta.len() };
-            self.db.insert_trash(&id, owner, storage.id, rel.as_str(), name, meta.is_dir(), size)?;
+            let size = if meta.is_dir() {
+                tree_size(&bucket)
+            } else {
+                meta.len()
+            };
+            self.db.insert_trash(
+                &id,
+                owner,
+                storage.id,
+                rel.as_str(),
+                name,
+                meta.is_dir(),
+                size,
+            )?;
             self.db.delete_meta_tree(owner, storage.id, rel.as_str())?;
             self.db.delete_share_tree(owner, storage.id, rel.as_str())?;
             self.db.delete_star_tree(owner, storage.id, rel.as_str())?;
@@ -706,7 +915,9 @@ impl Store {
             let src_base = Self::dir_prefix(storage, owner, rel);
             let objects = self.s3call(client.list_all(&src_base))?;
             if objects.len() > OBJECT_LIMIT {
-                return Err(Error::Invalid("this folder holds too many items to trash".into()));
+                return Err(Error::Invalid(
+                    "this folder holds too many items to trash".into(),
+                ));
             }
             let mut total = 0u64;
             for object in objects {
@@ -723,7 +934,15 @@ impl Store {
             self.s3call(client.delete_object(&src_key))?;
             entry.size
         };
-        self.db.insert_trash(&id, owner, storage.id, rel.as_str(), name, entry.is_dir, size)?;
+        self.db.insert_trash(
+            &id,
+            owner,
+            storage.id,
+            rel.as_str(),
+            name,
+            entry.is_dir,
+            size,
+        )?;
         self.db.delete_meta_tree(owner, storage.id, rel.as_str())?;
         self.db.delete_share_tree(owner, storage.id, rel.as_str())?;
         self.db.delete_star_tree(owner, storage.id, rel.as_str())?;
@@ -732,7 +951,10 @@ impl Store {
 
     pub fn restore(&self, owner: i64, id: &str) -> Result<FileEntry, Error> {
         let row = self.db.trash(owner, id)?.ok_or(Error::NotFound)?;
-        let storage = self.db.get_storage(row.storage_id)?.ok_or(Error::NotFound)?;
+        let storage = self
+            .db
+            .get_storage(row.storage_id)?
+            .ok_or(Error::NotFound)?;
         let rel = RelPath::parse(&row.original_path)?;
         if Self::is_local(&storage) {
             let root = self.ensure_home(owner)?;
@@ -743,17 +965,28 @@ impl Store {
             // The name may have been taken again since (a file saved over it, or the same name
             // uploaded): the item comes back beside it as `name (1)` rather than not at all.
             let rel = if contained_parent(&root, &rel)?.exists() {
-                rel.parent().join_name(&self.free_name(owner, &storage, &rel.parent(), &row.name)?)?
+                rel.parent().join_name(&self.free_name(
+                    owner,
+                    &storage,
+                    &rel.parent(),
+                    &row.name,
+                )?)?
             } else {
                 rel
             };
             let dest = contained_parent(&root, &rel)?;
-            let src = self.trash_root.join(owner.to_string()).join(id).join(&row.name);
+            let src = self
+                .trash_root
+                .join(owner.to_string())
+                .join(id)
+                .join(&row.name);
             fs::rename(&src, &dest)?;
             let _ = fs::remove_dir_all(self.trash_root.join(owner.to_string()).join(id));
             self.db.delete_trash(owner, id)?;
             index_new_tree(&self.db, owner, storage.id, &rel, &dest)?;
-            let etag = self.db.ensure_etag(owner, storage.id, rel.as_str(), row.is_dir)?;
+            let etag = self
+                .db
+                .ensure_etag(owner, storage.id, rel.as_str(), row.is_dir)?;
             return Ok(entry_of(&rel, row.is_dir, row.size, &etag, &storage));
         }
         let client = self.s3_client(&storage)?;
@@ -764,13 +997,20 @@ impl Store {
         }
         // The name may have been taken again since: come back beside it as `name (1)`.
         let top = match self.stat(owner, &storage, &rel) {
-            Ok(_) => rel.parent().join_name(&self.free_name(owner, &storage, &rel.parent(), &row.name)?)?,
+            Ok(_) => rel.parent().join_name(&self.free_name(
+                owner,
+                &storage,
+                &rel.parent(),
+                &row.name,
+            )?)?,
             Err(Error::NotFound) => rel,
             Err(err) => return Err(err),
         };
         let top_prefix = Self::key_of(&storage, owner, &top);
         for object in &objects {
-            let Some(rest) = object.key.strip_prefix(&trash_prefix) else { continue };
+            let Some(rest) = object.key.strip_prefix(&trash_prefix) else {
+                continue;
+            };
             let dest_key = if row.is_dir {
                 // `name` itself is replaced by the (possibly renamed) destination.
                 let inner = rest.strip_prefix(&row.name).unwrap_or_default();
@@ -782,13 +1022,18 @@ impl Store {
         }
         self.s3call(client.delete_prefix(&trash_prefix))?;
         self.db.delete_trash(owner, id)?;
-        let etag = self.db.next_file_etag(owner, storage.id, top.as_str(), row.is_dir)?;
+        let etag = self
+            .db
+            .next_file_etag(owner, storage.id, top.as_str(), row.is_dir)?;
         Ok(entry_of(&top, row.is_dir, row.size, &etag, &storage))
     }
 
     pub fn purge(&self, owner: i64, id: &str) -> Result<(), Error> {
         let row = self.db.trash(owner, id)?.ok_or(Error::NotFound)?;
-        let storage = self.db.get_storage(row.storage_id)?.ok_or(Error::NotFound)?;
+        let storage = self
+            .db
+            .get_storage(row.storage_id)?
+            .ok_or(Error::NotFound)?;
         if Self::is_local(&storage) {
             let dir = self.trash_root.join(owner.to_string()).join(id);
             if dir.exists() {
@@ -819,7 +1064,13 @@ impl Store {
     }
 }
 
-pub(crate) fn entry_of(rel: &RelPath, is_dir: bool, size: u64, etag: &str, storage: &StorageRow) -> FileEntry {
+pub(crate) fn entry_of(
+    rel: &RelPath,
+    is_dir: bool,
+    size: u64,
+    etag: &str,
+    storage: &StorageRow,
+) -> FileEntry {
     FileEntry {
         name: rel.name().unwrap_or("").to_string(),
         path: rel.as_str().to_string(),
@@ -829,7 +1080,11 @@ pub(crate) fn entry_of(rel: &RelPath, is_dir: bool, size: u64, etag: &str, stora
         modified: paths::now_secs(),
         rev: artcraft_cloud_types::rev_from_etag(etag),
         storage_id: storage.id,
-        storage_name: if storage.kind == "local" { None } else { Some(storage.name.clone()) },
+        storage_name: if storage.kind == "local" {
+            None
+        } else {
+            Some(storage.name.clone())
+        },
     }
 }
 
@@ -850,7 +1105,13 @@ fn copy_tree(src: &Path, dst: &Path) -> Result<(), Error> {
     Ok(())
 }
 
-fn index_new_tree(db: &Db, owner: i64, storage_id: i64, rel: &RelPath, disk: &Path) -> Result<(), Error> {
+fn index_new_tree(
+    db: &Db,
+    owner: i64,
+    storage_id: i64,
+    rel: &RelPath,
+    disk: &Path,
+) -> Result<(), Error> {
     let meta = fs::symlink_metadata(disk)?;
     if meta.file_type().is_symlink() {
         return Ok(());

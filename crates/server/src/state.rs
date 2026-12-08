@@ -26,7 +26,8 @@ pub struct AppState {
     pub dummy_hash: Arc<String>,
     pub registry: Arc<crate::registry::RegistryStore>,
     /// Installs and updates started from the Apps page, by app id.
-    pub app_jobs: Arc<std::sync::Mutex<std::collections::HashMap<String, artcraft_cloud_types::AppJob>>>,
+    pub app_jobs:
+        Arc<std::sync::Mutex<std::collections::HashMap<String, artcraft_cloud_types::AppJob>>>,
     pub capabilities: Arc<crate::capability::CapabilityStore>,
     pub dav_locks: Arc<DavLocks>,
     /// The update or rollback started from the Updates page.
@@ -67,7 +68,13 @@ pub fn bootstrap(config: &Config) -> Result<Boot, Error> {
     // answer over HTTPS, which needs somewhere to await the responses. ManuallyDrop keeps it
     // alive for the whole process (store.rs): shutting a runtime down from inside another
     // runtime's context would panic.
-    let rt = std::mem::ManuallyDrop::new(Arc::new(tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().build().map_err(|err| Error::Invalid(format!("could not start the storage runtime: {err}")))?));
+    let rt = std::mem::ManuallyDrop::new(Arc::new(
+        tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(2)
+            .enable_all()
+            .build()
+            .map_err(|err| Error::Invalid(format!("could not start the storage runtime: {err}")))?,
+    ));
     let dummy_hash = Arc::new(hash_password(
         "artcraft-cloud-timing-pad",
         config.argon_memory_kib,
@@ -93,7 +100,12 @@ pub fn bootstrap(config: &Config) -> Result<Boot, Error> {
             None => (generate_password(), true),
         };
         let display = display_name_of(None, &username)?;
-        let hash = hash_password(&password, config.argon_memory_kib, config.argon_time, config.argon_parallelism)?;
+        let hash = hash_password(
+            &password,
+            config.argon_memory_kib,
+            config.argon_time,
+            config.argon_parallelism,
+        )?;
         let admin = db.insert_user(&username, &hash, "admin", &display)?;
         store.ensure_home(admin.id)?;
         if was_generated {
@@ -112,14 +124,20 @@ pub fn bootstrap(config: &Config) -> Result<Boot, Error> {
         throttle: Arc::new(Throttle::default()),
         basic_cache: Arc::new(BasicCache::default()),
         dummy_hash,
-        registry: Arc::new(crate::registry::RegistryStore::new(&config.data_dir, config.registry.clone())),
+        registry: Arc::new(crate::registry::RegistryStore::new(
+            &config.data_dir,
+            config.registry.clone(),
+        )),
         app_jobs: Arc::default(),
         capabilities: Arc::new(crate::capability::CapabilityStore::new()),
         dav_locks: Arc::new(DavLocks::default()),
         update_job: Arc::default(),
         auto_update_busy: Arc::default(),
     };
-    Ok(Boot { state, generated_admin_password: generated })
+    Ok(Boot {
+        state,
+        generated_admin_password: generated,
+    })
 }
 
 fn load_secret(data: &Path) -> Result<Vec<u8>, Error> {
@@ -152,7 +170,9 @@ pub(crate) fn generate_password() -> String {
     const ALPHABET: &[u8] = b"abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let mut raw = [0u8; 20];
     rand::rngs::OsRng.fill_bytes(&mut raw);
-    raw.into_iter().map(|byte| ALPHABET[(byte as usize) % ALPHABET.len()] as char).collect()
+    raw.into_iter()
+        .map(|byte| ALPHABET[(byte as usize) % ALPHABET.len()] as char)
+        .collect()
 }
 
 pub fn print_generated_password(password: &str) {

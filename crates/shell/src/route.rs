@@ -81,7 +81,9 @@ impl Route {
             Some("people") => Route::People,
             Some("storages") => Route::Storages,
             Some("admin") if segments.get(1).map(String::as_str) == Some("apps") => Route::Apps,
-            Some("admin") if segments.get(1).map(String::as_str) == Some("updates") => Route::Updates,
+            Some("admin") if segments.get(1).map(String::as_str) == Some("updates") => {
+                Route::Updates
+            }
             Some("mail") => Route::Mail,
             Some("settings") => Route::Settings,
             Some("connect") => Route::Connect,

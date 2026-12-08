@@ -217,7 +217,9 @@ impl Db {
         conn.pragma_update(None, "synchronous", "NORMAL")?;
         conn.execute_batch(SCHEMA)?;
         migrate(&conn)?;
-        Ok(Self { conn: Arc::new(Mutex::new(conn)) })
+        Ok(Self {
+            conn: Arc::new(Mutex::new(conn)),
+        })
     }
 
     fn with<T>(&self, f: impl FnOnce(&Connection) -> Result<T, Error>) -> Result<T, Error> {
@@ -227,7 +229,10 @@ impl Db {
 
     /// Run `f` while the database mutex is held. File renames that must stay
     /// in lock-step with an etag update use this.
-    pub fn with_conn<T>(&self, f: impl FnOnce(&Connection) -> Result<T, Error>) -> Result<T, Error> {
+    pub fn with_conn<T>(
+        &self,
+        f: impl FnOnce(&Connection) -> Result<T, Error>,
+    ) -> Result<T, Error> {
         self.with(f)
     }
 
@@ -235,7 +240,13 @@ impl Db {
         self.with(|c| Ok(c.query_row("SELECT COUNT(*) FROM users", [], |row| row.get(0))?))
     }
 
-    pub fn insert_user(&self, username: &str, password_hash: &str, role: &str, display_name: &str) -> Result<Account, Error> {
+    pub fn insert_user(
+        &self,
+        username: &str,
+        password_hash: &str,
+        role: &str,
+        display_name: &str,
+    ) -> Result<Account, Error> {
         self.with(|c| {
             let default_storage: Option<i64> = c
                 .query_row(
@@ -320,7 +331,10 @@ impl Db {
 
     pub fn set_disabled(&self, id: i64, disabled: bool) -> Result<(), Error> {
         self.with(|c| {
-            let changed = c.execute("UPDATE users SET disabled = ?1 WHERE id = ?2", params![disabled as i64, id])?;
+            let changed = c.execute(
+                "UPDATE users SET disabled = ?1 WHERE id = ?2",
+                params![disabled as i64, id],
+            )?;
             if changed == 0 {
                 return Err(Error::NotFound);
             }
@@ -333,7 +347,10 @@ impl Db {
 
     pub fn set_password(&self, id: i64, password_hash: &str) -> Result<(), Error> {
         self.with(|c| {
-            let changed = c.execute("UPDATE users SET password_hash = ?1 WHERE id = ?2", params![password_hash, id])?;
+            let changed = c.execute(
+                "UPDATE users SET password_hash = ?1 WHERE id = ?2",
+                params![password_hash, id],
+            )?;
             if changed == 0 {
                 return Err(Error::NotFound);
             }
@@ -350,12 +367,19 @@ impl Db {
                 "SELECT id, user_id, name, password_hash, created_at, last_used_at
                  FROM webdav_passwords WHERE user_id = ?1 ORDER BY created_at, id",
             )?;
-            let rows = stmt.query_map(params![user_id], webdav_password_row)?.collect::<Result<Vec<_>, _>>()?;
+            let rows = stmt
+                .query_map(params![user_id], webdav_password_row)?
+                .collect::<Result<Vec<_>, _>>()?;
             Ok(rows)
         })
     }
 
-    pub fn insert_webdav_password(&self, user_id: i64, name: &str, password_hash: &str) -> Result<WebDavPasswordRow, Error> {
+    pub fn insert_webdav_password(
+        &self,
+        user_id: i64,
+        name: &str,
+        password_hash: &str,
+    ) -> Result<WebDavPasswordRow, Error> {
         self.with(|c| {
             let count: i64 = c.query_row("SELECT COUNT(*) FROM webdav_passwords WHERE user_id = ?1", params![user_id], |row| row.get(0))?;
             if count >= Self::WEBDAV_PASSWORD_LIMIT as i64 {
@@ -373,29 +397,54 @@ impl Db {
 
     pub fn delete_webdav_password(&self, user_id: i64, id: i64) -> Result<(), Error> {
         self.with(|c| {
-            let changed = c.execute("DELETE FROM webdav_passwords WHERE id = ?1 AND user_id = ?2", params![id, user_id])?;
-            if changed == 0 { Err(Error::NotFound) } else { Ok(()) }
+            let changed = c.execute(
+                "DELETE FROM webdav_passwords WHERE id = ?1 AND user_id = ?2",
+                params![id, user_id],
+            )?;
+            if changed == 0 {
+                Err(Error::NotFound)
+            } else {
+                Ok(())
+            }
         })
     }
 
     pub fn touch_webdav_password(&self, id: i64) -> Result<(), Error> {
         self.with(|c| {
-            c.execute("UPDATE webdav_passwords SET last_used_at = ?1 WHERE id = ?2", params![now_secs(), id])?;
+            c.execute(
+                "UPDATE webdav_passwords SET last_used_at = ?1 WHERE id = ?2",
+                params![now_secs(), id],
+            )?;
             Ok(())
         })
     }
 
     pub fn user_email(&self, id: i64) -> Result<Option<String>, Error> {
-        self.with(|c| Ok(c.query_row("SELECT email FROM users WHERE id = ?1", params![id], |row| row.get::<_, Option<String>>(0)).optional()?.flatten()))
+        self.with(|c| {
+            Ok(c.query_row(
+                "SELECT email FROM users WHERE id = ?1",
+                params![id],
+                |row| row.get::<_, Option<String>>(0),
+            )
+            .optional()?
+            .flatten())
+        })
     }
 
     /// Set or clear a user's email. `Exists` when another user has it.
     pub fn set_user_email(&self, id: i64, email: Option<&str>) -> Result<(), Error> {
         self.with(|c| {
-            match c.execute("UPDATE users SET email = ?1 WHERE id = ?2", params![email, id]) {
+            match c.execute(
+                "UPDATE users SET email = ?1 WHERE id = ?2",
+                params![email, id],
+            ) {
                 Ok(0) => Err(Error::NotFound),
                 Ok(_) => Ok(()),
-                Err(rusqlite::Error::SqliteFailure(err, _)) if err.code == rusqlite::ErrorCode::ConstraintViolation => Err(Error::Exists),
+                Err(rusqlite::Error::SqliteFailure(err, _))
+                    if err.code == rusqlite::ErrorCode::ConstraintViolation =>
+                {
+                    Err(Error::Exists)
+                }
                 Err(err) => Err(err.into()),
             }
         })
@@ -446,14 +495,22 @@ impl Db {
 
     pub fn mailbox(&self, user_id: i64) -> Result<Option<MailboxRow>, Error> {
         self.with(|c| {
-            c.query_row(&format!("SELECT {MAILBOX_COLUMNS} FROM mailboxes WHERE user_id = ?1"), params![user_id], mailbox_row).optional().map_err(Error::from)
+            c.query_row(
+                &format!("SELECT {MAILBOX_COLUMNS} FROM mailboxes WHERE user_id = ?1"),
+                params![user_id],
+                mailbox_row,
+            )
+            .optional()
+            .map_err(Error::from)
         })
     }
 
     /// Mailboxes with a password change waiting for the mail server.
     pub fn mailboxes_to_retry(&self) -> Result<Vec<MailboxRow>, Error> {
         self.with(|c| {
-            let mut stmt = c.prepare(&format!("SELECT {MAILBOX_COLUMNS} FROM mailboxes WHERE pending_secret IS NOT NULL"))?;
+            let mut stmt = c.prepare(&format!(
+                "SELECT {MAILBOX_COLUMNS} FROM mailboxes WHERE pending_secret IS NOT NULL"
+            ))?;
             let rows = stmt.query_map([], mailbox_row)?;
             Ok(rows.collect::<Result<_, _>>()?)
         })
@@ -479,13 +536,21 @@ impl Db {
 
     pub fn mailbox_access_failed(&self, user_id: i64, error: &str) -> Result<(), Error> {
         self.with(|c| {
-            c.execute("UPDATE mailboxes SET access_error = ?2 WHERE user_id = ?1", params![user_id, error])?;
+            c.execute(
+                "UPDATE mailboxes SET access_error = ?2 WHERE user_id = ?1",
+                params![user_id, error],
+            )?;
             Ok(())
         })
     }
 
     /// The proxy now signs in with an app password.
-    pub fn set_mailbox_proxy(&self, user_id: i64, secret: &[u8], proxy_id: &str) -> Result<(), Error> {
+    pub fn set_mailbox_proxy(
+        &self,
+        user_id: i64,
+        secret: &[u8],
+        proxy_id: &str,
+    ) -> Result<(), Error> {
         self.with(|c| {
             c.execute("UPDATE mailboxes SET secret = ?2, proxy_kind = 'app', proxy_id = ?3 WHERE user_id = ?1", params![user_id, secret, proxy_id])?;
             Ok(())
@@ -504,7 +569,13 @@ impl Db {
     }
 
     /// The update did not reach the server; keep `pending` (sealed) for a retry, or `None` to stop.
-    pub fn mailbox_sync_failed(&self, user_id: i64, error: &str, pending: Option<&[u8]>, attempts: i64) -> Result<(), Error> {
+    pub fn mailbox_sync_failed(
+        &self,
+        user_id: i64,
+        error: &str,
+        pending: Option<&[u8]>,
+        attempts: i64,
+    ) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
                 "UPDATE mailboxes SET password_sync = 'failed', sync_error = ?2, pending_secret = ?3, sync_attempts = ?4 WHERE user_id = ?1",
@@ -528,11 +599,19 @@ impl Db {
     }
 
     pub fn unlink_mailbox(&self, user_id: i64) -> Result<bool, Error> {
-        self.with(|c| Ok(c.execute("DELETE FROM mailboxes WHERE user_id = ?1", params![user_id])? > 0))
+        self.with(|c| {
+            Ok(c.execute("DELETE FROM mailboxes WHERE user_id = ?1", params![user_id])? > 0)
+        })
     }
 
     pub fn enabled_admin_count(&self) -> Result<i64, Error> {
-        self.with(|c| Ok(c.query_row("SELECT COUNT(*) FROM users WHERE role = 'admin' AND disabled = 0", [], |row| row.get(0))?))
+        self.with(|c| {
+            Ok(c.query_row(
+                "SELECT COUNT(*) FROM users WHERE role = 'admin' AND disabled = 0",
+                [],
+                |row| row.get(0),
+            )?)
+        })
     }
 
     pub fn insert_session(&self, token: &str, user_id: i64, ttl: i64) -> Result<(), Error> {
@@ -743,8 +822,11 @@ impl Db {
 
     pub fn delete_storage(&self, id: i64) -> Result<(), Error> {
         if id == LOCAL_STORAGE_ID {
-            return Err(Error::Invalid("the built-in server disk storage cannot be deleted".into()));
-        }        self.with(|c| {
+            return Err(Error::Invalid(
+                "the built-in server disk storage cannot be deleted".into(),
+            ));
+        }
+        self.with(|c| {
             let changed = c.execute("DELETE FROM storages WHERE id = ?1", params![id])?;
             if changed == 0 {
                 return Err(Error::NotFound);
@@ -754,9 +836,16 @@ impl Db {
             c.execute("DELETE FROM trash WHERE storage_id = ?1", params![id])?;
             c.execute("DELETE FROM shares WHERE storage_id = ?1", params![id])?;
             // If we deleted the default storage, fall back to local storage.
-            let has_default: bool = c.query_row("SELECT EXISTS(SELECT 1 FROM storages WHERE is_default = 1)", [], |r| r.get(0))?;
+            let has_default: bool = c.query_row(
+                "SELECT EXISTS(SELECT 1 FROM storages WHERE is_default = 1)",
+                [],
+                |r| r.get(0),
+            )?;
             if !has_default {
-                c.execute("UPDATE storages SET is_default = 1 WHERE id = ?1", params![LOCAL_STORAGE_ID])?;
+                c.execute(
+                    "UPDATE storages SET is_default = 1 WHERE id = ?1",
+                    params![LOCAL_STORAGE_ID],
+                )?;
             }
             Ok(())
         })
@@ -764,7 +853,9 @@ impl Db {
 
     pub fn storage_users(&self, storage_id: i64) -> Result<Vec<i64>, Error> {
         self.with(|c| {
-            let mut stmt = c.prepare("SELECT user_id FROM storage_access WHERE storage_id = ?1 ORDER BY user_id")?;
+            let mut stmt = c.prepare(
+                "SELECT user_id FROM storage_access WHERE storage_id = ?1 ORDER BY user_id",
+            )?;
             let rows = stmt.query_map(params![storage_id], |r| r.get(0))?;
             rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
         })
@@ -772,13 +863,23 @@ impl Db {
 
     pub fn set_storage_users(&self, storage_id: i64, user_ids: &[i64]) -> Result<(), Error> {
         self.with(|c| {
-            let exists: bool = c.query_row("SELECT EXISTS(SELECT 1 FROM storages WHERE id = ?1)", params![storage_id], |r| r.get(0))?;
+            let exists: bool = c.query_row(
+                "SELECT EXISTS(SELECT 1 FROM storages WHERE id = ?1)",
+                params![storage_id],
+                |r| r.get(0),
+            )?;
             if !exists {
                 return Err(Error::NotFound);
             }
-            c.execute("DELETE FROM storage_access WHERE storage_id = ?1", params![storage_id])?;
+            c.execute(
+                "DELETE FROM storage_access WHERE storage_id = ?1",
+                params![storage_id],
+            )?;
             for &uid in user_ids {
-                c.execute("INSERT OR IGNORE INTO storage_access (storage_id, user_id) VALUES (?1, ?2)", params![storage_id, uid])?;
+                c.execute(
+                    "INSERT OR IGNORE INTO storage_access (storage_id, user_id) VALUES (?1, ?2)",
+                    params![storage_id, uid],
+                )?;
             }
             // Clear home_storage_id for users who lost access to this storage.
             c.execute(
@@ -800,27 +901,51 @@ impl Db {
         })
     }
 
-    pub fn set_user_storages(&self, user_id: i64, storage_ids: &[i64], home_storage_id: Option<i64>) -> Result<(), Error> {
+    pub fn set_user_storages(
+        &self,
+        user_id: i64,
+        storage_ids: &[i64],
+        home_storage_id: Option<i64>,
+    ) -> Result<(), Error> {
         self.with(|c| {
-            let exists: bool = c.query_row("SELECT EXISTS(SELECT 1 FROM users WHERE id = ?1)", params![user_id], |r| r.get(0))?;
+            let exists: bool = c.query_row(
+                "SELECT EXISTS(SELECT 1 FROM users WHERE id = ?1)",
+                params![user_id],
+                |r| r.get(0),
+            )?;
             if !exists {
                 return Err(Error::NotFound);
             }
             if let Some(home) = home_storage_id {
                 if !storage_ids.contains(&home) {
-                    return Err(Error::Invalid("home storage must be one of the user's permitted storages".into()));
+                    return Err(Error::Invalid(
+                        "home storage must be one of the user's permitted storages".into(),
+                    ));
                 }
             }
-            c.execute("DELETE FROM storage_access WHERE user_id = ?1", params![user_id])?;
+            c.execute(
+                "DELETE FROM storage_access WHERE user_id = ?1",
+                params![user_id],
+            )?;
             for &sid in storage_ids {
-                let s_exists: bool = c.query_row("SELECT EXISTS(SELECT 1 FROM storages WHERE id = ?1)", params![sid], |r| r.get(0))?;
+                let s_exists: bool = c.query_row(
+                    "SELECT EXISTS(SELECT 1 FROM storages WHERE id = ?1)",
+                    params![sid],
+                    |r| r.get(0),
+                )?;
                 if !s_exists {
                     return Err(Error::Invalid(format!("unknown storage {sid}")));
                 }
-                c.execute("INSERT OR IGNORE INTO storage_access (storage_id, user_id) VALUES (?1, ?2)", params![sid, user_id])?;
+                c.execute(
+                    "INSERT OR IGNORE INTO storage_access (storage_id, user_id) VALUES (?1, ?2)",
+                    params![sid, user_id],
+                )?;
             }
             let effective_home = home_storage_id.or_else(|| storage_ids.first().copied());
-            c.execute("UPDATE users SET home_storage_id = ?1 WHERE id = ?2", params![effective_home, user_id])?;
+            c.execute(
+                "UPDATE users SET home_storage_id = ?1 WHERE id = ?2",
+                params![effective_home, user_id],
+            )?;
             Ok(())
         })
     }
@@ -856,7 +981,11 @@ impl Db {
 
     /// Resolves either the explicitly requested `storage_id` (checking permission & enabled)
     /// or the user's `home_storage_id` / first permitted enabled storage.
-    pub fn resolve_user_storage(&self, user_id: i64, requested: Option<i64>) -> Result<StorageRow, Error> {
+    pub fn resolve_user_storage(
+        &self,
+        user_id: i64,
+        requested: Option<i64>,
+    ) -> Result<StorageRow, Error> {
         self.with(|c| {
             if let Some(sid) = requested {
                 let row = c
@@ -921,7 +1050,15 @@ impl Db {
         self.with(|c| meta_of(c, owner, storage_id, path))
     }
 
-    pub fn upsert_meta(&self, owner: i64, storage_id: i64, path: &str, is_dir: bool, rev: i64, etag: &str) -> Result<(), Error> {
+    pub fn upsert_meta(
+        &self,
+        owner: i64,
+        storage_id: i64,
+        path: &str,
+        is_dir: bool,
+        rev: i64,
+        etag: &str,
+    ) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
                 "INSERT INTO file_meta (owner_id, storage_id, path, etag, rev, is_dir) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
@@ -932,7 +1069,13 @@ impl Db {
         })
     }
 
-    pub fn next_file_etag(&self, owner: i64, storage_id: i64, path: &str, is_dir: bool) -> Result<String, Error> {
+    pub fn next_file_etag(
+        &self,
+        owner: i64,
+        storage_id: i64,
+        path: &str,
+        is_dir: bool,
+    ) -> Result<String, Error> {
         self.with(|c| {
             let current = meta_of(c, owner, storage_id, path)?;
             let rev = current.map(|m| m.rev.saturating_add(1)).unwrap_or(1);
@@ -946,7 +1089,13 @@ impl Db {
         })
     }
 
-    pub fn ensure_etag(&self, owner: i64, storage_id: i64, path: &str, is_dir: bool) -> Result<String, Error> {
+    pub fn ensure_etag(
+        &self,
+        owner: i64,
+        storage_id: i64,
+        path: &str,
+        is_dir: bool,
+    ) -> Result<String, Error> {
         self.with(|c| {
             if let Some(meta) = meta_of(c, owner, storage_id, path)? {
                 return Ok(meta.etag);
@@ -973,7 +1122,13 @@ impl Db {
         })
     }
 
-    pub fn rewrite_meta_prefix(&self, owner: i64, storage_id: i64, from: &str, to: &str) -> Result<(), Error> {
+    pub fn rewrite_meta_prefix(
+        &self,
+        owner: i64,
+        storage_id: i64,
+        from: &str,
+        to: &str,
+    ) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
                 "UPDATE file_meta SET path = ?1 || substr(path, length(?2) + 1)
@@ -985,7 +1140,16 @@ impl Db {
     }
 
     #[allow(clippy::too_many_arguments)]
-    pub fn insert_trash(&self, id: &str, owner: i64, storage_id: i64, original: &str, name: &str, is_dir: bool, size: u64) -> Result<(), Error> {
+    pub fn insert_trash(
+        &self,
+        id: &str,
+        owner: i64,
+        storage_id: i64,
+        original: &str,
+        name: &str,
+        is_dir: bool,
+        size: u64,
+    ) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
                 "INSERT INTO trash (id, owner_id, storage_id, original_path, name, is_dir, size, deleted_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
@@ -1048,7 +1212,10 @@ impl Db {
 
     pub fn delete_trash(&self, owner: i64, id: &str) -> Result<(), Error> {
         self.with(|c| {
-            c.execute("DELETE FROM trash WHERE owner_id = ?1 AND id = ?2", params![owner, id])?;
+            c.execute(
+                "DELETE FROM trash WHERE owner_id = ?1 AND id = ?2",
+                params![owner, id],
+            )?;
             Ok(())
         })
     }
@@ -1072,14 +1239,28 @@ impl Db {
         })
     }
 
-    pub fn update_user_share(&self, id: i64, permission: &str, expires_at: Option<i64>) -> Result<(), Error> {
+    pub fn update_user_share(
+        &self,
+        id: i64,
+        permission: &str,
+        expires_at: Option<i64>,
+    ) -> Result<(), Error> {
         self.with(|c| {
-            c.execute("UPDATE shares SET permission = ?1, expires_at = ?2 WHERE id = ?3", params![permission, expires_at, id])?;
+            c.execute(
+                "UPDATE shares SET permission = ?1, expires_at = ?2 WHERE id = ?3",
+                params![permission, expires_at, id],
+            )?;
             Ok(())
         })
     }
 
-    pub fn find_user_share(&self, owner: i64, storage_id: i64, path: &str, grantee: i64) -> Result<Option<i64>, Error> {
+    pub fn find_user_share(
+        &self,
+        owner: i64,
+        storage_id: i64,
+        path: &str,
+        grantee: i64,
+    ) -> Result<Option<i64>, Error> {
         self.with(|c| {
             c.query_row(
                 "SELECT id FROM shares WHERE owner_id = ?1 AND storage_id = ?2 AND path = ?3 AND grantee_id = ?4",
@@ -1108,7 +1289,13 @@ impl Db {
         })
     }
 
-    pub fn find_group_share(&self, owner: i64, storage_id: i64, path: &str, group: i64) -> Result<Option<i64>, Error> {
+    pub fn find_group_share(
+        &self,
+        owner: i64,
+        storage_id: i64,
+        path: &str,
+        group: i64,
+    ) -> Result<Option<i64>, Error> {
         self.with(|c| {
             c.query_row(
                 "SELECT id FROM shares WHERE owner_id = ?1 AND storage_id = ?2 AND path = ?3 AND group_id = ?4",
@@ -1122,13 +1309,20 @@ impl Db {
 
     pub fn in_group(&self, user: i64, group: i64) -> Result<bool, Error> {
         self.with(|c| {
-            Ok(c.query_row("SELECT COUNT(*) FROM group_members WHERE user_id = ?1 AND group_id = ?2", params![user, group], |row| row.get::<_, i64>(0))? > 0)
+            Ok(c.query_row(
+                "SELECT COUNT(*) FROM group_members WHERE user_id = ?1 AND group_id = ?2",
+                params![user, group],
+                |row| row.get::<_, i64>(0),
+            )? > 0)
         })
     }
 
     pub fn set_role(&self, id: i64, role: &str) -> Result<(), Error> {
         self.with(|c| {
-            let changed = c.execute("UPDATE users SET role = ?1 WHERE id = ?2 AND is_super = 0", params![role, id])?;
+            let changed = c.execute(
+                "UPDATE users SET role = ?1 WHERE id = ?2 AND is_super = 0",
+                params![role, id],
+            )?;
             if changed == 0 {
                 return Err(Error::NotFound);
             }
@@ -1138,7 +1332,10 @@ impl Db {
 
     pub fn create_group(&self, name: &str) -> Result<i64, Error> {
         self.with(|c| {
-            c.execute("INSERT INTO groups (name, created_at) VALUES (?1, ?2)", params![name, now_secs()])?;
+            c.execute(
+                "INSERT INTO groups (name, created_at) VALUES (?1, ?2)",
+                params![name, now_secs()],
+            )?;
             Ok(c.last_insert_rowid())
         })
     }
@@ -1156,9 +1353,13 @@ impl Db {
 
     pub fn group_by_name(&self, name: &str) -> Result<Option<(i64, String)>, Error> {
         self.with(|c| {
-            c.query_row("SELECT id, name FROM groups WHERE name = ?1 COLLATE NOCASE", params![name], |row| Ok((row.get(0)?, row.get(1)?)))
-                .optional()
-                .map_err(Error::from)
+            c.query_row(
+                "SELECT id, name FROM groups WHERE name = ?1 COLLATE NOCASE",
+                params![name],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
+            .optional()
+            .map_err(Error::from)
         })
     }
 
@@ -1181,23 +1382,33 @@ impl Db {
 
     pub fn add_member(&self, group: i64, user: i64) -> Result<(), Error> {
         self.with(|c| {
-            c.execute("INSERT OR IGNORE INTO group_members (group_id, user_id) VALUES (?1, ?2)", params![group, user])?;
+            c.execute(
+                "INSERT OR IGNORE INTO group_members (group_id, user_id) VALUES (?1, ?2)",
+                params![group, user],
+            )?;
             Ok(())
         })
     }
 
     pub fn remove_member(&self, group: i64, user: i64) -> Result<(), Error> {
         self.with(|c| {
-            c.execute("DELETE FROM group_members WHERE group_id = ?1 AND user_id = ?2", params![group, user])?;
+            c.execute(
+                "DELETE FROM group_members WHERE group_id = ?1 AND user_id = ?2",
+                params![group, user],
+            )?;
             Ok(())
         })
     }
 
     pub fn setting(&self, user: i64, app: &str) -> Result<Option<String>, Error> {
         self.with(|c| {
-            c.query_row("SELECT data FROM app_settings WHERE user_id = ?1 AND app = ?2", params![user, app], |row| row.get(0))
-                .optional()
-                .map_err(Error::from)
+            c.query_row(
+                "SELECT data FROM app_settings WHERE user_id = ?1 AND app = ?2",
+                params![user, app],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(Error::from)
         })
     }
 
@@ -1214,19 +1425,26 @@ impl Db {
 
     pub fn share_by_id(&self, id: i64) -> Result<Option<ShareRow>, Error> {
         self.with(|c| {
-            c.query_row(&share_select("s.id = ?1"), params![id], map_share).optional().map_err(Error::from)
+            c.query_row(&share_select("s.id = ?1"), params![id], map_share)
+                .optional()
+                .map_err(Error::from)
         })
     }
 
     pub fn share_by_token(&self, token: &str) -> Result<Option<ShareRow>, Error> {
         self.with(|c| {
-            c.query_row(&share_select("s.token = ?1"), params![token], map_share).optional().map_err(Error::from)
+            c.query_row(&share_select("s.token = ?1"), params![token], map_share)
+                .optional()
+                .map_err(Error::from)
         })
     }
 
     pub fn delete_share(&self, owner: i64, id: i64) -> Result<(), Error> {
         self.with(|c| {
-            let changed = c.execute("DELETE FROM shares WHERE id = ?1 AND owner_id = ?2", params![id, owner])?;
+            let changed = c.execute(
+                "DELETE FROM shares WHERE id = ?1 AND owner_id = ?2",
+                params![id, owner],
+            )?;
             if changed == 0 {
                 Err(Error::NotFound)
             } else {
@@ -1288,7 +1506,13 @@ impl Db {
     }
 
     /// Stars follow a rename or move of `from` (and everything inside it) to `to`.
-    pub fn rewrite_star_prefix(&self, owner: i64, storage_id: i64, from: &str, to: &str) -> Result<(), Error> {
+    pub fn rewrite_star_prefix(
+        &self,
+        owner: i64,
+        storage_id: i64,
+        from: &str,
+        to: &str,
+    ) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
                 "UPDATE file_stars SET path = ?1 || substr(path, length(?2) + 1)
@@ -1299,7 +1523,13 @@ impl Db {
         })
     }
 
-    pub fn rewrite_share_prefix(&self, owner: i64, storage_id: i64, from: &str, to: &str) -> Result<(), Error> {
+    pub fn rewrite_share_prefix(
+        &self,
+        owner: i64,
+        storage_id: i64,
+        from: &str,
+        to: &str,
+    ) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
                 "UPDATE shares SET path = ?1 || substr(path, length(?2) + 1)
@@ -1310,8 +1540,13 @@ impl Db {
         })
     }
 
-
-    pub fn set_calendar_remote_credential(&self, user_id: i64, account_id: &str, username: &str, secret: &[u8]) -> Result<(), Error> {
+    pub fn set_calendar_remote_credential(
+        &self,
+        user_id: i64,
+        account_id: &str,
+        username: &str,
+        secret: &[u8],
+    ) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
                 "INSERT INTO calendar_remote_credentials (user_id, account_id, username, secret, updated_at)
@@ -1323,7 +1558,11 @@ impl Db {
         })
     }
 
-    pub fn calendar_remote_credential(&self, user_id: i64, account_id: &str) -> Result<Option<CalendarRemoteCredential>, Error> {
+    pub fn calendar_remote_credential(
+        &self,
+        user_id: i64,
+        account_id: &str,
+    ) -> Result<Option<CalendarRemoteCredential>, Error> {
         self.with(|c| {
             c.query_row(
                 "SELECT username, secret FROM calendar_remote_credentials WHERE user_id = ?1 AND account_id = ?2",
@@ -1335,16 +1574,26 @@ impl Db {
         })
     }
 
-    pub fn delete_calendar_remote_credential(&self, user_id: i64, account_id: &str) -> Result<(), Error> {
+    pub fn delete_calendar_remote_credential(
+        &self,
+        user_id: i64,
+        account_id: &str,
+    ) -> Result<(), Error> {
         self.with(|c| {
-            c.execute("DELETE FROM calendar_remote_credentials WHERE user_id = ?1 AND account_id = ?2", params![user_id, account_id])?;
+            c.execute(
+                "DELETE FROM calendar_remote_credentials WHERE user_id = ?1 AND account_id = ?2",
+                params![user_id, account_id],
+            )?;
             Ok(())
         })
     }
 
     /// A consistent copy of the whole database at `path` (which must not exist), while it is in use.
     pub fn backup_into(&self, path: &Path) -> Result<(), Error> {
-        let target = path.to_str().ok_or_else(|| Error::Invalid("backup path is not UTF-8".into()))?.to_string();
+        let target = path
+            .to_str()
+            .ok_or_else(|| Error::Invalid("backup path is not UTF-8".into()))?
+            .to_string();
         self.with(|c| {
             c.execute("VACUUM INTO ?1", [target])?;
             Ok(())
@@ -1359,7 +1608,16 @@ impl Db {
     }
 
     #[allow(clippy::too_many_arguments)]
-    pub fn append_app_audit(&self, actor: &str, action: &str, app: &str, version: Option<&str>, sha256: Option<&str>, source: Option<&str>, detail: Option<&str>) -> Result<(), Error> {
+    pub fn append_app_audit(
+        &self,
+        actor: &str,
+        action: &str,
+        app: &str,
+        version: Option<&str>,
+        sha256: Option<&str>,
+        source: Option<&str>,
+        detail: Option<&str>,
+    ) -> Result<(), Error> {
         self.with(|c| {
             c.execute(
                 "INSERT INTO app_audit (at, actor, action, app, version, sha256, source, detail) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
@@ -1374,13 +1632,21 @@ impl Db {
     /// How many audit rows the Apps page shows at once.
     pub const APP_AUDIT_PAGE: i64 = 25;
 
-    pub fn list_app_audit(&self, limit: i64) -> Result<Vec<artcraft_cloud_types::AuditEvent>, Error> {
+    pub fn list_app_audit(
+        &self,
+        limit: i64,
+    ) -> Result<Vec<artcraft_cloud_types::AuditEvent>, Error> {
         Ok(self.list_app_audit_page(limit, None, None)?.0)
     }
 
     /// One page of the audit log, newest first. `before` is older than this id; `after` is newer.
     /// The two flags say whether another page exists in that direction.
-    pub fn list_app_audit_page(&self, limit: i64, before: Option<i64>, after: Option<i64>) -> Result<(Vec<artcraft_cloud_types::AuditEvent>, bool, bool), Error> {
+    pub fn list_app_audit_page(
+        &self,
+        limit: i64,
+        before: Option<i64>,
+        after: Option<i64>,
+    ) -> Result<(Vec<artcraft_cloud_types::AuditEvent>, bool, bool), Error> {
         let limit = limit.clamp(1, 100);
         self.with(|c| {
             let map = |row: &rusqlite::Row<'_>| {
@@ -1396,25 +1662,45 @@ impl Db {
                     detail: row.get(8)?,
                 })
             };
-            let sql = "SELECT id, at, actor, action, app, version, sha256, source, detail FROM app_audit";
-            let events: Vec<artcraft_cloud_types::AuditEvent> = if let Some(after) = after.filter(|id| *id > 0) {
-                let mut stmt = c.prepare(&format!("{sql} WHERE id > ?1 ORDER BY id ASC LIMIT ?2"))?;
-                let rows: Vec<_> = stmt.query_map(params![after, limit], map)?.collect::<Result<Vec<_>, _>>()?;
-                rows.into_iter().rev().collect()
-            } else if let Some(before) = before.filter(|id| *id > 0) {
-                let mut stmt = c.prepare(&format!("{sql} WHERE id < ?1 ORDER BY id DESC LIMIT ?2"))?;
-                let rows: Vec<_> = stmt.query_map(params![before, limit], map)?.collect::<Result<Vec<_>, _>>()?;
-                rows
-            } else {
-                let mut stmt = c.prepare(&format!("{sql} ORDER BY id DESC LIMIT ?1"))?;
-                let rows: Vec<_> = stmt.query_map(params![limit], map)?.collect::<Result<Vec<_>, _>>()?;
-                rows
-            };
+            let sql =
+                "SELECT id, at, actor, action, app, version, sha256, source, detail FROM app_audit";
+            let events: Vec<artcraft_cloud_types::AuditEvent> =
+                if let Some(after) = after.filter(|id| *id > 0) {
+                    let mut stmt =
+                        c.prepare(&format!("{sql} WHERE id > ?1 ORDER BY id ASC LIMIT ?2"))?;
+                    let rows: Vec<_> = stmt
+                        .query_map(params![after, limit], map)?
+                        .collect::<Result<Vec<_>, _>>()?;
+                    rows.into_iter().rev().collect()
+                } else if let Some(before) = before.filter(|id| *id > 0) {
+                    let mut stmt =
+                        c.prepare(&format!("{sql} WHERE id < ?1 ORDER BY id DESC LIMIT ?2"))?;
+                    let rows: Vec<_> = stmt
+                        .query_map(params![before, limit], map)?
+                        .collect::<Result<Vec<_>, _>>()?;
+                    rows
+                } else {
+                    let mut stmt = c.prepare(&format!("{sql} ORDER BY id DESC LIMIT ?1"))?;
+                    let rows: Vec<_> = stmt
+                        .query_map(params![limit], map)?
+                        .collect::<Result<Vec<_>, _>>()?;
+                    rows
+                };
             let older = events.last().is_some_and(|e| {
-                c.query_row("SELECT EXISTS(SELECT 1 FROM app_audit WHERE id < ?1)", params![e.id], |r| r.get(0)).unwrap_or(false)
+                c.query_row(
+                    "SELECT EXISTS(SELECT 1 FROM app_audit WHERE id < ?1)",
+                    params![e.id],
+                    |r| r.get(0),
+                )
+                .unwrap_or(false)
             });
             let newer = events.first().is_some_and(|e| {
-                c.query_row("SELECT EXISTS(SELECT 1 FROM app_audit WHERE id > ?1)", params![e.id], |r| r.get(0)).unwrap_or(false)
+                c.query_row(
+                    "SELECT EXISTS(SELECT 1 FROM app_audit WHERE id > ?1)",
+                    params![e.id],
+                    |r| r.get(0),
+                )
+                .unwrap_or(false)
             });
             Ok((events, older, newer))
         })
@@ -1455,7 +1741,8 @@ fn map_account(row: &rusqlite::Row<'_>) -> rusqlite::Result<Account> {
 }
 
 fn load_user_storage_ids(c: &Connection, user_id: i64) -> Result<Vec<i64>, Error> {
-    let mut stmt = c.prepare("SELECT storage_id FROM storage_access WHERE user_id = ?1 ORDER BY storage_id")?;
+    let mut stmt =
+        c.prepare("SELECT storage_id FROM storage_access WHERE user_id = ?1 ORDER BY storage_id")?;
     let rows = stmt.query_map(params![user_id], |r| r.get(0))?;
     rows.collect::<Result<Vec<_>, _>>().map_err(Error::from)
 }
@@ -1484,7 +1771,11 @@ impl StorageRow {
         if self.kind == "local" {
             return self.name.clone();
         }
-        let host = self.endpoint.trim_start_matches("https://").trim_start_matches("http://").trim_end_matches('/');
+        let host = self
+            .endpoint
+            .trim_start_matches("https://")
+            .trim_start_matches("http://")
+            .trim_end_matches('/');
         let mut label = format!("{host}/{}", self.bucket);
         let prefix = self.prefix.trim_matches('/');
         if !prefix.is_empty() {
@@ -1495,11 +1786,24 @@ impl StorageRow {
     }
 }
 
-pub fn read_meta(c: &Connection, owner: i64, storage_id: i64, path: &str) -> Result<Option<Meta>, Error> {
+pub fn read_meta(
+    c: &Connection,
+    owner: i64,
+    storage_id: i64,
+    path: &str,
+) -> Result<Option<Meta>, Error> {
     meta_of(c, owner, storage_id, path)
 }
 
-pub fn write_meta(c: &Connection, owner: i64, storage_id: i64, path: &str, is_dir: bool, rev: i64, etag: &str) -> Result<(), Error> {
+pub fn write_meta(
+    c: &Connection,
+    owner: i64,
+    storage_id: i64,
+    path: &str,
+    is_dir: bool,
+    rev: i64,
+    etag: &str,
+) -> Result<(), Error> {
     c.execute(
         "INSERT INTO file_meta (owner_id, storage_id, path, etag, rev, is_dir) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
          ON CONFLICT(owner_id, storage_id, path) DO UPDATE SET etag = excluded.etag, rev = excluded.rev, is_dir = excluded.is_dir",
@@ -1751,15 +2055,18 @@ fn migrate(c: &Connection) -> Result<(), Error> {
         c.execute_batch("ALTER TABLE shares ADD COLUMN group_id INTEGER REFERENCES groups(id) ON DELETE CASCADE")?;
     }
     c.execute_batch("CREATE INDEX IF NOT EXISTS idx_shares_group ON shares(group_id)")?;
-    c.execute_batch("CREATE TABLE IF NOT EXISTS calendar_remote_credentials (
+    c.execute_batch(
+        "CREATE TABLE IF NOT EXISTS calendar_remote_credentials (
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     account_id TEXT NOT NULL,
     username TEXT NOT NULL DEFAULT '',
     secret BLOB NOT NULL,
     updated_at INTEGER NOT NULL,
     PRIMARY KEY (user_id, account_id)
-)")?;
-    c.execute_batch("CREATE TABLE IF NOT EXISTS app_audit (
+)",
+    )?;
+    c.execute_batch(
+        "CREATE TABLE IF NOT EXISTS app_audit (
     id INTEGER PRIMARY KEY,
     at INTEGER NOT NULL,
     actor TEXT NOT NULL,
@@ -1769,23 +2076,30 @@ fn migrate(c: &Connection) -> Result<(), Error> {
     sha256 TEXT,
     source TEXT,
     detail TEXT
-)")?;
+)",
+    )?;
     c.execute_batch("CREATE INDEX IF NOT EXISTS idx_app_audit_at ON app_audit(at DESC)")?;
-    c.execute_batch("CREATE TABLE IF NOT EXISTS app_acks (
+    c.execute_batch(
+        "CREATE TABLE IF NOT EXISTS app_acks (
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     app TEXT NOT NULL,
     acked_at INTEGER NOT NULL,
     PRIMARY KEY (user_id, app)
-)")?;
-    c.execute_batch("CREATE TABLE IF NOT EXISTS webdav_passwords (
+)",
+    )?;
+    c.execute_batch(
+        "CREATE TABLE IF NOT EXISTS webdav_passwords (
     id INTEGER PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
     password_hash TEXT NOT NULL,
     created_at INTEGER NOT NULL,
     last_used_at INTEGER
-)")?;
-    c.execute_batch("CREATE INDEX IF NOT EXISTS idx_webdav_passwords_user ON webdav_passwords(user_id)")?;
+)",
+    )?;
+    c.execute_batch(
+        "CREATE INDEX IF NOT EXISTS idx_webdav_passwords_user ON webdav_passwords(user_id)",
+    )?;
     c.execute_batch(
         "CREATE TABLE IF NOT EXISTS storages (
             id INTEGER PRIMARY KEY,
@@ -1818,8 +2132,14 @@ fn migrate(c: &Connection) -> Result<(), Error> {
     )?;
     if !has_column(c, "users", "home_storage_id")? {
         c.execute_batch("ALTER TABLE users ADD COLUMN home_storage_id INTEGER REFERENCES storages(id) ON DELETE SET NULL")?;
-        c.execute("UPDATE users SET home_storage_id = 1 WHERE home_storage_id IS NULL", [])?;
-        c.execute("INSERT OR IGNORE INTO storage_access (storage_id, user_id) SELECT 1, id FROM users", [])?;
+        c.execute(
+            "UPDATE users SET home_storage_id = 1 WHERE home_storage_id IS NULL",
+            [],
+        )?;
+        c.execute(
+            "INSERT OR IGNORE INTO storage_access (storage_id, user_id) SELECT 1, id FROM users",
+            [],
+        )?;
     }
     if has_table(c, "file_meta")? && !has_column(c, "file_meta", "storage_id")? {
         c.execute_batch(
@@ -1870,7 +2190,6 @@ fn has_table(c: &Connection, table: &str) -> Result<bool, Error> {
     )? != 0)
 }
 
-
 fn webdav_password_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<WebDavPasswordRow> {
     Ok(WebDavPasswordRow {
         id: row.get(0)?,
@@ -1884,7 +2203,9 @@ fn webdav_password_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<WebDavPasswo
 
 fn has_column(c: &Connection, table: &str, column: &str) -> Result<bool, Error> {
     let mut stmt = c.prepare(&format!("PRAGMA table_info({table})"))?;
-    let names = stmt.query_map([], |row| row.get::<_, String>(1))?.collect::<Result<Vec<_>, _>>()?;
+    let names = stmt
+        .query_map([], |row| row.get::<_, String>(1))?
+        .collect::<Result<Vec<_>, _>>()?;
     Ok(names.iter().any(|name| name == column))
 }
 
@@ -1920,11 +2241,29 @@ mod migration_tests {
             .unwrap();
         }
         let db = Db::open(&path).unwrap();
-        let supers: Vec<String> = db.list_users().unwrap().into_iter().filter(|a| a.is_super).map(|a| a.username).collect();
-        assert_eq!(supers, vec!["root".to_string()], "the lowest-id admin becomes the super admin");
+        let supers: Vec<String> = db
+            .list_users()
+            .unwrap()
+            .into_iter()
+            .filter(|a| a.is_super)
+            .map(|a| a.username)
+            .collect();
+        assert_eq!(
+            supers,
+            vec!["root".to_string()],
+            "the lowest-id admin becomes the super admin"
+        );
         drop(db);
         let db = Db::open(&path).unwrap();
-        assert_eq!(db.list_users().unwrap().iter().filter(|a| a.is_super).count(), 1, "opening again changes nothing");
+        assert_eq!(
+            db.list_users()
+                .unwrap()
+                .iter()
+                .filter(|a| a.is_super)
+                .count(),
+            1,
+            "opening again changes nothing"
+        );
         assert!(db.shares_out(2).unwrap().is_empty());
     }
 
@@ -1942,13 +2281,28 @@ mod migration_tests {
             .unwrap();
         }
         let db = Db::open(&path).unwrap();
-        db.set_calendar_remote_credential(1, "acc_one", "ada", b"not-a-real-sealed-blob-but-opaque").unwrap();
-        let row = db.calendar_remote_credential(1, "acc_one").unwrap().expect("row");
+        db.set_calendar_remote_credential(
+            1,
+            "acc_one",
+            "ada",
+            b"not-a-real-sealed-blob-but-opaque",
+        )
+        .unwrap();
+        let row = db
+            .calendar_remote_credential(1, "acc_one")
+            .unwrap()
+            .expect("row");
         assert_eq!(row.username, "ada");
         assert_eq!(row.secret, b"not-a-real-sealed-blob-but-opaque");
-        assert!(db.calendar_remote_credential(1, "acc_other").unwrap().is_none());
+        assert!(db
+            .calendar_remote_credential(1, "acc_other")
+            .unwrap()
+            .is_none());
         db.delete_calendar_remote_credential(1, "acc_one").unwrap();
-        assert!(db.calendar_remote_credential(1, "acc_one").unwrap().is_none());
+        assert!(db
+            .calendar_remote_credential(1, "acc_one")
+            .unwrap()
+            .is_none());
     }
 
     #[test]
@@ -1965,7 +2319,9 @@ mod migration_tests {
             .unwrap();
         }
         let db = Db::open(&path).unwrap();
-        let row = db.insert_webdav_password(1, "Laptop", "hash-not-used-in-this-test").unwrap();
+        let row = db
+            .insert_webdav_password(1, "Laptop", "hash-not-used-in-this-test")
+            .unwrap();
         assert_eq!(row.name, "Laptop");
         assert_eq!(db.list_webdav_passwords(1).unwrap().len(), 1);
         db.delete_webdav_password(1, row.id).unwrap();
@@ -1977,21 +2333,39 @@ mod migration_tests {
         let dir = tempfile::tempdir().unwrap();
         let db = Db::open(&dir.path().join("db.sqlite")).unwrap();
         for i in 1..=30 {
-            db.append_app_audit("admin", "install", "demo", Some(&format!("0.{i}.0")), None, None, None).unwrap();
+            db.append_app_audit(
+                "admin",
+                "install",
+                "demo",
+                Some(&format!("0.{i}.0")),
+                None,
+                None,
+                None,
+            )
+            .unwrap();
         }
-        let (page, older, newer) = db.list_app_audit_page(Db::APP_AUDIT_PAGE, None, None).unwrap();
+        let (page, older, newer) = db
+            .list_app_audit_page(Db::APP_AUDIT_PAGE, None, None)
+            .unwrap();
         assert_eq!(page.len(), 25);
         assert!(older && !newer, "the first page is the newest 25");
         assert!(page.windows(2).all(|w| w[0].id > w[1].id), "newest first");
         let oldest = page.last().unwrap().id;
         let newest = page.first().unwrap().id;
-        let (older_page, has_older, has_newer) = db.list_app_audit_page(Db::APP_AUDIT_PAGE, Some(oldest), None).unwrap();
+        let (older_page, has_older, has_newer) = db
+            .list_app_audit_page(Db::APP_AUDIT_PAGE, Some(oldest), None)
+            .unwrap();
         assert_eq!(older_page.len(), 5);
         assert!(!has_older && has_newer);
         assert!(older_page.iter().all(|e| e.id < oldest));
-        let (back, older2, newer2) = db.list_app_audit_page(Db::APP_AUDIT_PAGE, None, Some(older_page.first().unwrap().id)).unwrap();
+        let (back, older2, newer2) = db
+            .list_app_audit_page(
+                Db::APP_AUDIT_PAGE,
+                None,
+                Some(older_page.first().unwrap().id),
+            )
+            .unwrap();
         assert_eq!(back.first().unwrap().id, newest);
         assert!(older2 && !newer2);
     }
 }
-

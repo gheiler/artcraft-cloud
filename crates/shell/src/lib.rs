@@ -14,9 +14,9 @@ mod people;
 mod picker;
 mod preferences;
 mod route;
+mod settings;
 mod storage;
 mod storages_admin;
-mod settings;
 mod transfer;
 mod transfer_ui;
 mod ui;
@@ -67,6 +67,8 @@ pub fn App() -> impl IntoView {
         if let Ok(me) = api::me().await {
             editor.author.set(me.display_name.clone());
             let _ = storage::refresh().await;
+            // A reload or a pasted link keeps the Drive's storage (?storage=).
+            storage::sync_from_url();
             let prefs = api::preferences().await;
             let super_admin = me.super_admin;
             ui.user.set(Some(me));
@@ -196,6 +198,7 @@ fn install_history() {
         }
         ui.close_modal();
         ui.route.set(next);
+        storage::sync_from_url();
     });
     let _ = window.add_event_listener_with_callback("popstate", on_pop.as_ref().unchecked_ref());
     on_pop.forget();
@@ -215,8 +218,7 @@ fn install_viewport(ui: Ui) {
             let _ = ui.row_menu.try_set(None);
         },
     );
-    let _ =
-        list.add_event_listener_with_callback("change", on_change.as_ref().unchecked_ref());
+    let _ = list.add_event_listener_with_callback("change", on_change.as_ref().unchecked_ref());
     on_change.forget();
 }
 
@@ -274,6 +276,8 @@ fn Login() -> impl IntoView {
                             }
                             // Re-read the address: a document link opens once signed in.
                             ui.route.set(location_route());
+                            let _ = storage::refresh().await;
+                            storage::sync_from_url();
                         }
                         Err(err) => {
                             let _ = error.try_set(err);

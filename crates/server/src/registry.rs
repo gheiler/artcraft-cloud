@@ -17,9 +17,13 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 /// The registry's own keys: the one CI signs with and the spare kept offline for a rotation.
-pub const BUILTIN_KEYS: &[&str] = &["JK1HfPRqwMAdbVCL3b+vEzN++215J7zGZZAF6wjWTcM=", "BTvARYIYd0cZiS0n54xy9KedjCqDuvtAvyhUTFXh9UE="];
+pub const BUILTIN_KEYS: &[&str] = &[
+    "JK1HfPRqwMAdbVCL3b+vEzN++215J7zGZZAF6wjWTcM=",
+    "BTvARYIYd0cZiS0n54xy9KedjCqDuvtAvyhUTFXh9UE=",
+];
 
-pub const DEFAULT_URL: &str = "https://raw.githubusercontent.com/gheiler/artcraft-cloud/main/registry/apps.json";
+pub const DEFAULT_URL: &str =
+    "https://raw.githubusercontent.com/gheiler/artcraft-cloud/main/registry/apps.json";
 
 /// The registry as it was when this binary was built.
 pub const EMBEDDED_JSON: &[u8] = include_bytes!("../../../registry/apps.json");
@@ -67,15 +71,36 @@ pub struct RegistryConfig {
 
 impl RegistryConfig {
     pub fn from_env() -> Self {
-        let url = std::env::var("ARTCRAFT_REGISTRY_URL").ok().filter(|s| !s.trim().is_empty()).unwrap_or_else(|| DEFAULT_URL.to_string());
-        let custom: Vec<String> = std::env::var("ARTCRAFT_REGISTRY_KEYS").unwrap_or_default().split([',', ' ', '\n']).map(str::trim).filter(|s| !s.is_empty()).map(String::from).collect();
+        let url = std::env::var("ARTCRAFT_REGISTRY_URL")
+            .ok()
+            .filter(|s| !s.trim().is_empty())
+            .unwrap_or_else(|| DEFAULT_URL.to_string());
+        let custom: Vec<String> = std::env::var("ARTCRAFT_REGISTRY_KEYS")
+            .unwrap_or_default()
+            .split([',', ' ', '\n'])
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(String::from)
+            .collect();
         let custom_keys = !custom.is_empty();
-        let keys = if custom_keys { custom } else { BUILTIN_KEYS.iter().map(|k| k.to_string()).collect() };
-        Self { url, keys, custom_keys }
+        let keys = if custom_keys {
+            custom
+        } else {
+            BUILTIN_KEYS.iter().map(|k| k.to_string()).collect()
+        };
+        Self {
+            url,
+            keys,
+            custom_keys,
+        }
     }
 
     pub fn builtin() -> Self {
-        Self { url: DEFAULT_URL.into(), keys: BUILTIN_KEYS.iter().map(|k| k.to_string()).collect(), custom_keys: false }
+        Self {
+            url: DEFAULT_URL.into(),
+            keys: BUILTIN_KEYS.iter().map(|k| k.to_string()).collect(),
+            custom_keys: false,
+        }
     }
 
     /// Ties the cache to one source and key set: switching to a mirror with other keys starts over.
@@ -106,8 +131,11 @@ pub fn verify(bytes: &[u8], sig_b64: &str, keys: &[String]) -> Result<Registry, 
     use base64::Engine;
     use ed25519_dalek::{Signature, VerifyingKey};
     let engine = base64::engine::general_purpose::STANDARD;
-    let raw = engine.decode(sig_b64.trim()).map_err(|_| "the registry signature is not base64".to_string())?;
-    let signature = Signature::from_slice(&raw).map_err(|_| "the registry signature is not an ed25519 signature".to_string())?;
+    let raw = engine
+        .decode(sig_b64.trim())
+        .map_err(|_| "the registry signature is not base64".to_string())?;
+    let signature = Signature::from_slice(&raw)
+        .map_err(|_| "the registry signature is not an ed25519 signature".to_string())?;
     let signed = keys.iter().any(|key| {
         engine
             .decode(key)
@@ -119,7 +147,8 @@ pub fn verify(bytes: &[u8], sig_b64: &str, keys: &[String]) -> Result<Registry, 
     if !signed {
         return Err("the registry signature matches none of the registry keys".into());
     }
-    let registry: Registry = serde_json::from_slice(bytes).map_err(|err| format!("the registry does not parse: {err}"))?;
+    let registry: Registry = serde_json::from_slice(bytes)
+        .map_err(|err| format!("the registry does not parse: {err}"))?;
     registry.validate()?;
     Ok(registry)
 }
@@ -129,8 +158,11 @@ pub fn sign(bytes: &[u8], seed_b64: &str) -> Result<String, String> {
     use base64::Engine;
     use ed25519_dalek::{Signer, SigningKey};
     let engine = base64::engine::general_purpose::STANDARD;
-    let seed = engine.decode(seed_b64.trim()).map_err(|_| "the signing key is not base64".to_string())?;
-    let seed = <[u8; 32]>::try_from(seed.as_slice()).map_err(|_| "the signing key is not a 32-byte ed25519 seed".to_string())?;
+    let seed = engine
+        .decode(seed_b64.trim())
+        .map_err(|_| "the signing key is not base64".to_string())?;
+    let seed = <[u8; 32]>::try_from(seed.as_slice())
+        .map_err(|_| "the signing key is not a 32-byte ed25519 seed".to_string())?;
     let key = SigningKey::from_bytes(&seed);
     Ok(engine.encode(key.sign(bytes).to_bytes()))
 }
@@ -139,28 +171,56 @@ pub fn sign(bytes: &[u8], seed_b64: &str) -> Result<String, String> {
 pub fn public_key(seed_b64: &str) -> Result<String, String> {
     use base64::Engine;
     let engine = base64::engine::general_purpose::STANDARD;
-    let seed = engine.decode(seed_b64.trim()).map_err(|_| "the signing key is not base64".to_string())?;
-    let seed = <[u8; 32]>::try_from(seed.as_slice()).map_err(|_| "the signing key is not a 32-byte ed25519 seed".to_string())?;
-    Ok(engine.encode(ed25519_dalek::SigningKey::from_bytes(&seed).verifying_key().to_bytes()))
+    let seed = engine
+        .decode(seed_b64.trim())
+        .map_err(|_| "the signing key is not base64".to_string())?;
+    let seed = <[u8; 32]>::try_from(seed.as_slice())
+        .map_err(|_| "the signing key is not a 32-byte ed25519 seed".to_string())?;
+    Ok(engine.encode(
+        ed25519_dalek::SigningKey::from_bytes(&seed)
+            .verifying_key()
+            .to_bytes(),
+    ))
 }
 
 /// May `candidate` replace what is known? Expiry and rollback rules for a fetched registry.
-pub fn check_fresh(candidate: &Registry, candidate_sha: &str, floor_serial: u64, current: Option<&Loaded>, now: i64) -> Result<(), String> {
+pub fn check_fresh(
+    candidate: &Registry,
+    candidate_sha: &str,
+    floor_serial: u64,
+    current: Option<&Loaded>,
+    now: i64,
+) -> Result<(), String> {
     if candidate.expired(now) {
-        return Err(format!("the registry expired at {} (serial {}); refusing a stale copy", candidate.expires, candidate.serial));
+        return Err(format!(
+            "the registry expired at {} (serial {}); refusing a stale copy",
+            candidate.expires, candidate.serial
+        ));
     }
     if candidate.issued > now + 24 * 3600 {
         return Err("the registry is issued in the future; check this computer's clock".into());
     }
     if candidate.serial < floor_serial {
-        return Err(format!("the registry went back from serial {floor_serial} to {}; refusing a rollback", candidate.serial));
+        return Err(format!(
+            "the registry went back from serial {floor_serial} to {}; refusing a rollback",
+            candidate.serial
+        ));
     }
     if let Some(current) = current {
         if candidate.serial < current.registry.serial {
-            return Err(format!("the registry went back from serial {} to {}; refusing a rollback", current.registry.serial, candidate.serial));
+            return Err(format!(
+                "the registry went back from serial {} to {}; refusing a rollback",
+                current.registry.serial, candidate.serial
+            ));
         }
-        if candidate.serial == current.registry.serial && candidate_sha != current.sha256 && current.source != Source::Embedded {
-            return Err(format!("serial {} was signed twice with different contents; refusing it", candidate.serial));
+        if candidate.serial == current.registry.serial
+            && candidate_sha != current.sha256
+            && current.source != Source::Embedded
+        {
+            return Err(format!(
+                "serial {} was signed twice with different contents; refusing it",
+                candidate.serial
+            ));
         }
     }
     Ok(())
@@ -171,7 +231,10 @@ fn sha256_hex(bytes: &[u8]) -> String {
 }
 
 pub fn unix_now() -> i64 {
-    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0)
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
 }
 
 /// When the cached copy was written and how long it is (to notice another process rewriting it).
@@ -187,7 +250,12 @@ pub struct RegistryStore {
 
 impl RegistryStore {
     pub fn new(data: &Path, config: RegistryConfig) -> Self {
-        Self { config, dir: data.join("registry"), current: Mutex::new(None), fetch_lock: tokio::sync::Mutex::new(()) }
+        Self {
+            config,
+            dir: data.join("registry"),
+            current: Mutex::new(None),
+            fetch_lock: tokio::sync::Mutex::new(()),
+        }
     }
 
     fn json_path(&self) -> PathBuf {
@@ -203,11 +271,17 @@ impl RegistryStore {
     }
 
     fn read_state(&self) -> FetchState {
-        let state: FetchState = std::fs::read(self.state_path()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+        let state: FetchState = std::fs::read(self.state_path())
+            .ok()
+            .and_then(|b| serde_json::from_slice(&b).ok())
+            .unwrap_or_default();
         if state.trust_id == self.config.trust_id() {
             state
         } else {
-            FetchState { trust_id: self.config.trust_id(), ..FetchState::default() }
+            FetchState {
+                trust_id: self.config.trust_id(),
+                ..FetchState::default()
+            }
         }
     }
 
@@ -232,7 +306,11 @@ impl RegistryStore {
         let bytes = std::fs::read(self.json_path()).ok()?;
         let sig = std::fs::read_to_string(self.sig_path()).ok()?;
         match verify(&bytes, &sig, &self.config.keys) {
-            Ok(registry) => Some(Loaded { registry, source: Source::Cache, sha256: sha256_hex(&bytes) }),
+            Ok(registry) => Some(Loaded {
+                registry,
+                source: Source::Cache,
+                sha256: sha256_hex(&bytes),
+            }),
             Err(err) => {
                 tracing::warn!("cached registry ignored: {err}");
                 None
@@ -242,7 +320,11 @@ impl RegistryStore {
 
     fn load_embedded(&self) -> Option<Loaded> {
         match verify(EMBEDDED_JSON, EMBEDDED_SIG, &self.config.keys) {
-            Ok(registry) => Some(Loaded { registry, source: Source::Embedded, sha256: sha256_hex(EMBEDDED_JSON) }),
+            Ok(registry) => Some(Loaded {
+                registry,
+                source: Source::Embedded,
+                sha256: sha256_hex(EMBEDDED_JSON),
+            }),
             Err(err) => {
                 if !self.config.custom_keys {
                     tracing::warn!("the built-in registry snapshot is not usable: {err}");
@@ -266,7 +348,11 @@ impl RegistryStore {
         let cached = self.load_cached();
         let embedded = self.load_embedded();
         let best = match (cached, embedded) {
-            (Some(c), Some(e)) => Some(if e.registry.serial > c.registry.serial { e } else { c }),
+            (Some(c), Some(e)) => Some(if e.registry.serial > c.registry.serial {
+                e
+            } else {
+                c
+            }),
             (c, e) => c.or(e),
         }?;
         let best = Arc::new(best);
@@ -280,7 +366,11 @@ impl RegistryStore {
         let now = unix_now();
         RegistryStatus {
             url: self.config.url.clone(),
-            source: current.as_ref().map(|c| c.source.label()).unwrap_or("none").to_string(),
+            source: current
+                .as_ref()
+                .map(|c| c.source.label())
+                .unwrap_or("none")
+                .to_string(),
             serial: current.as_ref().map(|c| c.registry.serial).unwrap_or(0),
             issued: current.as_ref().map(|c| c.registry.issued).unwrap_or(0),
             expires: current.as_ref().map(|c| c.registry.expires).unwrap_or(0),
@@ -315,15 +405,25 @@ impl RegistryStore {
         result
     }
 
-    async fn fetch_and_accept(&self, state: &mut FetchState, now: i64) -> Result<Arc<Loaded>, String> {
+    async fn fetch_and_accept(
+        &self,
+        state: &mut FetchState,
+        now: i64,
+    ) -> Result<Arc<Loaded>, String> {
         let url = &self.config.url;
         if !(url.starts_with("https://") || is_loopback_http(url)) {
             return Err(format!("the registry address must be https: {url}"));
         }
-        let client = reqwest::Client::builder().user_agent(USER_AGENT).timeout(Duration::from_secs(30)).redirect(reqwest::redirect::Policy::limited(3)).build().map_err(|e| e.to_string())?;
+        let client = reqwest::Client::builder()
+            .user_agent(USER_AGENT)
+            .timeout(Duration::from_secs(30))
+            .redirect(reqwest::redirect::Policy::limited(3))
+            .build()
+            .map_err(|e| e.to_string())?;
         let bytes = fetch_limited(&client, url).await?;
         let sig = fetch_limited(&client, &format!("{url}.sig")).await?;
-        let sig = String::from_utf8(sig).map_err(|_| "the registry signature is not text".to_string())?;
+        let sig =
+            String::from_utf8(sig).map_err(|_| "the registry signature is not text".to_string())?;
         let registry = verify(&bytes, &sig, &self.config.keys)?;
         let sha = sha256_hex(&bytes);
         let current = self.current();
@@ -333,8 +433,13 @@ impl RegistryStore {
         write_atomic(&self.sig_path(), sig.as_bytes())?;
         write_atomic(&self.json_path(), &bytes)?;
         state.serial_seen = state.serial_seen.max(registry.serial);
-        let loaded = Arc::new(Loaded { registry, source: Source::Network, sha256: sha });
-        *self.current.lock().unwrap_or_else(|e| e.into_inner()) = Some((self.cache_stamp(), loaded.clone()));
+        let loaded = Arc::new(Loaded {
+            registry,
+            source: Source::Network,
+            sha256: sha,
+        });
+        *self.current.lock().unwrap_or_else(|e| e.into_inner()) =
+            Some((self.cache_stamp(), loaded.clone()));
         Ok(loaded)
     }
 }
@@ -342,7 +447,11 @@ impl RegistryStore {
 pub const USER_AGENT: &str = "artcraft-cloud/0.1 (+https://github.com/gheiler/artcraft-cloud)";
 
 async fn fetch_limited(client: &reqwest::Client, url: &str) -> Result<Vec<u8>, String> {
-    let mut response = client.get(url).send().await.map_err(|err| format!("{url}: {err}"))?;
+    let mut response = client
+        .get(url)
+        .send()
+        .await
+        .map_err(|err| format!("{url}: {err}"))?;
     if !response.status().is_success() {
         return Err(format!("{url}: {}", response.status()));
     }
@@ -370,7 +479,14 @@ mod tests {
     const SEED: &str = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=";
 
     fn reg(serial: u64, expires: i64) -> Registry {
-        Registry { schema: REGISTRY_SCHEMA, serial, issued: 1, expires, apps: vec![], cloud: None }
+        Registry {
+            schema: REGISTRY_SCHEMA,
+            serial,
+            issued: 1,
+            expires,
+            apps: vec![],
+            cloud: None,
+        }
     }
 
     #[test]
@@ -383,7 +499,18 @@ mod tests {
         let at = tampered.iter().position(|b| *b == b'1').unwrap();
         tampered[at] = b'2';
         assert!(verify(&tampered, &sig, &keys).is_err(), "changed bytes");
-        assert!(verify(&bytes, &sig, &BUILTIN_KEYS.iter().map(|k| k.to_string()).collect::<Vec<_>>()).is_err(), "other key");
+        assert!(
+            verify(
+                &bytes,
+                &sig,
+                &BUILTIN_KEYS
+                    .iter()
+                    .map(|k| k.to_string())
+                    .collect::<Vec<_>>()
+            )
+            .is_err(),
+            "other key"
+        );
         assert!(verify(&bytes, "nope", &keys).is_err());
     }
 
@@ -392,8 +519,15 @@ mod tests {
         let registry: Registry = serde_json::from_slice(EMBEDDED_JSON).expect("registry/apps.json");
         registry.validate().expect("a valid registry");
         assert!(registry.app("wordcraft").is_some());
-        assert!(registry.app("mailcraft").is_some_and(|a| a.keys.ed25519.len() == 2));
-        assert!(registry.app("calendarcraft").is_some_and(|a| a.keys.ed25519.len() == 2 && a.versions.iter().any(|v| v.version == "0.2.0" && v.signed == "ed25519")));
+        assert!(registry
+            .app("mailcraft")
+            .is_some_and(|a| a.keys.ed25519.len() == 2));
+        assert!(registry
+            .app("calendarcraft")
+            .is_some_and(|a| a.keys.ed25519.len() == 2
+                && a.versions
+                    .iter()
+                    .any(|v| v.version == "0.2.0" && v.signed == "ed25519")));
         let store = RegistryStore::new(Path::new("/nonexistent"), RegistryConfig::builtin());
         if store.load_embedded().is_none() {
             // A pull request may change the registry without the key (the registry workflow signs
@@ -405,13 +539,31 @@ mod tests {
     #[test]
     fn stale_and_rolled_back_registries_are_refused() {
         let now = 1_000_000;
-        let current = Loaded { registry: reg(5, now + 100), source: Source::Cache, sha256: "a".into() };
+        let current = Loaded {
+            registry: reg(5, now + 100),
+            source: Source::Cache,
+            sha256: "a".into(),
+        };
         assert!(check_fresh(&reg(6, now + 10), "b", 5, Some(&current), now).is_ok());
-        assert!(check_fresh(&reg(6, now - 1), "b", 5, Some(&current), now).unwrap_err().contains("expired"));
-        assert!(check_fresh(&reg(4, now + 10), "b", 0, Some(&current), now).unwrap_err().contains("rollback"));
-        assert!(check_fresh(&reg(4, now + 10), "b", 5, None, now).unwrap_err().contains("rollback"), "the floor survives a lost cache");
-        assert!(check_fresh(&reg(5, now + 10), "a", 5, Some(&current), now).is_ok(), "the same file again");
-        assert!(check_fresh(&reg(5, now + 10), "b", 5, Some(&current), now).unwrap_err().contains("signed twice"));
+        assert!(check_fresh(&reg(6, now - 1), "b", 5, Some(&current), now)
+            .unwrap_err()
+            .contains("expired"));
+        assert!(check_fresh(&reg(4, now + 10), "b", 0, Some(&current), now)
+            .unwrap_err()
+            .contains("rollback"));
+        assert!(
+            check_fresh(&reg(4, now + 10), "b", 5, None, now)
+                .unwrap_err()
+                .contains("rollback"),
+            "the floor survives a lost cache"
+        );
+        assert!(
+            check_fresh(&reg(5, now + 10), "a", 5, Some(&current), now).is_ok(),
+            "the same file again"
+        );
+        assert!(check_fresh(&reg(5, now + 10), "b", 5, Some(&current), now)
+            .unwrap_err()
+            .contains("signed twice"));
         let mut future = reg(6, now + 10_000_000);
         future.issued = now + 3 * 24 * 3600;
         assert!(check_fresh(&future, "b", 5, Some(&current), now).is_err());

@@ -29,7 +29,10 @@ pub fn normalize_isolation_name(value: &str) -> Option<&'static str> {
 
 /// Sandboxed iframe or separate domain: not the shell's origin.
 pub fn isolation_is_isolated(mode: &str) -> bool {
-    matches!(normalize_isolation_name(mode), Some(ISOLATION_SANDBOX | ISOLATION_DOMAIN))
+    matches!(
+        normalize_isolation_name(mode),
+        Some(ISOLATION_SANDBOX | ISOLATION_DOMAIN)
+    )
 }
 
 /// A Crafting App as the shell keeps it: built from `/api/catalog` (the registry's apps that are
@@ -84,10 +87,14 @@ impl CraftApp {
 /// suffix is preferred (the default handler).
 pub fn app_for_name_in<'a>(apps: &'a [CraftApp], name: &str) -> Option<&'a CraftApp> {
     let ext = extension_of(name)?.to_ascii_lowercase();
-    if let Some(app) = apps.iter().find(|app| app.defaults.iter().any(|candidate| *candidate == ext)) {
+    if let Some(app) = apps
+        .iter()
+        .find(|app| app.defaults.iter().any(|candidate| *candidate == ext))
+    {
         return Some(app);
     }
-    apps.iter().find(|app| app.extensions.iter().any(|candidate| *candidate == ext))
+    apps.iter()
+        .find(|app| app.extensions.iter().any(|candidate| *candidate == ext))
 }
 
 pub fn extension_of(name: &str) -> Option<&str> {
@@ -106,7 +113,11 @@ pub fn conflict_copy_name(name: &str, n: u32) -> String {
         Some((stem, ext)) if !stem.is_empty() && !ext.is_empty() => (stem, Some(ext)),
         _ => (base, None),
     };
-    let label = if n <= 1 { "copy".to_string() } else { format!("copy {n}") };
+    let label = if n <= 1 {
+        "copy".to_string()
+    } else {
+        format!("copy {n}")
+    };
     match ext {
         Some(ext) => format!("{stem} ({label}).{ext}"),
         None => format!("{stem} ({label})"),
@@ -115,7 +126,12 @@ pub fn conflict_copy_name(name: &str, n: u32) -> String {
 
 /// The revision prefix of an etag minted as `{rev}-{random hex}`.
 pub fn rev_from_etag(etag: &str) -> i64 {
-    etag.trim().trim_matches('"').split('-').next().and_then(|s| s.parse().ok()).unwrap_or(0)
+    etag.trim()
+        .trim_matches('"')
+        .split('-')
+        .next()
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(0)
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -373,7 +389,7 @@ pub struct StorageInfo {
     /// The mount's file system type, for example `fuse.rclone`.
     #[serde(default)]
     pub fs_type: Option<String>,
-/// Free room on the disk. Empty for a bucket, which has no limit the server could trust.
+    /// Free room on the disk. Empty for a bucket, which has no limit the server could trust.
     #[serde(default)]
     pub free_bytes: Option<u64>,
 }
@@ -419,8 +435,11 @@ pub struct AdminStorage {
 }
 
 /// `POST /api/admin/storages`, `PUT /api/admin/storages/{id}`, and `POST /api/admin/storages/test`.
+/// Every field defaults: the test endpoint takes `{}` (or just the keys) to check what is saved;
+/// the save endpoints still ask for a name themselves.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 pub struct SaveStorageRequest {
+    #[serde(default)]
     pub name: String,
     #[serde(default)]
     pub endpoint: String,
@@ -1046,7 +1065,8 @@ mod tests {
     use super::*;
 
     fn snapshot() -> registry::Registry {
-        serde_json::from_str(include_str!("../../../registry/apps.json")).expect("registry/apps.json parses")
+        serde_json::from_str(include_str!("../../../registry/apps.json"))
+            .expect("registry/apps.json parses")
     }
 
     #[test]
@@ -1061,7 +1081,11 @@ mod tests {
                 assert!(seen.insert(ext.clone()), "{ext} is claimed twice");
                 assert_eq!(ext, &ext.to_ascii_lowercase());
             }
-            assert!(app.target("0.1.0").is_some(), "{} has an installable version", app.id);
+            assert!(
+                app.target("0.1.0").is_some(),
+                "{} has an installable version",
+                app.id
+            );
         }
     }
 
@@ -1101,7 +1125,10 @@ mod tests {
     #[test]
     fn conflict_names_keep_the_extension() {
         assert_eq!(conflict_copy_name("Report.docx", 1), "Report (copy).docx");
-        assert_eq!(conflict_copy_name("dir/Report.docx", 2), "Report (copy 2).docx");
+        assert_eq!(
+            conflict_copy_name("dir/Report.docx", 2),
+            "Report (copy 2).docx"
+        );
         assert_eq!(conflict_copy_name("README", 1), "README (copy)");
     }
 }

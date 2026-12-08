@@ -14,7 +14,9 @@ pub struct RelPath {
 
 impl RelPath {
     pub fn root() -> Self {
-        Self { inner: String::new() }
+        Self {
+            inner: String::new(),
+        }
     }
 
     pub fn parse(input: &str) -> Result<Self, Error> {
@@ -30,7 +32,11 @@ impl RelPath {
             if part.is_empty() || part == "." {
                 continue;
             }
-            if part == ".." || part.contains('\0') || part.len() > 255 || part.chars().any(|c| c.is_control()) {
+            if part == ".."
+                || part.contains('\0')
+                || part.len() > 255
+                || part.chars().any(|c| c.is_control())
+            {
                 return Err(Error::BadPath);
             }
             parts.push(part);
@@ -38,7 +44,9 @@ impl RelPath {
         if parts.is_empty() {
             return Ok(Self::root());
         }
-        Ok(Self { inner: parts.join("/") })
+        Ok(Self {
+            inner: parts.join("/"),
+        })
     }
 
     pub fn is_root(&self) -> bool {
@@ -59,7 +67,9 @@ impl RelPath {
 
     pub fn parent(&self) -> Self {
         match self.inner.rfind('/') {
-            Some(index) => Self { inner: self.inner[..index].to_string() },
+            Some(index) => Self {
+                inner: self.inner[..index].to_string(),
+            },
             None => Self::root(),
         }
     }
@@ -69,7 +79,9 @@ impl RelPath {
         if self.inner.is_empty() {
             Ok(Self { inner: name })
         } else {
-            Ok(Self { inner: format!("{}/{name}", self.inner) })
+            Ok(Self {
+                inner: format!("{}/{name}", self.inner),
+            })
         }
     }
 
@@ -114,7 +126,10 @@ pub fn single_name(name: &str) -> Result<String, Error> {
 }
 
 pub fn now_secs() -> i64 {
-    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0)
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
 }
 
 pub fn random_token(bytes: usize) -> String {
@@ -148,7 +163,11 @@ pub fn etag_matches(header: &str, current: &str) -> bool {
         if part == "*" {
             return true;
         }
-        let part = part.strip_prefix("W/").unwrap_or(part).trim().trim_matches('"');
+        let part = part
+            .strip_prefix("W/")
+            .unwrap_or(part)
+            .trim()
+            .trim_matches('"');
         part == current
     })
 }
@@ -158,21 +177,31 @@ pub fn normalize_username(input: &str) -> Result<String, Error> {
     if !(1..=64).contains(&name.len()) {
         return Err(Error::Invalid("username must be 1-64 characters".into()));
     }
-    if !name.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-')) {
-        return Err(Error::Invalid("username may contain letters, numbers, dot, underscore and hyphen".into()));
+    if !name
+        .chars()
+        .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-'))
+    {
+        return Err(Error::Invalid(
+            "username may contain letters, numbers, dot, underscore and hyphen".into(),
+        ));
     }
     Ok(name)
 }
 
 pub fn check_password_policy(password: &str) -> Result<(), Error> {
     if password.len() < 8 || password.len() > 1024 {
-        return Err(Error::Invalid("password must be 8 to 1024 characters".into()));
+        return Err(Error::Invalid(
+            "password must be 8 to 1024 characters".into(),
+        ));
     }
     Ok(())
 }
 
 pub fn display_name_of(input: Option<&str>, username: &str) -> Result<String, Error> {
-    let name = input.map(str::trim).filter(|s| !s.is_empty()).unwrap_or(username);
+    let name = input
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .unwrap_or(username);
     if name.chars().count() > 200 || name.chars().any(|c| c.is_control()) {
         return Err(Error::Invalid("display name is invalid".into()));
     }
@@ -204,7 +233,10 @@ pub fn contained_parent(root: &Path, rel: &RelPath) -> Result<PathBuf, Error> {
     Ok(parent.join(rel.name().ok_or(Error::BadPath)?))
 }
 
-pub fn contained_existing(root: &Path, rel: &RelPath) -> Result<(PathBuf, std::fs::Metadata), Error> {
+pub fn contained_existing(
+    root: &Path,
+    rel: &RelPath,
+) -> Result<(PathBuf, std::fs::Metadata), Error> {
     let root = root.canonicalize().map_err(|_| Error::NotFound)?;
     if rel.is_root() {
         let meta = std::fs::symlink_metadata(&root)?;
@@ -235,10 +267,20 @@ mod tests {
         assert!(RelPath::parse("..").is_err());
         assert!(RelPath::parse("a/../../b").is_err());
         assert!(RelPath::parse("a/../b").is_err());
-        assert_eq!(RelPath::parse("/docs/a.docx").unwrap().as_str(), "docs/a.docx");
+        assert_eq!(
+            RelPath::parse("/docs/a.docx").unwrap().as_str(),
+            "docs/a.docx"
+        );
         assert_eq!(RelPath::parse("docs//a").unwrap().as_str(), "docs/a");
         assert!(RelPath::parse("").unwrap().is_root());
-        assert_eq!(RelPath::parse("docs").unwrap().join_name("a.docx").unwrap().as_str(), "docs/a.docx");
+        assert_eq!(
+            RelPath::parse("docs")
+                .unwrap()
+                .join_name("a.docx")
+                .unwrap()
+                .as_str(),
+            "docs/a.docx"
+        );
     }
 
     #[test]

@@ -5,33 +5,36 @@ pub mod apps;
 mod archive;
 mod capability;
 mod config;
+mod davlock;
 mod db;
 mod error;
 mod http;
 mod library;
 mod manifest;
-pub mod sideload;
 mod oidc;
 mod password;
 mod paths;
 pub mod registry;
 pub mod s3;
-mod state;
+pub mod sideload;
 mod sniff;
-mod storage;
-mod static_files;
-mod store;
 mod stalwart;
+mod state;
+mod static_files;
+mod storage;
+mod store;
 mod throttle;
 pub mod updates;
 mod vault;
-mod davlock;
 mod webdav;
 
 pub use config::Config;
 pub use db::{Account, Db};
 pub use error::Error;
-pub use manifest::{current_dir, read_manifest, version_dir, write_manifest, InstalledApp, Manifest, SideloadMeta, SideloadSource};
+pub use manifest::{
+    current_dir, read_manifest, version_dir, write_manifest, InstalledApp, Manifest, SideloadMeta,
+    SideloadSource,
+};
 pub use password::hash_password;
 pub use paths::{check_password_policy, normalize_username};
 pub use state::{bootstrap, print_generated_password, AppState, Boot};
@@ -49,13 +52,20 @@ pub async fn serve(state: AppState, listen: std::net::SocketAddr) -> Result<(), 
     tokio::spawn(http::apps::apps_loop(state.clone()));
     // Items that have been in the trash longer than ARTCRAFT_TRASH_DAYS are removed for good.
     tokio::spawn(library::trash_loop(state.clone()));
-    axum::serve(listener, router(state)).with_graceful_shutdown(shutdown_signal()).await
+    axum::serve(listener, router(state))
+        .with_graceful_shutdown(shutdown_signal())
+        .await
 }
 
 /// Connect the mail server outside the web UI (`artcraft-cloud mail connect`); returns what is
 /// stored, without the secret.
-pub async fn mail_connect(state: &AppState, update: artcraft_cloud_types::MailConfigUpdate) -> Result<artcraft_cloud_types::MailConfig, String> {
-    http::mail::connect(state, &update).await.map_err(|err| err.message)
+pub async fn mail_connect(
+    state: &AppState,
+    update: artcraft_cloud_types::MailConfigUpdate,
+) -> Result<artcraft_cloud_types::MailConfig, String> {
+    http::mail::connect(state, &update)
+        .await
+        .map_err(|err| err.message)
 }
 
 /// Fetch the registry, apply its blocks and fetch icons (`artcraft-cloud apps registry refresh`).
@@ -70,7 +80,9 @@ pub fn apps_view(state: &AppState) -> artcraft_cloud_types::AdminApps {
 
 /// Check the stored mail connection (`artcraft-cloud mail test`).
 pub async fn mail_test(state: &AppState) -> Result<artcraft_cloud_types::MailTest, String> {
-    http::mail::test_stored(state).await.map_err(|err| err.message)
+    http::mail::test_stored(state)
+        .await
+        .map_err(|err| err.message)
 }
 
 async fn shutdown_signal() {
@@ -79,7 +91,9 @@ async fn shutdown_signal() {
     };
     #[cfg(unix)]
     let terminate = async {
-        if let Ok(mut signal) = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()) {
+        if let Ok(mut signal) =
+            tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
+        {
             signal.recv().await;
         }
     };

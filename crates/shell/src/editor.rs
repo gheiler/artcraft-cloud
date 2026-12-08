@@ -1436,7 +1436,14 @@ async fn app_file_create(
             ok: true,
             conflict: false,
             path: Some(written.path.clone()),
-            name: Some(written.path.rsplit(['/', '\\']).next().unwrap_or(&written.path).to_string()),
+            name: Some(
+                written
+                    .path
+                    .rsplit(['/', '\\'])
+                    .next()
+                    .unwrap_or(&written.path)
+                    .to_string(),
+            ),
             etag: Some(written.etag),
             bytes: None,
             error: None,
@@ -1493,7 +1500,11 @@ async fn app_file_stat(path: Option<&str>) -> AppFileResult {
     }
 }
 
-async fn app_file_write(path: Option<&str>, bytes: Option<Vec<u8>>, if_match: Option<&str>) -> AppFileResult {
+async fn app_file_write(
+    path: Option<&str>,
+    bytes: Option<Vec<u8>>,
+    if_match: Option<&str>,
+) -> AppFileResult {
     let Some(path) = path else {
         return fail("missing path");
     };
@@ -1513,7 +1524,14 @@ async fn app_file_write(path: Option<&str>, bytes: Option<Vec<u8>>, if_match: Op
             ok: true,
             conflict: false,
             path: Some(written.path.clone()),
-            name: Some(written.path.rsplit(['/', '\\']).next().unwrap_or(&written.path).to_string()),
+            name: Some(
+                written
+                    .path
+                    .rsplit(['/', '\\'])
+                    .next()
+                    .unwrap_or(&written.path)
+                    .to_string(),
+            ),
             etag: Some(written.etag),
             bytes: None,
             error: None,

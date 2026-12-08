@@ -248,7 +248,9 @@ fn FolderDialog(paths: Vec<String>, copy: bool) -> impl IntoView {
     let blocked = move || {
         let at = folder.get();
         (!copy && at == start)
-            || moving.iter().any(|p| at == *p || at.starts_with(&format!("{p}/")))
+            || moving
+                .iter()
+                .any(|p| at == *p || at.starts_with(&format!("{p}/")))
     };
     let source = paths.clone();
     let listed = paths.clone();

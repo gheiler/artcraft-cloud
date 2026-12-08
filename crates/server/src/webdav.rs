@@ -428,13 +428,17 @@ pub(crate) async fn write_body(path: &Path, body: Body, max: u64) -> Result<(), 
 }
 
 fn delete_path(state: &AppState, owner: i64, rel: &RelPath) -> Result<Response, Error> {
-    state.store.trash(owner, &state.store.local_storage(), rel)?;
+    state
+        .store
+        .trash(owner, &state.store.local_storage(), rel)?;
     state.dav_locks.drop_path_and_children(owner, rel);
     Ok(StatusCode::NO_CONTENT.into_response())
 }
 
 fn mkcol(state: &AppState, owner: i64, rel: &RelPath) -> Result<Response, Error> {
-    state.store.mkdir(owner, &state.store.local_storage(), rel)?;
+    state
+        .store
+        .mkdir(owner, &state.store.local_storage(), rel)?;
     Ok(StatusCode::CREATED.into_response())
 }
 
@@ -482,9 +486,13 @@ fn transfer(
     let name = dest.name().ok_or(Error::BadPath)?.to_string();
     let parent = dest.parent();
     if copy {
-        state.store.copy(owner, &storage, from, &parent, Some(&name))?;
+        state
+            .store
+            .copy(owner, &storage, from, &parent, Some(&name))?;
     } else {
-        state.store.move_into(owner, &storage, from, &parent, Some(&name))?;
+        state
+            .store
+            .move_into(owner, &storage, from, &parent, Some(&name))?;
         state.dav_locks.drop_path_and_children(owner, from);
     }
     Ok(StatusCode::CREATED.into_response())

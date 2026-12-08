@@ -106,7 +106,9 @@ pub(crate) fn state_title(state: &str) -> String {
     match state {
         "ok" => t("The signed app registry lists this version as safe to run.").to_string(),
         "blocked" => t("The signed app registry has blocked this version.").to_string(),
-        "incompatible" => t("This version does not work with the running artcraftCloud.").to_string(),
+        "incompatible" => {
+            t("This version does not work with the running artcraftCloud.").to_string()
+        }
         "unlisted" => t("This version is not in the signed app registry.").to_string(),
         _ => String::new(),
     }

@@ -6,8 +6,8 @@ use artcraft_cloud_types::{AdminStorage, StorageTestResponse, User};
 use leptos::prelude::*;
 
 use crate::api;
-use crate::icons::{icon, Icon};
 use crate::i18n::{t, tf};
+use crate::icons::{icon, Icon};
 use crate::modal::initials;
 use crate::ui::{ui, Modal};
 
@@ -122,7 +122,9 @@ pub fn StoragesPage() -> impl IntoView {
     };
 
     let run_test = move |_| {
-        let target = editing.get_untracked().map(|s| format!("/api/admin/storages/{}/test", s.id));
+        let target = editing
+            .get_untracked()
+            .map(|s| format!("/api/admin/storages/{}/test", s.id));
         let payload = body();
         wasm_bindgen_futures::spawn_local(async move {
             let url = target.unwrap_or_else(|| "/api/admin/storages/test".to_string());
@@ -141,12 +143,18 @@ pub fn StoragesPage() -> impl IntoView {
         let payload = body();
         wasm_bindgen_futures::spawn_local(async move {
             let done = match id {
-                Some(id) => api::call("PUT", &format!("/api/admin/storages/{id}"), Some(&payload)).await,
+                Some(id) => {
+                    api::call("PUT", &format!("/api/admin/storages/{id}"), Some(&payload)).await
+                }
                 None => api::call("POST", "/api/admin/storages", Some(&payload)).await,
             };
             match done {
                 Ok(()) => {
-                    ui.say(if id.is_some() { t("The storage was saved.") } else { t("The storage was added.") });
+                    ui.say(if id.is_some() {
+                        t("The storage was saved.")
+                    } else {
+                        t("The storage was added.")
+                    });
                     form_open.set(false);
                     test.set(None);
                 }
@@ -275,7 +283,7 @@ pub fn StoragesPage() -> impl IntoView {
             <Show when=move || form_open.get()>
                 <section class="card">
                     <h2>{move || if editing.get().is_some() { t("Edit storage") } else { t("Add a storage") }}</h2>
-                    <form class="form-row person-form" on:submit=save>
+                    <form class="storages-form person-form" on:submit=save>
                         <label class="form-field"><span class="field-label">{t("Name")}</span>
                             <input class="field" placeholder=t("Hetzner bucket") autocomplete="off" prop:value=move || name.get() on:input=move |ev| name.set(event_target_value(&ev)) /></label>
                         <Show when=s3_fields>

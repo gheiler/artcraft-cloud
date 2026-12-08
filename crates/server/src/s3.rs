@@ -82,13 +82,20 @@ pub fn clean_endpoint(raw: &str) -> Result<String, Error> {
     let parsed = url::Url::parse(&with_scheme)
         .map_err(|_| Error::Invalid("S3 endpoint must be a valid URL or host name".into()))?;
     if !matches!(parsed.scheme(), "https" | "http") {
-        return Err(Error::Invalid("S3 endpoint must use https:// or http://".into()));
+        return Err(Error::Invalid(
+            "S3 endpoint must use https:// or http://".into(),
+        ));
     }
     if !parsed.username().is_empty() || parsed.password().is_some() {
-        return Err(Error::Invalid("S3 endpoint must not contain credentials".into()));
+        return Err(Error::Invalid(
+            "S3 endpoint must not contain credentials".into(),
+        ));
     }
-    if !matches!(parsed.path(), "" | "/") || parsed.query().is_some() || parsed.fragment().is_some() {
-        return Err(Error::Invalid("S3 endpoint must be a host name without a path".into()));
+    if !matches!(parsed.path(), "" | "/") || parsed.query().is_some() || parsed.fragment().is_some()
+    {
+        return Err(Error::Invalid(
+            "S3 endpoint must be a host name without a path".into(),
+        ));
     }
     if parsed.host_str().is_none() {
         return Err(Error::Invalid("S3 endpoint is missing a host".into()));
@@ -117,7 +124,9 @@ pub fn clean_prefix(raw: &str) -> Result<String, Error> {
         return Ok(String::new());
     }
     if p.contains("..") || p.chars().any(|c| c.is_control()) {
-        return Err(Error::Invalid("S3 prefix contains invalid characters".into()));
+        return Err(Error::Invalid(
+            "S3 prefix contains invalid characters".into(),
+        ));
     }
     Ok(format!("{p}/"))
 }
@@ -128,9 +137,12 @@ impl S3Client {
         let bucket = valid_bucket(&cfg.bucket)?;
         let prefix = clean_prefix(&cfg.prefix)?;
         if cfg.access_key_id.trim().is_empty() || cfg.secret_access_key.trim().is_empty() {
-            return Err(Error::Invalid("S3 access key and secret key are required".into()));
+            return Err(Error::Invalid(
+                "S3 access key and secret key are required".into(),
+            ));
         }
-        let parsed = url::Url::parse(&endpoint).map_err(|_| Error::Invalid("bad S3 endpoint".into()))?;
+        let parsed =
+            url::Url::parse(&endpoint).map_err(|_| Error::Invalid("bad S3 endpoint".into()))?;
         let scheme = parsed.scheme().to_string();
         let host = match parsed.port() {
             Some(port) => format!("{}:{port}", parsed.host_str().unwrap_or_default()),
@@ -165,7 +177,11 @@ impl S3Client {
         if self.cfg.prefix.is_empty() {
             format!("{ep}/{}", self.cfg.bucket)
         } else {
-            format!("{ep}/{}/{}", self.cfg.bucket, self.cfg.prefix.trim_end_matches('/'))
+            format!(
+                "{ep}/{}/{}",
+                self.cfg.bucket,
+                self.cfg.prefix.trim_end_matches('/')
+            )
         }
     }
 
@@ -213,7 +229,10 @@ impl S3Client {
         let full_url = if canonical_query.is_empty() {
             format!("{}://{host_header}{canonical_uri}", self.scheme)
         } else {
-            format!("{}://{host_header}{canonical_uri}?{canonical_query}", self.scheme)
+            format!(
+                "{}://{host_header}{canonical_uri}?{canonical_query}",
+                self.scheme
+            )
         };
         (full_url, host_header, canonical_uri, canonical_query)
     }
@@ -279,7 +298,10 @@ impl S3Client {
         );
 
         let mut map = HeaderMap::new();
-        map.insert("x-amz-date", HeaderValue::from_str(&amz_date).map_err(|_| Error::Invalid("bad header".into()))?);
+        map.insert(
+            "x-amz-date",
+            HeaderValue::from_str(&amz_date).map_err(|_| Error::Invalid("bad header".into()))?,
+        );
         map.insert(
             "x-amz-content-sha256",
             HeaderValue::from_str(payload_hash).map_err(|_| Error::Invalid("bad header".into()))?,
@@ -289,8 +311,10 @@ impl S3Client {
             HeaderValue::from_str(&auth).map_err(|_| Error::Invalid("bad auth header".into()))?,
         );
         for (k, v) in extra {
-            let name = HeaderName::from_bytes(k.as_bytes()).map_err(|_| Error::Invalid("bad header".into()))?;
-            let val = HeaderValue::from_str(v).map_err(|_| Error::Invalid("bad header value".into()))?;
+            let name = HeaderName::from_bytes(k.as_bytes())
+                .map_err(|_| Error::Invalid("bad header".into()))?;
+            let val =
+                HeaderValue::from_str(v).map_err(|_| Error::Invalid("bad header value".into()))?;
             map.insert(name, val);
         }
         Ok(map)
@@ -329,7 +353,9 @@ impl S3Client {
     }
 
     pub async fn test_connection(&self) -> Result<(), Error> {
-        let _ = self.list_objects_page(&self.cfg.prefix, Some("/"), None, Some(1)).await?;
+        let _ = self
+            .list_objects_page(&self.cfg.prefix, Some("/"), None, Some(1))
+            .await?;
         let probe = format!("{}.artcraft-storage-test-{}", self.cfg.prefix, random_id());
         self.put_bytes(&probe, b"ok").await?;
         self.delete_object(&probe).await?;
@@ -358,7 +384,14 @@ impl S3Client {
         }
         let refs: Vec<(&str, &str)> = query.iter().map(|(k, v)| (*k, v.as_str())).collect();
         let resp = self
-            .send(Method::GET, "", &refs, &[], EMPTY_SHA256, reqwest::Body::from(bytes::Bytes::new()))
+            .send(
+                Method::GET,
+                "",
+                &refs,
+                &[],
+                EMPTY_SHA256,
+                reqwest::Body::from(bytes::Bytes::new()),
+            )
             .await?;
         let status = resp.status();
         let text = resp
@@ -420,14 +453,24 @@ impl S3Client {
 
     pub async fn head(&self, key: &str) -> Result<Option<S3ObjectMeta>, Error> {
         let resp = self
-            .send(Method::HEAD, key, &[], &[], EMPTY_SHA256, reqwest::Body::from(bytes::Bytes::new()))
+            .send(
+                Method::HEAD,
+                key,
+                &[],
+                &[],
+                EMPTY_SHA256,
+                reqwest::Body::from(bytes::Bytes::new()),
+            )
             .await?;
         let status = resp.status();
         if status == reqwest::StatusCode::NOT_FOUND {
             return Ok(None);
         }
         if !status.is_success() {
-            return Err(Error::Invalid(format!("S3 HEAD failed with HTTP {}", status.as_u16())));
+            return Err(Error::Invalid(format!(
+                "S3 HEAD failed with HTTP {}",
+                status.as_u16()
+            )));
         }
         let size = resp
             .headers()
@@ -450,12 +493,23 @@ impl S3Client {
             .unwrap_or("")
             .trim_matches('"')
             .to_string();
-        Ok(Some(S3ObjectMeta { size, modified, etag }))
+        Ok(Some(S3ObjectMeta {
+            size,
+            modified,
+            etag,
+        }))
     }
 
     pub async fn get_response(&self, key: &str) -> Result<reqwest::Response, Error> {
         let resp = self
-            .send(Method::GET, key, &[], &[], EMPTY_SHA256, reqwest::Body::from(bytes::Bytes::new()))
+            .send(
+                Method::GET,
+                key,
+                &[],
+                &[],
+                EMPTY_SHA256,
+                reqwest::Body::from(bytes::Bytes::new()),
+            )
             .await?;
         let status = resp.status();
         if status == reqwest::StatusCode::NOT_FOUND {
@@ -536,7 +590,12 @@ impl S3Client {
     // Multipart upload of one local file (put_file calls this above MULTIPART_THRESHOLD): create an
     // upload, put every part (up to MULTIPART_CONCURRENCY at a time, 3 tries each), then complete.
     // Any failure aborts the upload, so no half-uploaded parts are left on the bucket.
-    async fn put_file_multipart(&self, key: &str, path: &Path, total_len: u64) -> Result<(), Error> {
+    async fn put_file_multipart(
+        &self,
+        key: &str,
+        path: &Path,
+        total_len: u64,
+    ) -> Result<(), Error> {
         let upload_id = self.create_multipart_upload(key).await?;
         let n_parts = total_len.div_ceil(MULTIPART_PART_SIZE) as usize;
         let uploaded: Vec<(usize, Result<String, Error>)> = stream::iter(0..n_parts)
@@ -569,7 +628,8 @@ impl S3Client {
         }
         parts.sort_by_key(|(i, _)| *i);
         let etags: Vec<String> = parts.into_iter().map(|(_, etag)| etag).collect();
-        self.complete_multipart_upload(key, &upload_id, &etags).await
+        self.complete_multipart_upload(key, &upload_id, &etags)
+            .await
     }
 
     async fn create_multipart_upload(&self, key: &str) -> Result<String, Error> {
@@ -742,7 +802,14 @@ impl S3Client {
 
     pub async fn delete_object(&self, key: &str) -> Result<(), Error> {
         let resp = self
-            .send(Method::DELETE, key, &[], &[], EMPTY_SHA256, reqwest::Body::from(bytes::Bytes::new()))
+            .send(
+                Method::DELETE,
+                key,
+                &[],
+                &[],
+                EMPTY_SHA256,
+                reqwest::Body::from(bytes::Bytes::new()),
+            )
             .await?;
         let status = resp.status();
         if status == reqwest::StatusCode::NOT_FOUND || status.is_success() {
@@ -754,9 +821,11 @@ impl S3Client {
 
     pub async fn delete_prefix(&self, prefix: &str) -> Result<(), Error> {
         let objects = self.list_all(prefix).await?;
-        let mut tasks = stream::iter(objects.into_iter().map(|obj| async move {
-            self.delete_object(&obj.key).await
-        }))
+        let mut tasks = stream::iter(
+            objects
+                .into_iter()
+                .map(|obj| async move { self.delete_object(&obj.key).await }),
+        )
         .buffer_unordered(8);
         while let Some(res) = tasks.next().await {
             res?;
@@ -802,8 +871,8 @@ fn sha256_range(path: &Path, offset: u64, len: u64) -> Result<String, Error> {
 }
 
 fn hmac_sha256(key: &[u8], data: &[u8]) -> Result<Vec<u8>, Error> {
-    let mut mac = Hmac::<Sha256>::new_from_slice(key)
-        .map_err(|_| Error::Invalid("HMAC key error".into()))?;
+    let mut mac =
+        Hmac::<Sha256>::new_from_slice(key).map_err(|_| Error::Invalid("HMAC key error".into()))?;
     mac.update(data);
     Ok(mac.finalize().into_bytes().to_vec())
 }
@@ -838,7 +907,9 @@ fn parse_list_v2(xml: &str) -> ListPage {
         }
     }
     for block in iter_blocks(xml, "Contents") {
-        let Some(key) = extract_tag(block, "Key") else { continue };
+        let Some(key) = extract_tag(block, "Key") else {
+            continue;
+        };
         let size = extract_tag(block, "Size")
             .and_then(|s| s.parse::<u64>().ok())
             .unwrap_or(0);
@@ -897,9 +968,11 @@ fn xml_unescape(s: &str) -> String {
                 "gt" => Some('>'),
                 "quot" => Some('"'),
                 "apos" => Some('\''),
-                _ if ent.starts_with("#x") || ent.starts_with("#X") => u32::from_str_radix(&ent[2..], 16)
-                    .ok()
-                    .and_then(char::from_u32),
+                _ if ent.starts_with("#x") || ent.starts_with("#X") => {
+                    u32::from_str_radix(&ent[2..], 16)
+                        .ok()
+                        .and_then(char::from_u32)
+                }
                 _ if ent.starts_with('#') => ent[1..].parse::<u32>().ok().and_then(char::from_u32),
                 _ => None,
             };
@@ -981,8 +1054,14 @@ mod tests {
 
     #[test]
     fn validates_endpoints_buckets_and_prefixes() {
-        assert_eq!(clean_endpoint("fsn1.your-objectstorage.com/").unwrap(), "https://fsn1.your-objectstorage.com");
-        assert_eq!(clean_endpoint("http://127.0.0.1:9000").unwrap(), "http://127.0.0.1:9000");
+        assert_eq!(
+            clean_endpoint("fsn1.your-objectstorage.com/").unwrap(),
+            "https://fsn1.your-objectstorage.com"
+        );
+        assert_eq!(
+            clean_endpoint("http://127.0.0.1:9000").unwrap(),
+            "http://127.0.0.1:9000"
+        );
         assert!(clean_endpoint("https://user:pass@s3.example.com").is_err());
         assert!(clean_endpoint("https://s3.example.com/path").is_err());
         assert_eq!(valid_bucket("my-bucket.1").unwrap(), "my-bucket.1");
@@ -993,9 +1072,15 @@ mod tests {
 
     #[test]
     fn dates_and_xml_parse_cleanly() {
-        assert_eq!(format_amz_date(0), ("19700101".into(), "19700101T000000Z".into()));
+        assert_eq!(
+            format_amz_date(0),
+            ("19700101".into(), "19700101T000000Z".into())
+        );
         let ts = parse_iso8601_utc("2026-12-07T17:26:31.000Z").unwrap();
-        assert_eq!(format_amz_date(ts as u64), ("20261207".into(), "20261207T172631Z".into()));
+        assert_eq!(
+            format_amz_date(ts as u64),
+            ("20261207".into(), "20261207T172631Z".into())
+        );
 
         let xml = r#"
         <ListBucketResult>
@@ -1036,12 +1121,28 @@ mod tests {
             },
         )
         .unwrap();
-        let (url, host, uri, query) = client.target("files/1/hello world.txt", &[("list-type", "2")]);
-        assert_eq!(url, "https://s3.eu-central-1.amazonaws.com/my-bucket/files/1/hello%20world.txt?list-type=2");
+        let (url, host, uri, query) =
+            client.target("files/1/hello world.txt", &[("list-type", "2")]);
+        assert_eq!(
+            url,
+            "https://s3.eu-central-1.amazonaws.com/my-bucket/files/1/hello%20world.txt?list-type=2"
+        );
         let headers = client
-            .signed_headers(&Method::GET, &host, &uri, &query, EMPTY_SHA256, &[], 1_796_664_391)
+            .signed_headers(
+                &Method::GET,
+                &host,
+                &uri,
+                &query,
+                EMPTY_SHA256,
+                &[],
+                1_796_664_391,
+            )
             .unwrap();
-        let auth = headers.get(reqwest::header::AUTHORIZATION).unwrap().to_str().unwrap();
+        let auth = headers
+            .get(reqwest::header::AUTHORIZATION)
+            .unwrap()
+            .to_str()
+            .unwrap();
         assert!(auth.starts_with("AWS4-HMAC-SHA256 Credential=AKIAEXAMPLE/20261207/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature="));
     }
 }

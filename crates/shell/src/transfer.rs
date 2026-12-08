@@ -97,11 +97,19 @@ pub fn dismiss(id: u32) {
 
 /// Take finished transfers off the panel.
 pub fn dismiss_finished() {
-    files().batches.update(|list| list.retain(|b| b.state.get_untracked() == State::Running));
+    files()
+        .batches
+        .update(|list| list.retain(|b| b.state.get_untracked() == State::Running));
 }
 
 fn js_err(err: JsValue) -> String {
-    err.as_string().or_else(|| js_sys::Reflect::get(&err, &"message".into()).ok().and_then(|m| m.as_string())).unwrap_or_else(|| format!("{err:?}"))
+    err.as_string()
+        .or_else(|| {
+            js_sys::Reflect::get(&err, &"message".into())
+                .ok()
+                .and_then(|m| m.as_string())
+        })
+        .unwrap_or_else(|| format!("{err:?}"))
 }
 
 fn now() -> f64 {
@@ -113,14 +121,20 @@ fn later(ms: i32, f: impl FnOnce() + 'static) {
         return;
     };
     let callback = Closure::once_into_js(f);
-    let _ = window.set_timeout_with_callback_and_timeout_and_arguments_0(callback.unchecked_ref(), ms);
+    let _ =
+        window.set_timeout_with_callback_and_timeout_and_arguments_0(callback.unchecked_ref(), ms);
 }
 
 /// A finished, clean transfer leaves the panel by itself after a few seconds.
 fn leave_when_clean(batch: Batch) {
     later(6000, move || {
-        if matches!(batch.state.try_get_untracked(), Some(State::Done | State::Handed)) {
-            let _ = files().batches.try_update(|list| list.retain(|b| b.id != batch.id));
+        if matches!(
+            batch.state.try_get_untracked(),
+            Some(State::Done | State::Handed)
+        ) {
+            let _ = files()
+                .batches
+                .try_update(|list| list.retain(|b| b.id != batch.id));
         }
     });
 }
@@ -128,17 +142,32 @@ fn leave_when_clean(batch: Batch) {
 // ---------------------------------------------------------------- uploads
 
 /// `POST` one file with progress. `Err` carries a message for the person.
-async fn xhr_upload(url: &str, file: &web_sys::File, cancel: &Rc<Cancel>, mut progress: impl FnMut(f64, f64) + 'static) -> Result<FileEntry, String> {
+async fn xhr_upload(
+    url: &str,
+    file: &web_sys::File,
+    cancel: &Rc<Cancel>,
+    mut progress: impl FnMut(f64, f64) + 'static,
+) -> Result<FileEntry, String> {
     let xhr = web_sys::XmlHttpRequest::new().map_err(js_err)?;
     xhr.open_with_async("POST", url, true).map_err(js_err)?;
     xhr.set_with_credentials(true);
-    xhr.set_request_header("x-requested-with", "artcraft").map_err(js_err)?;
+    xhr.set_request_header("x-requested-with", "artcraft")
+        .map_err(js_err)?;
     let form = web_sys::FormData::new().map_err(js_err)?;
-    form.append_with_blob_and_filename("file", file, &file.name()).map_err(js_err)?;
+    form.append_with_blob_and_filename("file", file, &file.name())
+        .map_err(js_err)?;
 
-    let on_progress = Closure::<dyn FnMut(web_sys::ProgressEvent)>::new(move |event: web_sys::ProgressEvent| {
-        progress(event.loaded(), if event.length_computable() { event.total() } else { 0.0 });
-    });
+    let on_progress =
+        Closure::<dyn FnMut(web_sys::ProgressEvent)>::new(move |event: web_sys::ProgressEvent| {
+            progress(
+                event.loaded(),
+                if event.length_computable() {
+                    event.total()
+                } else {
+                    0.0
+                },
+            );
+        });
     let upload = xhr.upload().map_err(js_err)?;
     upload.set_onprogress(Some(on_progress.as_ref().unchecked_ref()));
 
@@ -169,7 +198,11 @@ async fn xhr_upload(url: &str, file: &web_sys::File, cancel: &Rc<Cancel>, mut pr
         return Err(t("Cancelled").into());
     }
     xhr.send_with_opt_form_data(Some(&form)).map_err(js_err)?;
-    let outcome = JsFuture::from(promise).await.ok().and_then(|v| v.as_string()).unwrap_or_default();
+    let outcome = JsFuture::from(promise)
+        .await
+        .ok()
+        .and_then(|v| v.as_string())
+        .unwrap_or_default();
     cancel.unhook(hook);
     upload.set_onprogress(None);
     set_handlers(&xhr, None);
@@ -181,7 +214,9 @@ async fn xhr_upload(url: &str, file: &web_sys::File, cancel: &Rc<Cancel>, mut pr
                 return Err(match status {
                     401 => t("Your session ended. Sign in again.").into(),
                     413 => t("This file is too large for this server.").into(),
-                    _ => api::error_body(text.as_bytes()).map(|e| e.error).unwrap_or(text),
+                    _ => api::error_body(text.as_bytes())
+                        .map(|e| e.error)
+                        .unwrap_or(text),
                 });
             }
             serde_json::from_str(&text).map_err(|err| err.to_string())
@@ -205,7 +240,10 @@ async fn make_folder(path: &str) -> Result<(), String> {
 }
 
 fn upload_url(dir: &str) -> String {
-    crate::storage::with_storage(&format!("/api/files/upload?path={}&parents=1", api::enc(dir)))
+    crate::storage::with_storage(&format!(
+        "/api/files/upload?path={}&parents=1",
+        api::enc(dir)
+    ))
 }
 
 struct Progress {
@@ -219,7 +257,9 @@ impl Progress {
         let slots = self.slots.borrow();
         let running: f64 = slots.iter().flatten().map(|a| a.loaded).sum();
         let _ = batch.bytes_loaded.try_set(self.done_bytes.get() + running);
-        let _ = batch.active.try_set(slots.iter().flatten().cloned().collect());
+        let _ = batch
+            .active
+            .try_set(slots.iter().flatten().cloned().collect());
     }
 }
 
@@ -231,8 +271,15 @@ pub fn upload(base: String, items: Vec<UploadItem>, empty: Vec<String>) {
     }
     let state = files();
     let bytes: f64 = items.iter().map(|i| i.file.size()).sum();
-    let names: Vec<String> = items.iter().filter(|i| i.dir.is_empty()).map(|i| i.file.name()).collect();
-    let top_folders: std::collections::BTreeSet<&str> = items.iter().filter_map(|i| i.dir.split('/').next().filter(|s| !s.is_empty())).collect();
+    let names: Vec<String> = items
+        .iter()
+        .filter(|i| i.dir.is_empty())
+        .map(|i| i.file.name())
+        .collect();
+    let top_folders: std::collections::BTreeSet<&str> = items
+        .iter()
+        .filter_map(|i| i.dir.split('/').next().filter(|s| !s.is_empty()))
+        .collect();
     let title = if items.len() == names.len() {
         short_list(&names).unwrap_or_else(|| tf("{n} files", &[("n", &items.len().to_string())]))
     } else if top_folders.len() == 1 && names.is_empty() {
@@ -256,23 +303,44 @@ pub fn upload(base: String, items: Vec<UploadItem>, empty: Vec<String>) {
         }
         let _ = batch.errors.try_update(|list| list.extend(early_errors));
         let queue: Rc<RefCell<VecDeque<UploadItem>>> = Rc::new(RefCell::new(items.into()));
-        let progress = Rc::new(Progress { done_bytes: Cell::new(0.0), slots: RefCell::new(vec![None; PARALLEL]), last_refresh: Cell::new(now()) });
+        let progress = Rc::new(Progress {
+            done_bytes: Cell::new(0.0),
+            slots: RefCell::new(vec![None; PARALLEL]),
+            last_refresh: Cell::new(now()),
+        });
         let left = Rc::new(Cell::new(PARALLEL));
         let started = Rc::new(Cell::new(0usize));
         let base = Rc::new(base);
         for worker in 0..PARALLEL {
-            let (queue, progress, left, cancel, base, started) = (queue.clone(), progress.clone(), left.clone(), cancel.clone(), base.clone(), started.clone());
+            let (queue, progress, left, cancel, base, started) = (
+                queue.clone(),
+                progress.clone(),
+                left.clone(),
+                cancel.clone(),
+                base.clone(),
+                started.clone(),
+            );
             wasm_bindgen_futures::spawn_local(async move {
                 loop {
                     if cancel.is_cancelled() {
                         break;
                     }
-                    let Some(item) = queue.borrow_mut().pop_front() else { break };
+                    let Some(item) = queue.borrow_mut().pop_front() else {
+                        break;
+                    };
                     started.set(started.get() + 1);
                     let size = item.file.size();
                     let name = item.file.name();
-                    let shown = if item.dir.is_empty() { name.clone() } else { format!("{}/{name}", item.dir) };
-                    progress.slots.borrow_mut()[worker] = Some(Active { name: shown.clone(), loaded: 0.0, total: size });
+                    let shown = if item.dir.is_empty() {
+                        name.clone()
+                    } else {
+                        format!("{}/{name}", item.dir)
+                    };
+                    progress.slots.borrow_mut()[worker] = Some(Active {
+                        name: shown.clone(),
+                        loaded: 0.0,
+                        total: size,
+                    });
                     progress.publish(batch);
                     let url = upload_url(&join_path(&base, &item.dir));
                     let last = Cell::new(0.0f64);
@@ -284,7 +352,8 @@ pub fn upload(base: String, items: Vec<UploadItem>, empty: Vec<String>) {
                                 return;
                             }
                             last.set(now());
-                            if let Some(Some(active)) = progress.slots.borrow_mut().get_mut(worker) {
+                            if let Some(Some(active)) = progress.slots.borrow_mut().get_mut(worker)
+                            {
                                 active.loaded = loaded;
                                 if total > 0.0 {
                                     active.total = total;
@@ -326,10 +395,15 @@ pub fn upload(base: String, items: Vec<UploadItem>, empty: Vec<String>) {
                     let state = if cancel.is_cancelled() {
                         State::Cancelled
                     } else if errors.is_empty() {
-                        let _ = batch.bytes_loaded.try_update(|b| *b = batch.bytes_total.get_untracked());
+                        let _ = batch
+                            .bytes_loaded
+                            .try_update(|b| *b = batch.bytes_total.get_untracked());
                         State::Done
                     } else {
-                        State::Failed(tf("{done} of {total} uploaded", &[("done", &done.to_string()), ("total", &total.to_string())]))
+                        State::Failed(tf(
+                            "{done} of {total} uploaded",
+                            &[("done", &done.to_string()), ("total", &total.to_string())],
+                        ))
                     };
                     let _ = batch.state.try_set(state);
                     forget(batch.id);
@@ -373,7 +447,12 @@ fn save_blob(blob: &web_sys::Blob, name: &str) {
 }
 
 /// `GET` `url` as a stream, counting the bytes, and gather them into a Blob.
-async fn fetch_blob(url: &str, cancel: &Rc<Cancel>, mut progress: impl FnMut(f64, f64), hint: f64) -> Result<web_sys::Blob, String> {
+async fn fetch_blob(
+    url: &str,
+    cancel: &Rc<Cancel>,
+    mut progress: impl FnMut(f64, f64),
+    hint: f64,
+) -> Result<web_sys::Blob, String> {
     let window = web_sys::window().ok_or("no window")?;
     let controller = web_sys::AbortController::new().map_err(js_err)?;
     let init = web_sys::RequestInit::new();
@@ -381,36 +460,81 @@ async fn fetch_blob(url: &str, cancel: &Rc<Cancel>, mut progress: impl FnMut(f64
     init.set_credentials(web_sys::RequestCredentials::Include);
     init.set_signal(Some(&controller.signal()));
     let request = web_sys::Request::new_with_str_and_init(url, &init).map_err(js_err)?;
-    request.headers().set("x-requested-with", "artcraft").map_err(js_err)?;
+    request
+        .headers()
+        .set("x-requested-with", "artcraft")
+        .map_err(js_err)?;
     let hook = cancel.hook({
         let controller = controller.clone();
         move || controller.abort()
     });
     let result = async {
-        let response: web_sys::Response = JsFuture::from(window.fetch_with_request(&request)).await.map_err(|_| if cancel.is_cancelled() { t("Cancelled").to_string() } else { t("The connection broke.").to_string() })?.unchecked_into();
+        let response: web_sys::Response = JsFuture::from(window.fetch_with_request(&request))
+            .await
+            .map_err(|_| {
+                if cancel.is_cancelled() {
+                    t("Cancelled").to_string()
+                } else {
+                    t("The connection broke.").to_string()
+                }
+            })?
+            .unchecked_into();
         if response.status() >= 400 {
             let text = match response.text() {
-                Ok(promise) => JsFuture::from(promise).await.ok().and_then(|v| v.as_string()).unwrap_or_default(),
+                Ok(promise) => JsFuture::from(promise)
+                    .await
+                    .ok()
+                    .and_then(|v| v.as_string())
+                    .unwrap_or_default(),
                 Err(_) => String::new(),
             };
-            return Err(if response.status() == 401 { t("Your session ended. Sign in again.").to_string() } else { api::error_body(text.as_bytes()).map(|e| e.error).unwrap_or(text) });
+            return Err(if response.status() == 401 {
+                t("Your session ended. Sign in again.").to_string()
+            } else {
+                api::error_body(text.as_bytes())
+                    .map(|e| e.error)
+                    .unwrap_or(text)
+            });
         }
-        let header_total = response.headers().get("content-length").ok().flatten().and_then(|v| v.parse::<f64>().ok());
-        let total = if hint > 0.0 { hint } else { header_total.unwrap_or(0.0) };
+        let header_total = response
+            .headers()
+            .get("content-length")
+            .ok()
+            .flatten()
+            .and_then(|v| v.parse::<f64>().ok());
+        let total = if hint > 0.0 {
+            hint
+        } else {
+            header_total.unwrap_or(0.0)
+        };
         let parts = js_sys::Array::new();
         let mut loaded = 0.0;
         let Some(body) = response.body() else {
-            let buffer = JsFuture::from(response.array_buffer().map_err(js_err)?).await.map_err(js_err)?;
+            let buffer = JsFuture::from(response.array_buffer().map_err(js_err)?)
+                .await
+                .map_err(js_err)?;
             parts.push(&js_sys::Uint8Array::new(&buffer));
             return finish_blob(&parts);
         };
         let reader: web_sys::ReadableStreamDefaultReader = body.get_reader().unchecked_into();
         loop {
-            let step = JsFuture::from(reader.read()).await.map_err(|_| if cancel.is_cancelled() { t("Cancelled").to_string() } else { t("The connection broke.").to_string() })?;
-            if js_sys::Reflect::get(&step, &"done".into()).ok().and_then(|d| d.as_bool()).unwrap_or(true) {
+            let step = JsFuture::from(reader.read()).await.map_err(|_| {
+                if cancel.is_cancelled() {
+                    t("Cancelled").to_string()
+                } else {
+                    t("The connection broke.").to_string()
+                }
+            })?;
+            if js_sys::Reflect::get(&step, &"done".into())
+                .ok()
+                .and_then(|d| d.as_bool())
+                .unwrap_or(true)
+            {
                 break;
             }
-            let Ok(value) = js_sys::Reflect::get(&step, &"value".into()) else { break };
+            let Ok(value) = js_sys::Reflect::get(&step, &"value".into()) else {
+                break;
+            };
             let chunk: js_sys::Uint8Array = value.unchecked_into();
             loaded += chunk.length() as f64;
             parts.push(&chunk);
@@ -433,7 +557,9 @@ fn finish_download(batch: Batch, cancel: &Cancel, result: Result<(), String>) {
     let _ = batch.active.try_set(Vec::new());
     match result {
         Ok(()) => {
-            let _ = batch.bytes_loaded.try_update(|b| *b = batch.bytes_total.get_untracked().max(*b));
+            let _ = batch
+                .bytes_loaded
+                .try_update(|b| *b = batch.bytes_total.get_untracked().max(*b));
             let _ = batch.indeterminate.try_set(false);
             let _ = batch.files_done.try_set(batch.files_total.get_untracked());
             let _ = batch.state.try_set(State::Done);
@@ -478,7 +604,11 @@ pub fn download_file(url: String, name: String, size: f64) {
                     let _ = batch.indeterminate.try_set(false);
                 }
                 let _ = batch.bytes_loaded.try_set(loaded);
-                let _ = batch.active.try_set(vec![Active { name: name.clone(), loaded, total }]);
+                let _ = batch.active.try_set(vec![Active {
+                    name: name.clone(),
+                    loaded,
+                    total,
+                }]);
             },
             size,
         )
@@ -505,7 +635,8 @@ fn zip_url(dir: &str, names: &[String], info: bool) -> String {
 /// Download the folders and files `names` of `dir` as one zip (a folder alone: that folder).
 pub fn download_zip(dir: String, names: Vec<String>) {
     let state = files();
-    let title = short_list(&names).unwrap_or_else(|| tf("{n} items", &[("n", &names.len().to_string())]));
+    let title =
+        short_list(&names).unwrap_or_else(|| tf("{n} items", &[("n", &names.len().to_string())]));
     let batch = state.new_batch(Kind::Download, title, 0, 0.0);
     let _ = batch.indeterminate.try_set(true);
     let cancel = register(batch.id);
@@ -540,7 +671,11 @@ pub fn download_zip(dir: String, names: Vec<String>) {
                 last.set(now());
                 // The zip's length is not known while it is built: show what has arrived.
                 let _ = batch.bytes_loaded.try_set(loaded);
-                let _ = batch.active.try_set(vec![Active { name: info.name.clone(), loaded, total: 0.0 }]);
+                let _ = batch.active.try_set(vec![Active {
+                    name: info.name.clone(),
+                    loaded,
+                    total: 0.0,
+                }]);
             },
             0.0,
         )
@@ -559,13 +694,19 @@ pub fn install() {
     let Some(window) = web_sys::window() else {
         return;
     };
-    let on_unload = Closure::<dyn FnMut(web_sys::BeforeUnloadEvent)>::new(move |event: web_sys::BeforeUnloadEvent| {
-        let uploading = files().batches.with_untracked(|list| list.iter().any(|b| b.kind == Kind::Upload && b.state.get_untracked() == State::Running));
-        if uploading {
-            event.prevent_default();
-            event.set_return_value("");
-        }
-    });
-    let _ = window.add_event_listener_with_callback("beforeunload", on_unload.as_ref().unchecked_ref());
+    let on_unload = Closure::<dyn FnMut(web_sys::BeforeUnloadEvent)>::new(
+        move |event: web_sys::BeforeUnloadEvent| {
+            let uploading = files().batches.with_untracked(|list| {
+                list.iter()
+                    .any(|b| b.kind == Kind::Upload && b.state.get_untracked() == State::Running)
+            });
+            if uploading {
+                event.prevent_default();
+                event.set_return_value("");
+            }
+        },
+    );
+    let _ =
+        window.add_event_listener_with_callback("beforeunload", on_unload.as_ref().unchecked_ref());
     on_unload.forget();
 }

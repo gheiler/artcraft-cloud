@@ -89,7 +89,9 @@ pub fn init() {
 }
 
 pub fn files() -> FilesState {
-    STATE.with(|slot| slot.get()).expect("App creates the files state first")
+    STATE
+        .with(|slot| slot.get())
+        .expect("App creates the files state first")
 }
 
 impl FilesState {
@@ -148,7 +150,10 @@ impl FilesState {
 /// The rows between `from` and `to` in `order`, both included, in either direction. A row that is
 /// no longer shown gives just `to`.
 pub fn select_range(order: &[String], from: &str, to: &str) -> Vec<String> {
-    let (Some(a), Some(b)) = (order.iter().position(|p| p == from), order.iter().position(|p| p == to)) else {
+    let (Some(a), Some(b)) = (
+        order.iter().position(|p| p == from),
+        order.iter().position(|p| p == to),
+    ) else {
         return vec![to.to_string()];
     };
     order[a.min(b)..=a.max(b)].to_vec()
@@ -176,7 +181,9 @@ pub fn folder_of(relative: &str) -> String {
 pub fn empty_dirs(dirs: &[String], file_dirs: &[String]) -> Vec<String> {
     dirs.iter()
         .filter(|dir| {
-            !file_dirs.iter().any(|f| f == *dir || f.starts_with(&format!("{dir}/")))
+            !file_dirs
+                .iter()
+                .any(|f| f == *dir || f.starts_with(&format!("{dir}/")))
         })
         .cloned()
         .collect()
@@ -227,7 +234,11 @@ mod tests {
         assert_eq!(select_range(&order, "b", "d"), rows(&["b", "c", "d"]));
         assert_eq!(select_range(&order, "d", "b"), rows(&["b", "c", "d"]));
         assert_eq!(select_range(&order, "c", "c"), rows(&["c"]));
-        assert_eq!(select_range(&order, "gone", "c"), rows(&["c"]), "the anchor was filtered out");
+        assert_eq!(
+            select_range(&order, "gone", "c"),
+            rows(&["c"]),
+            "the anchor was filtered out"
+        );
     }
 
     #[test]
@@ -243,8 +254,15 @@ mod tests {
     fn only_folders_without_files_are_made_alone() {
         let dirs = rows(&["P", "P/2026", "P/Empty", "P/Empty/Deeper", "Q"]);
         let file_dirs = rows(&["P/2026", "P/2026"]);
-        assert_eq!(empty_dirs(&dirs, &file_dirs), rows(&["P/Empty", "P/Empty/Deeper", "Q"]));
-        assert_eq!(empty_dirs(&rows(&["Pa"]), &rows(&["P/x"])), rows(&["Pa"]), "a name that merely starts alike");
+        assert_eq!(
+            empty_dirs(&dirs, &file_dirs),
+            rows(&["P/Empty", "P/Empty/Deeper", "Q"])
+        );
+        assert_eq!(
+            empty_dirs(&rows(&["Pa"]), &rows(&["P/x"])),
+            rows(&["Pa"]),
+            "a name that merely starts alike"
+        );
     }
 
     #[test]
