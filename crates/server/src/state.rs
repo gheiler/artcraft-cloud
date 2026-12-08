@@ -175,11 +175,121 @@ pub(crate) fn generate_password() -> String {
         .collect()
 }
 
+/// First line of the banner [`print_generated_password`] writes. The docs (README.md,
+/// compose.yaml, the Helm NOTES.txt, the Kubernetes manifest) find the password with
+/// `grep -A2 "first admin account"`; the tests below check that every documented command still
+/// matches this text, so change them together.
+const FIRST_ADMIN_BANNER: &str = "artcraftCloud created the first admin account.";
+
+fn generated_password_banner(password: &str) -> String {
+    format!(
+        "\n{FIRST_ADMIN_BANNER}\n  username: (ARTCRAFT_ADMIN_USER, default admin)\n  password: {password}\n\
+         Change it after signing in. It is not written to the database in clear text.\n\n"
+    )
+}
+
+/// Written to stderr: `docker logs` keeps a container's stderr apart, so the documented
+/// `docker logs … 2>&1 | grep` needs the `2>&1`.
 pub fn print_generated_password(password: &str) {
-    eprintln!();
-    eprintln!("artcraftCloud created the first admin account.");
-    eprintln!("  username: (ARTCRAFT_ADMIN_USER, default admin)");
-    eprintln!("  password: {password}");
-    eprintln!("Change it after signing in. It is not written to the database in clear text.");
-    eprintln!();
+    eprint!("{}", generated_password_banner(password));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{generated_password_banner, FIRST_ADMIN_BANNER};
+    use std::path::{Path, PathBuf};
+
+    /// The text the documented `… logs … | grep -A2 "…"` commands search for.
+    const FIRST_ADMIN_LOG_GREP: &str = "first admin account";
+
+    /// What `grep -A2 <pattern>` prints for `text` (no separators: the banner matches once).
+    fn grep_a2<'a>(text: &'a str, pattern: &str) -> Vec<&'a str> {
+        let lines: Vec<&str> = text.lines().collect();
+        let mut out = Vec::new();
+        for (i, line) in lines.iter().enumerate() {
+            if line.contains(pattern) {
+                out.extend(lines[i..lines.len().min(i + 3)].iter().copied());
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn documented_grep_finds_the_password() {
+        assert!(FIRST_ADMIN_BANNER.contains(FIRST_ADMIN_LOG_GREP));
+        let banner = generated_password_banner("Xy7pass");
+        let found = grep_a2(&banner, FIRST_ADMIN_LOG_GREP);
+        assert_eq!(found.first(), Some(&FIRST_ADMIN_BANNER));
+        assert!(
+            found.iter().any(|line| line.contains("password: Xy7pass")),
+            "grep -A2 \"{FIRST_ADMIN_LOG_GREP}\" misses the password line: {found:?}"
+        );
+    }
+
+    fn doc_files(dir: &Path, out: &mut Vec<PathBuf>) {
+        let Ok(entries) = std::fs::read_dir(dir) else {
+            return;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                doc_files(&path, out);
+            } else if matches!(
+                path.extension().and_then(|e| e.to_str()),
+                Some("md" | "yaml" | "yml" | "txt" | "tpl" | "sh")
+            ) {
+                out.push(path);
+            }
+        }
+    }
+
+    /// Every `… logs … | grep …` in the docs and deploy files searches for the banner, and the
+    /// Docker / Podman ones merge stderr (where the banner goes) into the pipe.
+    #[test]
+    fn documented_log_greps_match_the_banner() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut files = vec![root.join("README.md"), root.join("compose.yaml")];
+        doc_files(&root.join("docs"), &mut files);
+        doc_files(&root.join("deploy"), &mut files);
+        let wanted = format!("grep -A2 \"{FIRST_ADMIN_LOG_GREP}\"");
+        let mut checked = 0;
+        let mut problems = Vec::new();
+        for file in &files {
+            let Ok(text) = std::fs::read_to_string(file) else {
+                continue;
+            };
+            for (n, line) in text.lines().enumerate() {
+                let Some((before, after)) = line.split_once("| grep") else {
+                    continue;
+                };
+                if !before.contains(" logs ") {
+                    continue;
+                }
+                checked += 1;
+                let at = format!(
+                    "{}:{}",
+                    file.strip_prefix(&root).unwrap_or(file).display(),
+                    n + 1
+                );
+                if !format!("| grep{after}").contains(&wanted) {
+                    problems.push(format!("{at}: use {wanted}: {line}"));
+                }
+                let container_cli = before.contains("docker") || before.contains("podman");
+                if container_cli && !before.contains("2>&1") {
+                    problems.push(format!(
+                        "{at}: the banner is on stderr, add 2>&1 before the pipe: {line}"
+                    ));
+                }
+            }
+        }
+        assert!(
+            problems.is_empty(),
+            "documented log greps:\n{}",
+            problems.join("\n")
+        );
+        assert!(
+            checked >= 4,
+            "found only {checked} documented log greps; did the docs move?"
+        );
+    }
 }

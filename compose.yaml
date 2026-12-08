@@ -8,7 +8,7 @@
 # archives are kept in the shared `artcraft-app-cache` volume, so a new data volume (another
 # project name, `docker run`, a reinstall) installs them from there instead of downloading them
 # again; each is still checked against its release's signed checksums (docs/build.md):
-#   docker compose logs artcraft-cloud | grep -A2 "admin password"
+#   docker compose logs artcraft-cloud 2>&1 | grep -A2 "first admin account"
 # Put a TLS reverse proxy in front for anything but localhost (the apps need a secure context).
 
 services:
