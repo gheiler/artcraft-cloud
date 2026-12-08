@@ -25,6 +25,7 @@ pub enum Route {
     Starred,
     Trash,
     People,
+    Storages,
     Apps,
     Updates,
     Mail,
@@ -78,8 +79,11 @@ impl Route {
             Some("starred") => Route::Starred,
             Some("trash") => Route::Trash,
             Some("people") => Route::People,
+            Some("storages") => Route::Storages,
             Some("admin") if segments.get(1).map(String::as_str) == Some("apps") => Route::Apps,
-            Some("admin") if segments.get(1).map(String::as_str) == Some("updates") => Route::Updates,
+            Some("admin") if segments.get(1).map(String::as_str) == Some("updates") => {
+                Route::Updates
+            }
             Some("mail") => Route::Mail,
             Some("settings") => Route::Settings,
             Some("connect") => Route::Connect,
@@ -117,6 +121,7 @@ impl Route {
             Route::Starred => "/starred".into(),
             Route::Trash => "/trash".into(),
             Route::People => "/people".into(),
+            Route::Storages => "/storages".into(),
             Route::Apps => "/admin/apps".into(),
             Route::Updates => "/admin/updates".into(),
             Route::Mail => "/mail".into(),
@@ -221,6 +226,7 @@ mod tests {
             Route::Starred,
             Route::Trash,
             Route::People,
+            Route::Storages,
             Route::Settings,
             Route::Public("abcDEF123".into()),
             Route::Open {

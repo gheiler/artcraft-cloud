@@ -14,7 +14,13 @@ use crate::ui::ui;
 pub fn TransferLayer() -> impl IntoView {
     let state = files();
     let ui = ui();
-    let running = move || state.batches.with(|list| list.iter().filter(|b| b.state.get() == State::Running).count());
+    let running = move || {
+        state.batches.with(|list| {
+            list.iter()
+                .filter(|b| b.state.get() == State::Running)
+                .count()
+        })
+    };
     view! {
         <Show when=move || state.dragging.get()>
             <div class="drop-overlay" aria-hidden="true">
@@ -61,24 +67,56 @@ fn status_line(batch: Batch) -> String {
     let loaded = batch.bytes_loaded.get();
     let bytes = batch.bytes_total.get();
     match (batch.state.get(), batch.kind) {
-        (State::Done, Kind::Upload) => tf("Uploaded {n} files · {size}", &[("n", &total.to_string()), ("size", &size_label(bytes))]),
-        (State::Done, Kind::Download) => tf("Downloaded · {size}", &[("size", &size_label(bytes.max(loaded)))]),
+        (State::Done, Kind::Upload) => tf(
+            "Uploaded {n} files · {size}",
+            &[("n", &total.to_string()), ("size", &size_label(bytes))],
+        ),
+        (State::Done, Kind::Download) => tf(
+            "Downloaded · {size}",
+            &[("size", &size_label(bytes.max(loaded)))],
+        ),
         (State::Failed(message), _) => message,
         (State::Cancelled, _) => t("Cancelled").to_string(),
-        (State::Handed, _) => t("Your browser is downloading this. Its download list shows the progress.").to_string(),
+        (State::Handed, _) => {
+            t("Your browser is downloading this. Its download list shows the progress.").to_string()
+        }
         (State::Running, Kind::Upload) => tf(
             "{done} of {total} files · {loaded} of {size} · {percent}%",
-            &[("done", &done.to_string()), ("total", &total.to_string()), ("loaded", &size_label(loaded)), ("size", &size_label(bytes)), ("percent", &percent(loaded, bytes).to_string())],
+            &[
+                ("done", &done.to_string()),
+                ("total", &total.to_string()),
+                ("loaded", &size_label(loaded)),
+                ("size", &size_label(bytes)),
+                ("percent", &percent(loaded, bytes).to_string()),
+            ],
         ),
-        (State::Running, Kind::Download) if batch.indeterminate.get() && total == 0 && loaded <= 0.0 => t("Preparing…").to_string(),
+        (State::Running, Kind::Download)
+            if batch.indeterminate.get() && total == 0 && loaded <= 0.0 =>
+        {
+            t("Preparing…").to_string()
+        }
         (State::Running, Kind::Download) if batch.indeterminate.get() => {
             if total > 1 {
-                tf("{loaded} received · {n} files, {size} before zipping", &[("loaded", &size_label(loaded)), ("n", &total.to_string()), ("size", &size_label(bytes))])
+                tf(
+                    "{loaded} received · {n} files, {size} before zipping",
+                    &[
+                        ("loaded", &size_label(loaded)),
+                        ("n", &total.to_string()),
+                        ("size", &size_label(bytes)),
+                    ],
+                )
             } else {
                 tf("{loaded} received", &[("loaded", &size_label(loaded))])
             }
         }
-        (State::Running, Kind::Download) => tf("{loaded} of {size} · {percent}%", &[("loaded", &size_label(loaded)), ("size", &size_label(bytes)), ("percent", &percent(loaded, bytes).to_string())]),
+        (State::Running, Kind::Download) => tf(
+            "{loaded} of {size} · {percent}%",
+            &[
+                ("loaded", &size_label(loaded)),
+                ("size", &size_label(bytes)),
+                ("percent", &percent(loaded, bytes).to_string()),
+            ],
+        ),
     }
 }
 

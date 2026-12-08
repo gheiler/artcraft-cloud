@@ -4,10 +4,12 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use artcraft_cloud_types::registry::{compare_versions, is_loopback_http, valid_id, valid_sha256, valid_version, Registry};
+use artcraft_cloud_types::registry::{
+    compare_versions, is_loopback_http, valid_id, valid_sha256, valid_version, Registry,
+};
 use artcraft_cloud_types::{AppSource, TypeConflict};
 
-use crate::manifest::{read_manifest, OfferedVersion, SideloadMeta, SideloadSource, Manifest};
+use crate::manifest::{read_manifest, Manifest, OfferedVersion, SideloadMeta, SideloadSource};
 use crate::registry::unix_now;
 
 /// Grants a sideloaded app may receive. Mail and calendar stay official-only.
@@ -16,7 +18,10 @@ pub const SIDELOAD_GRANTS: &[&str] = &["document", "drive", "clipboard", "fullsc
 pub fn normalize_id(id: &str) -> Result<String, String> {
     let id = id.trim().to_ascii_lowercase();
     if !valid_id(&id) {
-        return Err("the app id must be lower-case letters, digits or hyphens (at most 40 characters)".into());
+        return Err(
+            "the app id must be lower-case letters, digits or hyphens (at most 40 characters)"
+                .into(),
+        );
     }
     Ok(id)
 }
@@ -40,7 +45,9 @@ pub fn normalize_extensions(list: &[String]) -> Result<Vec<String>, String> {
                 continue;
             }
             if ext.len() > 16 || !ext.chars().all(|c| c.is_ascii_alphanumeric()) {
-                return Err(format!("bad file type {part:?} (use a short suffix, for example docx)"));
+                return Err(format!(
+                    "bad file type {part:?} (use a short suffix, for example docx)"
+                ));
             }
             if !out.contains(&ext) {
                 out.push(ext);
@@ -89,13 +96,22 @@ pub fn normalize_source(source: Option<&AppSource>) -> Result<Option<SideloadSou
     match kind.as_str() {
         "github" => {
             let repo = github_repo(url)?;
-            Ok(Some(SideloadSource { kind: "github".into(), url: repo }))
+            Ok(Some(SideloadSource {
+                kind: "github".into(),
+                url: repo,
+            }))
         }
         "manifest" => {
             if !url.starts_with("https://") && !is_loopback_http(url) {
-                return Err("a manifest source must be an https URL (or a loopback http URL in a lab)".into());
+                return Err(
+                    "a manifest source must be an https URL (or a loopback http URL in a lab)"
+                        .into(),
+                );
             }
-            Ok(Some(SideloadSource { kind: "manifest".into(), url: url.to_string() }))
+            Ok(Some(SideloadSource {
+                kind: "manifest".into(),
+                url: url.to_string(),
+            }))
         }
         _ => Err("a source is either github or manifest".into()),
     }
@@ -111,9 +127,14 @@ fn github_repo(url: &str) -> Result<String, String> {
     let mut parts = rest.split('/').filter(|p| !p.is_empty());
     let owner = parts.next().unwrap_or("");
     let repo = parts.next().unwrap_or("").trim_end_matches(".git");
-    if owner.is_empty() || repo.is_empty()
-        || !owner.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_'))
-        || !repo.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+    if owner.is_empty()
+        || repo.is_empty()
+        || !owner
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_'))
+        || !repo
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
     {
         return Err("a GitHub source looks like owner/repo".into());
     }
@@ -121,32 +142,58 @@ fn github_repo(url: &str) -> Result<String, String> {
 }
 
 /// File types this install would take from another app, unless the admin confirms.
-pub fn type_conflicts(manifest: &Manifest, registry: Option<&Registry>, app_id: &str, extensions: &[String], claim_defaults: bool) -> Vec<TypeConflict> {
+pub fn type_conflicts(
+    manifest: &Manifest,
+    registry: Option<&Registry>,
+    app_id: &str,
+    extensions: &[String],
+    claim_defaults: bool,
+) -> Vec<TypeConflict> {
     let mut out = Vec::new();
     for ext in extensions {
         let ext = ext.to_ascii_lowercase();
-        if let Some(conflict) = owner_of(manifest, registry, &ext).filter(|(id, _, _)| id != app_id) {
+        if let Some(conflict) = owner_of(manifest, registry, &ext).filter(|(id, _, _)| id != app_id)
+        {
             let (id, title, official) = conflict;
             // Official types always need confirmation (and claim_defaults to become the handler).
             // Two sideloads need confirmation too, unless this app is already the default.
-            if official || manifest.defaults.get(&ext).is_none_or(|owner| owner != app_id) {
+            if official
+                || manifest
+                    .defaults
+                    .get(&ext)
+                    .is_none_or(|owner| owner != app_id)
+            {
                 let _ = claim_defaults;
-                out.push(TypeConflict { ext, app: id, title, official });
+                out.push(TypeConflict {
+                    ext,
+                    app: id,
+                    title,
+                    official,
+                });
             }
         }
     }
     out
 }
 
-fn owner_of(manifest: &Manifest, registry: Option<&Registry>, ext: &str) -> Option<(String, String, bool)> {
+fn owner_of(
+    manifest: &Manifest,
+    registry: Option<&Registry>,
+    ext: &str,
+) -> Option<(String, String, bool)> {
     if let Some(id) = manifest.defaults.get(ext) {
         if let Some(title) = title_of(manifest, registry, id) {
-            let official = registry.is_some_and(|r| r.app(id).is_some()) && !manifest.apps.get(id).is_some_and(|r| r.is_sideload());
+            let official = registry.is_some_and(|r| r.app(id).is_some())
+                && !manifest.apps.get(id).is_some_and(|r| r.is_sideload());
             return Some((id.clone(), title, official));
         }
     }
     if let Some(reg) = registry {
-        if let Some(app) = reg.apps.iter().find(|a| a.extensions.iter().any(|e| e.eq_ignore_ascii_case(ext))) {
+        if let Some(app) = reg
+            .apps
+            .iter()
+            .find(|a| a.extensions.iter().any(|e| e.eq_ignore_ascii_case(ext)))
+        {
             return Some((app.id.clone(), app.title.clone(), true));
         }
     }
@@ -164,7 +211,11 @@ fn title_of(manifest: &Manifest, registry: Option<&Registry>, id: &str) -> Optio
     if let Some(app) = registry.and_then(|r| r.app(id)) {
         return Some(app.title.clone());
     }
-    manifest.apps.get(id).and_then(|r| r.sideload.as_ref().map(|m| m.name.clone())).or_else(|| Some(id.to_string()))
+    manifest
+        .apps
+        .get(id)
+        .and_then(|r| r.sideload.as_ref().map(|m| m.name.clone()))
+        .or_else(|| Some(id.to_string()))
 }
 
 /// Recompute the default handler for every suffix from official installs, then sideloads.
@@ -177,7 +228,9 @@ pub fn rebuild_defaults(manifest: &mut Manifest, registry: Option<&Registry>) {
                 continue;
             }
             for ext in &app.extensions {
-                defaults.entry(ext.to_ascii_lowercase()).or_insert_with(|| app.id.clone());
+                defaults
+                    .entry(ext.to_ascii_lowercase())
+                    .or_insert_with(|| app.id.clone());
             }
         }
     }
@@ -185,7 +238,11 @@ pub fn rebuild_defaults(manifest: &mut Manifest, registry: Option<&Registry>) {
         .apps
         .iter()
         .filter(|(_, row)| row.disabled.is_none())
-        .filter_map(|(id, row)| row.sideload.clone().map(|meta| (id.clone(), row.installed_at, meta)))
+        .filter_map(|(id, row)| {
+            row.sideload
+                .clone()
+                .map(|meta| (id.clone(), row.installed_at, meta))
+        })
         .collect();
     sideloads.sort_by(|a, b| a.1.cmp(&b.1).then(a.0.cmp(&b.0)));
     for (id, _, meta) in sideloads {
@@ -200,14 +257,27 @@ pub fn rebuild_defaults(manifest: &mut Manifest, registry: Option<&Registry>) {
 }
 
 /// The official registry blocks this id+version, or this checksum (even under another name).
-pub fn blocked_by_registry(registry: &Registry, app_id: &str, version: &str, sha256: &str) -> Option<String> {
+pub fn blocked_by_registry(
+    registry: &Registry,
+    app_id: &str,
+    version: &str,
+    sha256: &str,
+) -> Option<String> {
     let sha = sha256.to_ascii_lowercase();
     if let Some(app) = registry.app(app_id) {
-        if let artcraft_cloud_types::registry::Verdict::Blocked { reason, .. } = app.verdict(version, crate::registry::cloud_version()) {
+        if let artcraft_cloud_types::registry::Verdict::Blocked { reason, .. } =
+            app.verdict(version, crate::registry::cloud_version())
+        {
             return Some(reason);
         }
-        if let Some(found) = app.versions.iter().find(|v| v.sha256.eq_ignore_ascii_case(&sha)) {
-            if let artcraft_cloud_types::registry::Verdict::Blocked { reason, .. } = found.verdict(crate::registry::cloud_version()) {
+        if let Some(found) = app
+            .versions
+            .iter()
+            .find(|v| v.sha256.eq_ignore_ascii_case(&sha))
+        {
+            if let artcraft_cloud_types::registry::Verdict::Blocked { reason, .. } =
+                found.verdict(crate::registry::cloud_version())
+            {
                 return Some(reason);
             }
         }
@@ -215,8 +285,13 @@ pub fn blocked_by_registry(registry: &Registry, app_id: &str, version: &str, sha
     for app in &registry.apps {
         for ver in &app.versions {
             if ver.sha256.eq_ignore_ascii_case(&sha) {
-                if let artcraft_cloud_types::registry::Verdict::Blocked { reason, .. } = ver.verdict(crate::registry::cloud_version()) {
-                    return Some(format!("checksum blocked as {} {} ({reason})", app.id, ver.version));
+                if let artcraft_cloud_types::registry::Verdict::Blocked { reason, .. } =
+                    ver.verdict(crate::registry::cloud_version())
+                {
+                    return Some(format!(
+                        "checksum blocked as {} {} ({reason})",
+                        app.id, ver.version
+                    ));
                 }
             }
         }
@@ -233,7 +308,10 @@ pub struct SourceVersion {
     pub signed: String,
 }
 
-pub async fn check_source(app_id: &str, source: &SideloadSource) -> Result<Vec<SourceVersion>, String> {
+pub async fn check_source(
+    app_id: &str,
+    source: &SideloadSource,
+) -> Result<Vec<SourceVersion>, String> {
     match source.kind.as_str() {
         "github" => github_versions(app_id, &source.url).await,
         "manifest" => manifest_versions(app_id, &source.url).await,
@@ -242,7 +320,9 @@ pub async fn check_source(app_id: &str, source: &SideloadSource) -> Result<Vec<S
 }
 
 pub fn newest(versions: &[SourceVersion]) -> Option<&SourceVersion> {
-    versions.iter().max_by(|a, b| compare_versions(&a.version, &b.version))
+    versions
+        .iter()
+        .max_by(|a, b| compare_versions(&a.version, &b.version))
 }
 
 pub fn offered_from(found: &SourceVersion) -> OfferedVersion {
@@ -262,9 +342,17 @@ async fn github_versions(app_id: &str, repo: &str) -> Result<Vec<SourceVersion>,
         .build()
         .map_err(|err| err.to_string())?;
     let url = format!("https://api.github.com/repos/{repo}/releases?per_page=20");
-    let response = client.get(&url).header("accept", "application/vnd.github+json").send().await.map_err(|err| err.to_string())?;
+    let response = client
+        .get(&url)
+        .header("accept", "application/vnd.github+json")
+        .send()
+        .await
+        .map_err(|err| err.to_string())?;
     if !response.status().is_success() {
-        return Err(format!("GitHub releases for {repo} returned {}", response.status()));
+        return Err(format!(
+            "GitHub releases for {repo} returned {}",
+            response.status()
+        ));
     }
     let releases: serde_json::Value = response.json().await.map_err(|err| err.to_string())?;
     let Some(list) = releases.as_array() else {
@@ -272,10 +360,18 @@ async fn github_versions(app_id: &str, repo: &str) -> Result<Vec<SourceVersion>,
     };
     let mut out = Vec::new();
     for release in list {
-        if release.get("draft").and_then(|v| v.as_bool()).unwrap_or(false) {
+        if release
+            .get("draft")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false)
+        {
             continue;
         }
-        let assets = release.get("assets").and_then(|v| v.as_array()).cloned().unwrap_or_default();
+        let assets = release
+            .get("assets")
+            .and_then(|v| v.as_array())
+            .cloned()
+            .unwrap_or_default();
         let zip = assets.iter().find_map(|asset| {
             let name = asset.get("name")?.as_str()?;
             let url = asset.get("browser_download_url")?.as_str()?;
@@ -300,11 +396,18 @@ async fn github_versions(app_id: &str, repo: &str) -> Result<Vec<SourceVersion>,
             "none".into()
         };
         if valid_version(&version) && valid_sha256(&sha256) {
-            out.push(SourceVersion { version, url: zip_url, sha256, signed });
+            out.push(SourceVersion {
+                version,
+                url: zip_url,
+                sha256,
+                signed,
+            });
         }
     }
     if out.is_empty() {
-        return Err(format!("no {app_id}-web-<version>.zip releases with SHA256SUMS.txt on {repo}"));
+        return Err(format!(
+            "no {app_id}-web-<version>.zip releases with SHA256SUMS.txt on {repo}"
+        ));
     }
     Ok(out)
 }
@@ -318,13 +421,26 @@ fn version_from_asset(app_id: &str, name: &str) -> Option<String> {
     Some(rest.to_string())
 }
 
-async fn asset_text(client: &reqwest::Client, assets: &[serde_json::Value], name: &str) -> Result<Option<String>, String> {
+async fn asset_text(
+    client: &reqwest::Client,
+    assets: &[serde_json::Value],
+    name: &str,
+) -> Result<Option<String>, String> {
     let Some(url) = assets.iter().find_map(|asset| {
-        (asset.get("name").and_then(|v| v.as_str()) == Some(name)).then(|| asset.get("browser_download_url").and_then(|v| v.as_str()).map(str::to_string))?
+        (asset.get("name").and_then(|v| v.as_str()) == Some(name)).then(|| {
+            asset
+                .get("browser_download_url")
+                .and_then(|v| v.as_str())
+                .map(str::to_string)
+        })?
     }) else {
         return Ok(None);
     };
-    let response = client.get(&url).send().await.map_err(|err| err.to_string())?;
+    let response = client
+        .get(&url)
+        .send()
+        .await
+        .map_err(|err| err.to_string())?;
     if !response.status().is_success() {
         return Err(format!("{name} returned {}", response.status()));
     }
@@ -341,11 +457,18 @@ async fn manifest_versions(app_id: &str, url: &str) -> Result<Vec<SourceVersion>
         .timeout(std::time::Duration::from_secs(30))
         .build()
         .map_err(|err| err.to_string())?;
-    let response = client.get(url).send().await.map_err(|err| err.to_string())?;
+    let response = client
+        .get(url)
+        .send()
+        .await
+        .map_err(|err| err.to_string())?;
     if !response.status().is_success() {
         return Err(format!("manifest returned {}", response.status()));
     }
-    let value: serde_json::Value = response.json().await.map_err(|err| format!("manifest is not JSON: {err}"))?;
+    let value: serde_json::Value = response
+        .json()
+        .await
+        .map_err(|err| format!("manifest is not JSON: {err}"))?;
     let id = value.get("id").and_then(|v| v.as_str()).unwrap_or(app_id);
     if id != app_id {
         return Err(format!("manifest is for {id}, not {app_id}"));
@@ -359,9 +482,22 @@ async fn manifest_versions(app_id: &str, url: &str) -> Result<Vec<SourceVersion>
     };
     let mut out = Vec::new();
     for item in list {
-        let version = item.get("version").and_then(|v| v.as_str()).unwrap_or("").to_string();
-        let zip = item.get("url").or_else(|| item.get("zip")).and_then(|v| v.as_str()).unwrap_or("").to_string();
-        let sha256 = item.get("sha256").and_then(|v| v.as_str()).unwrap_or("").to_ascii_lowercase();
+        let version = item
+            .get("version")
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        let zip = item
+            .get("url")
+            .or_else(|| item.get("zip"))
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        let sha256 = item
+            .get("sha256")
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_ascii_lowercase();
         if !valid_version(&version) || !valid_sha256(&sha256) {
             continue;
         }
@@ -372,10 +508,21 @@ async fn manifest_versions(app_id: &str, url: &str) -> Result<Vec<SourceVersion>
             .get("signature")
             .or_else(|| item.get("signed"))
             .and_then(|v| v.as_str())
-            .map(|s| if s.starts_with("ed25519") || s == "ed25519" { "ed25519" } else { "none" })
+            .map(|s| {
+                if s.starts_with("ed25519") || s == "ed25519" {
+                    "ed25519"
+                } else {
+                    "none"
+                }
+            })
             .unwrap_or("none")
             .to_string();
-        out.push(SourceVersion { version, url: zip, sha256, signed });
+        out.push(SourceVersion {
+            version,
+            url: zip,
+            sha256,
+            signed,
+        });
     }
     if out.is_empty() {
         return Err("manifest lists no usable versions".into());
@@ -395,11 +542,14 @@ pub fn isolation_of_row(row: &crate::manifest::InstalledApp) -> Option<String> {
 }
 
 /// Validate an isolation choice. `regular` needs an extra confirmation; `domain` needs `ARTCRAFT_APPS_URL`.
-pub fn normalize_isolation(value: Option<&str>, apps_url: bool, confirm_regular: bool) -> Result<String, String> {
+pub fn normalize_isolation(
+    value: Option<&str>,
+    apps_url: bool,
+    confirm_regular: bool,
+) -> Result<String, String> {
     let raw = value.unwrap_or(artcraft_cloud_types::ISOLATION_SANDBOX);
-    let mode = artcraft_cloud_types::normalize_isolation_name(raw).ok_or_else(|| {
-        format!("unknown isolation mode ({raw}); use sandbox, regular or domain")
-    })?;
+    let mode = artcraft_cloud_types::normalize_isolation_name(raw)
+        .ok_or_else(|| format!("unknown isolation mode ({raw}); use sandbox, regular or domain"))?;
     if mode == artcraft_cloud_types::ISOLATION_REGULAR && !confirm_regular {
         return Err("regular isolation lets the app use the signed-in session; confirm that before choosing it".into());
     }
@@ -411,7 +561,17 @@ pub fn normalize_isolation(value: Option<&str>, apps_url: bool, confirm_regular:
 
 /// Build sideload metadata from validated fields.
 #[allow(clippy::too_many_arguments)]
-pub fn meta(name: &str, publisher: &str, blurb: &str, bridge: bool, extensions: Vec<String>, grants: Vec<String>, claim_defaults: bool, source: Option<SideloadSource>, isolation: String) -> Result<SideloadMeta, String> {
+pub fn meta(
+    name: &str,
+    publisher: &str,
+    blurb: &str,
+    bridge: bool,
+    extensions: Vec<String>,
+    grants: Vec<String>,
+    claim_defaults: bool,
+    source: Option<SideloadSource>,
+    isolation: String,
+) -> Result<SideloadMeta, String> {
     let name = name.trim();
     if name.is_empty() || name.len() > 80 {
         return Err("give the app a name (at most 80 characters)".into());

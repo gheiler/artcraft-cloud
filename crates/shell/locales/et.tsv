@@ -653,3 +653,42 @@ Zip file	Zip-fail
 {size} in the trash	{size} prügikastis
 {size} used	{size} kasutusel
 {when} by {who}	{when}, {who}
+Access key	Ligipääsuvõti
+Add a storage	Lisa salvestuskoht
+Address buckets in the path (path-style); leave out for most providers	Bucketite adresseerimine teekonnas (path-style); enamiku pakkujate puhul jäta välja lülitatuks
+Bucket	Bucket
+Built in	Sisseehitatud
+Configured storages	Seadistatud salvestuskohad
+Default	Vaikimisi
+Edit	Muuda
+Edit storage	Muuda salvestuskohta
+Enabled: people may put files here	Sisselülitatud: inimesed tohivad siia faile salvestada
+Endpoint	Lõpp-punkt (endpoint)
+Everyone	Kõik
+Everyone may use this storage	Kõik tohivad seda salvestuskohta kasutada
+Hetzner bucket	Hetzneri bucket
+Leave out to keep the saved key	Jäta tühjaks, et säilitada salvestatud võti
+New people start here (their home storage)	Uued inimesed algavad siit (nende kodune salvestuskoht)
+Not available	Pole saadaval
+Prefix (optional)	Eesliide (valikuline)
+Region (optional)	Regioon (valikuline)
+Remove storage	Eemalda salvestuskoht
+Remove {name}?	Eemaldada {name}?
+S3 bucket	S3 bucket
+Secret key	Salajane võti
+Storages	Salvestuskohad
+Test	Testi
+The bucket did not answer: {message}	Bucket ei vastanud: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Salvestuskoht ja kõik selle failid kustutatakse jäädavalt. Inimesed, kes seda kasutasid, lähevad tagasi serveri kettale. Seda ei saa tagasi võtta.
+The storage did not answer	Salvestuskoht ei vastanud
+The storage was added.	Salvestuskoht lisati.
+The storage was saved.	Salvestuskoht on salvestatud.
+This server's disk	Selle serveri ketas
+This server's disk ({free} free)	Selle serveri ketas ({free} vaba)
+Where	Kus
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Kus faile hoitakse. Serveri ketas on sisseehitatud; bucketeid lisatakse siia ja kasutatakse Drivest ilma SSH-ta. Salvestuskoha eemaldamine eemaldab ka selle failid.
+Who may use it	Kes tohivad seda kasutada
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	salvestuskoha probleem
+{n} people	{n} inimest

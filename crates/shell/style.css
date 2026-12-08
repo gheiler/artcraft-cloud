@@ -237,7 +237,8 @@ select.field { padding-right: var(--space-8); }
   display: grid; place-items: center; font-size: var(--text-12); font-weight: var(--weight-semibold);
   background: var(--primary-soft); color: var(--primary-strong);
 }
-.avatar.group { background: var(--color-2); color: var(--avatar-group); }
+/* padding 0: .group alone is a people group box; on an avatar it must not pad the circle */
+.avatar.group { background: var(--color-2); color: var(--avatar-group); padding: 0; }
 .avatar.link { background: var(--color-1); color: var(--avatar-link); }
 .badge {
   display: inline-flex; align-items: center; gap: var(--space-4); height: 24px; padding: 0 var(--space-8);
@@ -256,6 +257,11 @@ select.field { padding-right: var(--space-8); }
 .crumbs .crumb:not(:last-child) { color: var(--text-2); }
 .sep { color: var(--black-20); display: inline-flex; }
 .tools { display: flex; align-items: center; gap: var(--space-8); }
+.storages-picker { max-width: 280px; }
+/* The storage form: a grid of roomy fields (endpoints, keys and secrets are long values). */
+.storages-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-12) var(--space-16); align-items: start; }
+.storages-form .field { height: 40px; }
+.storages-form .check, .storages-form .storages-access, .storages-form .form-row, .storages-form > p { grid-column: 1 / -1; }
 .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--primary-soft); border-top-color: var(--primary-strong); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 

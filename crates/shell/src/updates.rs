@@ -52,8 +52,15 @@ fn size(bytes: u64) -> String {
 fn busy(view: &AdminUpdates) -> bool {
     view.job.as_ref().is_some_and(|j| !j.done)
         || view.server.pending.is_some()
-        || view.server.status.as_ref().is_some_and(|s| s.state == "running")
-        || view.apps.iter().any(|a| a.job.as_ref().is_some_and(|j| !j.done))
+        || view
+            .server
+            .status
+            .as_ref()
+            .is_some_and(|s| s.state == "running")
+        || view
+            .apps
+            .iter()
+            .any(|a| a.job.as_ref().is_some_and(|j| !j.done))
 }
 
 fn count(view: &AdminUpdates) -> usize {
@@ -98,7 +105,10 @@ pub fn UpdatesPage() -> impl IntoView {
     let adopt = move |view: AdminUpdates| {
         match seen_version.get_untracked() {
             Some(before) if before != view.server.installed => {
-                ui.say(tf("artcraftCloud {version} is running.", &[("version", &view.server.installed)]));
+                ui.say(tf(
+                    "artcraftCloud {version} is running.",
+                    &[("version", &view.server.installed)],
+                ));
                 // The shell itself changed: load it again.
                 if let Some(window) = web_sys::window() {
                     let _ = window.location().reload();
@@ -165,7 +175,10 @@ pub fn UpdatesPage() -> impl IntoView {
     };
     let roll_app = move |app: AppUpdate| {
         let previous = app.previous.clone().unwrap_or_default();
-        if !confirm(&tf("Roll {app} back to {version}?", &[("app", &app.title), ("version", &previous)])) {
+        if !confirm(&tf(
+            "Roll {app} back to {version}?",
+            &[("app", &app.title), ("version", &previous)],
+        )) {
             return;
         }
         wasm_bindgen_futures::spawn_local(async move {
@@ -177,7 +190,10 @@ pub fn UpdatesPage() -> impl IntoView {
             .await
             {
                 Ok(_) => {
-                    ui.say(tf("{app} is back on {version}.", &[("app", &app.title), ("version", &previous)]));
+                    ui.say(tf(
+                        "{app} is back on {version}.",
+                        &[("app", &app.title), ("version", &previous)],
+                    ));
                     load();
                 }
                 Err(err) => ui.say(err),
@@ -201,7 +217,12 @@ pub fn UpdatesPage() -> impl IntoView {
     let check = move |_| {
         checking.set(true);
         wasm_bindgen_futures::spawn_local(async move {
-            let result = api::json::<AdminUpdates>("POST", "/api/admin/updates/check", &serde_json::json!({})).await;
+            let result = api::json::<AdminUpdates>(
+                "POST",
+                "/api/admin/updates/check",
+                &serde_json::json!({}),
+            )
+            .await;
             let _ = checking.try_set(false);
             match result {
                 Ok(view) => {
@@ -216,7 +237,14 @@ pub fn UpdatesPage() -> impl IntoView {
         });
     };
     let update_all = move |_| {
-        let server = data.with_untracked(|d| d.as_ref().and_then(|d| d.server.update.clone().filter(|_| d.server.mode == "compose")));
+        let server = data.with_untracked(|d| {
+            d.as_ref().and_then(|d| {
+                d.server
+                    .update
+                    .clone()
+                    .filter(|_| d.server.mode == "compose")
+            })
+        });
         let question = match server {
             Some(version) => tf("Update artcraftCloud to {version} and every app now? The database is backed up first, and artcraftCloud restarts by itself (about a minute).", &[("version", &version)]),
             None => t("Update every app now? The database is backed up first.").to_string(),
@@ -234,7 +262,13 @@ pub fn UpdatesPage() -> impl IntoView {
             );
         }
     };
-    let back_up = move |_| post("/api/admin/updates/backup", serde_json::json!({}), Some(t("Backed up.").to_string()));
+    let back_up = move |_| {
+        post(
+            "/api/admin/updates/backup",
+            serde_json::json!({}),
+            Some(t("Backed up.").to_string()),
+        )
+    };
 
     let hero = move || {
         data.get().map(|d| {
@@ -437,7 +471,6 @@ pub fn UpdatesPage() -> impl IntoView {
             }
         })
     };
-
 
     let versions_dialog = move || {
         let id = versions_for.get()?;

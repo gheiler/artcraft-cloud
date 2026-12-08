@@ -653,3 +653,42 @@ Zip file	Zip failas
 {size} in the trash	{size} šiukšlinėje
 {size} used	{size} naudojama
 {when} by {who}	{when}, {who}
+Access key	Prieigos raktas
+Add a storage	Pridėti saugyklą
+Address buckets in the path (path-style); leave out for most providers	Bucket kreipimas kelyje (path-style); daugumai teikėjų palikite išjungtą
+Bucket	Bucket
+Built in	Įtaisytasis
+Configured storages	Sukonfigūruotos saugyklos
+Default	Numatytasis
+Edit	Redaguoti
+Edit storage	Redaguoti saugyklą
+Enabled: people may put files here	Įjungta: žmonės čia gali laikyti failus
+Endpoint	Galinis taškas (endpoint)
+Everyone	Visi
+Everyone may use this storage	Visi gali naudoti šią saugyklą
+Hetzner bucket	Hetzner bucket
+Leave out to keep the saved key	Palikite tuščią, kad išliktų įrašytas raktas
+New people start here (their home storage)	Nauji žmonės pradeda čia (jų pagrindinė saugykla)
+Not available	Neprieinama
+Prefix (optional)	Priešdėlis (neprivaloma)
+Region (optional)	Regionas (neprivaloma)
+Remove storage	Pašalinti saugyklą
+Remove {name}?	Pašalinti {name}?
+S3 bucket	S3 bucket
+Secret key	Slaptas raktas
+Storages	Saugyklos
+Test	Išbandyti
+The bucket did not answer: {message}	Bucket neatsakė: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Saugykla ir visi jos failai ištrinami negrįžtamai. Žmonės, kurie ją naudojo, grįžta į serverio diską. To negalima atšaukti.
+The storage did not answer	Saugykla neatsakė
+The storage was added.	Saugykla pridėta.
+The storage was saved.	Saugykla įrašyta.
+This server's disk	Šio serverio diskas
+This server's disk ({free} free)	Šio serverio diskas ({free} laisva)
+Where	Kur
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Kur laikomi failai. Serverio diskas yra įtaisytasis; bucketai pridedami čia ir naudojami iš Drive be SSH. Pašalinus saugyklą, pašalinami ir jos failai.
+Who may use it	Kas gali naudoti
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	saugyklos problema
+{n} people	{n} žmonių

@@ -653,3 +653,42 @@ serial {serial}	série {serial}
 {size} in the trash	{size} dans la corbeille
 {size} used	{size} utilisés
 {when} by {who}	{when} par {who}
+Access key	Clé d'accès
+Add a storage	Ajouter un stockage
+Address buckets in the path (path-style); leave out for most providers	Adresser les buckets dans le chemin (path-style) ; laisser décoché pour la plupart des fournisseurs
+Bucket	Bucket
+Built in	Intégré
+Configured storages	Stockages configurés
+Default	Par défaut
+Edit	Modifier
+Edit storage	Modifier le stockage
+Enabled: people may put files here	Activé : les personnes peuvent y déposer des fichiers
+Endpoint	Point d'accès (endpoint)
+Everyone	Tout le monde
+Everyone may use this storage	Tout le monde peut utiliser ce stockage
+Hetzner bucket	Bucket Hetzner
+Leave out to keep the saved key	Laisser vide pour conserver la clé enregistrée
+New people start here (their home storage)	Les nouvelles personnes démarrent ici (leur stockage principal)
+Not available	Indisponible
+Prefix (optional)	Préfixe (facultatif)
+Region (optional)	Région (facultatif)
+Remove storage	Supprimer le stockage
+Remove {name}?	Supprimer {name} ?
+S3 bucket	Bucket S3
+Secret key	Clé secrète
+Storages	Stockages
+Test	Tester
+The bucket did not answer: {message}	Le bucket n'a pas répondu : {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Le stockage et tous les fichiers qu'il contient sont supprimés définitivement. Les personnes qui l'utilisaient repassent sur le disque du serveur. Cette action est irréversible.
+The storage did not answer	Le stockage n'a pas répondu
+The storage was added.	Le stockage a été ajouté.
+The storage was saved.	Le stockage a été enregistré.
+This server's disk	Disque de ce serveur
+This server's disk ({free} free)	Disque de ce serveur ({free} libres)
+Where	Où
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Où sont conservés les fichiers. Le disque du serveur est intégré ; les buckets s'ajoutent ici et s'utilisent depuis Drive sans SSH. Supprimer un stockage supprime aussi ses fichiers.
+Who may use it	Qui peut l'utiliser
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	problème de stockage
+{n} people	{n} personnes

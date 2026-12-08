@@ -653,3 +653,42 @@ Zip file	Comhad zip
 {size} in the trash	{size} sa bhruscar
 {size} used	{size} úsáidte
 {when} by {who}	{when} ag {who}
+Access key	Eochair rochtana
+Add a storage	Cuir stór leis
+Address buckets in the path (path-style); leave out for most providers	Seol buicéidí sa chonair (path-style); fág as é do na soláthraithe is coitianta
+Bucket	Buicéad
+Built in	Comhtháite
+Configured storages	Stórais cumraithe
+Default	Réamhshocrú
+Edit	Cuir in eagar
+Edit storage	Cuir an stór in eagar
+Enabled: people may put files here	Cumasaithe: is féidir le daoine comhaid a chur anseo
+Endpoint	Críochphointe
+Everyone	Gach duine
+Everyone may use this storage	Is féidir le gach duine an stór seo a úsáid
+Hetzner bucket	Buicéad Hetzner
+Leave out to keep the saved key	Fág folamh chun an eochair sábháilte a choinneáil
+New people start here (their home storage)	Tosaíonn daoine nua anseo (a stór baile)
+Not available	Níl ar fáil
+Prefix (optional)	Réimír (roghnach)
+Region (optional)	Réigiún (roghnach)
+Remove storage	Bain an stór
+Remove {name}?	Bain {name}?
+S3 bucket	Buicéad S3
+Secret key	Eochair rúnda
+Storages	Stórais
+Test	Tástáil
+The bucket did not answer: {message}	Níor fhreagair an buicéad: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Scriostar an stór agus gach comhad ann go deo. Téann daoine a d'úsáid é ar ais ar dhiosca an fhreastalaí. Ní féidir é seo a chealú.
+The storage did not answer	Níor fhreagair an stór
+The storage was added.	Cuireadh an stór leis.
+The storage was saved.	Sábháladh an stór.
+This server's disk	Diosca an fhreastalaí seo
+This server's disk ({free} free)	Diosca an fhreastalaí seo ({free} saor)
+Where	Cá
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Cá gcoinnítear comhaid. Tá diosca an fhreastalaí mar chuid den bhunchóras; cuirtear buicéidí leis anseo agus úsáidtear iad ó Drive gan SSH. Má bhaintear stór, baintear a chuid comhad freisin.
+Who may use it	Cé is féidir é a úsáid
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	fadhb leis an stór
+{n} people	{n} duine

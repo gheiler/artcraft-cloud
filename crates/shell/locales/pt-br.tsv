@@ -653,3 +653,42 @@ serial {serial}	série {serial}
 {size} in the trash	{size} na lixeira
 {size} used	{size} usados
 {when} by {who}	{when} por {who}
+Access key	Chave de acesso
+Add a storage	Adicionar um armazenamento
+Address buckets in the path (path-style); leave out for most providers	Endereçar buckets no caminho (path-style); deixe desmarcado para a maioria dos provedores
+Bucket	Bucket
+Built in	Integrado
+Configured storages	Armazenamentos configurados
+Default	Padrão
+Edit	Editar
+Edit storage	Editar armazenamento
+Enabled: people may put files here	Ativado: as pessoas podem salvar arquivos aqui
+Endpoint	Ponto de acesso (endpoint)
+Everyone	Todos
+Everyone may use this storage	Todos podem usar este armazenamento
+Hetzner bucket	Bucket da Hetzner
+Leave out to keep the saved key	Deixe em branco para manter a chave salva
+New people start here (their home storage)	Novas pessoas começam aqui (seu armazenamento principal)
+Not available	Indisponível
+Prefix (optional)	Prefixo (opcional)
+Region (optional)	Região (opcional)
+Remove storage	Remover armazenamento
+Remove {name}?	Remover {name}?
+S3 bucket	Bucket S3
+Secret key	Chave secreta
+Storages	Armazenamentos
+Test	Testar
+The bucket did not answer: {message}	O bucket não respondeu: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	O armazenamento e todos os arquivos nele são excluídos definitivamente. As pessoas que o usavam voltam para o disco do servidor. Isso não pode ser desfeito.
+The storage did not answer	O armazenamento não respondeu
+The storage was added.	O armazenamento foi adicionado.
+The storage was saved.	O armazenamento foi salvo.
+This server's disk	Disco deste servidor
+This server's disk ({free} free)	Disco deste servidor ({free} livres)
+Where	Onde
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Onde os arquivos são guardados. O disco do servidor é integrado; os buckets são adicionados aqui e usados pelo Drive sem SSH. Remover um armazenamento remove também seus arquivos.
+Who may use it	Quem pode usá-lo
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	problema de armazenamento
+{n} people	{n} pessoas

@@ -735,7 +735,7 @@ async fn write_new(editor: Editor, name: &str, bytes: Rc<Vec<u8>>, rebind: bool)
 
 pub fn content_url(editor: Editor, relative: &str) -> String {
     match editor.kind.get_untracked() {
-        SaveKind::Home => api::home_content(relative),
+        SaveKind::Home => crate::storage::with_storage(&api::home_content(relative)),
         SaveKind::Share(id) => api::share_content(id, relative),
         SaveKind::Public(token) => api::public_content(&token, relative),
     }
@@ -1413,7 +1413,7 @@ async fn app_file_create(
     if let Err(err) = ensure_folder(folder).await {
         return fail(err);
     }
-    let existing = match api::list_dir(folder).await {
+    let existing = match api::list_dir(folder, None).await {
         Ok(list) => list.entries.into_iter().map(|e| e.path).collect::<Vec<_>>(),
         Err(_) => Vec::new(),
     };
@@ -1430,13 +1430,20 @@ async fn app_file_create(
         .unwrap_or_else(|| format!("{folder}/Calendar.ics"));
     let file_name = suggested.rsplit(['/', '\\']).next().unwrap_or(&suggested);
     let target = unique_in(folder, file_name, &existing);
-    let url = api::home_content(&target);
+    let url = crate::storage::with_storage(&api::home_content(&target));
     match api::put_bytes(&url, &bytes, None).await {
         Ok(written) => AppFileResult {
             ok: true,
             conflict: false,
             path: Some(written.path.clone()),
-            name: Some(written.path.rsplit(['/', '\\']).next().unwrap_or(&written.path).to_string()),
+            name: Some(
+                written
+                    .path
+                    .rsplit(['/', '\\'])
+                    .next()
+                    .unwrap_or(&written.path)
+                    .to_string(),
+            ),
             etag: Some(written.etag),
             bytes: None,
             error: None,
@@ -1458,7 +1465,7 @@ async fn app_file_read(path: Option<&str>) -> AppFileResult {
     let Some(path) = path else {
         return fail("missing path");
     };
-    let url = api::home_content(path);
+    let url = crate::storage::with_storage(&api::home_content(path));
     match api::send("GET", &url, None, None, None).await {
         Ok(reply) if reply.status < 400 => AppFileResult {
             ok: true,
@@ -1493,14 +1500,18 @@ async fn app_file_stat(path: Option<&str>) -> AppFileResult {
     }
 }
 
-async fn app_file_write(path: Option<&str>, bytes: Option<Vec<u8>>, if_match: Option<&str>) -> AppFileResult {
+async fn app_file_write(
+    path: Option<&str>,
+    bytes: Option<Vec<u8>>,
+    if_match: Option<&str>,
+) -> AppFileResult {
     let Some(path) = path else {
         return fail("missing path");
     };
     let Some(bytes) = bytes else {
         return fail("write sent no bytes");
     };
-    let url = api::home_content(path);
+    let url = crate::storage::with_storage(&api::home_content(path));
     let tag = if_match.map(|t| {
         if t == "*" || t.starts_with('"') || t.starts_with("W/") {
             t.to_string()
@@ -1513,7 +1524,14 @@ async fn app_file_write(path: Option<&str>, bytes: Option<Vec<u8>>, if_match: Op
             ok: true,
             conflict: false,
             path: Some(written.path.clone()),
-            name: Some(written.path.rsplit(['/', '\\']).next().unwrap_or(&written.path).to_string()),
+            name: Some(
+                written
+                    .path
+                    .rsplit(['/', '\\'])
+                    .next()
+                    .unwrap_or(&written.path)
+                    .to_string(),
+            ),
             etag: Some(written.etag),
             bytes: None,
             error: None,

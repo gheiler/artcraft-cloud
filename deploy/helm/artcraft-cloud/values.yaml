@@ -54,6 +54,11 @@ stalwart:
       memory: 256Mi
 extraEnv: []
 
+# Keep everyone's files in an S3-compatible bucket (Hetzner Object Storage, Backblaze B2, Wasabi,
+# MinIO, AWS) instead of the persistent volume: sign in once, open Storages under the admin menu,
+# and add the bucket there (docs/storage.md). The keys are sealed in the database and never sent
+# to the browser. The persistent volume keeps the database and the apps either way.
+
 persistence:
   enabled: true
   size: 10Gi

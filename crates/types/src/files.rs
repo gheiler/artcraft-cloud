@@ -12,6 +12,10 @@ pub struct BulkRequest {
     /// The folder to move into (`move` only; `""` is the top).
     #[serde(default)]
     pub to_dir: Option<String>,
+    #[serde(default)]
+    pub storage_id: Option<i64>,
+    #[serde(default)]
+    pub to_storage_id: Option<i64>,
 }
 
 /// What a bulk action did: it goes on after a failure, so the rest still happens.
@@ -50,4 +54,12 @@ pub struct Usage {
     pub trash: u64,
     /// Free bytes on the disk that holds the data, when it can be read.
     pub available: Option<u64>,
+    #[serde(default)]
+    pub storage_id: i64,
+    #[serde(default)]
+    pub storage_name: String,
+    #[serde(default)]
+    pub storage_kind: String,
+    #[serde(default)]
+    pub storage_label: String,
 }

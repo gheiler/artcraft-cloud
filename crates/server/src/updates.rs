@@ -13,7 +13,10 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use artcraft_cloud_types::registry::{compare_versions, valid_digest, valid_version, CloudVersion, Registry, VersionStatus, CLOUD_IMAGE};
+use artcraft_cloud_types::registry::{
+    compare_versions, valid_digest, valid_version, CloudVersion, Registry, VersionStatus,
+    CLOUD_IMAGE,
+};
 use artcraft_cloud_types::{BackupInfo, HostStatus, UpdateRecord};
 use serde::{Deserialize, Serialize};
 
@@ -58,33 +61,50 @@ struct UpdaterInfo {
 /// `compose` when the host helper is installed, `kubernetes` for the Helm chart and its rendered
 /// manifest (`ARTCRAFT_DEPLOY`), else `manual`.
 pub fn mode(data: &Path) -> String {
-    let info: Option<UpdaterInfo> = fs::read(dir(data).join("updater.json")).ok().and_then(|b| serde_json::from_slice(&b).ok());
+    let info: Option<UpdaterInfo> = fs::read(dir(data).join("updater.json"))
+        .ok()
+        .and_then(|b| serde_json::from_slice(&b).ok());
     if info.is_some_and(|i| i.kind == "compose") {
         return "compose".into();
     }
-    match std::env::var("ARTCRAFT_DEPLOY").ok().as_deref().map(str::trim) {
+    match std::env::var("ARTCRAFT_DEPLOY")
+        .ok()
+        .as_deref()
+        .map(str::trim)
+    {
         Some("kubernetes") | Some("helm") => "kubernetes".into(),
         _ => "manual".into(),
     }
 }
 
 pub fn host_status(data: &Path) -> Option<HostStatus> {
-    fs::read(dir(data).join("status.json")).ok().and_then(|b| serde_json::from_slice(&b).ok())
+    fs::read(dir(data).join("status.json"))
+        .ok()
+        .and_then(|b| serde_json::from_slice(&b).ok())
 }
 
 fn request_paths(data: &Path) -> [PathBuf; 2] {
-    [dir(data).join("request.json"), dir(data).join("request.processing.json")]
+    [
+        dir(data).join("request.json"),
+        dir(data).join("request.processing.json"),
+    ]
 }
 
 /// The request the host has not finished yet, if any. A request the host already reported on
 /// (same id in `status.json`, not `running`) is finished.
 pub fn pending(data: &Path) -> Option<HostRequest> {
     let status = host_status(data);
-    request_paths(data).iter().find_map(|p| fs::read(p).ok()).and_then(|b| serde_json::from_slice::<HostRequest>(&b).ok()).filter(|req| {
-        let finished = status.as_ref().is_some_and(|s| s.id == req.id && s.state != "running");
-        // A request nobody picked up for a day is stale (the helper is gone).
-        !finished && unix_now() - req.requested_at < 24 * 3600
-    })
+    request_paths(data)
+        .iter()
+        .find_map(|p| fs::read(p).ok())
+        .and_then(|b| serde_json::from_slice::<HostRequest>(&b).ok())
+        .filter(|req| {
+            let finished = status
+                .as_ref()
+                .is_some_and(|s| s.id == req.id && s.state != "running");
+            // A request nobody picked up for a day is stale (the helper is gone).
+            !finished && unix_now() - req.requested_at < 24 * 3600
+        })
 }
 
 pub fn write_request(data: &Path, req: &HostRequest) -> Result<(), String> {
@@ -97,7 +117,10 @@ pub fn write_request(data: &Path, req: &HostRequest) -> Result<(), String> {
 }
 
 pub fn history(data: &Path) -> Vec<UpdateRecord> {
-    fs::read(dir(data).join("history.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+    fs::read(dir(data).join("history.json"))
+        .ok()
+        .and_then(|b| serde_json::from_slice(&b).ok())
+        .unwrap_or_default()
 }
 
 pub fn save_history(data: &Path, mut records: Vec<UpdateRecord>) -> Result<(), String> {
@@ -123,7 +146,12 @@ pub fn new_id() -> String {
 }
 
 pub fn valid_id(id: &str) -> bool {
-    !id.is_empty() && id.len() <= 40 && id.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b) || b == b'-') && !id.starts_with('-')
+    !id.is_empty()
+        && id.len() <= 40
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b) || b == b'-')
+        && !id.starts_with('-')
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -142,17 +170,29 @@ pub fn backup(db: &crate::Db, data: &Path) -> Result<BackupInfo, String> {
     fs::create_dir_all(&target).map_err(|err| err.to_string())?;
     restrict_dir(&root);
     restrict_dir(&target);
-    db.backup_into(&target.join("db.sqlite")).map_err(|err| format!("database backup: {err}"))?;
+    db.backup_into(&target.join("db.sqlite"))
+        .map_err(|err| format!("database backup: {err}"))?;
     let manifest = crate::manifest::manifest_path(data);
     if manifest.is_file() {
         fs::copy(&manifest, target.join("apps-manifest.json")).map_err(|err| err.to_string())?;
     }
-    let meta = BackupMeta { id: id.clone(), at: unix_now(), version: cloud_version().to_string() };
-    fs::write(target.join("meta.json"), serde_json::to_vec_pretty(&meta).map_err(|err| err.to_string())?).map_err(|err| err.to_string())?;
+    let meta = BackupMeta {
+        id: id.clone(),
+        at: unix_now(),
+        version: cloud_version().to_string(),
+    };
+    fs::write(
+        target.join("meta.json"),
+        serde_json::to_vec_pretty(&meta).map_err(|err| err.to_string())?,
+    )
+    .map_err(|err| err.to_string())?;
     for old in backups(data).into_iter().skip(KEEP_BACKUPS) {
         let _ = fs::remove_dir_all(root.join(&old.id));
     }
-    backups(data).into_iter().find(|b| b.id == id).ok_or_else(|| "the backup vanished".to_string())
+    backups(data)
+        .into_iter()
+        .find(|b| b.id == id)
+        .ok_or_else(|| "the backup vanished".to_string())
 }
 
 fn restrict_dir(path: &Path) {
@@ -172,12 +212,24 @@ pub fn backups(data: &Path) -> Vec<BackupInfo> {
         .flatten()
         .flatten()
         .filter_map(|entry| {
-            let meta: BackupMeta = serde_json::from_slice(&fs::read(entry.path().join("meta.json")).ok()?).ok()?;
+            let meta: BackupMeta =
+                serde_json::from_slice(&fs::read(entry.path().join("meta.json")).ok()?).ok()?;
             if meta.id != entry.file_name().to_string_lossy() || !valid_id(&meta.id) {
                 return None;
             }
-            let bytes = fs::read_dir(entry.path()).into_iter().flatten().flatten().filter_map(|f| f.metadata().ok()).map(|m| m.len()).sum();
-            Some(BackupInfo { id: meta.id, at: meta.at, version: meta.version, bytes })
+            let bytes = fs::read_dir(entry.path())
+                .into_iter()
+                .flatten()
+                .flatten()
+                .filter_map(|f| f.metadata().ok())
+                .map(|m| m.len())
+                .sum();
+            Some(BackupInfo {
+                id: meta.id,
+                at: meta.at,
+                version: meta.version,
+                bytes,
+            })
         })
         .collect();
     out.sort_by(|a, b| b.at.cmp(&a.at).then(b.id.cmp(&a.id)));
@@ -186,8 +238,13 @@ pub fn backups(data: &Path) -> Vec<BackupInfo> {
 
 /// The newest allowed server release, and the same when it is newer than this one.
 pub fn server_target(registry: Option<&Registry>) -> (Option<CloudVersion>, Option<CloudVersion>) {
-    let latest = registry.and_then(|r| r.cloud.as_ref()).and_then(|c| c.target()).cloned();
-    let update = latest.clone().filter(|v| compare_versions(&v.version, cloud_version()) == std::cmp::Ordering::Greater);
+    let latest = registry
+        .and_then(|r| r.cloud.as_ref())
+        .and_then(|c| c.target())
+        .cloned();
+    let update = latest
+        .clone()
+        .filter(|v| compare_versions(&v.version, cloud_version()) == std::cmp::Ordering::Greater);
     (latest, update)
 }
 
@@ -198,8 +255,13 @@ pub fn reference(v: &CloudVersion) -> String {
 /// The host helper's check (`artcraft-cloud updates check-request`): the request names the official
 /// image by a digest that the newest of the validly signed `registries` lists, as allowed, for that
 /// version. Updates also need that registry unexpired; a rollback may go back with an expired one.
-pub fn check_request(bytes: &[u8], registries: &[Registry], now: i64) -> Result<HostRequest, String> {
-    let req: HostRequest = serde_json::from_slice(bytes).map_err(|err| format!("the request does not parse: {err}"))?;
+pub fn check_request(
+    bytes: &[u8],
+    registries: &[Registry],
+    now: i64,
+) -> Result<HostRequest, String> {
+    let req: HostRequest = serde_json::from_slice(bytes)
+        .map_err(|err| format!("the request does not parse: {err}"))?;
     if !valid_id(&req.id) {
         return Err("bad request id".into());
     }
@@ -217,16 +279,36 @@ pub fn check_request(bytes: &[u8], registries: &[Registry], now: i64) -> Result<
         (Some(_), _) => return Err("a backup is restored only with a rollback, by its id".into()),
         (None, _) => {}
     }
-    let newest = registries.iter().max_by_key(|r| r.serial).ok_or("no signed registry to check the request against")?;
+    let newest = registries
+        .iter()
+        .max_by_key(|r| r.serial)
+        .ok_or("no signed registry to check the request against")?;
     if req.action == "update" && newest.expired(now) {
         return Err("the newest signed registry has expired".into());
     }
-    let listed = newest.cloud.as_ref().and_then(|c| c.version(&req.version)).ok_or_else(|| format!("artcraftCloud {} is not in the signed registry", req.version))?;
+    let listed = newest
+        .cloud
+        .as_ref()
+        .and_then(|c| c.version(&req.version))
+        .ok_or_else(|| {
+            format!(
+                "artcraftCloud {} is not in the signed registry",
+                req.version
+            )
+        })?;
     if listed.digest != req.digest {
-        return Err(format!("artcraftCloud {} has another digest in the signed registry", req.version));
+        return Err(format!(
+            "artcraftCloud {} has another digest in the signed registry",
+            req.version
+        ));
     }
     if listed.status != VersionStatus::Ok {
-        return Err(format!("artcraftCloud {} is {:?} in the signed registry: {}", req.version, listed.status, listed.reason.clone().unwrap_or_default()));
+        return Err(format!(
+            "artcraftCloud {} is {:?} in the signed registry: {}",
+            req.version,
+            listed.status,
+            listed.reason.clone().unwrap_or_default()
+        ));
     }
     Ok(req)
 }

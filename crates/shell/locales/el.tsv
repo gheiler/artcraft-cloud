@@ -653,3 +653,42 @@ Zip file	Αρχείο zip
 {size} in the trash	{size} στον κάδο
 {size} used	{size} σε χρήση
 {when} by {who}	{when} από {who}
+Access key	Κλειδί πρόσβασης
+Add a storage	Προσθήκη αποθηκευτικού χώρου
+Address buckets in the path (path-style); leave out for most providers	Διεύθυνση buckets στη διαδρομή (path-style); αφήστε το ανενεργό για τους περισσότερους παρόχους
+Bucket	Bucket
+Built in	Ενσωματωμένος
+Configured storages	Ρυθμισμένοι χώροι αποθήκευσης
+Default	Προεπιλογή
+Edit	Επεξεργασία
+Edit storage	Επεξεργασία χώρου αποθήκευσης
+Enabled: people may put files here	Ενεργό: οι χρήστες μπορούν να αποθηκεύουν αρχεία εδώ
+Endpoint	Κατάληξη (endpoint)
+Everyone	Όλοι
+Everyone may use this storage	Όλοι μπορούν να χρησιμοποιούν αυτόν τον χώρο αποθήκευσης
+Hetzner bucket	Bucket Hetzner
+Leave out to keep the saved key	Αφήστε το κενό για να διατηρηθεί το αποθηκευμένο κλειδί
+New people start here (their home storage)	Οι νέοι χρήστες ξεκινούν εδώ (ο προσωπικός τους χώρος)
+Not available	Μη διαθέσιμο
+Prefix (optional)	Πρόθεμα (προαιρετικό)
+Region (optional)	Περιοχή (προαιρετικό)
+Remove storage	Αφαίρεση χώρου αποθήκευσης
+Remove {name}?	Αφαίρεση του {name};
+S3 bucket	Bucket S3
+Secret key	Μυστικό κλειδί
+Storages	Χώροι αποθήκευσης
+Test	Δοκιμή
+The bucket did not answer: {message}	Το bucket δεν απάντησε: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Ο χώρος αποθήκευσης και κάθε αρχείο σε αυτόν διαγράφονται οριστικά. Όσοι τον χρησιμοποιούσαν επιστρέφουν στον δίσκο του διακομιστή. Αυτό δεν μπορεί να αναιρεθεί.
+The storage did not answer	Ο χώρος αποθήκευσης δεν απάντησε
+The storage was added.	Ο χώρος αποθήκευσης προστέθηκε.
+The storage was saved.	Ο χώρος αποθήκευσης αποθηκεύτηκε.
+This server's disk	Δίσκος αυτού του διακομιστή
+This server's disk ({free} free)	Δίσκος αυτού του διακομιστή ({free} ελεύθερα)
+Where	Πού
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Πού φυλάγονται τα αρχεία. Ο δίσκος του διακομιστή είναι ενσωματωμένος· τα buckets προστίθενται εδώ και χρησιμοποιούνται από το Drive χωρίς SSH. Η αφαίρεση χώρου αποθήκευσης αφαιρεί και τα αρχεία του.
+Who may use it	Ποιοι μπορούν να τον χρησιμοποιούν
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	πρόβλημα αποθήκευσης
+{n} people	{n} άτομα

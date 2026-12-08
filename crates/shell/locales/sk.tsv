@@ -653,3 +653,42 @@ Zip file	Súbor zip
 {size} in the trash	{size} v koši
 {size} used	{size} využité
 {when} by {who}	{when}, {who}
+Access key	Prístupový kľúč
+Add a storage	Pridať úložisko
+Address buckets in the path (path-style); leave out for most providers	Adresovať buckety v ceste (path-style); pri väčšine poskytovateľov nechajte vypnuté
+Bucket	Bucket
+Built in	Vstavané
+Configured storages	Nastavené úložiská
+Default	Predvolené
+Edit	Upraviť
+Edit storage	Upraviť úložisko
+Enabled: people may put files here	Zapnuté: ľudia sem môžu ukladať súbory
+Endpoint	Koncový bod (endpoint)
+Everyone	Všetci
+Everyone may use this storage	Všetci môžu toto úložisko používať
+Hetzner bucket	Bucket Hetzner
+Leave out to keep the saved key	Nechajte prázdne, aby zostal uložený kľúč
+New people start here (their home storage)	Noví ľudia začínajú tu (ich domáce úložisko)
+Not available	Nedostupné
+Prefix (optional)	Predpona (voliteľné)
+Region (optional)	Region (voliteľné)
+Remove storage	Odstrániť úložisko
+Remove {name}?	Odstrániť {name}?
+S3 bucket	Bucket S3
+Secret key	Tajný kľúč
+Storages	Úložiská
+Test	Otestovať
+The bucket did not answer: {message}	Bucket neodpovedal: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Úložisko a všetky súbory v ňom sa natrvalo vymažú. Ľudia, ktorí ho používali, sa vrátia na disk servera. Tohle sa nedá vrátiť späť.
+The storage did not answer	Úložisko neodpovedalo
+The storage was added.	Úložisko bolo pridané.
+The storage was saved.	Úložisko bolo uložené.
+This server's disk	Disk tohto servera
+This server's disk ({free} free)	Disk tohto servera ({free} voľné)
+Where	Kde
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Kde sa ukladajú súbory. Disk servera je vstavaný; buckety sa pridávajú tu a používajú z Drive bez SSH. Odstránenie úložiska odstráni aj jeho súbory.
+Who may use it	Kto ho smie používať
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	problém úložiska
+{n} people	{n} ľudí

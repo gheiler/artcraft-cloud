@@ -60,6 +60,11 @@ pub enum Modal {
         id: i64,
         username: String,
     },
+    /// Storages › remove: a storage and every file in it go away for good.
+    DeleteStorage {
+        id: i64,
+        name: String,
+    },
     /// People › Email: the person's address and mailbox.
     UserEmail {
         id: i64,
@@ -123,14 +128,23 @@ impl Ui {
         if self.route.get_untracked() == route {
             return;
         }
-        push_url(&route.href(), false);
+        push_url(&self.href_with_storage(&route), false);
         let _ = self.route.try_set(route);
     }
 
     /// Show `route` in the address bar without a new history entry.
     pub fn replace(&self, route: Route) {
-        push_url(&route.href(), true);
+        push_url(&self.href_with_storage(&route), true);
         let _ = self.route.try_set(route);
+    }
+
+    /// Files pages carry the Drive's storage in the address bar, so a reload brings it back.
+    fn href_with_storage(&self, route: &Route) -> String {
+        if matches!(route, Route::Files(_)) {
+            crate::storage::with_storage(&route.href())
+        } else {
+            route.href()
+        }
     }
 
     pub fn refresh(&self) {

@@ -204,10 +204,13 @@ mod tests {
     #[test]
     fn every_official_eu_language_is_there() {
         for code in [
-            "bg", "hr", "cs", "da", "nl", "et", "fi", "fr", "de", "el", "hu", "ga", "it", "lv", "lt", "mt", "pl", "pt", "ro", "sk", "sl",
-            "es", "sv",
+            "bg", "hr", "cs", "da", "nl", "et", "fi", "fr", "de", "el", "hu", "ga", "it", "lv",
+            "lt", "mt", "pl", "pt", "ro", "sk", "sl", "es", "sv",
         ] {
-            assert!(SHELL_LANGUAGES.iter().any(|(c, _)| *c == code), "{code} has no shell catalog");
+            assert!(
+                SHELL_LANGUAGES.iter().any(|(c, _)| *c == code),
+                "{code} has no shell catalog"
+            );
             assert!(
                 artcraft_cloud_types::prefs::language_by_code(code).is_some(),
                 "{code} is missing from the language picker"

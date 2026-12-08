@@ -653,3 +653,42 @@ Zip file	Fișier zip
 {size} in the trash	{size} în coș
 {size} used	{size} folosiți
 {when} by {who}	{when}, de {who}
+Access key	Cheie de acces
+Add a storage	Adaugă un spațiu de stocare
+Address buckets in the path (path-style); leave out for most providers	Adresează bucketurile în cale (path-style); lasă dezactivat la majoritatea furnizorilor
+Bucket	Bucket
+Built in	Încorporat
+Configured storages	Spațiile de stocare configurate
+Default	Implicit
+Edit	Editează
+Edit storage	Editează spațiul de stocare
+Enabled: people may put files here	Activat: oamenii pot salva fișiere aici
+Endpoint	Punct final (endpoint)
+Everyone	Toată lumea
+Everyone may use this storage	Toată lumea poate folosi acest spațiu de stocare
+Hetzner bucket	Bucket Hetzner
+Leave out to keep the saved key	Lasă gol pentru a păstra cheia salvată
+New people start here (their home storage)	Persoanele noi încep aici (spațiul lor principal)
+Not available	Indisponibil
+Prefix (optional)	Prefix (opțional)
+Region (optional)	Regiune (opțională)
+Remove storage	Elimină spațiul de stocare
+Remove {name}?	Elimini {name}?
+S3 bucket	Bucket S3
+Secret key	Cheie secretă
+Storages	Spații de stocare
+Test	Testează
+The bucket did not answer: {message}	Bucketul nu a răspuns: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Spațiul de stocare și toate fișierele din el se șterg definitiv. Persoanele care îl foloseau revin la discul serverului. Aceasta nu poate fi anulat.
+The storage did not answer	Spațiul de stocare nu a răspuns
+The storage was added.	Spațiul de stocare a fost adăugat.
+The storage was saved.	Spațiul de stocare a fost salvat.
+This server's disk	Discul acestui server
+This server's disk ({free} free)	Discul acestui server ({free} liberi)
+Where	Unde
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Unde sunt păstrate fișierele. Discul serverului este încorporat; bucketurile se adaugă aici și se folosesc din Drive fără SSH. Eliminarea unui spațiu de stocare le elimină și fișierele.
+Who may use it	Cine îl poate folosi
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	problemă de stocare
+{n} people	{n} oameni

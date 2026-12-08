@@ -12,9 +12,9 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use bytes::Bytes;
-use tokio::sync::mpsc::Sender;
 use flate2::write::DeflateEncoder;
 use flate2::Compression;
+use tokio::sync::mpsc::Sender;
 
 use crate::error::Error;
 
@@ -37,7 +37,8 @@ impl Slot {
             if current >= MAX_CONCURRENT {
                 return None;
             }
-            match ACTIVE.compare_exchange(current, current + 1, Ordering::SeqCst, Ordering::SeqCst) {
+            match ACTIVE.compare_exchange(current, current + 1, Ordering::SeqCst, Ordering::SeqCst)
+            {
                 Ok(_) => return Some(Slot(())),
                 Err(now) => current = now,
             }
@@ -70,15 +71,31 @@ pub struct Item {
 
 /// Visit `root` (a file or a folder on disk) and everything inside it, in name order, as `name`
 /// in the archive. Links and half-written uploads are left out.
-pub fn walk(root: &Path, name: &str, visit: &mut dyn FnMut(Item) -> Result<(), Error>) -> Result<(), Error> {
+pub fn walk(
+    root: &Path,
+    name: &str,
+    visit: &mut dyn FnMut(Item) -> Result<(), Error>,
+) -> Result<(), Error> {
     let meta = fs::symlink_metadata(root)?;
     if meta.file_type().is_symlink() {
         return Ok(());
     }
     if !meta.is_dir() {
-        return visit(Item { archive: name.to_string(), path: root.to_path_buf(), is_dir: false, size: meta.len(), modified: secs(&meta) });
+        return visit(Item {
+            archive: name.to_string(),
+            path: root.to_path_buf(),
+            is_dir: false,
+            size: meta.len(),
+            modified: secs(&meta),
+        });
     }
-    visit(Item { archive: format!("{name}/"), path: root.to_path_buf(), is_dir: true, size: 0, modified: secs(&meta) })?;
+    visit(Item {
+        archive: format!("{name}/"),
+        path: root.to_path_buf(),
+        is_dir: true,
+        size: 0,
+        modified: secs(&meta),
+    })?;
     let mut children: Vec<(String, PathBuf)> = Vec::new();
     for entry in fs::read_dir(root)? {
         let entry = entry?;
@@ -88,7 +105,11 @@ pub fn walk(root: &Path, name: &str, visit: &mut dyn FnMut(Item) -> Result<(), E
         }
         children.push((child, entry.path()));
     }
-    children.sort_by(|a, b| a.0.to_lowercase().cmp(&b.0.to_lowercase()).then_with(|| a.0.cmp(&b.0)));
+    children.sort_by(|a, b| {
+        a.0.to_lowercase()
+            .cmp(&b.0.to_lowercase())
+            .then_with(|| a.0.cmp(&b.0))
+    });
     for (child, path) in children {
         walk(&path, &format!("{name}/{child}"), visit)?;
     }
@@ -105,9 +126,45 @@ pub fn already_compressed(name: &str) -> bool {
     let ext = lower.rsplit('.').next().unwrap_or("");
     matches!(
         ext,
-        "zip" | "gz" | "tgz" | "bz2" | "xz" | "zst" | "7z" | "rar" | "jpg" | "jpeg" | "png" | "gif" | "webp" | "avif" | "heic"
-            | "mp3" | "m4a" | "aac" | "ogg" | "opus" | "flac" | "mp4" | "m4v" | "mov" | "mkv" | "webm" | "avi" | "pdf"
-            | "docx" | "xlsx" | "pptx" | "odt" | "ods" | "odp" | "epub" | "jar" | "apk" | "woff" | "woff2"
+        "zip"
+            | "gz"
+            | "tgz"
+            | "bz2"
+            | "xz"
+            | "zst"
+            | "7z"
+            | "rar"
+            | "jpg"
+            | "jpeg"
+            | "png"
+            | "gif"
+            | "webp"
+            | "avif"
+            | "heic"
+            | "mp3"
+            | "m4a"
+            | "aac"
+            | "ogg"
+            | "opus"
+            | "flac"
+            | "mp4"
+            | "m4v"
+            | "mov"
+            | "mkv"
+            | "webm"
+            | "avi"
+            | "pdf"
+            | "docx"
+            | "xlsx"
+            | "pptx"
+            | "odt"
+            | "ods"
+            | "odp"
+            | "epub"
+            | "jar"
+            | "apk"
+            | "woff"
+            | "woff2"
     )
 }
 
@@ -129,7 +186,9 @@ pub fn dos_time(secs: i64) -> (u16, u16) {
     let month = if mp < 10 { mp + 3 } else { mp - 9 };
     let year = if month <= 2 { year + 1 } else { year };
     let date = (((year - 1980) as u16) << 9) | ((month as u16) << 5) | day as u16;
-    let time = (((rest / 3600) as u16) << 11) | ((((rest % 3600) / 60) as u16) << 5) | ((rest % 60) / 2) as u16;
+    let time = (((rest / 3600) as u16) << 11)
+        | ((((rest % 3600) / 60) as u16) << 5)
+        | ((rest % 60) / 2) as u16;
     (date, time)
 }
 
@@ -141,7 +200,10 @@ pub struct ChannelWriter {
 
 impl ChannelWriter {
     pub fn new(tx: Sender<Result<Bytes, io::Error>>) -> Self {
-        Self { tx, buf: Vec::with_capacity(CHUNK) }
+        Self {
+            tx,
+            buf: Vec::with_capacity(CHUNK),
+        }
     }
 
     fn send(&mut self) -> io::Result<()> {
@@ -149,7 +211,9 @@ impl ChannelWriter {
             return Ok(());
         }
         let chunk = Bytes::from(std::mem::replace(&mut self.buf, Vec::with_capacity(CHUNK)));
-        self.tx.blocking_send(Ok(chunk)).map_err(|_| io::Error::new(io::ErrorKind::BrokenPipe, "the download was cancelled"))
+        self.tx
+            .blocking_send(Ok(chunk))
+            .map_err(|_| io::Error::new(io::ErrorKind::BrokenPipe, "the download was cancelled"))
     }
 
     /// Send the rest.
@@ -266,7 +330,11 @@ pub fn write_zip_with<W: Write>(out: W, items: &[Item], zip64_from: u64) -> io::
         u16le(&mut head, entry.time);
         u16le(&mut head, entry.date);
         u32le(&mut head, 0);
-        let (sizes, extra) = if entry.zip64 { (MAX32 as u32, 20u16) } else { (0, 0) };
+        let (sizes, extra) = if entry.zip64 {
+            (MAX32 as u32, 20u16)
+        } else {
+            (0, 0)
+        };
         u32le(&mut head, sizes);
         u32le(&mut head, sizes);
         u16le(&mut head, entry.name.len() as u16);
@@ -356,7 +424,14 @@ pub fn write_zip_with<W: Write>(out: W, items: &[Item], zip64_from: u64) -> io::
         u16le(&mut rec, 0);
         u16le(&mut rec, 0);
         u16le(&mut rec, 0);
-        u32le(&mut rec, if entry.dir { (0o040755 << 16) | 0x10 } else { 0o100644 << 16 });
+        u32le(
+            &mut rec,
+            if entry.dir {
+                (0o040755 << 16) | 0x10
+            } else {
+                0o100644 << 16
+            },
+        );
         u32le(&mut rec, offset32);
         rec.extend_from_slice(entry.name.as_bytes());
         if needs64 {
@@ -393,8 +468,22 @@ pub fn write_zip_with<W: Write>(out: W, items: &[Item], zip64_from: u64) -> io::
     let count16 = if big { 0xFFFF } else { count as u16 };
     u16le(&mut end, count16);
     u16le(&mut end, count16);
-    u32le(&mut end, if big { MAX32 as u32 } else { central_size as u32 });
-    u32le(&mut end, if big { MAX32 as u32 } else { central_start as u32 });
+    u32le(
+        &mut end,
+        if big {
+            MAX32 as u32
+        } else {
+            central_size as u32
+        },
+    );
+    u32le(
+        &mut end,
+        if big {
+            MAX32 as u32
+        } else {
+            central_start as u32
+        },
+    );
     u16le(&mut end, 0);
     out.write_all(&end)?;
     out.flush()?;
@@ -407,9 +496,21 @@ mod tests {
 
     #[test]
     fn zip_times_are_the_right_date() {
-        let split = |(date, time): (u16, u16)| (1980 + (date >> 9), (date >> 5) & 15, date & 31, time >> 11, (time >> 5) & 63, (time & 31) * 2);
+        let split = |(date, time): (u16, u16)| {
+            (
+                1980 + (date >> 9),
+                (date >> 5) & 15,
+                date & 31,
+                time >> 11,
+                (time >> 5) & 63,
+                (time & 31) * 2,
+            )
+        };
         // 2025-12-04 00:00:00 UTC + 1h 1m 1s
-        assert_eq!(split(dos_time(1_764_806_400 + 3_661)), (2025, 12, 4, 1, 1, 0));
+        assert_eq!(
+            split(dos_time(1_764_806_400 + 3_661)),
+            (2025, 12, 4, 1, 1, 0)
+        );
         assert_eq!(split(dos_time(951_782_400)), (2000, 2, 29, 0, 0, 0)); // a leap day
         assert_eq!(split(dos_time(0)).0, 1980, "before 1980 clamps");
     }
@@ -456,7 +557,17 @@ mod tests {
             let bytes = write_zip_with(Vec::new(), &items, zip64_from).unwrap();
             let got = entries(&bytes);
             let names: Vec<&str> = got.iter().map(|(n, _)| n.as_str()).collect();
-            assert_eq!(names, vec!["root/", "root/b.png", "root/empty.txt", "root/sub/", "root/sub/a.txt"], "zip64_from {zip64_from}");
+            assert_eq!(
+                names,
+                vec![
+                    "root/",
+                    "root/b.png",
+                    "root/empty.txt",
+                    "root/sub/",
+                    "root/sub/a.txt"
+                ],
+                "zip64_from {zip64_from}"
+            );
             assert_eq!(got[1].1, vec![7u8; 300]);
             assert!(got[2].1.is_empty());
             assert_eq!(got[4].1, "alpha ".repeat(5000).into_bytes());
@@ -469,7 +580,13 @@ mod tests {
     #[test]
     fn more_than_65535_entries_need_the_zip64_end_record() {
         let items: Vec<Item> = (0..70_000)
-            .map(|n| Item { archive: format!("d{n}/"), path: PathBuf::new(), is_dir: true, size: 0, modified: 1_700_000_000 })
+            .map(|n| Item {
+                archive: format!("d{n}/"),
+                path: PathBuf::new(),
+                is_dir: true,
+                size: 0,
+                modified: 1_700_000_000,
+            })
             .collect();
         let bytes = write_zip(Vec::new(), &items).unwrap();
         if let Ok(path) = std::env::var("ARTCRAFT_KEEP_ZIPS") {
@@ -485,7 +602,10 @@ mod tests {
         fs::remove_file(dir.path().join("b.png")).unwrap();
         let bytes = write_zip(Vec::new(), &items).unwrap();
         let names: Vec<String> = entries(&bytes).into_iter().map(|(n, _)| n).collect();
-        assert!(!names.contains(&"root/b.png".to_string()) && names.contains(&"root/sub/a.txt".to_string()));
+        assert!(
+            !names.contains(&"root/b.png".to_string())
+                && names.contains(&"root/sub/a.txt".to_string())
+        );
     }
 
     #[test]
@@ -518,7 +638,12 @@ mod tests {
             Ok(())
         })
         .unwrap();
-        let out = fs::File::create(std::env::var("ARTCRAFT_KEEP_ZIPS").map(|p| format!("{p}/big.zip")).unwrap_or_else(|_| dir.path().join("big.zip").to_string_lossy().to_string())).unwrap();
+        let out = fs::File::create(
+            std::env::var("ARTCRAFT_KEEP_ZIPS")
+                .map(|p| format!("{p}/big.zip"))
+                .unwrap_or_else(|_| dir.path().join("big.zip").to_string_lossy().to_string()),
+        )
+        .unwrap();
         write_zip(io::BufWriter::new(out), &items).unwrap();
     }
 }
