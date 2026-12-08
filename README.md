@@ -35,7 +35,7 @@ save straight into it.
 ```sh
 docker run -d --name artcraft-cloud -p 8080:8080 -v artcraft-data:/data \
   -v artcraft-app-cache:/cache -e ARTCRAFT_APP_CACHE=/cache ghcr.io/gheiler/artcraft-cloud:latest
-docker logs artcraft-cloud | grep -A2 "admin password"     # the generated admin password, shown once
+docker logs artcraft-cloud | grep -A2 "first admin account"     # the generated admin password, shown once
 ```
 
 Open <http://localhost:8080>. The first start downloads the ten default apps (about 210 MB of archives) into the volume
@@ -60,7 +60,7 @@ docker compose --profile mail up -d       # optional Stalwart mail server, read 
 
 ```sh
 kubectl apply -f https://raw.githubusercontent.com/gheiler/artcraft-cloud/main/deploy/kubernetes/artcraft-cloud.yaml
-kubectl -n artcraft-cloud logs deploy/artcraft-cloud | grep -A2 "admin password"
+kubectl -n artcraft-cloud logs deploy/artcraft-cloud | grep -A2 "first admin account"
 kubectl -n artcraft-cloud port-forward svc/artcraft-cloud 8080:80
 ```
 

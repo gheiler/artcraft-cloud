@@ -1,6 +1,6 @@
 # artcraftCloud in one file:
 #   kubectl apply -f https://raw.githubusercontent.com/gheiler/artcraft-cloud/main/deploy/kubernetes/artcraft-cloud.yaml
-#   kubectl -n artcraft-cloud logs deploy/artcraft-cloud | grep -A2 "admin password"
+#   kubectl -n artcraft-cloud logs deploy/artcraft-cloud | grep -A2 "first admin account"
 #   kubectl -n artcraft-cloud port-forward svc/artcraft-cloud 8080:80
 # Generated from deploy/helm/artcraft-cloud (scripts/render-manifest.sh). For HTTPS, uncomment the Ingress
 # at the bottom and set your host: the apps need a secure context for WebGPU.
