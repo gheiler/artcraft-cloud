@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "serial": 28,
-  "issued": 1796636430,
-  "expires": 1807004430,
+  "serial": 29,
+  "issued": 1796819584,
+  "expires": 1807187584,
   "apps": [
     {
       "id": "wordcraft",
@@ -443,7 +443,7 @@
           "jF5sjrTxNhzH0nffbxO2SXoeITH3UsofUPTEu9IKPEk="
         ]
       },
-      "recommended": "0.3.5",
+      "recommended": "0.3.7",
       "versions": [
         {
           "version": "0.2.0",
@@ -478,6 +478,15 @@
           "asset": "calendarcraft-web-0.3.5.zip",
           "sha256": "220baafe1f71325476d8f14653989b4b779b0193dacfacab9c4c26ad51a7d5a8",
           "size": 1807263,
+          "signed": "ed25519",
+          "status": "ok"
+        },
+        {
+          "version": "0.3.7",
+          "tag": "v0.3.7",
+          "asset": "calendarcraft-web-0.3.7.zip",
+          "sha256": "df9224f863ccbc5ed34ad47e6bf1fc3e3c0a73eeeb2908576b553d235c24455b",
+          "size": 1866974,
           "signed": "ed25519",
           "status": "ok"
         }
