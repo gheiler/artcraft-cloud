@@ -40,7 +40,8 @@ pub struct Stalwart {
 /// `http(s)://host[:port]` without a trailing slash, or why not.
 pub fn normalize_base(url: &str) -> Result<String, String> {
     let trimmed = url.trim().trim_end_matches('/');
-    let parsed = url::Url::parse(trimmed).map_err(|_| "the mail server address is not a URL".to_string())?;
+    let parsed =
+        url::Url::parse(trimmed).map_err(|_| "the mail server address is not a URL".to_string())?;
     if !matches!(parsed.scheme(), "http" | "https") || parsed.host_str().is_none() {
         return Err("the mail server address must start with http:// or https://".into());
     }
@@ -52,11 +53,16 @@ pub fn normalize_base(url: &str) -> Result<String, String> {
 
 impl Stalwart {
     pub fn new(base: &str, auth: Auth) -> Result<Self, String> {
-        Ok(Self { base: normalize_base(base)?, auth })
+        Ok(Self {
+            base: normalize_base(base)?,
+            auth,
+        })
     }
 
     fn request(&self, method: reqwest::Method, path: &str) -> reqwest::RequestBuilder {
-        let builder = http().request(method, format!("{}{path}", self.base)).timeout(Duration::from_secs(20));
+        let builder = http()
+            .request(method, format!("{}{path}", self.base))
+            .timeout(Duration::from_secs(20));
         match &self.auth {
             Auth::Basic { user, pass } => builder.basic_auth(user, Some(pass)),
             Auth::Bearer(token) => builder.bearer_auth(token),
@@ -65,11 +71,17 @@ impl Stalwart {
 
     /// Run JMAP method calls; returns each response as `(name, arguments)`.
     async fn jmap(&self, calls: Value) -> Result<Vec<(String, Value)>, String> {
-        self.jmap_body(json!({ "using": USING, "methodCalls": calls })).await
+        self.jmap_body(json!({ "using": USING, "methodCalls": calls }))
+            .await
     }
 
     async fn jmap_body(&self, body: Value) -> Result<Vec<(String, Value)>, String> {
-        let response = self.request(reqwest::Method::POST, "/jmap/").json(&body).send().await.map_err(reach)?;
+        let response = self
+            .request(reqwest::Method::POST, "/jmap/")
+            .json(&body)
+            .send()
+            .await
+            .map_err(reach)?;
         let status = response.status();
         if status == reqwest::StatusCode::UNAUTHORIZED || status == reqwest::StatusCode::FORBIDDEN {
             return Err("the mail server refused the credential (use an API key from Stalwart or Stalwart's own administrator, not your artcraftCloud login)".into());
@@ -77,19 +89,39 @@ impl Stalwart {
         if !status.is_success() {
             return Err(format!("the mail server answered {status}"));
         }
-        let value: Value = response.json().await.map_err(|_| "the mail server's answer is not JMAP".to_string())?;
-        let list = value.get("methodResponses").and_then(Value::as_array).ok_or("the mail server's answer is not JMAP")?;
+        let value: Value = response
+            .json()
+            .await
+            .map_err(|_| "the mail server's answer is not JMAP".to_string())?;
+        let list = value
+            .get("methodResponses")
+            .and_then(Value::as_array)
+            .ok_or("the mail server's answer is not JMAP")?;
         let mut out = Vec::new();
         for item in list {
-            let name = item.get(0).and_then(Value::as_str).unwrap_or_default().to_string();
+            let name = item
+                .get(0)
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .to_string();
             let args = item.get(1).cloned().unwrap_or(Value::Null);
             if name == "error" {
                 let kind = args.get("type").and_then(Value::as_str).unwrap_or("error");
-                let text = args.get("description").and_then(Value::as_str).unwrap_or("");
+                let text = args
+                    .get("description")
+                    .and_then(Value::as_str)
+                    .unwrap_or("");
                 return Err(match kind {
-                    "forbidden" => "the admin credential may not manage domains and accounts".into(),
-                    "unknownMethod" | "unknownCapability" => "this mail server has no management API (Stalwart 0.16 or later is needed)".into(),
-                    _ => format!("the mail server said {kind} {text}").trim().to_string(),
+                    "forbidden" => {
+                        "the admin credential may not manage domains and accounts".into()
+                    }
+                    "unknownMethod" | "unknownCapability" => {
+                        "this mail server has no management API (Stalwart 0.16 or later is needed)"
+                            .into()
+                    }
+                    _ => format!("the mail server said {kind} {text}")
+                        .trim()
+                        .to_string(),
                 });
             }
             out.push((name, args));
@@ -99,31 +131,71 @@ impl Stalwart {
 
     /// Check the address and credential, and whether it may manage domains and accounts.
     pub async fn test(&self) -> MailTest {
-        let response = match self.request(reqwest::Method::GET, "/api/account").send().await {
+        let response = match self
+            .request(reqwest::Method::GET, "/api/account")
+            .send()
+            .await
+        {
             Ok(response) => response,
-            Err(err) => return MailTest { ok: false, message: reach(err), ..MailTest::default() },
+            Err(err) => {
+                return MailTest {
+                    ok: false,
+                    message: reach(err),
+                    ..MailTest::default()
+                }
+            }
         };
         let status = response.status();
         if status == reqwest::StatusCode::UNAUTHORIZED || status == reqwest::StatusCode::FORBIDDEN {
             return MailTest { ok: false, message: "the mail server refused the credential. Use an API key from Stalwart, or Stalwart's own administrator (e.g. admin@example.com), not your artcraftCloud login".into(), ..MailTest::default() };
         }
         if !status.is_success() {
-            return MailTest { ok: false, message: format!("the mail server answered {status}; is this Stalwart?"), ..MailTest::default() };
+            return MailTest {
+                ok: false,
+                message: format!("the mail server answered {status}; is this Stalwart?"),
+                ..MailTest::default()
+            };
         }
         let Ok(account) = response.json::<Value>().await else {
-            return MailTest { ok: false, message: "the answer is not Stalwart's".into(), ..MailTest::default() };
+            return MailTest {
+                ok: false,
+                message: "the answer is not Stalwart's".into(),
+                ..MailTest::default()
+            };
         };
-        let permissions: Vec<&str> = account.get("permissions").and_then(Value::as_array).map(|list| list.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
-        let edition = account.get("edition").and_then(Value::as_str).unwrap_or_default().to_string();
+        let permissions: Vec<&str> = account
+            .get("permissions")
+            .and_then(Value::as_array)
+            .map(|list| list.iter().filter_map(Value::as_str).collect())
+            .unwrap_or_default();
+        let edition = account
+            .get("edition")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string();
         if permissions.contains(&"sysBootstrapUpdate") && !permissions.contains(&"sysDomainGet") {
             return MailTest { ok: false, message: "Stalwart is still in setup mode. The cloud-init recipe finishes it for you (bash /opt/artcraft/mail-setup.sh); otherwise complete Stalwart's setup wizard first".into(), edition, can_manage: false };
         }
         let needed = NEEDED;
-        let missing: Vec<&str> = needed.iter().copied().filter(|p| !permissions.contains(p)).collect();
+        let missing: Vec<&str> = needed
+            .iter()
+            .copied()
+            .filter(|p| !permissions.contains(p))
+            .collect();
         if missing.is_empty() {
-            MailTest { ok: true, message: "The credential can manage domains, mailboxes and their passwords.".into(), edition, can_manage: true }
+            MailTest {
+                ok: true,
+                message: "The credential can manage domains, mailboxes and their passwords.".into(),
+                edition,
+                can_manage: true,
+            }
         } else {
-            MailTest { ok: false, message: format!("Connected, but the credential lacks {}", missing.join(", ")), edition, can_manage: false }
+            MailTest {
+                ok: false,
+                message: format!("Connected, but the credential lacks {}", missing.join(", ")),
+                edition,
+                can_manage: false,
+            }
         }
     }
 
@@ -133,14 +205,24 @@ impl Stalwart {
             ["x:Domain/get", {"#ids": {"resultOf": "q", "name": "x:Domain/query", "path": "/ids"}, "properties": ["name", "dnsZoneFile"]}, "g"],
         ]);
         let responses = self.jmap(calls).await?;
-        let list = responses.iter().find(|(name, _)| name == "x:Domain/get").and_then(|(_, args)| args.get("list")).and_then(Value::as_array).cloned().unwrap_or_default();
+        let list = responses
+            .iter()
+            .find(|(name, _)| name == "x:Domain/get")
+            .and_then(|(_, args)| args.get("list"))
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
         let mut domains: Vec<MailDomain> = list
             .iter()
             .filter_map(|item| {
                 Some(MailDomain {
                     id: item.get("id")?.as_str()?.to_string(),
                     name: item.get("name")?.as_str()?.to_ascii_lowercase(),
-                    records: parse_zone(item.get("dnsZoneFile").and_then(Value::as_str).unwrap_or_default()),
+                    records: parse_zone(
+                        item.get("dnsZoneFile")
+                            .and_then(Value::as_str)
+                            .unwrap_or_default(),
+                    ),
                 })
             })
             .collect();
@@ -150,32 +232,57 @@ impl Stalwart {
 
     pub async fn domain_id(&self, name: &str) -> Result<Option<String>, String> {
         let name = name.to_ascii_lowercase();
-        Ok(self.domains().await?.into_iter().find(|domain| domain.name == name).map(|domain| domain.id))
+        Ok(self
+            .domains()
+            .await?
+            .into_iter()
+            .find(|domain| domain.name == name)
+            .map(|domain| domain.id))
     }
 
     pub async fn add_domain(&self, name: &str) -> Result<String, String> {
-        let responses = self.jmap(json!([["x:Domain/set", {"create": {"d": {"name": name}}}, "s"]])).await?;
+        let responses = self
+            .jmap(json!([["x:Domain/set", {"create": {"d": {"name": name}}}, "s"]]))
+            .await?;
         created(&responses, "x:Domain/set", "d")
     }
 
     /// The account `local`@domain, when there is one.
-    pub async fn find_account(&self, local: &str, domain_id: &str) -> Result<Option<String>, String> {
+    pub async fn find_account(
+        &self,
+        local: &str,
+        domain_id: &str,
+    ) -> Result<Option<String>, String> {
         let calls = json!([
             ["x:Account/query", {"filter": {"name": local, "domainId": domain_id}}, "q"],
             ["x:Account/get", {"#ids": {"resultOf": "q", "name": "x:Account/query", "path": "/ids"}, "properties": ["name", "domainId"]}, "g"],
         ]);
         let responses = self.jmap(calls).await?;
-        let list = responses.iter().find(|(name, _)| name == "x:Account/get").and_then(|(_, args)| args.get("list")).and_then(Value::as_array).cloned().unwrap_or_default();
+        let list = responses
+            .iter()
+            .find(|(name, _)| name == "x:Account/get")
+            .and_then(|(_, args)| args.get("list"))
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
         Ok(list
             .iter()
             .find(|item| {
-                item.get("name").and_then(Value::as_str).is_some_and(|n| n.eq_ignore_ascii_case(local))
+                item.get("name")
+                    .and_then(Value::as_str)
+                    .is_some_and(|n| n.eq_ignore_ascii_case(local))
                     && item.get("domainId").and_then(Value::as_str) == Some(domain_id)
             })
             .and_then(|item| item.get("id").and_then(Value::as_str).map(str::to_string)))
     }
 
-    pub async fn create_user(&self, local: &str, domain_id: &str, description: &str, password: &str) -> Result<String, String> {
+    pub async fn create_user(
+        &self,
+        local: &str,
+        domain_id: &str,
+        description: &str,
+        password: &str,
+    ) -> Result<String, String> {
         let account = json!({
             "@type": "User",
             "name": local,
@@ -183,7 +290,9 @@ impl Stalwart {
             "description": description,
             "credentials": {"0": {"@type": "Password", "secret": password}},
         });
-        let responses = self.jmap(json!([["x:Account/set", {"create": {"u": account}}, "s"]])).await?;
+        let responses = self
+            .jmap(json!([["x:Account/set", {"create": {"u": account}}, "s"]]))
+            .await?;
         created(&responses, "x:Account/set", "u")
     }
 
@@ -202,13 +311,23 @@ impl Stalwart {
         let key = account
             .get("credentials")
             .and_then(Value::as_object)
-            .and_then(|map| map.iter().find(|(_, c)| c.get("@type").and_then(Value::as_str) == Some("Password")).map(|(k, _)| k.clone()));
+            .and_then(|map| {
+                map.iter()
+                    .find(|(_, c)| c.get("@type").and_then(Value::as_str) == Some("Password"))
+                    .map(|(k, _)| k.clone())
+            });
         let patch = match key {
             Some(key) => json!({ format!("credentials/{key}/secret"): password }),
             None => json!({ "credentials/p": {"@type": "Password", "secret": password} }),
         };
-        let responses = self.jmap(json!([["x:Account/set", {"update": {account_id: patch}}, "s"]])).await?;
-        let args = responses.iter().find(|(name, _)| name == "x:Account/set").map(|(_, args)| args).ok_or("no answer from the mail server")?;
+        let responses = self
+            .jmap(json!([["x:Account/set", {"update": {account_id: patch}}, "s"]]))
+            .await?;
+        let args = responses
+            .iter()
+            .find(|(name, _)| name == "x:Account/set")
+            .map(|(_, args)| args)
+            .ok_or("no answer from the mail server")?;
         if let Some(err) = args.get("notUpdated").and_then(|m| m.get(account_id)) {
             return Err(set_error(err));
         }
@@ -220,7 +339,12 @@ impl Stalwart {
     /// `authenticate` stops every sign-in (password, app passwords, API keys) and `emailSend`
     /// stops sending; mail keeps arriving. Returns the permissions this call disabled, so that
     /// lifting removes only those and keeps anything an admin disabled in Stalwart.
-    pub async fn set_suspended(&self, account_id: &str, suspend: bool, added: &[String]) -> Result<Vec<String>, String> {
+    pub async fn set_suspended(
+        &self,
+        account_id: &str,
+        suspend: bool,
+        added: &[String],
+    ) -> Result<Vec<String>, String> {
         let responses = self.jmap(json!([["x:Account/get", {"ids": [account_id], "properties": ["permissions"]}, "g"]])).await?;
         let permissions = responses
             .iter()
@@ -230,19 +354,44 @@ impl Stalwart {
             .and_then(|list| list.first())
             .map(|account| account.get("permissions").cloned().unwrap_or(Value::Null))
             .ok_or("the mailbox is not on the mail server any more")?;
-        let mode = permissions.get("@type").and_then(Value::as_str).unwrap_or("Inherit").to_string();
-        let disabled: Vec<String> = permissions.get("disabledPermissions").and_then(Value::as_object).map(|m| m.keys().cloned().collect()).unwrap_or_default();
-        let enabled_empty = permissions.get("enabledPermissions").and_then(Value::as_object).is_none_or(|m| m.is_empty());
+        let mode = permissions
+            .get("@type")
+            .and_then(Value::as_str)
+            .unwrap_or("Inherit")
+            .to_string();
+        let disabled: Vec<String> = permissions
+            .get("disabledPermissions")
+            .and_then(Value::as_object)
+            .map(|m| m.keys().cloned().collect())
+            .unwrap_or_default();
+        let enabled_empty = permissions
+            .get("enabledPermissions")
+            .and_then(Value::as_object)
+            .is_none_or(|m| m.is_empty());
         let (patch, result) = if suspend {
-            let add: Vec<String> = SUSPEND.iter().map(|p| p.to_string()).filter(|p| !disabled.contains(p)).collect();
+            let add: Vec<String> = SUSPEND
+                .iter()
+                .map(|p| p.to_string())
+                .filter(|p| !disabled.contains(p))
+                .collect();
             if add.is_empty() {
                 return Ok(Vec::new());
             }
             let patch = if mode == "Inherit" {
-                let list: serde_json::Map<String, Value> = add.iter().map(|p| (p.clone(), Value::Bool(true))).collect();
+                let list: serde_json::Map<String, Value> =
+                    add.iter().map(|p| (p.clone(), Value::Bool(true))).collect();
                 json!({"permissions": {"@type": "Merge", "enabledPermissions": {}, "disabledPermissions": list}})
             } else {
-                Value::Object(add.iter().map(|p| (format!("permissions/disabledPermissions/{p}"), Value::Bool(true))).collect())
+                Value::Object(
+                    add.iter()
+                        .map(|p| {
+                            (
+                                format!("permissions/disabledPermissions/{p}"),
+                                Value::Bool(true),
+                            )
+                        })
+                        .collect(),
+                )
             };
             (patch, add)
         } else {
@@ -251,15 +400,27 @@ impl Stalwart {
                 return Ok(Vec::new());
             }
             // Our own Merge with nothing else in it goes back to Inherit, as it was.
-            let patch = if mode == "Merge" && enabled_empty && disabled.iter().all(|p| added.contains(p)) {
-                json!({"permissions": {"@type": "Inherit"}})
-            } else {
-                Value::Object(remove.iter().map(|p| (format!("permissions/disabledPermissions/{p}"), Value::Null)).collect())
-            };
+            let patch =
+                if mode == "Merge" && enabled_empty && disabled.iter().all(|p| added.contains(p)) {
+                    json!({"permissions": {"@type": "Inherit"}})
+                } else {
+                    Value::Object(
+                        remove
+                            .iter()
+                            .map(|p| (format!("permissions/disabledPermissions/{p}"), Value::Null))
+                            .collect(),
+                    )
+                };
             (patch, Vec::new())
         };
-        let responses = self.jmap(json!([["x:Account/set", {"update": {account_id: patch}}, "s"]])).await?;
-        let args = responses.iter().find(|(name, _)| name == "x:Account/set").map(|(_, args)| args).ok_or("no answer from the mail server")?;
+        let responses = self
+            .jmap(json!([["x:Account/set", {"update": {account_id: patch}}, "s"]]))
+            .await?;
+        let args = responses
+            .iter()
+            .find(|(name, _)| name == "x:Account/set")
+            .map(|(_, args)| args)
+            .ok_or("no answer from the mail server")?;
         if let Some(err) = args.get("notUpdated").and_then(|m| m.get(account_id)) {
             return Err(set_error(err));
         }
@@ -268,7 +429,11 @@ impl Stalwart {
 
     /// A new app password of the account (needs `impersonate` and `sysAppPasswordCreate`):
     /// `(credential id, secret)`. The server shows the secret only now.
-    pub async fn create_app_password(&self, account_id: &str, description: &str) -> Result<(String, String), String> {
+    pub async fn create_app_password(
+        &self,
+        account_id: &str,
+        description: &str,
+    ) -> Result<(String, String), String> {
         let body = json!({
             "using": USING,
             "methodCalls": [["x:AppPassword/set", {"accountId": account_id, "create": {"p": {"description": description, "permissions": {"@type": "Inherit"}, "allowedIps": {}}}}, "s"]],
@@ -280,9 +445,15 @@ impl Stalwart {
     pub async fn destroy_app_password(&self, account_id: &str, id: &str) -> Result<(), String> {
         let body = json!({ "using": USING, "methodCalls": [["x:AppPassword/set", {"accountId": account_id, "destroy": [id]}, "s"]] });
         let responses = self.jmap_body(body).await?;
-        let args = responses.iter().find(|(name, _)| name == "x:AppPassword/set").map(|(_, args)| args).ok_or("no answer")?;
+        let args = responses
+            .iter()
+            .find(|(name, _)| name == "x:AppPassword/set")
+            .map(|(_, args)| args)
+            .ok_or("no answer")?;
         match args.get("notDestroyed").and_then(|m| m.get(id)) {
-            Some(err) if err.get("type").and_then(Value::as_str) != Some("notFound") => Err(set_error(err)),
+            Some(err) if err.get("type").and_then(Value::as_str) != Some("notFound") => {
+                Err(set_error(err))
+            }
             _ => Ok(()),
         }
     }
@@ -294,8 +465,14 @@ impl Stalwart {
     }
 
     pub async fn destroy_account(&self, id: &str) -> Result<(), String> {
-        let responses = self.jmap(json!([["x:Account/set", {"destroy": [id]}, "s"]])).await?;
-        let args = responses.iter().find(|(name, _)| name == "x:Account/set").map(|(_, args)| args).ok_or("no answer")?;
+        let responses = self
+            .jmap(json!([["x:Account/set", {"destroy": [id]}, "s"]]))
+            .await?;
+        let args = responses
+            .iter()
+            .find(|(name, _)| name == "x:Account/set")
+            .map(|(_, args)| args)
+            .ok_or("no answer")?;
         if let Some(err) = args.get("notDestroyed").and_then(|m| m.get(id)) {
             if err.get("type").and_then(Value::as_str) == Some("notFound") {
                 return Ok(());
@@ -324,14 +501,34 @@ pub const NEEDED: [&str; 11] = [
     "sysAppPasswordDestroy",
 ];
 
-fn created_secret(responses: &[(String, Value)], method: &str, key: &str) -> Result<(String, String), String> {
-    let args = responses.iter().find(|(name, _)| name == method).map(|(_, args)| args).ok_or("no answer from the mail server")?;
+fn created_secret(
+    responses: &[(String, Value)],
+    method: &str,
+    key: &str,
+) -> Result<(String, String), String> {
+    let args = responses
+        .iter()
+        .find(|(name, _)| name == method)
+        .map(|(_, args)| args)
+        .ok_or("no answer from the mail server")?;
     if let Some(made) = args.get("created").and_then(|m| m.get(key)) {
-        let id = made.get("id").and_then(Value::as_str).unwrap_or_default().to_string();
-        let secret = made.get("secret").and_then(Value::as_str).filter(|s| !s.is_empty()).ok_or("the mail server returned no secret")?;
+        let id = made
+            .get("id")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string();
+        let secret = made
+            .get("secret")
+            .and_then(Value::as_str)
+            .filter(|s| !s.is_empty())
+            .ok_or("the mail server returned no secret")?;
         return Ok((id, secret.to_string()));
     }
-    Err(args.get("notCreated").and_then(|m| m.get(key)).map(set_error).unwrap_or_else(|| "the mail server created nothing".into()))
+    Err(args
+        .get("notCreated")
+        .and_then(|m| m.get(key))
+        .map(set_error)
+        .unwrap_or_else(|| "the mail server created nothing".into()))
 }
 
 fn reach(err: reqwest::Error) -> String {
@@ -345,11 +542,24 @@ fn reach(err: reqwest::Error) -> String {
 }
 
 fn created(responses: &[(String, Value)], method: &str, key: &str) -> Result<String, String> {
-    let args = responses.iter().find(|(name, _)| name == method).map(|(_, args)| args).ok_or("no answer from the mail server")?;
-    if let Some(id) = args.get("created").and_then(|m| m.get(key)).and_then(|c| c.get("id")).and_then(Value::as_str) {
+    let args = responses
+        .iter()
+        .find(|(name, _)| name == method)
+        .map(|(_, args)| args)
+        .ok_or("no answer from the mail server")?;
+    if let Some(id) = args
+        .get("created")
+        .and_then(|m| m.get(key))
+        .and_then(|c| c.get("id"))
+        .and_then(Value::as_str)
+    {
         return Ok(id.to_string());
     }
-    Err(args.get("notCreated").and_then(|m| m.get(key)).map(set_error).unwrap_or_else(|| "the mail server created nothing".into()))
+    Err(args
+        .get("notCreated")
+        .and_then(|m| m.get(key))
+        .map(set_error)
+        .unwrap_or_else(|| "the mail server created nothing".into()))
 }
 
 fn set_error(err: &Value) -> String {
@@ -358,7 +568,10 @@ fn set_error(err: &Value) -> String {
     match kind {
         "alreadyExists" | "primaryKeyViolation" => "it already exists on the mail server".into(),
         "forbidden" => "the admin credential may not do that".into(),
-        _ => format!("the mail server refused it ({kind}{}{text})", if text.is_empty() { "" } else { ": " }),
+        _ => format!(
+            "the mail server refused it ({kind}{}{text})",
+            if text.is_empty() { "" } else { ": " }
+        ),
     }
 }
 
@@ -399,7 +612,11 @@ pub fn parse_zone(zone: &str) -> Vec<DnsRecord> {
             let rest: Vec<&str> = parts.collect();
             let rest = rest.join(" ");
             let value = if kind.eq_ignore_ascii_case("TXT") {
-                rest.split('"').skip(1).step_by(2).collect::<Vec<_>>().concat()
+                rest.split('"')
+                    .skip(1)
+                    .step_by(2)
+                    .collect::<Vec<_>>()
+                    .concat()
             } else {
                 rest.trim_end_matches('.').to_string()
             };
@@ -414,11 +631,21 @@ pub fn parse_zone(zone: &str) -> Vec<DnsRecord> {
             } else {
                 ""
             };
-            Some(DnsRecord { name, kind: kind.to_ascii_uppercase(), value, purpose: purpose.into() })
+            Some(DnsRecord {
+                name,
+                kind: kind.to_ascii_uppercase(),
+                value,
+                purpose: purpose.into(),
+            })
         })
         .collect::<Vec<_>>();
     // The four that decide whether mail arrives and is trusted come first, in that order.
-    let rank = |r: &DnsRecord| ["MX", "SPF", "DKIM", "DMARC"].iter().position(|p| *p == r.purpose).unwrap_or(4);
+    let rank = |r: &DnsRecord| {
+        ["MX", "SPF", "DKIM", "DMARC"]
+            .iter()
+            .position(|p| *p == r.purpose)
+            .unwrap_or(4)
+    };
     records.sort_by_key(rank);
     records
 }
@@ -432,17 +659,47 @@ mod tests {
         let zone = "v1-rsa-20261124._domainkey.example.test. IN TXT (\n    \"v=DKIM1; k=rsa; p=MIIB\"\n    \"ltZM\"\n)\nexample.test. IN TXT \"v=spf1 mx -all\"\nexample.test. IN MX 10 mail.example.test.\n_dmarc.example.test. IN TXT \"v=DMARC1; p=reject\"\n_imaps._tcp.example.test. IN SRV 0 1 993 mail.example.test.\n";
         let records = parse_zone(zone);
         assert_eq!(records.len(), 5);
-        assert_eq!(records.iter().map(|r| r.purpose.as_str()).collect::<Vec<_>>(), ["MX", "SPF", "DKIM", "DMARC", ""]);
-        assert_eq!(records[2], DnsRecord { name: "v1-rsa-20261124._domainkey.example.test".into(), kind: "TXT".into(), value: "v=DKIM1; k=rsa; p=MIIBltZM".into(), purpose: "DKIM".into() });
-        assert_eq!((records[1].purpose.as_str(), records[1].value.as_str()), ("SPF", "v=spf1 mx -all"));
-        assert_eq!((records[0].kind.as_str(), records[0].value.as_str(), records[0].purpose.as_str()), ("MX", "10 mail.example.test", "MX"));
+        assert_eq!(
+            records
+                .iter()
+                .map(|r| r.purpose.as_str())
+                .collect::<Vec<_>>(),
+            ["MX", "SPF", "DKIM", "DMARC", ""]
+        );
+        assert_eq!(
+            records[2],
+            DnsRecord {
+                name: "v1-rsa-20261124._domainkey.example.test".into(),
+                kind: "TXT".into(),
+                value: "v=DKIM1; k=rsa; p=MIIBltZM".into(),
+                purpose: "DKIM".into()
+            }
+        );
+        assert_eq!(
+            (records[1].purpose.as_str(), records[1].value.as_str()),
+            ("SPF", "v=spf1 mx -all")
+        );
+        assert_eq!(
+            (
+                records[0].kind.as_str(),
+                records[0].value.as_str(),
+                records[0].purpose.as_str()
+            ),
+            ("MX", "10 mail.example.test", "MX")
+        );
         assert_eq!(records[3].purpose, "DMARC");
-        assert_eq!((records[4].kind.as_str(), records[4].purpose.as_str()), ("SRV", ""));
+        assert_eq!(
+            (records[4].kind.as_str(), records[4].purpose.as_str()),
+            ("SRV", "")
+        );
     }
 
     #[test]
     fn base_urls_are_checked() {
-        assert_eq!(normalize_base(" http://stalwart:8080/ ").unwrap(), "http://stalwart:8080");
+        assert_eq!(
+            normalize_base(" http://stalwart:8080/ ").unwrap(),
+            "http://stalwart:8080"
+        );
         assert!(normalize_base("ftp://x").is_err());
         assert!(normalize_base("http://u:p@x").is_err());
         assert!(normalize_base("nonsense").is_err());

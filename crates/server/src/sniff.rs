@@ -18,7 +18,11 @@ const TAIL: u64 = 22 + 65_535;
 const DIRECTORY_SCAN: u64 = 64 * 1024;
 
 pub fn kind_of(path: &Path) -> std::io::Result<FileKind> {
-    let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("").to_ascii_lowercase();
+    let name = path
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("")
+        .to_ascii_lowercase();
     if !name.ends_with(".zip") {
         return Ok(FileKind::default());
     }
@@ -29,10 +33,16 @@ pub fn kind_of(path: &Path) -> std::io::Result<FileKind> {
 
 /// Which app a zip with these entry names belongs to.
 pub fn classify_zip(names: &[String]) -> FileKind {
-    let lightcraft = names.iter().any(|n| n == "library/catalog.snap" || n == "library/catalog.log")
-        || (names.iter().any(|n| n.starts_with("library/")) && names.iter().any(|n| n.starts_with("originals/")));
+    let lightcraft = names
+        .iter()
+        .any(|n| n == "library/catalog.snap" || n == "library/catalog.log")
+        || (names.iter().any(|n| n.starts_with("library/"))
+            && names.iter().any(|n| n.starts_with("originals/")));
     if lightcraft {
-        FileKind { app: Some("lightcraft".into()), label: Some("LightCraft library backup".into()) }
+        FileKind {
+            app: Some("lightcraft".into()),
+            label: Some("LightCraft library backup".into()),
+        }
     } else {
         FileKind::default()
     }
@@ -48,11 +58,16 @@ fn zip_names(file: &mut File) -> std::io::Result<Vec<String>> {
     file.seek(SeekFrom::Start(len - tail_len))?;
     let mut tail = vec![0u8; tail_len as usize];
     file.read_exact(&mut tail)?;
-    let Some(eocd) = (0..=tail.len() - 22).rev().find(|&i| tail[i..i + 4] == [0x50, 0x4b, 0x05, 0x06]) else {
+    let Some(eocd) = (0..=tail.len() - 22)
+        .rev()
+        .find(|&i| tail[i..i + 4] == [0x50, 0x4b, 0x05, 0x06])
+    else {
         return Ok(Vec::new());
     };
-    let dir_size = u32::from_le_bytes(tail[eocd + 12..eocd + 16].try_into().unwrap_or_default()) as u64;
-    let dir_offset = u32::from_le_bytes(tail[eocd + 16..eocd + 20].try_into().unwrap_or_default()) as u64;
+    let dir_size =
+        u32::from_le_bytes(tail[eocd + 12..eocd + 16].try_into().unwrap_or_default()) as u64;
+    let dir_offset =
+        u32::from_le_bytes(tail[eocd + 16..eocd + 20].try_into().unwrap_or_default()) as u64;
     if dir_offset >= len {
         return Ok(Vec::new());
     }
@@ -126,7 +141,12 @@ mod tests {
 
     #[test]
     fn a_lightcraft_backup_is_recognised_by_its_entries() {
-        let zip = stored_zip(&[("library/catalog.snap", b"snap"), ("library/presets.json", b"{}"), ("originals/ab12/IMG_1.jpg", b"jpg"), ("README.txt", b"hi")]);
+        let zip = stored_zip(&[
+            ("library/catalog.snap", b"snap"),
+            ("library/presets.json", b"{}"),
+            ("originals/ab12/IMG_1.jpg", b"jpg"),
+            ("README.txt", b"hi"),
+        ]);
         let kind = kind_of_bytes("lightcraft-library-backup-2026-11-23.zip", &zip);
         assert_eq!(kind.app.as_deref(), Some("lightcraft"));
     }
@@ -135,7 +155,13 @@ mod tests {
     fn other_zips_and_other_files_have_no_app() {
         let zip = stored_zip(&[("docs/a.txt", b"a"), ("b.png", b"b")]);
         assert_eq!(kind_of_bytes("archive.zip", &zip), FileKind::default());
-        assert_eq!(kind_of_bytes("not-a-zip.zip", b"hello world, this is not a zip at all"), FileKind::default());
-        assert_eq!(kind_of_bytes("notes.txt", &stored_zip(&[("library/catalog.snap", b"x")])), FileKind::default());
+        assert_eq!(
+            kind_of_bytes("not-a-zip.zip", b"hello world, this is not a zip at all"),
+            FileKind::default()
+        );
+        assert_eq!(
+            kind_of_bytes("notes.txt", &stored_zip(&[("library/catalog.snap", b"x")])),
+            FileKind::default()
+        );
     }
 }

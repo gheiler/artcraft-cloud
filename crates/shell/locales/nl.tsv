@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Vink hieronder „To
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Vink “Remember this password in my keychain” aan als je het wilt bewaren. De map verschijnt dan onder Locations in de zijbalk van Finder.
 To mount with davfs2:	Koppelen met davfs2:
 Toggle sidebar	Zijbalk tonen/verbergen
+Open menu	Menu openen
+Close menu	Menu sluiten
+More actions for {name}	Meer acties voor {name}
 Too many tries. Wait a few minutes and try again.	Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.
 Transfers	Overdrachten
 Trash	Prullenbak
@@ -650,3 +653,42 @@ Zip file	Zipbestand
 {size} in the trash	{size} in de prullenbak
 {size} used	{size} gebruikt
 {when} by {who}	{when} door {who}
+Access key	Toegangssleutel
+Add a storage	Opslag toevoegen
+Address buckets in the path (path-style); leave out for most providers	Buckets in het pad addresseren (path-style); laat dit uit voor de meeste providers
+Bucket	Bucket
+Built in	Ingebouwd
+Configured storages	Geconfigureerde opslag
+Default	Standaard
+Edit	Bewerken
+Edit storage	Opslag bewerken
+Enabled: people may put files here	Ingeschakeld: mensen mogen hier bestanden opslaan
+Endpoint	Endpoint
+Everyone	Iedereen
+Everyone may use this storage	Iedereen mag deze opslag gebruiken
+Hetzner bucket	Hetzner-bucket
+Leave out to keep the saved key	Laat leeg om de opgeslagen sleutel te houden
+New people start here (their home storage)	Nieuwe mensen beginnen hier (hun thuisopslag)
+Not available	Niet beschikbaar
+Prefix (optional)	Voorvoegsel (optioneel)
+Region (optional)	Regio (optioneel)
+Remove storage	Opslag verwijderen
+Remove {name}?	{name} verwijderen?
+S3 bucket	S3-bucket
+Secret key	Geheime sleutel
+Storages	Opslag
+Test	Testen
+The bucket did not answer: {message}	De bucket reageerde niet: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	De opslag en elk bestand erin worden definitief verwijderd. Mensen die het gebruikten vallen terug op de schijf van de server. Dit kan niet ongedaan worden gemaakt.
+The storage did not answer	De opslag reageerde niet
+The storage was added.	De opslag is toegevoegd.
+The storage was saved.	De opslag is opgeslagen.
+This server's disk	Schijf van deze server
+This server's disk ({free} free)	Schijf van deze server ({free} vrij)
+Where	Waar
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Waar bestanden staan. De schijf van de server is ingebouwd; buckets worden hier toegevoegd en zonder SSH vanuit Drive gebruikt. Opslag verwijderen verwijdert ook de bestanden.
+Who may use it	Wie mag het gebruiken
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	opslagprobleem
+{n} people	{n} mensen

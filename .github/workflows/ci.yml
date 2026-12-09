@@ -66,6 +66,7 @@ jobs:
           curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar -xz -C /usr/local/bin kubeconform
           helm lint deploy/helm/artcraft-cloud
           helm template t deploy/helm/artcraft-cloud --set ingress.enabled=true --set admin.password=x | kubeconform -strict -summary
+          docker compose -f compose.yaml config -q
           kubeconform -strict -summary deploy/kubernetes/artcraft-cloud.yaml
           cp deploy/kubernetes/artcraft-cloud.yaml /tmp/before.yaml
           sh scripts/render-manifest.sh

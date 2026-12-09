@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Pokud přesto chcete
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Zaškrtni „Remember this password in my keychain“, pokud chceš heslo uložit. Složka se pak zobrazí pod Locations v postranním panelu Finderu.
 To mount with davfs2:	Připojení pomocí davfs2:
 Toggle sidebar	Přepnout postranní panel
+Open menu	Otevřít nabídku
+Close menu	Zavřít nabídku
+More actions for {name}	Další akce pro {name}
 Too many tries. Wait a few minutes and try again.	Příliš mnoho pokusů. Počkejte několik minut a zkuste to znovu.
 Transfers	Přenosy
 Trash	Koš
@@ -650,3 +653,42 @@ Zip file	Soubor zip
 {size} in the trash	{size} v koši
 {size} used	{size} využito
 {when} by {who}	{when}, {who}
+Access key	Přístupový klíč
+Add a storage	Přidat úložiště
+Address buckets in the path (path-style); leave out for most providers	Adresovat buckety v cestě (path-style); u většiny poskytovatelů nechte vypnuté
+Bucket	Bucket
+Built in	Vestavěný
+Configured storages	Nastavená úložiště
+Default	Výchozí
+Edit	Upravit
+Edit storage	Upravit úložiště
+Enabled: people may put files here	Zapnuté: lidé sem mohou ukládat soubory
+Endpoint	Koncový bod (endpoint)
+Everyone	Všichni
+Everyone may use this storage	Všichni mohou toto úložiště používat
+Hetzner bucket	Bucket Hetzner
+Leave out to keep the saved key	Ponechte prázdné, aby zůstal uložený klíč
+New people start here (their home storage)	Noví lidé začínají zde (jejich domácí úložiště)
+Not available	Nedostupné
+Prefix (optional)	Předpona (volitelné)
+Region (optional)	Region (volitelné)
+Remove storage	Odebrat úložiště
+Remove {name}?	Odebrat {name}?
+S3 bucket	Bucket S3
+Secret key	Tajný klíč
+Storages	Úložiště
+Test	Otestovat
+The bucket did not answer: {message}	Bucket neodpověděl: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Úložiště i všechny soubory v něm se trvale smažou. Lidé, kteří ho používali, se vrátí na disk serveru. Tohle nejde vrátit zpět.
+The storage did not answer	Úložiště neodpovědělo
+The storage was added.	Úložiště bylo přidáno.
+The storage was saved.	Úložiště bylo uloženo.
+This server's disk	Disk tohoto serveru
+This server's disk ({free} free)	Disk tohoto serveru ({free} volné)
+Where	Kde
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Kde se ukládají soubory. Disk serveru je vestavěný; buckety se přidávají zde a používají z Drive bez SSH. Odebrání úložiště odstraní i jeho soubory.
+Who may use it	Kdo ho smí používat
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	problém úložiště
+{n} people	{n} lidí

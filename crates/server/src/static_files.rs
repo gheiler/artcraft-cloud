@@ -20,7 +20,12 @@ pub fn safe_join(root: &Path, rel: &str) -> Option<PathBuf> {
     Some(out)
 }
 
-pub async fn serve_path(root: &Path, rel: &str, headers: &HeaderMap, cache: CachePolicy) -> Response {
+pub async fn serve_path(
+    root: &Path,
+    rel: &str,
+    headers: &HeaderMap,
+    cache: CachePolicy,
+) -> Response {
     let Some(mut path) = safe_join(root, rel.trim_start_matches('/')) else {
         return StatusCode::BAD_REQUEST.into_response();
     };
@@ -42,7 +47,10 @@ pub async fn serve_path(root: &Path, rel: &str, headers: &HeaderMap, cache: Cach
     if !real.starts_with(&real_root) {
         return StatusCode::BAD_REQUEST.into_response();
     }
-    let accept = headers.get(header::ACCEPT_ENCODING).and_then(|v| v.to_str().ok()).unwrap_or("");
+    let accept = headers
+        .get(header::ACCEPT_ENCODING)
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("");
     let (file_path, encoding) = negotiated(&path, accept);
     let Ok(file) = tokio::fs::File::open(&file_path).await else {
         return StatusCode::NOT_FOUND.into_response();
@@ -52,11 +60,20 @@ pub async fn serve_path(root: &Path, rel: &str, headers: &HeaderMap, cache: Cach
     let body = Body::from_stream(stream);
     let mut response = Response::new(body);
     let headers = response.headers_mut();
-    headers.insert(header::CONTENT_TYPE, HeaderValue::from_static(content_type(&path)));
-    headers.insert(header::CONTENT_LENGTH, HeaderValue::from_str(&len.to_string()).unwrap_or(HeaderValue::from_static("0")));
+    headers.insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static(content_type(&path)),
+    );
+    headers.insert(
+        header::CONTENT_LENGTH,
+        HeaderValue::from_str(&len.to_string()).unwrap_or(HeaderValue::from_static("0")),
+    );
     headers.insert(header::ACCEPT_RANGES, HeaderValue::from_static("none"));
     headers.insert(header::VARY, HeaderValue::from_static("Accept-Encoding"));
-    headers.insert(header::X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff"));
+    headers.insert(
+        header::X_CONTENT_TYPE_OPTIONS,
+        HeaderValue::from_static("nosniff"),
+    );
     if let Some(encoding) = encoding {
         headers.insert(header::CONTENT_ENCODING, HeaderValue::from_static(encoding));
     }
@@ -66,7 +83,15 @@ pub async fn serve_path(root: &Path, rel: &str, headers: &HeaderMap, cache: Cach
         _ => "public, max-age=3600",
     };
     headers.insert(header::CACHE_CONTROL, HeaderValue::from_static(cache_value));
-    let etag = format!("\"{:x}-{:x}\"", len, meta.modified().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map(|d| d.as_secs()).unwrap_or(0));
+    let etag = format!(
+        "\"{:x}-{:x}\"",
+        len,
+        meta.modified()
+            .ok()
+            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+            .map(|d| d.as_secs())
+            .unwrap_or(0)
+    );
     if let Ok(value) = HeaderValue::from_str(&etag) {
         headers.insert(header::ETAG, value);
     }
@@ -107,7 +132,8 @@ fn is_html(path: &Path) -> bool {
 
 fn is_hashed(path: &Path) -> bool {
     let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
-    name.split(['-', '.']).any(|part| part.len() >= 8 && part.chars().all(|c| c.is_ascii_hexdigit()))
+    name.split(['-', '.'])
+        .any(|part| part.len() >= 8 && part.chars().all(|c| c.is_ascii_hexdigit()))
 }
 
 pub fn content_type(path: &Path) -> &'static str {
@@ -131,7 +157,16 @@ pub fn content_type(path: &Path) -> &'static str {
 }
 
 pub fn attachment_disposition(name: &str) -> String {
-    let fallback: String = name.chars().map(|c| if c.is_ascii_alphanumeric() || "._- ".contains(c) { c } else { '_' }).collect();
+    let fallback: String = name
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || "._- ".contains(c) {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
     let encoded = percent_encoding::utf8_percent_encode(name, percent_encoding::NON_ALPHANUMERIC);
     format!("attachment; filename=\"{fallback}\"; filename*=UTF-8''{encoded}")
 }

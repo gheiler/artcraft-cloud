@@ -12,7 +12,9 @@ fn store(config: &Config) -> RegistryStore {
 }
 
 fn current(store: &RegistryStore) -> Result<std::sync::Arc<Loaded>, String> {
-    store.current().ok_or_else(|| "no app registry is available: run `artcraft-cloud apps registry refresh`".to_string())
+    store.current().ok_or_else(|| {
+        "no app registry is available: run `artcraft-cloud apps registry refresh`".to_string()
+    })
 }
 
 /// Refresh quietly first, so a command works from the newest registry when the network is there.
@@ -29,12 +31,23 @@ async fn fresh(config: &Config) -> Result<std::sync::Arc<Loaded>, String> {
     current(&store)
 }
 
-pub async fn update(config: &Config, only: Option<&str>, version: Option<&str>) -> Result<(), String> {
+pub async fn update(
+    config: &Config,
+    only: Option<&str>,
+    version: Option<&str>,
+) -> Result<(), String> {
     let loaded = fresh(config).await?;
     let data = &config.data_dir;
     if let Some(id) = only {
-        if read_manifest(data).apps.get(id).is_some_and(|row| row.is_sideload()) && loaded.registry.app(id).is_none() {
-            let (version, sha) = apps::update_from_source(data, id, version, Some(&loaded.registry), no_progress()).await?;
+        if read_manifest(data)
+            .apps
+            .get(id)
+            .is_some_and(|row| row.is_sideload())
+            && loaded.registry.app(id).is_none()
+        {
+            let (version, sha) =
+                apps::update_from_source(data, id, version, Some(&loaded.registry), no_progress())
+                    .await?;
             println!("{id} {version} installed from its source (sha256 {sha})");
             return Ok(());
         }
@@ -49,7 +62,9 @@ pub async fn update(config: &Config, only: Option<&str>, version: Option<&str>) 
         let wanted = match installed {
             Some(row) if row.disabled.is_some() => continue,
             Some(row) => apps::update_for(app, &row.version),
-            None if app.default_install && !manifest.removed.contains(&app.id) => app.target(cloud_version()).map(|v| v.version.clone()),
+            None if app.default_install && !manifest.removed.contains(&app.id) => {
+                app.target(cloud_version()).map(|v| v.version.clone())
+            }
             None => None,
         };
         let Some(wanted) = wanted else {
@@ -79,7 +94,10 @@ pub fn rollback(config: &Config, app: &str) -> Result<(), String> {
 
 pub fn install_local(config: &Config, app: &str, version: &str, zip: &Path) -> Result<(), String> {
     let loaded = current(&store(config))?;
-    let entry = loaded.registry.app(app).ok_or_else(|| format!("{app} is not in the app registry"))?;
+    let entry = loaded
+        .registry
+        .app(app)
+        .ok_or_else(|| format!("{app} is not in the app registry"))?;
     apps::install_local(&config.data_dir, app, entry.bridge, version, zip)
 }
 
@@ -89,7 +107,12 @@ pub fn remove(config: &Config, app: &str) -> Result<(), String> {
     Ok(())
 }
 
-pub fn settings(config: &Config, app: &str, auto_update: Option<bool>, disabled: Option<bool>) -> Result<(), String> {
+pub fn settings(
+    config: &Config,
+    app: &str,
+    auto_update: Option<bool>,
+    disabled: Option<bool>,
+) -> Result<(), String> {
     apps::set_settings(&config.data_dir, app, auto_update, disabled, false)?;
     println!("{app}: settings saved");
     Ok(())
@@ -99,9 +122,22 @@ pub fn list(config: &Config) -> Result<(), String> {
     let loaded = store(config).current();
     let manifest = read_manifest(&config.data_dir);
     let cloud = cloud_version();
-    println!("{:<14} {:<10} {:<13} {:<10} {:<10} notes", "app", "installed", "state", "update", "previous");
-    let mut ids: Vec<String> = loaded.as_ref().map(|l| l.registry.apps.iter().map(|a| a.id.clone()).collect()).unwrap_or_default();
-    ids.extend(manifest.apps.keys().filter(|id| !ids.contains(id)).cloned().collect::<Vec<_>>());
+    println!(
+        "{:<14} {:<10} {:<13} {:<10} {:<10} notes",
+        "app", "installed", "state", "update", "previous"
+    );
+    let mut ids: Vec<String> = loaded
+        .as_ref()
+        .map(|l| l.registry.apps.iter().map(|a| a.id.clone()).collect())
+        .unwrap_or_default();
+    ids.extend(
+        manifest
+            .apps
+            .keys()
+            .filter(|id| !ids.contains(id))
+            .cloned()
+            .collect::<Vec<_>>(),
+    );
     for id in ids {
         let app = loaded.as_ref().and_then(|l| l.registry.app(&id));
         let row = manifest.apps.get(&id);
@@ -109,13 +145,21 @@ pub fn list(config: &Config) -> Result<(), String> {
             (Some(a), Some(r)) => a.verdict(&r.version, cloud),
             (None, Some(_)) => Verdict::Unlisted,
             _ => {
-                let offer = app.and_then(|a| a.target(cloud)).map(|v| v.version.clone()).unwrap_or_default();
-                println!("{id:<14} {:<10} {:<13} {offer:<10} {:<10}", "-", "available", "-");
+                let offer = app
+                    .and_then(|a| a.target(cloud))
+                    .map(|v| v.version.clone())
+                    .unwrap_or_default();
+                println!(
+                    "{id:<14} {:<10} {:<13} {offer:<10} {:<10}",
+                    "-", "available", "-"
+                );
                 continue;
             }
         };
         let row = row.expect("installed");
-        let update = app.and_then(|a| apps::update_for(a, &row.version)).unwrap_or_else(|| "-".into());
+        let update = app
+            .and_then(|a| apps::update_for(a, &row.version))
+            .unwrap_or_else(|| "-".into());
         let mut notes = Vec::new();
         if let Some(reason) = verdict.reason() {
             notes.push(reason);
@@ -129,7 +173,13 @@ pub fn list(config: &Config) -> Result<(), String> {
         if let Some(notice) = &row.notice {
             notes.push(notice.clone());
         }
-        println!("{id:<14} {:<10} {:<13} {update:<10} {:<10} {}", row.version, verdict.label(), row.previous.as_deref().unwrap_or("-"), notes.join("; "));
+        println!(
+            "{id:<14} {:<10} {:<13} {update:<10} {:<10} {}",
+            row.version,
+            verdict.label(),
+            row.previous.as_deref().unwrap_or("-"),
+            notes.join("; ")
+        );
     }
     Ok(())
 }
@@ -143,7 +193,10 @@ pub async fn registry_refresh(config: &Config) -> Result<(), String> {
         }
     }
     let loaded = result?;
-    println!("registry serial {} from {} accepted (signature ok, expires {})", loaded.registry.serial, store.config.url, loaded.registry.expires);
+    println!(
+        "registry serial {} from {} accepted (signature ok, expires {})",
+        loaded.registry.serial, store.config.url, loaded.registry.expires
+    );
     Ok(())
 }
 
@@ -151,11 +204,37 @@ pub fn registry_show(config: &Config) -> Result<(), String> {
     let store = store(config);
     let status = store.status();
     println!("url          {}", status.url);
-    println!("keys         {}", if status.custom_keys { "ARTCRAFT_REGISTRY_KEYS (self-hosted)" } else { "built in" });
-    println!("in use       {} (serial {}, signature {})", status.source, status.serial, if status.signature_ok { "ok" } else { "none usable" });
+    println!(
+        "keys         {}",
+        if status.custom_keys {
+            "ARTCRAFT_REGISTRY_KEYS (self-hosted)"
+        } else {
+            "built in"
+        }
+    );
+    println!(
+        "in use       {} (serial {}, signature {})",
+        status.source,
+        status.serial,
+        if status.signature_ok {
+            "ok"
+        } else {
+            "none usable"
+        }
+    );
     println!("issued       {}", status.issued);
-    println!("expires      {}{}", status.expires, if status.expired { " (EXPIRED)" } else { "" });
-    println!("last fetch   {}", status.last_fetch.map(|t| t.to_string()).unwrap_or_else(|| "never".into()));
+    println!(
+        "expires      {}{}",
+        status.expires,
+        if status.expired { " (EXPIRED)" } else { "" }
+    );
+    println!(
+        "last fetch   {}",
+        status
+            .last_fetch
+            .map(|t| t.to_string())
+            .unwrap_or_else(|| "never".into())
+    );
     if let Some(err) = &status.last_error {
         println!("last error   {err}");
     }
@@ -164,7 +243,10 @@ pub fn registry_show(config: &Config) -> Result<(), String> {
         for app in &loaded.registry.apps {
             let mut versions: Vec<_> = app.versions.iter().collect();
             versions.sort_by(|a, b| compare_versions(&b.version, &a.version));
-            let list: Vec<String> = versions.iter().map(|v| format!("{} {}", v.version, v.verdict(cloud).label())).collect();
+            let list: Vec<String> = versions
+                .iter()
+                .map(|v| format!("{} {}", v.version, v.verdict(cloud).label()))
+                .collect();
             println!("  {:<14} {}", app.id, list.join(", "));
         }
     }
@@ -191,7 +273,10 @@ pub struct SideloadArgs {
 
 pub async fn sideload(config: &Config, args: SideloadArgs) -> Result<(), String> {
     if !args.confirm {
-        return Err("pass --confirm to acknowledge that this build is not on the artcraftCloud trust list".into());
+        return Err(
+            "pass --confirm to acknowledge that this build is not on the artcraftCloud trust list"
+                .into(),
+        );
     }
     let id = artcraft_cloud_server::sideload::normalize_id(&args.id)?;
     let version = artcraft_cloud_server::sideload::normalize_version(&args.version)?;
@@ -203,43 +288,101 @@ pub async fn sideload(config: &Config, args: SideloadArgs) -> Result<(), String>
         args.confirm_regular,
     )?;
     let source = match (args.github.as_ref(), args.manifest.as_ref()) {
-        (Some(repo), None) => artcraft_cloud_server::sideload::normalize_source(Some(&artcraft_cloud_types::AppSource { kind: "github".into(), url: repo.clone() }))?,
-        (None, Some(url)) => artcraft_cloud_server::sideload::normalize_source(Some(&artcraft_cloud_types::AppSource { kind: "manifest".into(), url: url.clone() }))?,
+        (Some(repo), None) => artcraft_cloud_server::sideload::normalize_source(Some(
+            &artcraft_cloud_types::AppSource {
+                kind: "github".into(),
+                url: repo.clone(),
+            },
+        ))?,
+        (None, Some(url)) => artcraft_cloud_server::sideload::normalize_source(Some(
+            &artcraft_cloud_types::AppSource {
+                kind: "manifest".into(),
+                url: url.clone(),
+            },
+        ))?,
         (Some(_), Some(_)) => return Err("pass --github or --manifest, not both".into()),
         _ => None,
     };
     let loaded = store(config).current();
     let registry = loaded.as_ref().map(|l| &l.registry);
     let manifest = read_manifest(&config.data_dir);
-    if (manifest.apps.get(&id).is_some_and(|row| !row.is_sideload()) || registry.is_some_and(|r| r.app(&id).is_some())) && !args.confirm_conflicts {
+    if (manifest.apps.get(&id).is_some_and(|row| !row.is_sideload())
+        || registry.is_some_and(|r| r.app(&id).is_some()))
+        && !args.confirm_conflicts
+    {
         return Err(format!("{id} is on the official app registry; pass --confirm-conflicts to replace it with a sideloaded build"));
     }
-    let conflicts = artcraft_cloud_server::sideload::type_conflicts(&manifest, registry, &id, &extensions, args.claim_defaults);
+    let conflicts = artcraft_cloud_server::sideload::type_conflicts(
+        &manifest,
+        registry,
+        &id,
+        &extensions,
+        args.claim_defaults,
+    );
     if !conflicts.is_empty() && !args.confirm_conflicts {
-        let list: Vec<String> = conflicts.iter().map(|c| format!("{} ({})", c.ext, c.title)).collect();
-        return Err(format!("file type already in use: {}; pass --confirm-conflicts to continue", list.join(", ")));
+        let list: Vec<String> = conflicts
+            .iter()
+            .map(|c| format!("{} ({})", c.ext, c.title))
+            .collect();
+        return Err(format!(
+            "file type already in use: {}; pass --confirm-conflicts to continue",
+            list.join(", ")
+        ));
     }
-    let meta = artcraft_cloud_server::sideload::meta(&args.name, &args.publisher, &args.blurb, args.bridge, extensions, grants, args.claim_defaults, source, isolation.clone())?;
-    let zip = match args.zip {
-        Some(path) => path,
-        None => return Err("pass a zip path, or use the Apps page to install the first version from a source".into()),
-    };
+    let meta = artcraft_cloud_server::sideload::meta(
+        &args.name,
+        &args.publisher,
+        &args.blurb,
+        args.bridge,
+        extensions,
+        grants,
+        args.claim_defaults,
+        source,
+        isolation.clone(),
+    )?;
+    let zip =
+        match args.zip {
+            Some(path) => path,
+            None => return Err(
+                "pass a zip path, or use the Apps page to install the first version from a source"
+                    .into(),
+            ),
+        };
     if !zip.is_file() {
         return Err(format!("{} is not a file", zip.display()));
     }
     let sha = apps::install_sideload(&config.data_dir, &id, &version, &zip, meta, registry)?;
-    let _ = log_audit(config, "install", &id, Some(&version), Some(&sha), Some(&format!("sideload,isolation={isolation}")));
+    let _ = log_audit(
+        config,
+        "install",
+        &id,
+        Some(&version),
+        Some(&sha),
+        Some(&format!("sideload,isolation={isolation}")),
+    );
     println!("{id} {version} sideloaded (sha256 {sha}, unverified, isolation {isolation})");
     Ok(())
 }
 
-pub fn set_source(config: &Config, app: &str, github: Option<String>, manifest: Option<String>, clear: bool) -> Result<(), String> {
+pub fn set_source(
+    config: &Config,
+    app: &str,
+    github: Option<String>,
+    manifest: Option<String>,
+    clear: bool,
+) -> Result<(), String> {
     let source = if clear {
         None
     } else if let Some(repo) = github {
-        artcraft_cloud_server::sideload::normalize_source(Some(&artcraft_cloud_types::AppSource { kind: "github".into(), url: repo }))?
+        artcraft_cloud_server::sideload::normalize_source(Some(&artcraft_cloud_types::AppSource {
+            kind: "github".into(),
+            url: repo,
+        }))?
     } else if let Some(url) = manifest {
-        artcraft_cloud_server::sideload::normalize_source(Some(&artcraft_cloud_types::AppSource { kind: "manifest".into(), url }))?
+        artcraft_cloud_server::sideload::normalize_source(Some(&artcraft_cloud_types::AppSource {
+            kind: "manifest".into(),
+            url,
+        }))?
     } else {
         return Err("pass --github owner/repo, --manifest URL, or --clear".into());
     };
@@ -250,13 +393,30 @@ pub fn set_source(config: &Config, app: &str, github: Option<String>, manifest: 
 }
 
 pub async fn check_source(config: &Config, app: &str) -> Result<(), String> {
-    let row = read_manifest(&config.data_dir).apps.get(app).cloned().ok_or_else(|| format!("{app} is not installed"))?;
-    let source = row.sideload.as_ref().and_then(|m| m.source.clone()).ok_or_else(|| format!("{app} has no source to check"))?;
+    let row = read_manifest(&config.data_dir)
+        .apps
+        .get(app)
+        .cloned()
+        .ok_or_else(|| format!("{app} is not installed"))?;
+    let source = row
+        .sideload
+        .as_ref()
+        .and_then(|m| m.source.clone())
+        .ok_or_else(|| format!("{app} has no source to check"))?;
     let found = artcraft_cloud_server::sideload::check_source(app, &source).await?;
     if let Some(newest) = artcraft_cloud_server::sideload::newest(&found) {
-        apps::record_offered(&config.data_dir, app, artcraft_cloud_server::sideload::offered_from(newest))?;
-        println!("{app}: latest on the source is {} (sha256 {})", newest.version, newest.sha256);
-        if artcraft_cloud_types::registry::compare_versions(&newest.version, &row.version) == std::cmp::Ordering::Greater {
+        apps::record_offered(
+            &config.data_dir,
+            app,
+            artcraft_cloud_server::sideload::offered_from(newest),
+        )?;
+        println!(
+            "{app}: latest on the source is {} (sha256 {})",
+            newest.version, newest.sha256
+        );
+        if artcraft_cloud_types::registry::compare_versions(&newest.version, &row.version)
+            == std::cmp::Ordering::Greater
+        {
             println!("a newer version is available; `apps update {app} --version {}` (or the Apps page) installs it", newest.version);
         }
     } else {
@@ -265,61 +425,152 @@ pub async fn check_source(config: &Config, app: &str) -> Result<(), String> {
     Ok(())
 }
 
-pub fn set_types(config: &Config, app: &str, ext: Vec<String>, claim_defaults: bool, confirm_conflicts: bool) -> Result<(), String> {
+pub fn set_types(
+    config: &Config,
+    app: &str,
+    ext: Vec<String>,
+    claim_defaults: bool,
+    confirm_conflicts: bool,
+) -> Result<(), String> {
     let extensions = artcraft_cloud_server::sideload::normalize_extensions(&ext)?;
     let loaded = store(config).current();
     let registry = loaded.as_ref().map(|l| &l.registry);
-    let conflicts = artcraft_cloud_server::sideload::type_conflicts(&read_manifest(&config.data_dir), registry, app, &extensions, claim_defaults);
+    let conflicts = artcraft_cloud_server::sideload::type_conflicts(
+        &read_manifest(&config.data_dir),
+        registry,
+        app,
+        &extensions,
+        claim_defaults,
+    );
     if !conflicts.is_empty() && !confirm_conflicts {
-        let list: Vec<String> = conflicts.iter().map(|c| format!("{} ({})", c.ext, c.title)).collect();
-        return Err(format!("file type already in use: {}; pass --confirm-conflicts to continue", list.join(", ")));
+        let list: Vec<String> = conflicts
+            .iter()
+            .map(|c| format!("{} ({})", c.ext, c.title))
+            .collect();
+        return Err(format!(
+            "file type already in use: {}; pass --confirm-conflicts to continue",
+            list.join(", ")
+        ));
     }
-    apps::set_sideload_meta(&config.data_dir, app, Some(extensions), None, Some(claim_defaults), None, registry)?;
+    apps::set_sideload_meta(
+        &config.data_dir,
+        app,
+        Some(extensions),
+        None,
+        Some(claim_defaults),
+        None,
+        registry,
+    )?;
     let _ = log_audit(config, "settings", app, None, None, Some("types"));
     println!("{app}: file types saved");
     Ok(())
 }
 
 pub fn set_grants(config: &Config, app: &str, grants: Vec<String>) -> Result<(), String> {
-    let row = read_manifest(&config.data_dir).apps.get(app).cloned().ok_or_else(|| format!("{app} is not installed"))?;
+    let row = read_manifest(&config.data_dir)
+        .apps
+        .get(app)
+        .cloned()
+        .ok_or_else(|| format!("{app} is not installed"))?;
     let bridge = row.sideload.as_ref().map(|m| m.bridge).unwrap_or(false);
     let grants = artcraft_cloud_server::sideload::normalize_grants(&grants, bridge)?;
     let loaded = store(config).current();
-    apps::set_sideload_meta(&config.data_dir, app, None, Some(grants), None, None, loaded.as_ref().map(|l| &l.registry))?;
+    apps::set_sideload_meta(
+        &config.data_dir,
+        app,
+        None,
+        Some(grants),
+        None,
+        None,
+        loaded.as_ref().map(|l| &l.registry),
+    )?;
     let _ = log_audit(config, "settings", app, None, None, Some("grants"));
     println!("{app}: grants saved");
     Ok(())
 }
 
-pub fn set_isolation(config: &Config, app: &str, isolation: &str, confirm_regular: bool) -> Result<(), String> {
-    let row = read_manifest(&config.data_dir).apps.get(app).cloned().ok_or_else(|| format!("{app} is not installed"))?;
+pub fn set_isolation(
+    config: &Config,
+    app: &str,
+    isolation: &str,
+    confirm_regular: bool,
+) -> Result<(), String> {
+    let row = read_manifest(&config.data_dir)
+        .apps
+        .get(app)
+        .cloned()
+        .ok_or_else(|| format!("{app} is not installed"))?;
     if !row.is_sideload() {
         return Err(format!("{app} is not a sideloaded app"));
     }
-    let current = row.sideload.as_ref().map(artcraft_cloud_server::sideload::isolation_of).unwrap_or_else(|| "sandbox".into());
+    let current = row
+        .sideload
+        .as_ref()
+        .map(artcraft_cloud_server::sideload::isolation_of)
+        .unwrap_or_else(|| "sandbox".into());
     let confirm = confirm_regular || current == "regular";
-    let mode = artcraft_cloud_server::sideload::normalize_isolation(Some(isolation), config.apps_origin().is_some(), confirm)?;
-    apps::set_sideload_meta(&config.data_dir, app, None, None, None, Some(mode.clone()), None)?;
-    let _ = log_audit(config, "isolation", app, None, None, Some(&format!("isolation={mode}")));
+    let mode = artcraft_cloud_server::sideload::normalize_isolation(
+        Some(isolation),
+        config.apps_origin().is_some(),
+        confirm,
+    )?;
+    apps::set_sideload_meta(
+        &config.data_dir,
+        app,
+        None,
+        None,
+        None,
+        Some(mode.clone()),
+        None,
+    )?;
+    let _ = log_audit(
+        config,
+        "isolation",
+        app,
+        None,
+        None,
+        Some(&format!("isolation={mode}")),
+    );
     println!("{app}: isolation set to {mode}");
     Ok(())
 }
 
 pub fn audit(config: &Config) -> Result<(), String> {
-    let db = artcraft_cloud_server::Db::open(&config.data_dir.join("db.sqlite")).map_err(|err| err.to_string())?;
+    let db = artcraft_cloud_server::Db::open(&config.data_dir.join("db.sqlite"))
+        .map_err(|err| err.to_string())?;
     let events = db.list_app_audit(80).map_err(|err| err.to_string())?;
     if events.is_empty() {
         println!("no app audit events yet");
         return Ok(());
     }
-    println!("{:<6} {:<12} {:<10} {:<16} {:<10} detail", "id", "at", "action", "app", "version");
+    println!(
+        "{:<6} {:<12} {:<10} {:<16} {:<10} detail",
+        "id", "at", "action", "app", "version"
+    );
     for e in events {
-        println!("{:<6} {:<12} {:<10} {:<16} {:<10} {}", e.id, e.at, e.action, e.app, e.version.as_deref().unwrap_or("-"), e.detail.as_deref().or(e.source.as_deref()).unwrap_or("-"));
+        println!(
+            "{:<6} {:<12} {:<10} {:<16} {:<10} {}",
+            e.id,
+            e.at,
+            e.action,
+            e.app,
+            e.version.as_deref().unwrap_or("-"),
+            e.detail.as_deref().or(e.source.as_deref()).unwrap_or("-")
+        );
     }
     Ok(())
 }
 
-fn log_audit(config: &Config, action: &str, app: &str, version: Option<&str>, sha256: Option<&str>, detail: Option<&str>) -> Result<(), String> {
-    let db = artcraft_cloud_server::Db::open(&config.data_dir.join("db.sqlite")).map_err(|err| err.to_string())?;
-    db.append_app_audit("cli", action, app, version, sha256, None, detail).map_err(|err| err.to_string())
+fn log_audit(
+    config: &Config,
+    action: &str,
+    app: &str,
+    version: Option<&str>,
+    sha256: Option<&str>,
+    detail: Option<&str>,
+) -> Result<(), String> {
+    let db = artcraft_cloud_server::Db::open(&config.data_dir.join("db.sqlite"))
+        .map_err(|err| err.to_string())?;
+    db.append_app_audit("cli", action, app, version, sha256, None, detail)
+        .map_err(|err| err.to_string())
 }

@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Bocka i ”Fortsätt
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Kryssa i ”Remember this password in my keychain” om du vill att det ska sparas. Mappen visas då under Locations i Finders sidofält.
 To mount with davfs2:	Så här monterar du med davfs2:
 Toggle sidebar	Visa eller dölj sidofältet
+Open menu	Öppna menyn
+Close menu	Stäng menyn
+More actions for {name}	Fler åtgärder för {name}
 Too many tries. Wait a few minutes and try again.	För många försök. Vänta några minuter och försök igen.
 Transfers	Överföringar
 Trash	Papperskorg
@@ -650,3 +653,42 @@ Zip file	Zip-fil
 {size} in the trash	{size} i papperskorgen
 {size} used	{size} använt
 {when} by {who}	{when} av {who}
+Access key	Åtkomstnyckel
+Add a storage	Lägg till en lagring
+Address buckets in the path (path-style); leave out for most providers	Adressera buckets i sökvägen (path-style); låt vara av för de flesta leverantörer
+Bucket	Bucket
+Built in	Inbyggd
+Configured storages	Konfigurerade lagringar
+Default	Standard
+Edit	Redigera
+Edit storage	Redigera lagring
+Enabled: people may put files here	Aktiverad: personer får spara filer här
+Endpoint	Slutpunkt
+Everyone	Alla
+Everyone may use this storage	Alla får använda den här lagringen
+Hetzner bucket	Hetzner-bucket
+Leave out to keep the saved key	Lämna tomt för att behålla den sparade nyckeln
+New people start here (their home storage)	Nya personer börjar här (deras hemlagring)
+Not available	Otillgänglig
+Prefix (optional)	Prefix (valfritt)
+Region (optional)	Region (valfri)
+Remove storage	Ta bort lagring
+Remove {name}?	Ta bort {name}?
+S3 bucket	S3-bucket
+Secret key	Hemlig nyckel
+Storages	Lagringar
+Test	Testa
+The bucket did not answer: {message}	Bucket svarade inte: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Lagringen och alla filer i den tas bort för gott. Personer som använde den går tillbaka till serverns disk. Detta kan inte ångras.
+The storage did not answer	Lagringen svarade inte
+The storage was added.	Lagringen har lagts till.
+The storage was saved.	Lagringen har sparats.
+This server's disk	Denna servers disk
+This server's disk ({free} free)	Denna servers disk ({free} fritt)
+Where	Var
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Var filer finns. Serverns disk är inbyggd; buckets läggs till här och används från Drive utan SSH. Tar man bort en lagring tas dess filer bort också.
+Who may use it	Vem får använda den
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	lagringsproblem
+{n} people	{n} personer

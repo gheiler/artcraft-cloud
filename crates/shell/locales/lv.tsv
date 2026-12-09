@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Atzīmējiet tālāk
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Atzīmē „Remember this password in my keychain”, ja vēlies to saglabāt. Mape tad parādās Finder sānjoslā sadaļā Locations.
 To mount with davfs2:	Lai pievienotu ar davfs2:
 Toggle sidebar	Pārslēgt sānjoslu
+Open menu	Atvērt izvēlni
+Close menu	Aizvērt izvēlni
+More actions for {name}	Vairāk darbību vienumam {name}
 Too many tries. Wait a few minutes and try again.	Pārāk daudz mēģinājumu. Uzgaidiet dažas minūtes un mēģiniet vēlreiz.
 Transfers	Pārsūtīšanas
 Trash	Atkritne
@@ -650,3 +653,42 @@ Zip file	Zip fails
 {size} in the trash	{size} atkritnē
 {size} used	{size} izmantots
 {when} by {who}	{when}, {who}
+Access key	Pieejas atslēga
+Add a storage	Pievienot krātuvi
+Address buckets in the path (path-style); leave out for most providers	Bucketu adresēšana ceļā (path-style); lielākajai daļai pakalpojumu sniedzēju atstājiet izslēgtu
+Bucket	Bucket
+Built in	Iebūvēts
+Configured storages	Konfigurētās krātuves
+Default	Noklusējums
+Edit	Rediģēt
+Edit storage	Rediģēt krātuvi
+Enabled: people may put files here	Ieslēgts: cilvēki šeit var glabāt failus
+Endpoint	Galapunkts (endpoint)
+Everyone	Visi
+Everyone may use this storage	Visi drīkst izmantot šo krātuvi
+Hetzner bucket	Hetznera bucket
+Leave out to keep the saved key	Atstājiet tukšu, lai paturētu saglabāto atslēgu
+New people start here (their home storage)	Jaunie cilvēki sāk šeit (viņu pamatkrātuve)
+Not available	Nav pieejams
+Prefix (optional)	Prefikss (pēc izvēles)
+Region (optional)	Reģions (pēc izvēles)
+Remove storage	Noņemt krātuvi
+Remove {name}?	Noņemt {name}?
+S3 bucket	S3 bucket
+Secret key	Slepenā atslēga
+Storages	Krātuves
+Test	Pārbaudīt
+The bucket did not answer: {message}	Bucket neatbildēja: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Krātuve un visi tajā esošie faili tiek neatgriezeniski dzēsti. Cilvēki, kas to izmantoja, atgriežas servera diskā. To nevar atsaukt.
+The storage did not answer	Krātuve neatbildēja
+The storage was added.	Krātuve pievienota.
+The storage was saved.	Krātuve saglabāta.
+This server's disk	Šī servera disks
+This server's disk ({free} free)	Šī servera disks ({free} brīvi)
+Where	Kur
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Kur tiek glabāti faili. Servera disks ir iebūvēts; bucketi tiek pievienoti šeit un tiek lietoti no Drive bez SSH. Noņemot krātuvi, tiek noņemti arī tās faili.
+Who may use it	Kas drīkst to lietot
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	krātuves problēma
+{n} people	{n} cilvēki

@@ -24,9 +24,9 @@ use serde::Deserialize;
 
 use axum::body::Body;
 use axum::extract::{Path, Request, State};
-use axum::Json;
 use axum::http::{header, HeaderMap, HeaderName, HeaderValue, Method, StatusCode};
 use axum::response::{IntoResponse, Response};
+use axum::Json;
 
 use super::mail::{bad_gateway, mailbox_context, not_configured};
 use super::session::AuthUser;
@@ -43,7 +43,15 @@ const UPSTREAM_PREFIX: &str = "/dav/cal";
 
 fn methods() -> [Method; 7] {
     let dav = |m: &str| Method::from_bytes(m.as_bytes()).expect("method");
-    [Method::GET, Method::HEAD, Method::OPTIONS, Method::PUT, Method::DELETE, dav("PROPFIND"), dav("REPORT")]
+    [
+        Method::GET,
+        Method::HEAD,
+        Method::OPTIONS,
+        Method::PUT,
+        Method::DELETE,
+        dav("PROPFIND"),
+        dav("REPORT"),
+    ]
 }
 
 fn allowed(method: &Method) -> bool {
@@ -52,7 +60,10 @@ fn allowed(method: &Method) -> bool {
 
 /// Asked for by CalendarCraft's own requests; a page elsewhere cannot add it without CORS.
 fn from_the_app(headers: &HeaderMap) -> bool {
-    headers.get("x-requested-with").and_then(|v| v.to_str().ok()) == Some("artcraft")
+    headers
+        .get("x-requested-with")
+        .and_then(|v| v.to_str().ok())
+        == Some("artcraft")
 }
 
 fn forbidden() -> Response {
@@ -60,16 +71,40 @@ fn forbidden() -> Response {
 }
 
 /// Request headers a calendar server needs.
-const FORWARD: [&str; 7] = ["content-type", "depth", "if-match", "if-none-match", "accept", "prefer", "brief"];
+const FORWARD: [&str; 7] = [
+    "content-type",
+    "depth",
+    "if-match",
+    "if-none-match",
+    "accept",
+    "prefer",
+    "brief",
+];
 /// Reply headers the app needs.
-const RETURN: [&str; 6] = ["content-type", "etag", "location", "dav", "allow", "last-modified"];
+const RETURN: [&str; 6] = [
+    "content-type",
+    "etag",
+    "location",
+    "dav",
+    "allow",
+    "last-modified",
+];
 
-fn copy_reply_headers(reply: &reqwest::header::HeaderMap, rewrite_location: impl Fn(&str) -> String) -> HeaderMap {
+fn copy_reply_headers(
+    reply: &reqwest::header::HeaderMap,
+    rewrite_location: impl Fn(&str) -> String,
+) -> HeaderMap {
     let mut out = HeaderMap::new();
     for name in RETURN {
-        let Some(value) = reply.get(name) else { continue };
+        let Some(value) = reply.get(name) else {
+            continue;
+        };
         let value = if name == "location" {
-            value.to_str().ok().map(&rewrite_location).and_then(|v| HeaderValue::from_str(&v).ok())
+            value
+                .to_str()
+                .ok()
+                .map(&rewrite_location)
+                .and_then(|v| HeaderValue::from_str(&v).ok())
         } else {
             HeaderValue::from_bytes(value.as_bytes()).ok()
         };
@@ -83,12 +118,19 @@ fn copy_reply_headers(reply: &reqwest::header::HeaderMap, rewrite_location: impl
 
 #[allow(clippy::result_large_err)]
 async fn read_limited(reply: reqwest::Response) -> Result<Vec<u8>, Response> {
-    if reply.content_length().is_some_and(|len| len as usize > REPLY_LIMIT) {
+    if reply
+        .content_length()
+        .is_some_and(|len| len as usize > REPLY_LIMIT)
+    {
         return Err(bad_gateway("the calendar server's reply is too large").into_response());
     }
     let mut reply = reply;
     let mut body = Vec::new();
-    while let Some(chunk) = reply.chunk().await.map_err(|_| bad_gateway("the calendar server's reply was cut off").into_response())? {
+    while let Some(chunk) = reply
+        .chunk()
+        .await
+        .map_err(|_| bad_gateway("the calendar server's reply was cut off").into_response())?
+    {
         if body.len() + chunk.len() > REPLY_LIMIT {
             return Err(bad_gateway("the calendar server's reply is too large").into_response());
         }
@@ -101,7 +143,9 @@ async fn read_limited(reply: reqwest::Response) -> Result<Vec<u8>, Response> {
 fn caldav_path(path: &str) -> Option<&str> {
     let rest = path.strip_prefix(LOCAL_PREFIX)?;
     let ok = (rest.is_empty() || rest.starts_with('/'))
-        && !rest.split('/').any(|segment| segment == ".." || segment == ".")
+        && !rest
+            .split('/')
+            .any(|segment| segment == ".." || segment == ".")
         && !rest.to_ascii_lowercase().contains("%2e")
         && !rest.to_ascii_lowercase().contains("%2f")
         && !rest.contains('\\');
@@ -111,19 +155,31 @@ fn caldav_path(path: &str) -> Option<&str> {
 /// Upstream paths and URLs in a reply, as paths on this origin.
 pub fn rewrite_to_local(text: &str, upstream_base: &str) -> String {
     let base = upstream_base.trim_end_matches('/');
-    let text = if base.is_empty() { text.to_string() } else { text.replace(&format!("{base}{UPSTREAM_PREFIX}"), UPSTREAM_PREFIX) };
+    let text = if base.is_empty() {
+        text.to_string()
+    } else {
+        text.replace(&format!("{base}{UPSTREAM_PREFIX}"), UPSTREAM_PREFIX)
+    };
     text.replace(&format!("{UPSTREAM_PREFIX}/"), &format!("{LOCAL_PREFIX}/"))
 }
 
 /// `/caldav/*`: the signed-in user's calendars on the mail server.
-pub async fn caldav_proxy(State(state): State<AppState>, AuthUser(user): AuthUser, req: Request) -> Response {
+pub async fn caldav_proxy(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+    req: Request,
+) -> Response {
     match caldav(&state, user, req).await {
         Ok(response) | Err(response) => response,
     }
 }
 
 #[allow(clippy::result_large_err)]
-async fn caldav(state: &AppState, user: crate::db::Account, req: Request) -> Result<Response, Response> {
+async fn caldav(
+    state: &AppState,
+    user: crate::db::Account,
+    req: Request,
+) -> Result<Response, Response> {
     if !from_the_app(req.headers()) {
         return Err(forbidden());
     }
@@ -133,16 +189,42 @@ async fn caldav(state: &AppState, user: crate::db::Account, req: Request) -> Res
     let Some(rest) = caldav_path(req.uri().path()).map(str::to_string) else {
         return Err(ApiError::new(StatusCode::BAD_REQUEST, "bad path").into_response());
     };
-    let mailbox = state.db.mailbox(user.id).map_err(|err| ApiError::from(err).into_response())?.ok_or_else(|| ApiError::new(StatusCode::NOT_FOUND, "no mailbox is linked, so there is no calendar").into_response())?;
-    let config = state.db.mail_config().map_err(|err| ApiError::from(err).into_response())?.ok_or_else(|| not_configured().into_response())?;
-    let password = vault::open(&state.secret, &mailbox_context(user.id), &mailbox.secret).map_err(|err| ApiError::from(err).into_response())?;
+    let mailbox = state
+        .db
+        .mailbox(user.id)
+        .map_err(|err| ApiError::from(err).into_response())?
+        .ok_or_else(|| {
+            ApiError::new(
+                StatusCode::NOT_FOUND,
+                "no mailbox is linked, so there is no calendar",
+            )
+            .into_response()
+        })?;
+    let config = state
+        .db
+        .mail_config()
+        .map_err(|err| ApiError::from(err).into_response())?
+        .ok_or_else(|| not_configured().into_response())?;
+    let password = vault::open(&state.secret, &mailbox_context(user.id), &mailbox.secret)
+        .map_err(|err| ApiError::from(err).into_response())?;
     let base = config.base_url.trim_end_matches('/').to_string();
-    let query = req.uri().query().map(|q| format!("?{q}")).unwrap_or_default();
+    let query = req
+        .uri()
+        .query()
+        .map(|q| format!("?{q}"))
+        .unwrap_or_default();
     let method = req.method().clone();
     let headers = req.headers().clone();
-    let body = axum::body::to_bytes(req.into_body(), REQUEST_LIMIT).await.map_err(|_| ApiError::new(StatusCode::PAYLOAD_TOO_LARGE, "request is too large").into_response())?;
+    let body = axum::body::to_bytes(req.into_body(), REQUEST_LIMIT)
+        .await
+        .map_err(|_| {
+            ApiError::new(StatusCode::PAYLOAD_TOO_LARGE, "request is too large").into_response()
+        })?;
     let mut upstream = crate::stalwart::http()
-        .request(method.clone(), format!("{base}{UPSTREAM_PREFIX}{rest}{query}"))
+        .request(
+            method.clone(),
+            format!("{base}{UPSTREAM_PREFIX}{rest}{query}"),
+        )
         .basic_auth(&mailbox.address, Some(&password))
         .timeout(Duration::from_secs(60));
     for name in FORWARD {
@@ -153,16 +235,28 @@ async fn caldav(state: &AppState, user: crate::db::Account, req: Request) -> Res
     if !body.is_empty() {
         upstream = upstream.body(body);
     }
-    let reply = upstream.send().await.map_err(|_| bad_gateway("the calendar server could not be reached").into_response())?;
+    let reply = upstream
+        .send()
+        .await
+        .map_err(|_| bad_gateway("the calendar server could not be reached").into_response())?;
     let status = StatusCode::from_u16(reply.status().as_u16()).unwrap_or(StatusCode::BAD_GATEWAY);
     if status == StatusCode::UNAUTHORIZED {
         tracing::warn!(user = %user.username, "the mail server refused a linked mailbox's password for CalDAV");
         return Err(bad_gateway("the calendar server refused this account").into_response());
     }
-    let out = copy_reply_headers(reply.headers(), |location| rewrite_to_local(location, &base));
-    let xml = out.get(header::CONTENT_TYPE).and_then(|v| v.to_str().ok()).is_some_and(|t| t.contains("xml"));
+    let out = copy_reply_headers(reply.headers(), |location| {
+        rewrite_to_local(location, &base)
+    });
+    let xml = out
+        .get(header::CONTENT_TYPE)
+        .and_then(|v| v.to_str().ok())
+        .is_some_and(|t| t.contains("xml"));
     let bytes = read_limited(reply).await?;
-    let bytes = if xml { rewrite_to_local(&String::from_utf8_lossy(&bytes), &base).into_bytes() } else { bytes };
+    let bytes = if xml {
+        rewrite_to_local(&String::from_utf8_lossy(&bytes), &base).into_bytes()
+    } else {
+        bytes
+    };
     let mut response = Response::new(Body::from(bytes));
     *response.status_mut() = status;
     *response.headers_mut() = out;
@@ -193,19 +287,25 @@ pub fn is_public(ip: IpAddr) -> bool {
                 return is_public(IpAddr::V4(v4));
             }
             let first = v6.segments()[0];
-            !(v6.is_loopback() || v6.is_unspecified() || v6.is_multicast() || (first & 0xfe00) == 0xfc00 || (first & 0xffc0) == 0xfe80 || first == 0x2001 && v6.segments()[1] == 0x0db8 || first == 0x0064)
+            !(v6.is_loopback()
+                || v6.is_unspecified()
+                || v6.is_multicast()
+                || (first & 0xfe00) == 0xfc00
+                || (first & 0xffc0) == 0xfe80
+                || first == 0x2001 && v6.segments()[1] == 0x0db8
+                || first == 0x0064)
         }
     }
 }
 
 fn private_allowed() -> bool {
-    std::env::var("ARTCRAFT_CALENDAR_ALLOW_PRIVATE").is_ok_and(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+    std::env::var("ARTCRAFT_CALENDAR_ALLOW_PRIVATE")
+        .is_ok_and(|v| v == "1" || v.eq_ignore_ascii_case("true"))
 }
 
 fn remote_error(status: StatusCode, message: &str) -> Response {
     ApiError::new(status, message).into_response()
 }
-
 
 pub fn calendar_remote_context(user_id: i64, account_id: &str) -> String {
     format!("calendar-remote:{user_id}:{account_id}")
@@ -214,7 +314,11 @@ pub fn calendar_remote_context(user_id: i64, account_id: &str) -> String {
 /// A calendar account id: letters, digits, `_` or `-`, 1–64 characters (e.g. `acc_a1b2`).
 pub fn valid_account_id(id: &str) -> bool {
     let n = id.len();
-    (1..=64).contains(&n) && id.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') && id.chars().next().is_some_and(|c| c.is_ascii_alphanumeric())
+    (1..=64).contains(&n)
+        && id
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+        && id.chars().next().is_some_and(|c| c.is_ascii_alphanumeric())
 }
 
 #[derive(Debug, Deserialize)]
@@ -225,83 +329,202 @@ pub struct RemoteCredentialBody {
 }
 
 /// `PUT /api/calendar/remote/credentials/:account`: store a remote calendar password, sealed.
-pub async fn put_remote_credential(State(state): State<AppState>, AuthUser(user): AuthUser, Path(account): Path<String>, headers: HeaderMap, Json(body): Json<RemoteCredentialBody>) -> Result<StatusCode, ApiError> {
+pub async fn put_remote_credential(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+    Path(account): Path<String>,
+    headers: HeaderMap,
+    Json(body): Json<RemoteCredentialBody>,
+) -> Result<StatusCode, ApiError> {
     if !from_the_app(&headers) {
-        return Err(ApiError::new(StatusCode::FORBIDDEN, "missing X-Requested-With: artcraft"));
+        return Err(ApiError::new(
+            StatusCode::FORBIDDEN,
+            "missing X-Requested-With: artcraft",
+        ));
     }
     if !valid_account_id(&account) {
-        return Err(ApiError::new(StatusCode::BAD_REQUEST, "that account id is not valid"));
+        return Err(ApiError::new(
+            StatusCode::BAD_REQUEST,
+            "that account id is not valid",
+        ));
     }
     if body.password.is_empty() || body.password.len() > 4096 || body.username.len() > 256 {
-        return Err(ApiError::new(StatusCode::BAD_REQUEST, "the user name or password is empty or too long"));
+        return Err(ApiError::new(
+            StatusCode::BAD_REQUEST,
+            "the user name or password is empty or too long",
+        ));
     }
-    let sealed = vault::seal(&state.secret, &calendar_remote_context(user.id, &account), &body.password).map_err(ApiError::from)?;
-    state.db.set_calendar_remote_credential(user.id, &account, body.username.trim(), &sealed).map_err(ApiError::from)?;
+    let sealed = vault::seal(
+        &state.secret,
+        &calendar_remote_context(user.id, &account),
+        &body.password,
+    )
+    .map_err(ApiError::from)?;
+    state
+        .db
+        .set_calendar_remote_credential(user.id, &account, body.username.trim(), &sealed)
+        .map_err(ApiError::from)?;
     Ok(StatusCode::NO_CONTENT)
 }
 
 /// `DELETE /api/calendar/remote/credentials/:account`.
-pub async fn delete_remote_credential(State(state): State<AppState>, AuthUser(user): AuthUser, Path(account): Path<String>, headers: HeaderMap) -> Result<StatusCode, ApiError> {
+pub async fn delete_remote_credential(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+    Path(account): Path<String>,
+    headers: HeaderMap,
+) -> Result<StatusCode, ApiError> {
     if !from_the_app(&headers) {
-        return Err(ApiError::new(StatusCode::FORBIDDEN, "missing X-Requested-With: artcraft"));
+        return Err(ApiError::new(
+            StatusCode::FORBIDDEN,
+            "missing X-Requested-With: artcraft",
+        ));
     }
     if !valid_account_id(&account) {
-        return Err(ApiError::new(StatusCode::BAD_REQUEST, "that account id is not valid"));
+        return Err(ApiError::new(
+            StatusCode::BAD_REQUEST,
+            "that account id is not valid",
+        ));
     }
-    state.db.delete_calendar_remote_credential(user.id, &account).map_err(ApiError::from)?;
+    state
+        .db
+        .delete_calendar_remote_credential(user.id, &account)
+        .map_err(ApiError::from)?;
     Ok(StatusCode::NO_CONTENT)
 }
 
 #[allow(clippy::result_large_err)]
-fn remote_authorization(state: &AppState, user_id: i64, headers: &HeaderMap) -> Result<Option<HeaderValue>, Response> {
-    if let Some(account) = headers.get("x-calendar-account").and_then(|v| v.to_str().ok()).map(str::trim) {
+fn remote_authorization(
+    state: &AppState,
+    user_id: i64,
+    headers: &HeaderMap,
+) -> Result<Option<HeaderValue>, Response> {
+    if let Some(account) = headers
+        .get("x-calendar-account")
+        .and_then(|v| v.to_str().ok())
+        .map(str::trim)
+    {
         if !valid_account_id(account) {
-            return Err(remote_error(StatusCode::BAD_REQUEST, "x-calendar-account is not a valid account id"));
+            return Err(remote_error(
+                StatusCode::BAD_REQUEST,
+                "x-calendar-account is not a valid account id",
+            ));
         }
-        let Some(row) = state.db.calendar_remote_credential(user_id, account).map_err(|err| ApiError::from(err).into_response())? else {
+        let Some(row) = state
+            .db
+            .calendar_remote_credential(user_id, account)
+            .map_err(|err| ApiError::from(err).into_response())?
+        else {
             return Ok(None);
         };
-        let password = vault::open(&state.secret, &calendar_remote_context(user_id, account), &row.secret).map_err(|err| ApiError::from(err).into_response())?;
-        let basic = format!("Basic {}", base64::engine::general_purpose::STANDARD.encode(format!("{}:{password}", row.username)));
-        return HeaderValue::from_str(&basic).map(Some).map_err(|_| remote_error(StatusCode::INTERNAL_SERVER_ERROR, "the stored credential could not be used"));
+        let password = vault::open(
+            &state.secret,
+            &calendar_remote_context(user_id, account),
+            &row.secret,
+        )
+        .map_err(|err| ApiError::from(err).into_response())?;
+        let basic = format!(
+            "Basic {}",
+            base64::engine::general_purpose::STANDARD
+                .encode(format!("{}:{password}", row.username))
+        );
+        return HeaderValue::from_str(&basic).map(Some).map_err(|_| {
+            remote_error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "the stored credential could not be used",
+            )
+        });
     }
     if let Some(auth) = headers.get("x-calendar-auth") {
-        return HeaderValue::from_bytes(auth.as_bytes()).map(Some).map_err(|_| remote_error(StatusCode::BAD_REQUEST, "x-calendar-auth is not a valid header"));
+        return HeaderValue::from_bytes(auth.as_bytes())
+            .map(Some)
+            .map_err(|_| {
+                remote_error(
+                    StatusCode::BAD_REQUEST,
+                    "x-calendar-auth is not a valid header",
+                )
+            });
     }
     Ok(None)
 }
 
 /// `/api/calendar/remote`: one request to another calendar server, for CalendarCraft.
-pub async fn remote_proxy(State(state): State<AppState>, AuthUser(user): AuthUser, req: Request) -> Response {
+pub async fn remote_proxy(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+    req: Request,
+) -> Response {
     match remote(&state, &user, req).await {
         Ok(response) | Err(response) => response,
     }
 }
 
 #[allow(clippy::result_large_err)]
-async fn remote(state: &AppState, user: &crate::db::Account, req: Request) -> Result<Response, Response> {
+async fn remote(
+    state: &AppState,
+    user: &crate::db::Account,
+    req: Request,
+) -> Result<Response, Response> {
     if !from_the_app(req.headers()) {
         return Err(forbidden());
     }
     if !allowed(req.method()) {
         return Err(StatusCode::METHOD_NOT_ALLOWED.into_response());
     }
-    let target = req.headers().get("x-calendar-url").and_then(|v| v.to_str().ok()).unwrap_or("").trim().to_string();
-    let url = url::Url::parse(&target).map_err(|_| remote_error(StatusCode::BAD_REQUEST, "x-calendar-url is not a URL"))?;
-    if !matches!(url.scheme(), "https" | "http") || !url.username().is_empty() || url.password().is_some() {
-        return Err(remote_error(StatusCode::BAD_REQUEST, "only http and https calendar addresses, without a user name in them"));
+    let target = req
+        .headers()
+        .get("x-calendar-url")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("")
+        .trim()
+        .to_string();
+    let url = url::Url::parse(&target)
+        .map_err(|_| remote_error(StatusCode::BAD_REQUEST, "x-calendar-url is not a URL"))?;
+    if !matches!(url.scheme(), "https" | "http")
+        || !url.username().is_empty()
+        || url.password().is_some()
+    {
+        return Err(remote_error(
+            StatusCode::BAD_REQUEST,
+            "only http and https calendar addresses, without a user name in them",
+        ));
     }
-    let host = url.host_str().ok_or_else(|| remote_error(StatusCode::BAD_REQUEST, "the address has no host"))?.to_string();
+    let host = url
+        .host_str()
+        .ok_or_else(|| remote_error(StatusCode::BAD_REQUEST, "the address has no host"))?
+        .to_string();
     let port = url.port_or_known_default().unwrap_or(443);
-    let lookup_host = host.trim_start_matches('[').trim_end_matches(']').to_string();
-    let addrs: Vec<SocketAddr> = tokio::net::lookup_host((lookup_host.as_str(), port)).await.map_err(|_| remote_error(StatusCode::BAD_GATEWAY, "the calendar server's name does not resolve"))?.collect();
+    let lookup_host = host
+        .trim_start_matches('[')
+        .trim_end_matches(']')
+        .to_string();
+    let addrs: Vec<SocketAddr> = tokio::net::lookup_host((lookup_host.as_str(), port))
+        .await
+        .map_err(|_| {
+            remote_error(
+                StatusCode::BAD_GATEWAY,
+                "the calendar server's name does not resolve",
+            )
+        })?
+        .collect();
     let allow_private = private_allowed();
-    let Some(addr) = addrs.iter().copied().find(|a| allow_private || is_public(a.ip())) else {
-        return Err(remote_error(StatusCode::FORBIDDEN, "that address is on a private network"));
+    let Some(addr) = addrs
+        .iter()
+        .copied()
+        .find(|a| allow_private || is_public(a.ip()))
+    else {
+        return Err(remote_error(
+            StatusCode::FORBIDDEN,
+            "that address is on a private network",
+        ));
     };
     // Connect to the address that was checked, not to whatever a second lookup returns.
     let client = reqwest::Client::builder()
-        .user_agent(concat!("artcraft-cloud/", env!("CARGO_PKG_VERSION"), " (CalendarCraft)"))
+        .user_agent(concat!(
+            "artcraft-cloud/",
+            env!("CARGO_PKG_VERSION"),
+            " (CalendarCraft)"
+        ))
         .redirect(reqwest::redirect::Policy::none())
         .connect_timeout(Duration::from_secs(8))
         .resolve(&lookup_host, addr)
@@ -309,8 +532,12 @@ async fn remote(state: &AppState, user: &crate::db::Account, req: Request) -> Re
         .map_err(|_| remote_error(StatusCode::INTERNAL_SERVER_ERROR, "http client"))?;
     let method = req.method().clone();
     let headers = req.headers().clone();
-    let body = axum::body::to_bytes(req.into_body(), REQUEST_LIMIT).await.map_err(|_| remote_error(StatusCode::PAYLOAD_TOO_LARGE, "request is too large"))?;
-    let mut upstream = client.request(method, url.clone()).timeout(Duration::from_secs(60));
+    let body = axum::body::to_bytes(req.into_body(), REQUEST_LIMIT)
+        .await
+        .map_err(|_| remote_error(StatusCode::PAYLOAD_TOO_LARGE, "request is too large"))?;
+    let mut upstream = client
+        .request(method, url.clone())
+        .timeout(Duration::from_secs(60));
     for name in FORWARD {
         if let Some(value) = headers.get(name) {
             upstream = upstream.header(name, value.as_bytes());
@@ -322,7 +549,12 @@ async fn remote(state: &AppState, user: &crate::db::Account, req: Request) -> Re
     if !body.is_empty() {
         upstream = upstream.body(body);
     }
-    let reply = upstream.send().await.map_err(|_| remote_error(StatusCode::BAD_GATEWAY, "the calendar server could not be reached"))?;
+    let reply = upstream.send().await.map_err(|_| {
+        remote_error(
+            StatusCode::BAD_GATEWAY,
+            "the calendar server could not be reached",
+        )
+    })?;
     let status = StatusCode::from_u16(reply.status().as_u16()).unwrap_or(StatusCode::BAD_GATEWAY);
     tracing::debug!(user = %user.username, host = %host, status = status.as_u16(), "calendar request passed on");
     // WWW-Authenticate is not passed on: the browser would ask for a password itself.
@@ -335,7 +567,10 @@ async fn remote(state: &AppState, user: &crate::db::Account, req: Request) -> Re
 }
 
 /// `GET /api/calendar/calendarcraft.js`: `window.calendarcraftHost` for the signed-in user.
-pub async fn calendarcraft_hook(State(state): State<AppState>, AuthUser(user): AuthUser) -> Result<Response, ApiError> {
+pub async fn calendarcraft_hook(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+) -> Result<Response, ApiError> {
     let mailbox = state.db.mailbox(user.id).map_err(ApiError::from)?;
     let configured = state.db.mail_config().map_err(ApiError::from)?.is_some();
     let accounts = match mailbox.filter(|_| configured) {
@@ -354,7 +589,14 @@ pub async fn calendarcraft_hook(State(state): State<AppState>, AuthUser(user): A
         "user": { "name": user.display_name },
     });
     let script = format!("// artcraftCloud: the signed-in user's calendars, through this server.\nwindow.calendarcraftHost = {host};\n");
-    Ok(([(header::CONTENT_TYPE, "text/javascript; charset=utf-8"), (header::CACHE_CONTROL, "no-store")], script).into_response())
+    Ok((
+        [
+            (header::CONTENT_TYPE, "text/javascript; charset=utf-8"),
+            (header::CACHE_CONTROL, "no-store"),
+        ],
+        script,
+    )
+        .into_response())
 }
 
 /// An email address as one path segment (`@` and anything unusual escaped).
@@ -382,8 +624,19 @@ mod tests {
     #[test]
     fn the_proxy_stays_in_the_caldav_space() {
         assert_eq!(caldav_path("/caldav"), Some(""));
-        assert_eq!(caldav_path("/caldav/ada%40example.org/default/x.ics"), Some("/ada%40example.org/default/x.ics"));
-        for bad in ["/caldav/../jmap", "/caldav/./x", "/caldav/%2e%2e/x", "/caldav/a%2F..%2Fb", "/caldavx", "/caldav/a\\b", "/dav/cal/x"] {
+        assert_eq!(
+            caldav_path("/caldav/ada%40example.org/default/x.ics"),
+            Some("/ada%40example.org/default/x.ics")
+        );
+        for bad in [
+            "/caldav/../jmap",
+            "/caldav/./x",
+            "/caldav/%2e%2e/x",
+            "/caldav/a%2F..%2Fb",
+            "/caldavx",
+            "/caldav/a\\b",
+            "/dav/cal/x",
+        ] {
             assert_eq!(caldav_path(bad), None, "{bad}");
         }
     }
@@ -399,7 +652,20 @@ mod tests {
 
     #[test]
     fn private_addresses_are_refused() {
-        for ip in ["127.0.0.1", "10.1.2.3", "172.16.0.1", "192.168.1.1", "169.254.169.254", "100.64.0.1", "0.0.0.0", "::1", "fd00::1", "fe80::1", "::ffff:127.0.0.1", "224.0.0.1"] {
+        for ip in [
+            "127.0.0.1",
+            "10.1.2.3",
+            "172.16.0.1",
+            "192.168.1.1",
+            "169.254.169.254",
+            "100.64.0.1",
+            "0.0.0.0",
+            "::1",
+            "fd00::1",
+            "fe80::1",
+            "::ffff:127.0.0.1",
+            "224.0.0.1",
+        ] {
             assert!(!is_public(ip.parse().unwrap()), "{ip}");
         }
         for ip in ["17.253.144.10", "1.1.1.1", "2606:4700::1111"] {
@@ -434,7 +700,9 @@ mod tests {
         assert!(!valid_account_id("../x"));
         assert!(!valid_account_id("acc/x"));
         assert!(!valid_account_id(""));
-        assert_eq!(calendar_remote_context(3, "acc_one"), "calendar-remote:3:acc_one");
+        assert_eq!(
+            calendar_remote_context(3, "acc_one"),
+            "calendar-remote:3:acc_one"
+        );
     }
 }
-

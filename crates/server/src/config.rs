@@ -13,6 +13,17 @@ pub enum CookieSecure {
 #[derive(Debug, Clone)]
 pub struct Config {
     pub data_dir: PathBuf,
+    /// Where people's files, their trash and upload scratch space live (`ARTCRAFT_STORAGE_DIR`):
+    /// `files/`, `trash/` and `tmp/` sit inside it. Unset: the data folder. With an S3 bucket it
+    /// is the folder the bucket is mounted on (docs/storage.md); the database stays in `data_dir`.
+    pub storage_dir: PathBuf,
+    /// `ARTCRAFT_STORAGE`: `local` (default) or `s3`, which says the storage folder is an S3
+    /// bucket mounted with rclone. The server then refuses to run while nothing is mounted there,
+    /// so a lost mount never turns into files on the host's disk.
+    pub storage_kind: crate::storage::StorageKind,
+    /// What the admin page shows next to the storage kind (`ARTCRAFT_STORAGE_LABEL`), for example
+    /// `s3.example.com / my-bucket`. Never a key.
+    pub storage_label: Option<String>,
     pub listen: SocketAddr,
     pub shell_dir: PathBuf,
     pub public_url: Option<String>,
@@ -46,15 +57,29 @@ pub struct Config {
 
 impl Config {
     pub fn from_env() -> Result<Self, Error> {
-        let data_dir = env_path("ARTCRAFT_DATA").or_else(|| env_path("ARTCRAFT_DATA_DIR")).unwrap_or_else(|| PathBuf::from("data"));
+        let data_dir = env_path("ARTCRAFT_DATA")
+            .or_else(|| env_path("ARTCRAFT_DATA_DIR"))
+            .unwrap_or_else(|| PathBuf::from("data"));
+        let storage_dir = env_path("ARTCRAFT_STORAGE_DIR").unwrap_or_else(|| data_dir.clone());
+        let storage_kind =
+            crate::storage::StorageKind::parse(std::env::var("ARTCRAFT_STORAGE").ok().as_deref())?;
+        let storage_label = std::env::var("ARTCRAFT_STORAGE_LABEL")
+            .ok()
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty());
         let listen = std::env::var("ARTCRAFT_LISTEN")
             .unwrap_or_else(|_| "0.0.0.0:8080".into())
             .parse::<SocketAddr>()
             .map_err(|_| Error::Invalid("ARTCRAFT_LISTEN is not a socket address".into()))?;
-        let shell_dir = env_path("ARTCRAFT_SHELL_DIR").unwrap_or_else(|| PathBuf::from("crates/shell/dist"));
-        let public_url = std::env::var("ARTCRAFT_PUBLIC_URL").ok().filter(|s| !s.is_empty());
+        let shell_dir =
+            env_path("ARTCRAFT_SHELL_DIR").unwrap_or_else(|| PathBuf::from("crates/shell/dist"));
+        let public_url = std::env::var("ARTCRAFT_PUBLIC_URL")
+            .ok()
+            .filter(|s| !s.is_empty());
         let admin_user = std::env::var("ARTCRAFT_ADMIN_USER").unwrap_or_else(|_| "admin".into());
-        let admin_password = std::env::var("ARTCRAFT_ADMIN_PASSWORD").ok().filter(|s| !s.is_empty());
+        let admin_password = std::env::var("ARTCRAFT_ADMIN_PASSWORD")
+            .ok()
+            .filter(|s| !s.is_empty());
         let cookie_secure = match std::env::var("ARTCRAFT_COOKIE_SECURE").ok().as_deref() {
             Some("1") | Some("true") | Some("yes") => CookieSecure::Yes,
             Some("0") | Some("false") | Some("no") => CookieSecure::No,
@@ -66,21 +91,44 @@ impl Config {
             .filter(|h| *h > 0)
             .map(|h| h.saturating_mul(3600))
             .unwrap_or(14 * 24 * 3600);
-        let skip_app_sync = matches!(std::env::var("ARTCRAFT_SKIP_APP_SYNC").ok().as_deref(), Some("1") | Some("true") | Some("yes"));
+        let skip_app_sync = matches!(
+            std::env::var("ARTCRAFT_SKIP_APP_SYNC").ok().as_deref(),
+            Some("1") | Some("true") | Some("yes")
+        );
         let max_upload_bytes = std::env::var("ARTCRAFT_MAX_UPLOAD_MB")
             .ok()
             .and_then(|v| v.parse::<u64>().ok())
             .filter(|v| *v > 0)
             .map(|mb| mb.saturating_mul(1024 * 1024))
             .unwrap_or(512 * 1024 * 1024);
-        let trash_days = std::env::var("ARTCRAFT_TRASH_DAYS").ok().and_then(|v| v.trim().parse::<u32>().ok()).map(|d| d.min(3650)).unwrap_or(30);
-        let oidc_issuer = std::env::var("ARTCRAFT_OIDC_ISSUER").ok().filter(|s| !s.is_empty());
-        let mail_url = std::env::var("ARTCRAFT_MAIL_URL").ok().filter(|s| !s.is_empty());
-        let mail_auto = !matches!(std::env::var("ARTCRAFT_MAIL_AUTO").ok().as_deref(), Some("0") | Some("false") | Some("no"));
-        let mail_domain = std::env::var("ARTCRAFT_MAIL_DOMAIN").ok().and_then(|d| crate::http::mail::normalize_domain(&d));
-        let apps_url = parse_apps_url(std::env::var("ARTCRAFT_APPS_URL").ok(), public_url.as_deref(), listen.port());
+        let trash_days = std::env::var("ARTCRAFT_TRASH_DAYS")
+            .ok()
+            .and_then(|v| v.trim().parse::<u32>().ok())
+            .map(|d| d.min(3650))
+            .unwrap_or(30);
+        let oidc_issuer = std::env::var("ARTCRAFT_OIDC_ISSUER")
+            .ok()
+            .filter(|s| !s.is_empty());
+        let mail_url = std::env::var("ARTCRAFT_MAIL_URL")
+            .ok()
+            .filter(|s| !s.is_empty());
+        let mail_auto = !matches!(
+            std::env::var("ARTCRAFT_MAIL_AUTO").ok().as_deref(),
+            Some("0") | Some("false") | Some("no")
+        );
+        let mail_domain = std::env::var("ARTCRAFT_MAIL_DOMAIN")
+            .ok()
+            .and_then(|d| crate::http::mail::normalize_domain(&d));
+        let apps_url = parse_apps_url(
+            std::env::var("ARTCRAFT_APPS_URL").ok(),
+            public_url.as_deref(),
+            listen.port(),
+        );
         Ok(Self {
             data_dir,
+            storage_dir,
+            storage_kind,
+            storage_label,
             listen,
             shell_dir,
             public_url,
@@ -107,6 +155,9 @@ impl Config {
     pub fn for_tests(data: &std::path::Path) -> Self {
         Self {
             data_dir: data.to_path_buf(),
+            storage_dir: data.to_path_buf(),
+            storage_kind: crate::storage::StorageKind::Local,
+            storage_label: None,
             listen: "127.0.0.1:0".parse().expect("addr"),
             shell_dir: data.join("shell"),
             public_url: None,
@@ -135,7 +186,10 @@ impl Config {
         match self.cookie_secure {
             CookieSecure::Yes => true,
             CookieSecure::No => false,
-            CookieSecure::Auto => self.public_url.as_deref().is_some_and(|url| url.starts_with("https://")),
+            CookieSecure::Auto => self
+                .public_url
+                .as_deref()
+                .is_some_and(|url| url.starts_with("https://")),
         }
     }
 
@@ -146,7 +200,9 @@ impl Config {
 
     /// The shell's public origin, when `ARTCRAFT_PUBLIC_URL` is set.
     pub fn public_origin(&self) -> Option<String> {
-        self.public_url.as_deref().and_then(|url| origin_of(url).ok())
+        self.public_url
+            .as_deref()
+            .and_then(|url| origin_of(url).ok())
     }
 
     pub fn is_apps_host(&self, host: &str) -> bool {
@@ -159,7 +215,11 @@ impl Config {
 
 /// `ARTCRAFT_APPS_URL` if set. Unset or empty leaves sideloaded apps on the main host
 /// (sandboxed iframes, no second hostname). This is optional extra origin isolation.
-fn parse_apps_url(explicit: Option<String>, _public_url: Option<&str>, _listen_port: u16) -> Option<String> {
+fn parse_apps_url(
+    explicit: Option<String>,
+    _public_url: Option<&str>,
+    _listen_port: u16,
+) -> Option<String> {
     let value = explicit?;
     let value = value.trim();
     if value.is_empty() || value == "off" || value == "0" {
@@ -171,11 +231,20 @@ fn parse_apps_url(explicit: Option<String>, _public_url: Option<&str>, _listen_p
 /// Scheme + host[+port], no path, or an error if the URL is not a plain http(s) origin.
 pub fn origin_of(url: &str) -> Result<String, String> {
     let url = url.trim().trim_end_matches('/');
-    let (scheme, rest) = url.split_once("://").ok_or_else(|| "apps origin needs an http(s) URL".to_string())?;
+    let (scheme, rest) = url
+        .split_once("://")
+        .ok_or_else(|| "apps origin needs an http(s) URL".to_string())?;
     if scheme != "http" && scheme != "https" {
         return Err("apps origin must be http or https".into());
     }
-    let host = rest.split('/').next().unwrap_or("").split('?').next().unwrap_or("").trim();
+    let host = rest
+        .split('/')
+        .next()
+        .unwrap_or("")
+        .split('?')
+        .next()
+        .unwrap_or("")
+        .trim();
     if host.is_empty() || host.contains(' ') || host.contains(char::from(92)) {
         return Err("apps origin has no host".into());
     }
@@ -183,7 +252,9 @@ pub fn origin_of(url: &str) -> Result<String, String> {
 }
 
 fn host_of(origin: &str) -> Option<String> {
-    origin.split_once("://").map(|(_, rest)| rest.to_ascii_lowercase())
+    origin
+        .split_once("://")
+        .map(|(_, rest)| rest.to_ascii_lowercase())
 }
 
 fn split_host_port(host: &str) -> (&str, Option<u16>) {
@@ -194,7 +265,9 @@ fn split_host_port(host: &str) -> (&str, Option<u16>) {
         return (rest.trim_end_matches(']'), None);
     }
     match host.rsplit_once(':') {
-        Some((name, port)) if !name.is_empty() && port.chars().all(|c| c.is_ascii_digit()) => (name, port.parse().ok()),
+        Some((name, port)) if !name.is_empty() && port.chars().all(|c| c.is_ascii_digit()) => {
+            (name, port.parse().ok())
+        }
         _ => (host, None),
     }
 }
@@ -212,7 +285,10 @@ pub fn host_matches(origin: &str, host_header: &str) -> bool {
     let Some(want) = host_of(&origin) else {
         return false;
     };
-    let got = host_header.trim().trim_end_matches('.').to_ascii_lowercase();
+    let got = host_header
+        .trim()
+        .trim_end_matches('.')
+        .to_ascii_lowercase();
     if want == got {
         return true;
     }
@@ -222,10 +298,17 @@ pub fn host_matches(origin: &str, host_header: &str) -> bool {
     if want_name != got_name {
         return false;
     }
-    let default = if origin.starts_with("https://") { 443 } else { 80 };
+    let default = if origin.starts_with("https://") {
+        443
+    } else {
+        80
+    };
     want_port.unwrap_or(default) == got_port.unwrap_or(default)
 }
 
 fn env_path(key: &str) -> Option<PathBuf> {
-    std::env::var(key).ok().filter(|s| !s.is_empty()).map(PathBuf::from)
+    std::env::var(key)
+        .ok()
+        .filter(|s| !s.is_empty())
+        .map(PathBuf::from)
 }

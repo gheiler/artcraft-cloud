@@ -8,7 +8,11 @@ use artcraft_cloud_server::{bootstrap, print_generated_password, serve, Config};
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
-#[command(name = "artcraft-cloud", version, about = "Self-hosted ArtCraft office")]
+#[command(
+    name = "artcraft-cloud",
+    version,
+    about = "Self-hosted ArtCraft office"
+)]
 struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
@@ -18,7 +22,7 @@ struct Cli {
 enum Command {
     /// Listen for HTTP (the default).
     Serve,
-    /// Exit 0 when /healthz on ARTCRAFT_LISTEN answers.
+    /// Exit 0 when /readyz on ARTCRAFT_LISTEN answers (database and, with S3 storage, the mounted bucket).
     Healthcheck,
     /// Install and roll back Crafting App web builds.
     Apps {
@@ -435,7 +439,12 @@ enum UserCmd {
 
 #[tokio::main]
 async fn main() -> ExitCode {
-    tracing_subscriber::fmt().with_ansi(std::io::IsTerminal::is_terminal(&std::io::stdout())).with_env_filter(tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into())).init();
+    tracing_subscriber::fmt()
+        .with_ansi(std::io::IsTerminal::is_terminal(&std::io::stdout()))
+        .with_env_filter(
+            tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into()),
+        )
+        .init();
     let cli = Cli::parse();
     let command = cli.command.unwrap_or(Command::Serve);
     match run(command).await {
@@ -456,39 +465,113 @@ async fn run(command: Command) -> Result<(), String> {
                 print_generated_password(password);
             }
             let listen = config.listen;
-            serve(boot.state, listen).await.map_err(|err| err.to_string())
+            serve(boot.state, listen)
+                .await
+                .map_err(|err| err.to_string())
         }
         Command::Healthcheck => healthcheck(&config),
         Command::Apps { cmd } => match cmd {
-            AppsCmd::Update { app, version } => apps::update(&config, app.as_deref(), version.as_deref()).await,
+            AppsCmd::Update { app, version } => {
+                apps::update(&config, app.as_deref(), version.as_deref()).await
+            }
             AppsCmd::Rollback { app } => apps::rollback(&config, &app),
-            AppsCmd::Install { app, zip, version } => apps::install_local(&config, &app, &version, &zip),
+            AppsCmd::Install { app, zip, version } => {
+                apps::install_local(&config, &app, &version, &zip)
+            }
             AppsCmd::Remove { app } => apps::remove(&config, &app),
             AppsCmd::Disable { app } => apps::settings(&config, &app, None, Some(true)),
             AppsCmd::Enable { app } => apps::settings(&config, &app, None, Some(false)),
-            AppsCmd::AutoUpdate { app, state } => apps::settings(&config, &app, Some(state == "on"), None),
-            AppsCmd::List => apps::list(&config),
-            AppsCmd::Registry { cmd: AppsRegistryCmd::Refresh } => apps::registry_refresh(&config).await,
-            AppsCmd::Registry { cmd: AppsRegistryCmd::Show } => apps::registry_show(&config),
-            AppsCmd::Sideload { zip, id, name, version, publisher, blurb, ext, bridge, claim_defaults, confirm, confirm_conflicts, github, manifest, isolation, confirm_regular } => {
-                apps::sideload(&config, apps::SideloadArgs { zip, id, name, version, publisher, blurb, ext, bridge, claim_defaults, confirm, confirm_conflicts, github, manifest, isolation, confirm_regular }).await
+            AppsCmd::AutoUpdate { app, state } => {
+                apps::settings(&config, &app, Some(state == "on"), None)
             }
-            AppsCmd::SetSource { app, github, manifest, clear } => apps::set_source(&config, &app, github, manifest, clear),
+            AppsCmd::List => apps::list(&config),
+            AppsCmd::Registry {
+                cmd: AppsRegistryCmd::Refresh,
+            } => apps::registry_refresh(&config).await,
+            AppsCmd::Registry {
+                cmd: AppsRegistryCmd::Show,
+            } => apps::registry_show(&config),
+            AppsCmd::Sideload {
+                zip,
+                id,
+                name,
+                version,
+                publisher,
+                blurb,
+                ext,
+                bridge,
+                claim_defaults,
+                confirm,
+                confirm_conflicts,
+                github,
+                manifest,
+                isolation,
+                confirm_regular,
+            } => {
+                apps::sideload(
+                    &config,
+                    apps::SideloadArgs {
+                        zip,
+                        id,
+                        name,
+                        version,
+                        publisher,
+                        blurb,
+                        ext,
+                        bridge,
+                        claim_defaults,
+                        confirm,
+                        confirm_conflicts,
+                        github,
+                        manifest,
+                        isolation,
+                        confirm_regular,
+                    },
+                )
+                .await
+            }
+            AppsCmd::SetSource {
+                app,
+                github,
+                manifest,
+                clear,
+            } => apps::set_source(&config, &app, github, manifest, clear),
             AppsCmd::Check { app } => apps::check_source(&config, &app).await,
-            AppsCmd::SetTypes { app, ext, claim_defaults, confirm_conflicts } => apps::set_types(&config, &app, ext, claim_defaults, confirm_conflicts),
+            AppsCmd::SetTypes {
+                app,
+                ext,
+                claim_defaults,
+                confirm_conflicts,
+            } => apps::set_types(&config, &app, ext, claim_defaults, confirm_conflicts),
             AppsCmd::SetGrants { app, grants } => apps::set_grants(&config, &app, grants),
-            AppsCmd::SetIsolation { app, isolation, confirm_regular } => apps::set_isolation(&config, &app, &isolation, confirm_regular),
+            AppsCmd::SetIsolation {
+                app,
+                isolation,
+                confirm_regular,
+            } => apps::set_isolation(&config, &app, &isolation, confirm_regular),
             AppsCmd::Audit => apps::audit(&config),
         },
         Command::Registry { cmd } => registry_cmd(cmd).await,
         Command::User { cmd } => user_cmd(&config, cmd),
         Command::Mail { cmd } => mail_cmd(&config, cmd).await,
         Command::Updates { cmd } => match cmd {
-            UpdatesCmd::CheckRequest { file, registry_dir, offline } => updates::check_request(&file, registry_dir.as_deref(), offline).await,
+            UpdatesCmd::CheckRequest {
+                file,
+                registry_dir,
+                offline,
+            } => updates::check_request(&file, registry_dir.as_deref(), offline).await,
             UpdatesCmd::Backup => {
                 let boot = bootstrap(&config).map_err(|err| err.to_string())?;
-                let info = artcraft_cloud_server::updates::backup(&boot.state.db, &config.data_dir)?;
-                println!("backup {} ({} bytes) in {}", info.id, info.bytes, artcraft_cloud_server::updates::backups_dir(&config.data_dir).join(&info.id).display());
+                let info =
+                    artcraft_cloud_server::updates::backup(&boot.state.db, &config.data_dir)?;
+                println!(
+                    "backup {} ({} bytes) in {}",
+                    info.id,
+                    info.bytes,
+                    artcraft_cloud_server::updates::backups_dir(&config.data_dir)
+                        .join(&info.id)
+                        .display()
+                );
                 Ok(())
             }
         },
@@ -499,42 +582,185 @@ async fn registry_cmd(cmd: RegistryCmd) -> Result<(), String> {
     use artcraft_cloud_types::registry::VersionStatus;
     match cmd {
         RegistryCmd::Keygen { out_dir, name } => maintain::keygen(&out_dir, &name),
-        RegistryCmd::AddApp { id, title, publisher, owner, repo, blurb, ext, bridge, author_query, chrome_query, default_install, ed25519_key, openpgp_key, icon_url, icon_file, file } => {
-            let new = maintain::NewApp { id, title, publisher, owner, repo, blurb, extensions: ext, bridge, author_query, chrome_query, default_install, ed25519: ed25519_key, openpgp: openpgp_key, icon_url, icon_file };
+        RegistryCmd::AddApp {
+            id,
+            title,
+            publisher,
+            owner,
+            repo,
+            blurb,
+            ext,
+            bridge,
+            author_query,
+            chrome_query,
+            default_install,
+            ed25519_key,
+            openpgp_key,
+            icon_url,
+            icon_file,
+            file,
+        } => {
+            let new = maintain::NewApp {
+                id,
+                title,
+                publisher,
+                owner,
+                repo,
+                blurb,
+                extensions: ext,
+                bridge,
+                author_query,
+                chrome_query,
+                default_install,
+                ed25519: ed25519_key,
+                openpgp: openpgp_key,
+                icon_url,
+                icon_file,
+            };
             maintain::add_app(&file, new).await
         }
-        RegistryCmd::AddVersion { app, version, tag, asset, url, recommend, trust_key, min_cloud, max_cloud, replace, common } => {
-            let new = maintain::NewVersion { app, version, tag, asset, url, recommend, trust_key, min_cloud, max_cloud, replace };
+        RegistryCmd::AddVersion {
+            app,
+            version,
+            tag,
+            asset,
+            url,
+            recommend,
+            trust_key,
+            min_cloud,
+            max_cloud,
+            replace,
+            common,
+        } => {
+            let new = maintain::NewVersion {
+                app,
+                version,
+                tag,
+                asset,
+                url,
+                recommend,
+                trust_key,
+                min_cloud,
+                max_cloud,
+                replace,
+            };
             maintain::add_version(&common.file, new, common.key_file.as_deref()).await
         }
-        RegistryCmd::AddCloudVersion { version, digest, recommend, replace, common } => maintain::add_cloud_version(&common.file, &version, digest, recommend, replace, common.key_file.as_deref()).await,
-        RegistryCmd::Block { app, version, reason, security, common } => {
-            let change = maintain::StatusChange { status: VersionStatus::Blocked, reason: Some(reason), security, min_cloud: None, max_cloud: None };
-            maintain::set_status(&common.file, &app, &version, change, common.key_file.as_deref())
+        RegistryCmd::AddCloudVersion {
+            version,
+            digest,
+            recommend,
+            replace,
+            common,
+        } => {
+            maintain::add_cloud_version(
+                &common.file,
+                &version,
+                digest,
+                recommend,
+                replace,
+                common.key_file.as_deref(),
+            )
+            .await
         }
-        RegistryCmd::SetStatus { app, version, status, reason, security, min_cloud, max_cloud, common } => {
+        RegistryCmd::Block {
+            app,
+            version,
+            reason,
+            security,
+            common,
+        } => {
+            let change = maintain::StatusChange {
+                status: VersionStatus::Blocked,
+                reason: Some(reason),
+                security,
+                min_cloud: None,
+                max_cloud: None,
+            };
+            maintain::set_status(
+                &common.file,
+                &app,
+                &version,
+                change,
+                common.key_file.as_deref(),
+            )
+        }
+        RegistryCmd::SetStatus {
+            app,
+            version,
+            status,
+            reason,
+            security,
+            min_cloud,
+            max_cloud,
+            common,
+        } => {
             let status = match status.as_str() {
                 "blocked" => VersionStatus::Blocked,
                 "incompatible" => VersionStatus::Incompatible,
                 _ => VersionStatus::Ok,
             };
-            let change = maintain::StatusChange { status, reason, security, min_cloud, max_cloud };
-            maintain::set_status(&common.file, &app, &version, change, common.key_file.as_deref())
+            let change = maintain::StatusChange {
+                status,
+                reason,
+                security,
+                min_cloud,
+                max_cloud,
+            };
+            maintain::set_status(
+                &common.file,
+                &app,
+                &version,
+                change,
+                common.key_file.as_deref(),
+            )
         }
-        RegistryCmd::SetKeys { app, ed25519_key, openpgp_key, common } => {
-            maintain::set_keys(&common.file, &app, &ed25519_key, &openpgp_key, common.key_file.as_deref())
-        }
-        RegistryCmd::Recommend { app, version, common } => maintain::recommend(&common.file, &app, version.as_deref(), common.key_file.as_deref()),
-        RegistryCmd::Bump { apps, dry_run, report, common } => {
-            let outcome = maintain::bump(&common.file, &apps, dry_run, common.key_file.as_deref()).await?;
+        RegistryCmd::SetKeys {
+            app,
+            ed25519_key,
+            openpgp_key,
+            common,
+        } => maintain::set_keys(
+            &common.file,
+            &app,
+            &ed25519_key,
+            &openpgp_key,
+            common.key_file.as_deref(),
+        ),
+        RegistryCmd::Recommend {
+            app,
+            version,
+            common,
+        } => maintain::recommend(
+            &common.file,
+            &app,
+            version.as_deref(),
+            common.key_file.as_deref(),
+        ),
+        RegistryCmd::Bump {
+            apps,
+            dry_run,
+            report,
+            common,
+        } => {
+            let outcome =
+                maintain::bump(&common.file, &apps, dry_run, common.key_file.as_deref()).await?;
             if let Some(path) = report {
-                std::fs::write(&path, maintain::bump_markdown(&outcome)).map_err(|err| format!("{}: {err}", path.display()))?;
+                std::fs::write(&path, maintain::bump_markdown(&outcome))
+                    .map_err(|err| format!("{}: {err}", path.display()))?;
             }
             Ok(())
         }
         RegistryCmd::Renew { common } => maintain::renew(&common.file, common.key_file.as_deref()),
-        RegistryCmd::Sign { common } => maintain::sign_file(&common.file, common.key_file.as_deref(), true),
-        RegistryCmd::Verify { file, keys, against, unsigned_ok } => maintain::verify(&file, &keys, against.as_deref(), unsigned_ok),
+        RegistryCmd::Sign { common } => {
+            maintain::sign_file(&common.file, common.key_file.as_deref(), true)
+        }
+        RegistryCmd::Verify {
+            file,
+            keys,
+            against,
+            unsigned_ok,
+        } => maintain::verify(&file, &keys, against.as_deref(), unsigned_ok),
     }
 }
 
@@ -544,15 +770,29 @@ async fn mail_cmd(config: &Config, cmd: MailCmd) -> Result<(), String> {
         print_generated_password(password);
     }
     match cmd {
-        MailCmd::Connect { url, api_key_env, admin, keep_admin_login, public_host } => {
+        MailCmd::Connect {
+            url,
+            api_key_env,
+            admin,
+            keep_admin_login,
+            public_host,
+        } => {
             let update = match (api_key_env, admin) {
                 (Some(var), None) => {
                     let key = std::env::var(&var).map_err(|_| format!("{var} is not set"))?;
-                    artcraft_cloud_types::MailConfigUpdate { base_url: url, auth: "bearer".into(), secret: Some(key), public_host, ..Default::default() }
+                    artcraft_cloud_types::MailConfigUpdate {
+                        base_url: url,
+                        auth: "bearer".into(),
+                        secret: Some(key),
+                        public_host,
+                        ..Default::default()
+                    }
                 }
                 (None, Some(admin)) => {
                     let mut password = String::new();
-                    std::io::stdin().read_line(&mut password).map_err(|err| err.to_string())?;
+                    std::io::stdin()
+                        .read_line(&mut password)
+                        .map_err(|err| err.to_string())?;
                     let password = password.trim_end_matches(['\r', '\n']).to_string();
                     if password.is_empty() {
                         return Err("pipe the admin password on standard input".into());
@@ -566,10 +806,20 @@ async fn mail_cmd(config: &Config, cmd: MailCmd) -> Result<(), String> {
                         public_host,
                     }
                 }
-                _ => return Err("pass --api-key-env VAR or --admin USER (password on stdin)".into()),
+                _ => {
+                    return Err("pass --api-key-env VAR or --admin USER (password on stdin)".into())
+                }
             };
             let stored = artcraft_cloud_server::mail_connect(&boot.state, update).await?;
-            println!("mail server {} stored ({})", stored.base_url, if stored.auth == "bearer" { "API key" } else { "admin login" });
+            println!(
+                "mail server {} stored ({})",
+                stored.base_url,
+                if stored.auth == "bearer" {
+                    "API key"
+                } else {
+                    "admin login"
+                }
+            );
             let test = artcraft_cloud_server::mail_test(&boot.state).await?;
             println!("{}", test.message);
             if test.ok {
@@ -597,13 +847,30 @@ fn user_cmd(config: &Config, cmd: UserCmd) -> Result<(), String> {
     }
     let db = &boot.state.db;
     match cmd {
-        UserCmd::Create { username, password, admin } => {
-            let username = artcraft_cloud_server::normalize_username(&username).map_err(|err| err.to_string())?;
-            artcraft_cloud_server::check_password_policy(&password).map_err(|err| err.to_string())?;
-            let hash = artcraft_cloud_server::hash_password(&password, config.argon_memory_kib, config.argon_time, config.argon_parallelism).map_err(|err| err.to_string())?;
+        UserCmd::Create {
+            username,
+            password,
+            admin,
+        } => {
+            let username = artcraft_cloud_server::normalize_username(&username)
+                .map_err(|err| err.to_string())?;
+            artcraft_cloud_server::check_password_policy(&password)
+                .map_err(|err| err.to_string())?;
+            let hash = artcraft_cloud_server::hash_password(
+                &password,
+                config.argon_memory_kib,
+                config.argon_time,
+                config.argon_parallelism,
+            )
+            .map_err(|err| err.to_string())?;
             let role = if admin { "admin" } else { "user" };
-            let account = db.insert_user(&username, &hash, role, &username).map_err(|err| err.to_string())?;
-            boot.state.store.ensure_home(account.id).map_err(|err| err.to_string())?;
+            let account = db
+                .insert_user(&username, &hash, role, &username)
+                .map_err(|err| err.to_string())?;
+            boot.state
+                .store
+                .ensure_home(account.id)
+                .map_err(|err| err.to_string())?;
             println!("created {role} {username}");
         }
         UserCmd::Disable { username } => set_user_enabled(db, &username, false)?,
@@ -612,25 +879,47 @@ fn user_cmd(config: &Config, cmd: UserCmd) -> Result<(), String> {
     Ok(())
 }
 
-fn set_user_enabled(db: &artcraft_cloud_server::Db, username: &str, enabled: bool) -> Result<(), String> {
-    let username = artcraft_cloud_server::normalize_username(username).map_err(|err| err.to_string())?;
-    let account = db.user_by_username(&username).map_err(|err| err.to_string())?.ok_or_else(|| format!("no such user: {username}"))?;
-    db.set_disabled(account.id, !enabled).map_err(|err| err.to_string())?;
-    println!("{} {username}", if enabled { "enabled" } else { "disabled" });
+fn set_user_enabled(
+    db: &artcraft_cloud_server::Db,
+    username: &str,
+    enabled: bool,
+) -> Result<(), String> {
+    let username =
+        artcraft_cloud_server::normalize_username(username).map_err(|err| err.to_string())?;
+    let account = db
+        .user_by_username(&username)
+        .map_err(|err| err.to_string())?
+        .ok_or_else(|| format!("no such user: {username}"))?;
+    db.set_disabled(account.id, !enabled)
+        .map_err(|err| err.to_string())?;
+    println!(
+        "{} {username}",
+        if enabled { "enabled" } else { "disabled" }
+    );
     Ok(())
 }
 
 fn healthcheck(config: &Config) -> Result<(), String> {
     use std::io::{Read, Write};
     let addr = std::net::SocketAddr::from(([127, 0, 0, 1], config.listen.port()));
-    let mut stream = std::net::TcpStream::connect_timeout(&addr, std::time::Duration::from_secs(3)).map_err(|err| err.to_string())?;
-    stream.set_read_timeout(Some(std::time::Duration::from_secs(3))).ok();
-    stream.write_all(b"GET /healthz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n").map_err(|err| err.to_string())?;
+    let mut stream = std::net::TcpStream::connect_timeout(&addr, std::time::Duration::from_secs(3))
+        .map_err(|err| err.to_string())?;
+    stream
+        .set_read_timeout(Some(std::time::Duration::from_secs(3)))
+        .ok();
+    stream
+        .write_all(b"GET /readyz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n")
+        .map_err(|err| err.to_string())?;
     let mut buf = String::new();
-    stream.read_to_string(&mut buf).map_err(|err| err.to_string())?;
+    stream
+        .read_to_string(&mut buf)
+        .map_err(|err| err.to_string())?;
     if buf.starts_with("HTTP/1.1 200") || buf.starts_with("HTTP/1.0 200") {
         Ok(())
     } else {
-        Err(format!("unhealthy: {}", buf.lines().next().unwrap_or("no response")))
+        Err(format!(
+            "unhealthy: {}",
+            buf.lines().next().unwrap_or("no response")
+        ))
     }
 }

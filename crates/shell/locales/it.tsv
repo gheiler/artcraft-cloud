@@ -536,6 +536,9 @@ Tick “continue anyway” below if you still want to save.	Seleziona “Continu
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Spunti «Memorizza questa password nel mio portachiavi» se vuole salvarla. La cartella compare poi in Posizioni nella barra laterale del Finder.
 To mount with davfs2:	Per montare con davfs2:
 Toggle sidebar	Mostra o nascondi la barra laterale
+Open menu	Apri il menu
+Close menu	Chiudi il menu
+More actions for {name}	Altre azioni per {name}
 Too many tries. Wait a few minutes and try again.	Troppi tentativi. Attendi qualche minuto e riprova.
 Transfers	Trasferimenti
 Trash	Cestino
@@ -650,3 +653,42 @@ serial {serial}	seriale {serial}
 {size} in the trash	{size} nel cestino
 {size} used	{size} usati
 {when} by {who}	{when} da {who}
+Access key	Chiave di accesso
+Add a storage	Aggiungi uno spazio di archiviazione
+Address buckets in the path (path-style); leave out for most providers	Indirizza i bucket nel percorso (path-style); lasciare disattivato per la maggior parte dei provider
+Bucket	Bucket
+Built in	Incorporato
+Configured storages	Spazi di archiviazione configurati
+Default	Predefinito
+Edit	Modifica
+Edit storage	Modifica lo spazio di archiviazione
+Enabled: people may put files here	Attivo: le persone possono salvare file qui
+Endpoint	Endpoint (indirizzo del servizio)
+Everyone	Tutti
+Everyone may use this storage	Tutti possono usare questo spazio di archiviazione
+Hetzner bucket	Bucket Hetzner
+Leave out to keep the saved key	Lascia vuoto per conservare la chiave salvata
+New people start here (their home storage)	Le nuove persone partono da qui (il loro spazio personale)
+Not available	Non disponibile
+Prefix (optional)	Prefisso (facoltativo)
+Region (optional)	Regione (facoltativa)
+Remove storage	Rimuovi lo spazio di archiviazione
+Remove {name}?	Rimuovere {name}?
+S3 bucket	Bucket S3
+Secret key	Chiave segreta
+Storages	Spazi di archiviazione
+Test	Prova
+The bucket did not answer: {message}	Il bucket non ha risposto: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Lo spazio di archiviazione e ogni file in esso contenuto vengono eliminati per sempre. Le persone che lo usavano tornano al disco del server. L'operazione non può essere annullata.
+The storage did not answer	Lo spazio di archiviazione non ha risposto
+The storage was added.	Lo spazio di archiviazione è stato aggiunto.
+The storage was saved.	Lo spazio di archiviazione è stato salvato.
+This server's disk	Disco di questo server
+This server's disk ({free} free)	Disco di questo server ({free} liberi)
+Where	Dove
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Dove sono conservati i file. Il disco del server è incorporato; i bucket si aggiungono qui e si usano da Drive senza SSH. Rimuovere uno spazio di archiviazione rimuove anche i suoi file.
+Who may use it	Chi può usarlo
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	problema di archiviazione
+{n} people	{n} persone

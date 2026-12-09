@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Zaznacz poniżej „
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Zaznacz „Remember this password in my keychain”, jeśli chcesz je zapisać. Folder pojawi się wtedy w Locations na pasku bocznym Findera.
 To mount with davfs2:	Aby zamontować przez davfs2:
 Toggle sidebar	Przełącz panel boczny
+Open menu	Otwórz menu
+Close menu	Zamknij menu
+More actions for {name}	Więcej akcji dla {name}
 Too many tries. Wait a few minutes and try again.	Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.
 Transfers	Transfery
 Trash	Kosz
@@ -650,3 +653,42 @@ Zip file	Plik zip
 {size} in the trash	{size} w koszu
 {size} used	{size} używane
 {when} by {who}	{when}, {who}
+Access key	Klucz dostępu
+Add a storage	Dodaj magazyn
+Address buckets in the path (path-style); leave out for most providers	Adresuj buckety w ścieżce (path-style); dla większości dostawców pozostaw wyłączone
+Bucket	Bucket
+Built in	Wbudowany
+Configured storages	Skonfigurowane magazyny
+Default	Domyślny
+Edit	Edytuj
+Edit storage	Edytuj magazyn
+Enabled: people may put files here	Włączone: osoby mogą tu zapisywać pliki
+Endpoint	Punkt końcowy
+Everyone	Wszyscy
+Everyone may use this storage	Wszyscy mogą korzystać z tego magazynu
+Hetzner bucket	Bucket Hetzner
+Leave out to keep the saved key	Pozostaw puste, aby zachować zapisany klucz
+New people start here (their home storage)	Nowe osoby zaczynają tutaj (ich magazyn domowy)
+Not available	Niedostępny
+Prefix (optional)	Prefiks (opcjonalny)
+Region (optional)	Region (opcjonalny)
+Remove storage	Usuń magazyn
+Remove {name}?	Usunąć {name}?
+S3 bucket	Bucket S3
+Secret key	Klucz tajny
+Storages	Magazyny
+Test	Testuj
+The bucket did not answer: {message}	Bucket nie odpowiedział: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Magazyn i każdy plik w nim zostają trwale usunięte. Osoby, które go używały, wracają na dysk serwera. Tego nie można cofnąć.
+The storage did not answer	Magazyn nie odpowiedział
+The storage was added.	Magazyn został dodany.
+The storage was saved.	Magazyn został zapisany.
+This server's disk	Dysk tego serwera
+This server's disk ({free} free)	Dysk tego serwera ({free} wolne)
+Where	Gdzie
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Gdzie są przechowywane pliki. Dysk serwera jest wbudowany; buckety dodaje się tutaj i używa z Drive bez SSH. Usunięcie magazynu usuwa też jego pliki.
+Who may use it	Kto może z niego korzystać
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	problem z magazynem
+{n} people	{n} osób

@@ -18,6 +18,13 @@ Screenshots go to `shots/` (`OUT=` to change). A run passes when every line look
 `errors []` is printed: page errors, native `alert`/`confirm`/`prompt` dialogs and console errors
 are collected there.
 
+## mobile.js
+
+The phone layout at 390 (dark and light) and 768 and the desktop at 1440: no sideways scroll on any
+page, the drawer menu, one overflow menu per file row, icon-only app chips, compact app cards, the
+add-person form and the sandbox isolation table. Same server as `ui-check.js`, plus a file named
+`Meeting-notes.docx` and a second person. Screenshots go to `$OUT`; `ALL OK` ends a passing run.
+
 ## files.js
 
 My files: drops of files and folders (real CDP drag events), the folder picker, upload progress and

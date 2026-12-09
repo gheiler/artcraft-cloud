@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Отметнете �
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Отбележете „Remember this password in my keychain“, ако искате да се запази. Тогава папката се появява под Locations в страничната лента на Finder.
 To mount with davfs2:	За монтиране с davfs2:
 Toggle sidebar	Превключване на страничната лента
+Open menu	Отваряне на менюто
+Close menu	Затваряне на менюто
+More actions for {name}	Още действия за {name}
 Too many tries. Wait a few minutes and try again.	Твърде много опити. Изчакайте няколко минути и опитайте отново.
 Transfers	Прехвърляния
 Trash	Кошче
@@ -650,3 +653,42 @@ Zip file	Zip файл
 {size} in the trash	{size} в кошчето
 {size} used	{size} използвани
 {when} by {who}	{when} от {who}
+Access key	Ключ за достъп
+Add a storage	Добавяне на хранилище
+Address buckets in the path (path-style); leave out for most providers	Обръщане на bucketите в пътя (path-style); оставете изключено за повечето доставчици
+Bucket	Bucket
+Built in	Вграден
+Configured storages	Настроени хранилища
+Default	По подразбиране
+Edit	Редактиране
+Edit storage	Редактиране на хранилище
+Enabled: people may put files here	Включено: хората могат да записват файлове тук
+Endpoint	Крайна точка (endpoint)
+Everyone	Всички
+Everyone may use this storage	Всички могат да използват това хранилище
+Hetzner bucket	Bucket в Hetzner
+Leave out to keep the saved key	Оставете празно, за да запазите записания ключ
+New people start here (their home storage)	Новите хора започват оттук (тяхното основно хранилище)
+Not available	Недостъпно
+Prefix (optional)	Префикс (по желание)
+Region (optional)	Регион (по желание)
+Remove storage	Премахване на хранилище
+Remove {name}?	Премахване на {name}?
+S3 bucket	S3 bucket
+Secret key	Таен ключ
+Storages	Хранилища
+Test	Тестване
+The bucket did not answer: {message}	Bucketът не отговори: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Хранилището и всеки файл в него се изтриват завинаги. Хората, които са го използвали, се връщат към диска на сървъра. Това не може да бъде отменено.
+The storage did not answer	Хранилището не отговори
+The storage was added.	Хранилището беше добавено.
+The storage was saved.	Хранилището беше запазено.
+This server's disk	Дискът на този сървър
+This server's disk ({free} free)	Дискът на този сървър ({free} свободно)
+Where	Къде
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Къде се съхраняват файловете. Дискът на сървъра е вграден; bucketите се добавят тук и се използват от Drive без SSH. Премахването на хранилище премахва и файловете му.
+Who may use it	Кой може да го използва
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	проблем с хранилището
+{n} people	{n} души

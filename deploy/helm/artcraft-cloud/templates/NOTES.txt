@@ -3,7 +3,7 @@ artcraftCloud is starting. The first start downloads the ArtCraft apps (about 55
 {{- if not (or .Values.admin.password .Values.admin.existingSecret) }}
 
 The admin password was generated; read it once from the log:
-  kubectl logs -n {{ .Release.Namespace }} deploy/{{ include "artcraft-cloud.fullname" . }} | grep -A2 "admin password"
+  kubectl logs -n {{ .Release.Namespace }} deploy/{{ include "artcraft-cloud.fullname" . }} | grep -A2 "first admin account"
 {{- end }}
 
 {{- if .Values.ingress.enabled }}

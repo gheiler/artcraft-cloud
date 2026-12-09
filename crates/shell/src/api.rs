@@ -172,8 +172,17 @@ pub async fn logout() -> Result<(), String> {
     }
 }
 
-pub async fn list_dir(path: &str) -> Result<DirListing, String> {
-    get_json(&format!("/api/files?path={}", enc(path))).await
+pub async fn list_dir(path: &str, storage: Option<i64>) -> Result<DirListing, String> {
+    let mut url = format!("/api/files?path={}", enc(path));
+    if let Some(id) = storage {
+        url.push_str(&format!("&storage={id}"));
+    }
+    get_json(&url).await
+}
+
+/// The storages the signed-in person may use.
+pub async fn storages() -> Result<Vec<artcraft_cloud_types::StorageSummary>, String> {
+    get_json("/api/storages").await
 }
 
 pub async fn apps() -> Result<Vec<AppStatus>, String> {

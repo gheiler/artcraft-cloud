@@ -536,6 +536,9 @@ Tick “continue anyway” below if you still want to save.	Aktivieren Sie unten
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	„Dieses Passwort im Schlüsselbund merken“ ankreuzen, wenn es gespeichert werden soll. Der Ordner erscheint dann unter Orte in der Finder-Seitenleiste.
 To mount with davfs2:	Einbinden mit davfs2:
 Toggle sidebar	Seitenleiste ein-/ausblenden
+Open menu	Menü öffnen
+Close menu	Menü schließen
+More actions for {name}	Weitere Aktionen für {name}
 Too many tries. Wait a few minutes and try again.	Zu viele Versuche. Warten Sie ein paar Minuten und versuchen Sie es erneut.
 Transfers	Übertragungen
 Trash	Papierkorb
@@ -650,3 +653,42 @@ serial {serial}	Seriennummer {serial}
 {size} in the trash	{size} im Papierkorb
 {size} used	{size} belegt
 {when} by {who}	{when} von {who}
+Access key	Zugriffsschlüssel
+Add a storage	Speicher hinzufügen
+Address buckets in the path (path-style); leave out for most providers	Buckets in der Adresse ansprechen (Path-Style); für die meisten Anbieter ausgeschaltet lassen
+Bucket	Bucket
+Built in	Eingebaut
+Configured storages	Konfigurierte Speicher
+Default	Standard
+Edit	Bearbeiten
+Edit storage	Speicher bearbeiten
+Enabled: people may put files here	Aktiviert: Personen dürfen Dateien hier ablegen
+Endpoint	Endpunkt
+Everyone	Alle
+Everyone may use this storage	Alle dürfen diesen Speicher benutzen
+Hetzner bucket	Hetzner-Bucket
+Leave out to keep the saved key	Frei lassen, um den gespeicherten Schlüssel zu behalten
+New people start here (their home storage)	Neue Personen starten hier (ihr Heimspeicher)
+Not available	Nicht verfügbar
+Prefix (optional)	Präfix (optional)
+Region (optional)	Region (optional)
+Remove storage	Speicher entfernen
+Remove {name}?	{name} entfernen?
+S3 bucket	S3-Bucket
+Secret key	Geheimschlüssel
+Storages	Speicher
+Test	Testen
+The bucket did not answer: {message}	Der Bucket hat nicht geantwortet: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Der Speicher und jede Datei darin werden endgültig gelöscht. Personen, die ihn benutzt haben, fallen auf die Festplatte des Servers zurück. Das kann nicht rückgängig gemacht werden.
+The storage did not answer	Der Speicher hat nicht geantwortet
+The storage was added.	Der Speicher wurde hinzugefügt.
+The storage was saved.	Der Speicher wurde gespeichert.
+This server's disk	Festplatte dieses Servers
+This server's disk ({free} free)	Festplatte dieses Servers ({free} frei)
+Where	Wo
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Wo Dateien liegen. Die Festplatte des Servers ist eingebaut; Buckets werden hier hinzugefügt und ohne SSH aus der Drive benutzt. Wird ein Speicher entfernt, werden auch seine Dateien entfernt.
+Who may use it	Wer ihn benutzen darf
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	Speicherproblem
+{n} people	{n} Personen

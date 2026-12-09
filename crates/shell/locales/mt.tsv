@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Immarka “Kompli xo
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Immarka “Remember this password in my keychain” jekk tixtieq li tinħażen. Il-folder imbagħad jidher taħt Locations fil-bar tal-ġenb ta' Finder.
 To mount with davfs2:	Biex timmonta b'davfs2:
 Toggle sidebar	Ibdel il-bar tal-ġenb
+Open menu	Iftaħ il-menu
+Close menu	Agħlaq il-menu
+More actions for {name}	Iktar azzjonijiet għal {name}
 Too many tries. Wait a few minutes and try again.	Wisq tentattivi. Stenna ftit minuti u erġa’ pprova.
 Transfers	Trasferimenti
 Trash	Skart
@@ -650,3 +653,42 @@ Zip file	Fajl zip
 {size} in the trash	{size} fl-iskart
 {size} used	{size} użati
 {when} by {who}	{when} minn {who}
+Access key	Ċavetta ta' aċċess
+Add a storage	Żid ħażna
+Address buckets in the path (path-style); leave out for most providers	Indirizza l-buckets fit-triq (path-style); ħalliha mitfija għall-biċċa l-kbira tal-provduturi
+Bucket	Bucket
+Built in	Integrat
+Configured storages	Ħażniet ikkonfigurati
+Default	Standard
+Edit	Editja
+Edit storage	Editja l-ħażna
+Enabled: people may put files here	Attiva: in-nies jistgħu jpoġġu files hawn
+Endpoint	Endpoint
+Everyone	Kulħadd
+Everyone may use this storage	Kulħadd jista' juża din il-ħażna
+Hetzner bucket	Bucket ta' Hetzner
+Leave out to keep the saved key	Ħalliha vojta biex tinżamm iċ-ċavetta salvata
+New people start here (their home storage)	In-nies ġodda jibdew hawn (il-ħażna tagħhom)
+Not available	Mhux disponibbli
+Prefix (optional)	Prefiss (mhux obbligatorju)
+Region (optional)	Reġjun (mhux obbligatorju)
+Remove storage	Neħħi l-ħażna
+Remove {name}?	Tneħħi {name}?
+S3 bucket	Bucket S3
+Secret key	Ċavetta sigrieta
+Storages	Ħżenijiet
+Test	Ipprova
+The bucket did not answer: {message}	Il-bucket ma wieġebx: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Il-ħażna u kull file fiha jitneħħew għal dejjem. Dawk li kienu jutilizawha jerġgħu għad-diska tas-server. Dan ma jistax jinqaleb.
+The storage did not answer	Il-ħażna ma wieġebx
+The storage was added.	Il-ħażna żdiedet.
+The storage was saved.	Il-ħażna ġiet salvata.
+This server's disk	Id-diska ta' dan is-server
+This server's disk ({free} free)	Id-diska ta' dan is-server ({free} vojt)
+Where	Fejn
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Fejn jinżammu l-files. Id-diska tas-server hija integrata; il-buckets jiġu miżjuda hawn u jintużaw minn Drive bla SSH. Tneħħija ta' ħażna tneħħi anki l-files tagħha.
+Who may use it	Min jista' jużaha
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	problema mal-ħażna
+{n} people	{n} nies

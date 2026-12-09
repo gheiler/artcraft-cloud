@@ -1,7 +1,7 @@
+use artcraft_cloud_types::{ErrorBody, TypeConflict};
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use axum::Json;
-use artcraft_cloud_types::{ErrorBody, TypeConflict};
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -11,8 +11,8 @@ pub enum Error {
     Exists,
     #[error("etag conflict")]
     Conflict { etag: String },
-    #[error("forbidden")]
-    Forbidden,
+    #[error("forbidden: {0}")]
+    Forbidden(String),
     #[error("invalid path")]
     BadPath,
     #[error("{0}")]
@@ -39,11 +39,28 @@ pub struct ApiError {
 
 impl ApiError {
     pub fn new(status: StatusCode, message: impl Into<String>) -> Self {
-        Self { status, message: message.into(), etag: None, code: None, conflicts: Vec::new() }
+        Self {
+            status,
+            message: message.into(),
+            etag: None,
+            code: None,
+            conflicts: Vec::new(),
+        }
     }
 
-    pub fn with_conflicts(status: StatusCode, message: impl Into<String>, code: &str, conflicts: Vec<TypeConflict>) -> Self {
-        Self { status, message: message.into(), etag: None, code: Some(code.into()), conflicts }
+    pub fn with_conflicts(
+        status: StatusCode,
+        message: impl Into<String>,
+        code: &str,
+        conflicts: Vec<TypeConflict>,
+    ) -> Self {
+        Self {
+            status,
+            message: message.into(),
+            etag: None,
+            code: Some(code.into()),
+            conflicts,
+        }
     }
 
     pub fn unauthorized() -> Self {
@@ -63,7 +80,7 @@ impl From<Error> for ApiError {
                 code: None,
                 conflicts: Vec::new(),
             },
-            Error::Forbidden => Self::new(StatusCode::FORBIDDEN, "forbidden"),
+            Error::Forbidden(message) => Self::new(StatusCode::FORBIDDEN, message),
             Error::BadPath => Self::new(StatusCode::BAD_REQUEST, "invalid path"),
             Error::Invalid(message) => Self::new(StatusCode::BAD_REQUEST, message),
             Error::TooLarge => Self::new(StatusCode::PAYLOAD_TOO_LARGE, "file is too large"),
@@ -84,7 +101,12 @@ impl From<Error> for ApiError {
 impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
         let status = self.status;
-        let body = Json(ErrorBody { error: self.message, etag: self.etag, code: self.code, conflicts: self.conflicts });
+        let body = Json(ErrorBody {
+            error: self.message,
+            etag: self.etag,
+            code: self.code,
+            conflicts: self.conflicts,
+        });
         (status, body).into_response()
     }
 }

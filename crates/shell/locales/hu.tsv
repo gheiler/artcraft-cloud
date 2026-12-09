@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Jelöld be lent a �
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Jelöld be a „Remember this password in my keychain” négyzetet, ha el szeretnéd menteni. A mappa ezután a Finder oldalsávjában a Locations alatt jelenik meg.
 To mount with davfs2:	Csatolás davfs2-vel:
 Toggle sidebar	Oldalsáv váltása
+Open menu	Menü megnyitása
+Close menu	Menü bezárása
+More actions for {name}	További műveletek: {name}
 Too many tries. Wait a few minutes and try again.	Túl sok próbálkozás. Várj néhány percet, és próbáld újra.
 Transfers	Átvitelek
 Trash	Kuka
@@ -650,3 +653,42 @@ Zip file	Zip-fájl
 {size} in the trash	{size} a kukában
 {size} used	{size} használatban
 {when} by {who}	{when}, {who}
+Access key	Hozzáférési kulcs
+Add a storage	Tároló hozzáadása
+Address buckets in the path (path-style); leave out for most providers	Bucketek címzése az útvonalban (path-style); a legtöbb szolgáltatónál hagyja kikapcsolva
+Bucket	Bucket
+Built in	Beépített
+Configured storages	Beállított tárolók
+Default	Alapértelmezett
+Edit	Szerkesztés
+Edit storage	Tároló szerkesztése
+Enabled: people may put files here	Bekapcsolva: az emberek ide menthetnek fájlokat
+Endpoint	Végpont
+Everyone	Mindenki
+Everyone may use this storage	Mindenki használhatja ezt a tárolót
+Hetzner bucket	Hetzner-bucket
+Leave out to keep the saved key	Hagyja üresen a mentett kulcs megtartásához
+New people start here (their home storage)	Az új emberek itt kezdenek (az otthoni tárolójuk)
+Not available	Nem elérhető
+Prefix (optional)	Előtag (nem kötelező)
+Region (optional)	Régió (nem kötelező)
+Remove storage	Tároló eltávolítása
+Remove {name}?	Eltávolítja: {name}?
+S3 bucket	S3-bucket
+Secret key	Titkos kulcs
+Storages	Tárolók
+Test	Teszt
+The bucket did not answer: {message}	A bucket nem válaszolt: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	A tároló és minden benne lévő fájl véglegesen törlődik. Aki használta, visszakerül a kiszolgáló lemezére. Ez nem vonható vissza.
+The storage did not answer	A tároló nem válaszolt
+The storage was added.	A tároló hozzáadva.
+The storage was saved.	A tároló mentve.
+This server's disk	Ezen kiszolgáló lemeze
+This server's disk ({free} free)	Ezen kiszolgáló lemeze ({free} szabad)
+Where	Hol
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Hol vannak a fájlok. A kiszolgáló lemeze beépített; a bucketeket itt lehet hozzáadni, és SSH nélkül használhatók a Drive-ból. Egy tároló eltávolítása a fájljait is eltávolítja.
+Who may use it	Ki használhatja
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	tárolóprobléma
+{n} people	{n} ember

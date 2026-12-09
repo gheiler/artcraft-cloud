@@ -550,6 +550,9 @@ Tick “continue anyway” below if you still want to save.	Označite „Svejedn
 Tick “Remember this password in my keychain” if you would like it saved. The folder then appears under Locations in the Finder sidebar.	Označi „Remember this password in my keychain” ako želiš da se spremi. Mapa se tada pojavljuje pod Locations u bočnoj traci Findera.
 To mount with davfs2:	Za montiranje s davfs2:
 Toggle sidebar	Prikaži/sakrij bočnu traku
+Open menu	Otvori izbornik
+Close menu	Zatvori izbornik
+More actions for {name}	Više radnji za {name}
 Too many tries. Wait a few minutes and try again.	Previše pokušaja. Pričekajte nekoliko minuta i pokušajte ponovno.
 Transfers	Prijenosi
 Trash	Smeće
@@ -650,3 +653,42 @@ Zip file	Zip datoteka
 {size} in the trash	{size} u smeću
 {size} used	{size} iskorišćeno
 {when} by {who}	{when}, {who}
+Access key	Pristupni ključ
+Add a storage	Dodaj pohranu
+Address buckets in the path (path-style); leave out for most providers	Adresiraj buckete u putanji (path-style); za većinu pružatelja ostavi isključeno
+Bucket	Bucket
+Built in	Ugrađeno
+Configured storages	Konfigurirane pohrane
+Default	Zadano
+Edit	Uredi
+Edit storage	Uredi pohranu
+Enabled: people may put files here	Omogućeno: osobe smiju ovdje spremati datoteke
+Endpoint	Krajnja točka (endpoint)
+Everyone	Svi
+Everyone may use this storage	Svi smiju koristiti ovu pohranu
+Hetzner bucket	Hetznerov bucket
+Leave out to keep the saved key	Ostavite prazno da zadržite spremljeni ključ
+New people start here (their home storage)	Nove osobe počinju ovdje (njihova glavna pohrana)
+Not available	Nedostupno
+Prefix (optional)	Prefiks (neobavezno)
+Region (optional)	Regija (neobavezno)
+Remove storage	Ukloni pohranu
+Remove {name}?	Ukloniti {name}?
+S3 bucket	S3 bucket
+Secret key	Tajni ključ
+Storages	Pohrane
+Test	Testiraj
+The bucket did not answer: {message}	Bucket nije odgovorio: {message}
+The storage and every file in it are deleted for good. The people who used it fall back to the server's disk. This cannot be undone.	Pohrana i sve datoteke u njoj trajno se brišu. Osobe koje su je koristile vraćaju se na disk poslužitelja. To se ne može poništiti.
+The storage did not answer	Pohrana nije odgovorila
+The storage was added.	Pohrana je dodana.
+The storage was saved.	Pohrana je spremljena.
+This server's disk	Disk ovog poslužitelja
+This server's disk ({free} free)	Disk ovog poslužitelja ({free} slobodno)
+Where	Gdje
+Where files are kept. The server's disk is built in; buckets are added here and used from Drive without SSH. Removing a storage removes its files.	Gdje se čuvaju datoteke. Disk poslužitelja je ugrađen; buckete se dodaje ovdje i koristi iz Drivea bez SSH. Uklanjanje pohrane uklanja i njezine datoteke.
+Who may use it	Tko smije koristiti
+my-bucket	my-bucket
+s3.example.eu	s3.example.eu
+storage problem	problem s pohranom
+{n} people	{n} osoba

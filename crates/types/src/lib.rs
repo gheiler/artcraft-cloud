@@ -29,7 +29,10 @@ pub fn normalize_isolation_name(value: &str) -> Option<&'static str> {
 
 /// Sandboxed iframe or separate domain: not the shell's origin.
 pub fn isolation_is_isolated(mode: &str) -> bool {
-    matches!(normalize_isolation_name(mode), Some(ISOLATION_SANDBOX | ISOLATION_DOMAIN))
+    matches!(
+        normalize_isolation_name(mode),
+        Some(ISOLATION_SANDBOX | ISOLATION_DOMAIN)
+    )
 }
 
 /// A Crafting App as the shell keeps it: built from `/api/catalog` (the registry's apps that are
@@ -84,10 +87,14 @@ impl CraftApp {
 /// suffix is preferred (the default handler).
 pub fn app_for_name_in<'a>(apps: &'a [CraftApp], name: &str) -> Option<&'a CraftApp> {
     let ext = extension_of(name)?.to_ascii_lowercase();
-    if let Some(app) = apps.iter().find(|app| app.defaults.iter().any(|candidate| *candidate == ext)) {
+    if let Some(app) = apps
+        .iter()
+        .find(|app| app.defaults.iter().any(|candidate| *candidate == ext))
+    {
         return Some(app);
     }
-    apps.iter().find(|app| app.extensions.iter().any(|candidate| *candidate == ext))
+    apps.iter()
+        .find(|app| app.extensions.iter().any(|candidate| *candidate == ext))
 }
 
 pub fn extension_of(name: &str) -> Option<&str> {
@@ -106,7 +113,11 @@ pub fn conflict_copy_name(name: &str, n: u32) -> String {
         Some((stem, ext)) if !stem.is_empty() && !ext.is_empty() => (stem, Some(ext)),
         _ => (base, None),
     };
-    let label = if n <= 1 { "copy".to_string() } else { format!("copy {n}") };
+    let label = if n <= 1 {
+        "copy".to_string()
+    } else {
+        format!("copy {n}")
+    };
     match ext {
         Some(ext) => format!("{stem} ({label}).{ext}"),
         None => format!("{stem} ({label})"),
@@ -115,7 +126,12 @@ pub fn conflict_copy_name(name: &str, n: u32) -> String {
 
 /// The revision prefix of an etag minted as `{rev}-{random hex}`.
 pub fn rev_from_etag(etag: &str) -> i64 {
-    etag.trim().trim_matches('"').split('-').next().and_then(|s| s.parse().ok()).unwrap_or(0)
+    etag.trim()
+        .trim_matches('"')
+        .split('-')
+        .next()
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(0)
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -148,6 +164,12 @@ pub struct User {
     /// Origin isolated apps are served from (`ARTCRAFT_APPS_URL`), when configured.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub apps_origin: Option<String>,
+    /// The storage id used for this person's default "My files" drive.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub home_storage_id: Option<i64>,
+    /// Storages this person is permitted to access (admins see all in People).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub storage_ids: Vec<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -178,6 +200,11 @@ pub struct CreateUserRequest {
     /// Create the mailbox on the mail server when the address's domain is served there.
     #[serde(default)]
     pub create_mailbox: bool,
+    /// Optional explicit storage permissions; empty grants the default storage.
+    #[serde(default)]
+    pub storage_ids: Option<Vec<i64>>,
+    #[serde(default)]
+    pub home_storage_id: Option<i64>,
 }
 
 /// `GET /api/mail/config` (super admin): the mail server connection, without its secret.
@@ -347,6 +374,116 @@ pub struct PasswordChanged {
     pub error: Option<String>,
 }
 
+/// Where files are kept (the legacy rclone mount; the readiness check reports on it).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct StorageInfo {
+    /// `local` (the server's disk) or `s3` (a bucket mounted with rclone).
+    pub kind: String,
+    /// Where the bucket is (`endpoint / bucket`), never a key.
+    #[serde(default)]
+    pub label: Option<String>,
+    /// False when files cannot go where they should, for example the bucket is no longer mounted.
+    pub ok: bool,
+    #[serde(default)]
+    pub problem: Option<String>,
+    /// The mount's file system type, for example `fuse.rclone`.
+    #[serde(default)]
+    pub fs_type: Option<String>,
+    /// Free room on the disk. Empty for a bucket, which has no limit the server could trust.
+    #[serde(default)]
+    pub free_bytes: Option<u64>,
+}
+
+/// A configured storage backend visible to a permitted signed-in user (`GET /api/storages`).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct StorageSummary {
+    pub id: i64,
+    pub name: String,
+    /// `local` or `s3`.
+    pub kind: String,
+    /// User-friendly location (e.g. `Server disk` or `fsn1.your-objectstorage.com/my-bucket`), never keys.
+    pub label: String,
+    pub is_home: bool,
+    #[serde(default)]
+    pub available: Option<u64>,
+    #[serde(default)]
+    pub problem: Option<String>,
+}
+
+/// Full storage configuration for admins (`GET /api/admin/storages`), never exposing secrets.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct AdminStorage {
+    pub id: i64,
+    pub name: String,
+    pub kind: String,
+    pub endpoint: String,
+    pub region: String,
+    pub bucket: String,
+    pub prefix: String,
+    pub path_style: bool,
+    pub has_keys: bool,
+    pub is_default: bool,
+    pub enabled: bool,
+    pub builtin: bool,
+    pub ok: bool,
+    #[serde(default)]
+    pub problem: Option<String>,
+    #[serde(default)]
+    pub free_bytes: Option<u64>,
+    #[serde(default)]
+    pub user_ids: Vec<i64>,
+}
+
+/// `POST /api/admin/storages`, `PUT /api/admin/storages/{id}`, and `POST /api/admin/storages/test`.
+/// Every field defaults: the test endpoint takes `{}` (or just the keys) to check what is saved;
+/// the save endpoints still ask for a name themselves.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct SaveStorageRequest {
+    #[serde(default)]
+    pub name: String,
+    #[serde(default)]
+    pub endpoint: String,
+    #[serde(default)]
+    pub region: String,
+    #[serde(default)]
+    pub bucket: String,
+    #[serde(default)]
+    pub prefix: String,
+    #[serde(default)]
+    pub access_key_id: String,
+    #[serde(default)]
+    pub secret_access_key: String,
+    #[serde(default = "default_true")]
+    pub path_style: bool,
+    #[serde(default = "default_true")]
+    pub enabled: bool,
+    #[serde(default)]
+    pub is_default: bool,
+    #[serde(default)]
+    pub user_ids: Vec<i64>,
+    #[serde(default)]
+    pub grant_all: bool,
+}
+
+fn default_true() -> bool {
+    true
+}
+
+/// `POST /api/admin/storages/{id}/test` and `POST /api/admin/storages/test`.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct StorageTestResponse {
+    pub ok: bool,
+    pub message: String,
+}
+
+/// `PUT /api/users/{id}/storages`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct SetUserStorages {
+    pub storage_ids: Vec<i64>,
+    #[serde(default)]
+    pub home_storage_id: Option<i64>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct FileEntry {
     pub name: String,
@@ -358,6 +495,10 @@ pub struct FileEntry {
     /// Monotonic revision from which `etag` is minted (`{rev}-…`).
     #[serde(default)]
     pub rev: i64,
+    #[serde(default)]
+    pub storage_id: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storage_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -367,6 +508,14 @@ pub struct DirListing {
     /// Paths of the entries the person starred (My files only).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub starred: Vec<String>,
+    #[serde(default)]
+    pub storage_id: i64,
+    #[serde(default)]
+    pub storage_name: String,
+    #[serde(default)]
+    pub storage_kind: String,
+    #[serde(default)]
+    pub storage_label: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -378,17 +527,23 @@ pub struct WriteResult {
     /// Monotonic revision from which `etag` is minted (`{rev}-…`).
     #[serde(default)]
     pub rev: i64,
+    #[serde(default)]
+    pub storage_id: i64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PathBody {
     pub path: String,
+    #[serde(default)]
+    pub storage_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RenameBody {
     pub path: String,
     pub name: String,
+    #[serde(default)]
+    pub storage_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -396,6 +551,10 @@ pub struct TransferBody {
     pub from: String,
     pub to_dir: String,
     pub name: Option<String>,
+    #[serde(default)]
+    pub storage_id: Option<i64>,
+    #[serde(default)]
+    pub to_storage_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -409,6 +568,10 @@ pub struct TrashEntry {
     /// When the cleanup job removes it for good (seconds); 0 when the trash is never emptied by itself.
     #[serde(default)]
     pub expires_at: i64,
+    #[serde(default)]
+    pub storage_id: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storage_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -425,6 +588,8 @@ pub struct CreateShareRequest {
     /// Name of a group to share with (instead of `grantee`).
     #[serde(default)]
     pub group: Option<String>,
+    #[serde(default)]
+    pub storage_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -442,6 +607,10 @@ pub struct Share {
     /// Set when the share is with a group rather than one person.
     #[serde(default)]
     pub group: Option<String>,
+    #[serde(default)]
+    pub storage_id: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storage_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -896,7 +1065,8 @@ mod tests {
     use super::*;
 
     fn snapshot() -> registry::Registry {
-        serde_json::from_str(include_str!("../../../registry/apps.json")).expect("registry/apps.json parses")
+        serde_json::from_str(include_str!("../../../registry/apps.json"))
+            .expect("registry/apps.json parses")
     }
 
     #[test]
@@ -911,7 +1081,11 @@ mod tests {
                 assert!(seen.insert(ext.clone()), "{ext} is claimed twice");
                 assert_eq!(ext, &ext.to_ascii_lowercase());
             }
-            assert!(app.target("0.1.0").is_some(), "{} has an installable version", app.id);
+            assert!(
+                app.target("0.1.0").is_some(),
+                "{} has an installable version",
+                app.id
+            );
         }
     }
 
@@ -951,7 +1125,10 @@ mod tests {
     #[test]
     fn conflict_names_keep_the_extension() {
         assert_eq!(conflict_copy_name("Report.docx", 1), "Report (copy).docx");
-        assert_eq!(conflict_copy_name("dir/Report.docx", 2), "Report (copy 2).docx");
+        assert_eq!(
+            conflict_copy_name("dir/Report.docx", 2),
+            "Report (copy 2).docx"
+        );
         assert_eq!(conflict_copy_name("README", 1), "README (copy)");
     }
 }

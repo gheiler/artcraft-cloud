@@ -20,13 +20,17 @@ use crate::ui::ui;
 /// My files is on screen and nothing (a dialog, a document) is in front of it.
 fn accepts_drops() -> bool {
     let ui = ui();
-    ui.user.get_untracked().is_some() && matches!(ui.route.get_untracked(), Route::Files(_)) && ui.modal.get_untracked().is_none()
+    ui.user.get_untracked().is_some()
+        && matches!(ui.route.get_untracked(), Route::Files(_))
+        && ui.modal.get_untracked().is_none()
 }
 
 fn carries_files(event: &web_sys::DragEvent) -> bool {
-    event
-        .data_transfer()
-        .is_some_and(|dt| dt.types().iter().any(|t| t.as_string().as_deref() == Some("Files")))
+    event.data_transfer().is_some_and(|dt| {
+        dt.types()
+            .iter()
+            .any(|t| t.as_string().as_deref() == Some("Files"))
+    })
 }
 
 pub fn install() {
@@ -95,8 +99,12 @@ pub fn install() {
             if !accepts_drops() {
                 return;
             }
-            let Route::Files(folder) = ui().route.get_untracked() else { return };
-            let Some(dt) = event.data_transfer() else { return };
+            let Route::Files(folder) = ui().route.get_untracked() else {
+                return;
+            };
+            let Some(dt) = event.data_transfer() else {
+                return;
+            };
             // The entries must be taken before the first await: the browser empties the
             // transfer once the handler returns.
             let mut entries = Vec::new();
@@ -118,7 +126,10 @@ pub fn install() {
                     if let Some(list) = plain {
                         for i in 0..list.length() {
                             if let Some(file) = list.item(i) {
-                                found.files.push(UploadItem { dir: String::new(), file });
+                                found.files.push(UploadItem {
+                                    dir: String::new(),
+                                    file,
+                                });
                             }
                         }
                     }
@@ -140,32 +151,42 @@ fn install_keys() {
     let Some(window) = web_sys::window() else {
         return;
     };
-    let on_key = Closure::<dyn FnMut(web_sys::KeyboardEvent)>::new(move |event: web_sys::KeyboardEvent| {
-        let ui = ui();
-        if !matches!(ui.route.get_untracked(), Route::Files(_)) || ui.modal.get_untracked().is_some() {
-            return;
-        }
-        let typing = event
-            .target()
-            .and_then(|t| t.dyn_into::<web_sys::HtmlElement>().ok())
-            .is_some_and(|el| {
-                let is_text_input = el
-                    .dyn_ref::<web_sys::HtmlInputElement>()
-                    .is_some_and(|input| !matches!(input.type_().as_str(), "checkbox" | "radio" | "button" | "file"));
-                is_text_input || matches!(el.tag_name().as_str(), "TEXTAREA" | "SELECT") || el.is_content_editable()
-            });
-        if typing {
-            return;
-        }
-        match event.key().as_str() {
-            "a" | "A" if event.ctrl_key() || event.meta_key() => {
-                event.prevent_default();
-                files().select_all();
+    let on_key =
+        Closure::<dyn FnMut(web_sys::KeyboardEvent)>::new(move |event: web_sys::KeyboardEvent| {
+            let ui = ui();
+            if !matches!(ui.route.get_untracked(), Route::Files(_))
+                || ui.modal.get_untracked().is_some()
+            {
+                return;
             }
-            "Escape" => files().clear_selection(),
-            _ => {}
-        }
-    });
+            let typing = event
+                .target()
+                .and_then(|t| t.dyn_into::<web_sys::HtmlElement>().ok())
+                .is_some_and(|el| {
+                    let is_text_input =
+                        el.dyn_ref::<web_sys::HtmlInputElement>()
+                            .is_some_and(|input| {
+                                !matches!(
+                                    input.type_().as_str(),
+                                    "checkbox" | "radio" | "button" | "file"
+                                )
+                            });
+                    is_text_input
+                        || matches!(el.tag_name().as_str(), "TEXTAREA" | "SELECT")
+                        || el.is_content_editable()
+                });
+            if typing {
+                return;
+            }
+            match event.key().as_str() {
+                "a" | "A" if event.ctrl_key() || event.meta_key() => {
+                    event.prevent_default();
+                    files().select_all();
+                }
+                "Escape" => files().clear_selection(),
+                _ => {}
+            }
+        });
     let _ = window.add_event_listener_with_callback("keydown", on_key.as_ref().unchecked_ref());
     on_key.forget();
 }
@@ -188,8 +209,14 @@ pub fn upload_picked_folder(list: web_sys::FileList, base: String) {
     let mut found = Found::default();
     for i in 0..list.length() {
         let Some(file) = list.item(i) else { continue };
-        let relative = js_sys::Reflect::get(&file, &"webkitRelativePath".into()).ok().and_then(|v| v.as_string()).unwrap_or_default();
-        found.files.push(UploadItem { dir: folder_of(&relative), file });
+        let relative = js_sys::Reflect::get(&file, &"webkitRelativePath".into())
+            .ok()
+            .and_then(|v| v.as_string())
+            .unwrap_or_default();
+        found.files.push(UploadItem {
+            dir: folder_of(&relative),
+            file,
+        });
     }
     start(base, found);
 }
@@ -199,14 +226,23 @@ pub fn upload_picked_files(list: web_sys::FileList, base: String) {
     let mut found = Found::default();
     for i in 0..list.length() {
         if let Some(file) = list.item(i) {
-            found.files.push(UploadItem { dir: String::new(), file });
+            found.files.push(UploadItem {
+                dir: String::new(),
+                file,
+            });
         }
     }
     start(base, found);
 }
 
 fn js_text(err: JsValue) -> String {
-    err.as_string().or_else(|| js_sys::Reflect::get(&err, &"message".into()).ok().and_then(|m| m.as_string())).unwrap_or_else(|| "could not read the dropped item".into())
+    err.as_string()
+        .or_else(|| {
+            js_sys::Reflect::get(&err, &"message".into())
+                .ok()
+                .and_then(|m| m.as_string())
+        })
+        .unwrap_or_else(|| "could not read the dropped item".into())
 }
 
 /// A callback-style entry call as a promise.
@@ -221,7 +257,11 @@ fn promise_of(call: impl FnOnce(&js_sys::Function, &js_sys::Function)) -> js_sys
 
 /// Walk a dropped file or folder, collecting its files and folders (`dir` is the folder it is
 /// in, below the one the files go to).
-async fn walk(entry: web_sys::FileSystemEntry, dir: String, found: &mut Found) -> Result<(), String> {
+async fn walk(
+    entry: web_sys::FileSystemEntry,
+    dir: String,
+    found: &mut Found,
+) -> Result<(), String> {
     // A very deep drop cannot blow the stack: folders are walked one after the other.
     let mut pending = vec![(entry, dir)];
     while let Some((entry, dir)) = pending.pop() {
@@ -230,7 +270,10 @@ async fn walk(entry: web_sys::FileSystemEntry, dir: String, found: &mut Found) -
             let promise = promise_of(|ok, err| {
                 file_entry.file_with_callback_and_callback(ok, err);
             });
-            let file: web_sys::File = JsFuture::from(promise).await.map_err(js_text)?.unchecked_into();
+            let file: web_sys::File = JsFuture::from(promise)
+                .await
+                .map_err(js_text)?
+                .unchecked_into();
             found.files.push(UploadItem { dir, file });
         } else if entry.is_directory() {
             let here = join_path(&dir, &entry.name());
@@ -242,7 +285,10 @@ async fn walk(entry: web_sys::FileSystemEntry, dir: String, found: &mut Found) -
                 let promise = promise_of(|ok, err| {
                     let _ = reader.read_entries_with_callback_and_callback(ok, err);
                 });
-                let batch: js_sys::Array = JsFuture::from(promise).await.map_err(js_text)?.unchecked_into();
+                let batch: js_sys::Array = JsFuture::from(promise)
+                    .await
+                    .map_err(js_text)?
+                    .unchecked_into();
                 if batch.length() == 0 {
                     break;
                 }

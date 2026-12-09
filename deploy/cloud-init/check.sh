@@ -23,6 +23,12 @@ compose = yaml.safe_load(files["/opt/artcraft/compose.yaml"])
 assert {"artcraft-cloud", "caddy", "stalwart"} <= set(compose["services"]), "compose services"
 assert compose["services"]["stalwart"]["profiles"] == ["mail"]
 assert doc["runcmd"] == [["bash", "/opt/artcraft/install.sh"]]
+# Buckets live in the app (Storages page): no rclone service, no mount, no keys anywhere.
+assert "storage" not in compose["services"], "no storage container expected"
+server = compose["services"]["artcraft-cloud"]
+assert "cap_add" not in server and server["cap_drop"] == ["ALL"], server
+for body in files.values():
+    assert "ARTCRAFT_S3" not in body and "rclone" not in body, "leftover S3-mount bits"
 os.makedirs(os.path.join(out, "root"))
 for path, body in files.items():
     with open(os.path.join(out, "root", os.path.basename(path)), "w") as f:
@@ -45,7 +51,7 @@ else
 fi
 
 mkdir -p "$work/bin"
-for cmd in docker ufw systemctl chown; do
+for cmd in docker ufw systemctl chown flock; do
   printf '#!/bin/sh\necho "%s $*" >> "%s/calls"\n' "$cmd" "$work" > "$work/bin/$cmd"
 done
 printf '#!/bin/sh\necho "1.1.1.1 via 203.0.113.1 dev eth0 src 203.0.113.10 uid 0"\n' > "$work/bin/ip"
@@ -74,7 +80,7 @@ grep -q '^systemctl enable --now artcraft-update.path' "$work/calls"
 grep -q '"kind":"compose"' "$work/root/data/updates/updater.json"
 
 # 2. Domain, ACME mail, fixed password and mail on.
-sed -i -e 's/^ARTCRAFT_DOMAIN=.*/ARTCRAFT_DOMAIN=cloud.example.eu/' \
+sed -i.bak -e 's/^ARTCRAFT_DOMAIN=.*/ARTCRAFT_DOMAIN=cloud.example.eu/' \
   -e 's/^ARTCRAFT_ACME_EMAIL=.*/ARTCRAFT_ACME_EMAIL=me@example.eu/' \
   -e 's/^ARTCRAFT_ADMIN_PASSWORD=.*/ARTCRAFT_ADMIN_PASSWORD=Secret123/' \
   -e 's/^ARTCRAFT_MAIL=.*/ARTCRAFT_MAIL=1/' "$work/root/.env.orig"
@@ -180,7 +186,7 @@ PY
 # Stalwart's administrator was renamed so artcraftCloud's admin can have admin@<domain>.
 [ -e "$work/renamed" ]
 grep -qx 'user: mailadmin@cloud.example.eu' "$work/mail-admin"
-[ "$(stat -c %a "$work/mail-admin")" = 600 ]
+[ "$(stat -c %a "$work/mail-admin" 2> /dev/null || stat -f %Lp "$work/mail-admin")" = 600 ]
 grep -qx 'Gen3rated' "$work/stdin"
 grep -q 'mail connect --url http://stalwart:8080 --admin mailadmin@cloud.example.eu --public-host mail.cloud.example.eu' "$work/calls"
 grep -q 'compose --profile mail up -d stalwart' "$work/calls"
@@ -206,6 +212,7 @@ esac
 exit 0
 SH
 printf '#!/bin/sh\nexit 0\n' > "$u/bin/chown"
+printf '#!/bin/sh\nexit 0\n' > "$u/bin/flock"
 chmod +x "$u/bin/"*
 update() { # update [restore_backup]: one request, one run of update.sh
   printf 'ARTCRAFT_DOMAIN=cloud.example.eu\nARTCRAFT_IMAGE=ghcr.io/gheiler/artcraft-cloud:0.3.0\n' > "$u/root/.env"
@@ -242,5 +249,13 @@ grep -qx 'docker compose stop artcraft-cloud' "$u/calls"
 : > "$u/calls"
 env PATH="$u/bin:$PATH" ARTCRAFT_ROOT="$u/root" ARTCRAFT_UPDATE_LOG="$u/log" bash "$u/root/update.sh"
 [ ! -s "$u/calls" ]
+# 5. Storage: buckets are added in the app (Storages), never in .env. An extra files folder on
+#    the host passes through to the container untouched.
+sed -i.bak 's|^ARTCRAFT_STORAGE_DIR=.*|ARTCRAFT_STORAGE_DIR=/srv/bigdisk|' "$work/root/.env.orig"
+run
+grep -qx 'ARTCRAFT_STORAGE_DIR=/srv/bigdisk' "$work/root/.env"
+# compose.yaml passes the value through to the container; Docker Compose resolves it from .env.
+grep -qF 'ARTCRAFT_STORAGE_DIR: ${ARTCRAFT_STORAGE_DIR:-}' "$work/root/compose.yaml"
+rm -f "$work/root/.env.orig.bak"
 
 echo "cloud-init recipe OK"

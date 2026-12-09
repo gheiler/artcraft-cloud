@@ -11,8 +11,8 @@ use crate::dropzone;
 use crate::editor::{file_name, parent_folder, Launch, SaveKind};
 use crate::files::{files, size_label};
 use crate::icons::{app_icon, icon, Icon};
-use crate::transfer;
 use crate::route::Route;
+use crate::transfer;
 use crate::ui::{ui, Modal};
 
 /// Which app a file belongs to for its icon and the filter. LightCraft backups are zips with a
@@ -55,13 +55,17 @@ pub fn Drive() -> impl IntoView {
         current
     });
     Effect::new(move |_| {
-        let present: std::collections::BTreeSet<String> = entries.with(|list| list.iter().map(|e| e.path.clone()).collect());
-        state.selected.update(|set| set.retain(|p| present.contains(p)));
+        let present: std::collections::BTreeSet<String> =
+            entries.with(|list| list.iter().map(|e| e.path.clone()).collect());
+        state
+            .selected
+            .update(|set| set.retain(|p| present.contains(p)));
     });
 
     Effect::new(move |_| {
         ui.tick.get();
         let current = ui.route.get();
+        crate::storage::current().track();
         if current.is_doc() {
             return;
         }
@@ -89,6 +93,7 @@ pub fn Drive() -> impl IntoView {
             <header class="toolbar">
                 <Crumbs />
                 <div class="tools">
+                    <crate::storage::StoragePicker />
                     <Show when=move || busy.get()><span class="spinner" aria-label=t("Loading")></span></Show>
                     <Show when=move || matches!(ui.route.get(), Route::Files(_))>
                         <label class="button">
@@ -178,6 +183,7 @@ fn Crumbs() -> impl IntoView {
             Route::Starred => (t("Starred"), Route::Starred, String::new(), None),
             Route::Trash => (t("Trash"), Route::Trash, String::new(), None),
             Route::People => (t("People"), Route::People, String::new(), None),
+            Route::Storages => (t("Storages"), Route::Storages, String::new(), None),
             Route::Settings => (t("Settings"), Route::Settings, String::new(), None),
             Route::Public(_) => (t("Shared link"), route.clone(), String::new(), None),
             _ => (
@@ -267,8 +273,9 @@ fn Filters(entries: RwSignal<Vec<FileEntry>>, filter: RwSignal<Option<String>>) 
             <button type="button" class="chip" class:on=move || filter.get().is_none() on:click=move |_| filter.set(None)>{t("All")}</button>
             {move || present().into_iter().map(|(id, title)| view! {
                 <button type="button" class="chip" class:on=move || filter.get().as_deref() == Some(id)
+                    title=title aria-label=title aria-pressed=move || (filter.get().as_deref() == Some(id)).to_string()
                     on:click=move |_| filter.set(if filter.get_untracked().as_deref() == Some(id) { None } else { Some(id.to_string()) })>
-                    {app_icon(id, "chip-icon")}{title}
+                    {app_icon(id, "chip-icon")}<span class="chip-label">{title}</span>
                 </button>
             }).collect_view()}
         </div>
@@ -293,8 +300,10 @@ async fn load(
     }
     match route {
         Route::Files(path) => {
-            let listing = api::list_dir(&path).await?;
-            let _ = files().starred.try_set(listing.starred.into_iter().collect());
+            let listing = api::list_dir(&path, crate::storage::current().get_untracked()).await?;
+            let _ = files()
+                .starred
+                .try_set(listing.starred.into_iter().collect());
             let _ = entries.try_set(sorted(listing.entries));
             let _ = permission.try_set("edit".into());
             let _ = needs_password.try_set(false);
@@ -342,14 +351,29 @@ async fn load(
                     etag: String::new(),
                     modified: 0,
                     rev: 0,
+                    storage_id: 0,
+                    storage_name: None,
                 });
             }
             let _ = entries.try_set(list);
         }
         Route::Recent | Route::Starred => {
-            let list = if route == Route::Recent { api::recent().await? } else { api::starred().await? };
+            let list = if route == Route::Recent {
+                api::recent().await?
+            } else {
+                api::starred().await?
+            };
             // The stars of the whole drive, so every row shows its own.
-            let stars = if route == Route::Recent { api::starred().await.map(|l| l.into_iter().map(|e| e.path).collect()).unwrap_or_default() } else { list.iter().map(|e| e.path.clone()).collect::<std::collections::BTreeSet<_>>() };
+            let stars = if route == Route::Recent {
+                api::starred()
+                    .await
+                    .map(|l| l.into_iter().map(|e| e.path).collect())
+                    .unwrap_or_default()
+            } else {
+                list.iter()
+                    .map(|e| e.path.clone())
+                    .collect::<std::collections::BTreeSet<_>>()
+            };
             let _ = files().starred.try_set(stars);
             // Recent keeps the server's order (newest first); Starred is folders then names.
             let _ = entries.try_set(list);
@@ -364,6 +388,7 @@ async fn load(
             let _ = trash.try_set(api::trash().await?);
         }
         Route::People
+        | Route::Storages
         | Route::Apps
         | Route::Updates
         | Route::Mail
@@ -412,7 +437,12 @@ fn FileTable(
     });
     let selectable = move || ui.route.with(Route::lists_my_files);
     let all_selected = move || {
-        state.visible.with(|rows| !rows.is_empty() && state.selected.with(|set| rows.iter().all(|p| set.contains(p))))
+        state.visible.with(|rows| {
+            !rows.is_empty()
+                && state
+                    .selected
+                    .with(|set| rows.iter().all(|p| set.contains(p)))
+        })
     };
     let some_selected = move || state.selected.with(|set| !set.is_empty());
     let colspan = || 4;
@@ -422,7 +452,7 @@ fn FileTable(
         _ => None,
     };
     view! {
-        <table class="file-table" class:selectable=selectable>
+        <table class="file-table files-table" class:selectable=selectable>
             <thead><tr>
                 <th class="name-col">
                     <Show when=selectable>
@@ -468,15 +498,25 @@ pub fn run_bulk(op: &'static str, paths: Vec<String>, to_dir: Option<String>) {
     let ui = ui();
     wasm_bindgen_futures::spawn_local(async move {
         let total = paths.len();
-        let body = serde_json::json!({"op": op, "paths": paths, "to_dir": to_dir});
-        match api::json::<artcraft_cloud_types::files::BulkResult>("POST", "/api/files/bulk", &body).await {
+        let body = serde_json::json!({"op": op, "paths": paths, "to_dir": to_dir, "storage_id": crate::storage::current().get_untracked()});
+        match api::json::<artcraft_cloud_types::files::BulkResult>("POST", "/api/files/bulk", &body)
+            .await
+        {
             Ok(result) => {
-                let failed: std::collections::BTreeSet<&str> = result.failed.iter().map(|f| f.path.as_str()).collect();
-                files().selected.update(|set| set.retain(|p| failed.contains(p.as_str())));
+                let failed: std::collections::BTreeSet<&str> =
+                    result.failed.iter().map(|f| f.path.as_str()).collect();
+                files()
+                    .selected
+                    .update(|set| set.retain(|p| failed.contains(p.as_str())));
                 if let Some(first) = result.failed.first() {
                     ui.say(tf(
                         "{done} done, {failed} failed: {name}: {error}",
-                        &[("done", &result.done.to_string()), ("failed", &result.failed.len().to_string()), ("name", &file_name(&first.path)), ("error", &first.error)],
+                        &[
+                            ("done", &result.done.to_string()),
+                            ("failed", &result.failed.len().to_string()),
+                            ("name", &file_name(&first.path)),
+                            ("error", &first.error),
+                        ],
                     ));
                 } else {
                     let n = total.to_string();
@@ -505,8 +545,20 @@ fn BulkBar(entries: RwSignal<Vec<FileEntry>>) -> impl IntoView {
     let state = files();
     let count = move || state.selected.with(|set| set.len());
     let any = move || count() > 0;
-    let paths = move || state.selected.get_untracked().into_iter().collect::<Vec<_>>();
-    let all_starred = move || state.starred.with(|stars| state.selected.with(|set| !set.is_empty() && set.iter().all(|p| stars.contains(p))));
+    let paths = move || {
+        state
+            .selected
+            .get_untracked()
+            .into_iter()
+            .collect::<Vec<_>>()
+    };
+    let all_starred = move || {
+        state.starred.with(|stars| {
+            state
+                .selected
+                .with(|set| !set.is_empty() && set.iter().all(|p| stars.contains(p)))
+        })
+    };
     view! {
         <Show when=any>
             <div class="bulk-bar" role="toolbar" aria-label=t("Selected items")>
@@ -526,7 +578,7 @@ fn BulkBar(entries: RwSignal<Vec<FileEntry>>) -> impl IntoView {
                             None
                         };
                         match single {
-                            Some(size) => transfer::download_file(api::home_content(&picked[0]), names[0].clone(), size),
+                            Some(size) => transfer::download_file(crate::storage::with_storage(&api::home_content(&picked[0])), names[0].clone(), size),
                             None => transfer::download_zip(dir, names),
                         }
                     }
@@ -558,18 +610,23 @@ fn RowCheck(path: String, name: String) -> impl IntoView {
 }
 
 /// Download one file, or a folder as a zip.
+fn download_entry(path: &str, name: &str, is_dir: bool, size: u64) {
+    if is_dir {
+        transfer::download_zip(parent_folder(path), vec![name.to_string()]);
+    } else {
+        transfer::download_file(
+            download_href(&ui().route.get_untracked(), path),
+            name.to_string(),
+            size as f64,
+        );
+    }
+}
+
 #[component]
 fn RowDownload(path: String, name: String, is_dir: bool, size: u64) -> impl IntoView {
-    let ui = ui();
     let label = tf("Download {name}", &[("name", &name)]);
     view! {
-        <button type="button" class="icon-button" title=t("Download") aria-label=label on:click=move |_| {
-            if is_dir {
-                transfer::download_zip(parent_folder(&path), vec![name.clone()]);
-            } else {
-                transfer::download_file(download_href(&ui.route.get_untracked(), &path), name.clone(), size as f64);
-            }
-        }>{icon(Icon::Download)}</button>
+        <button type="button" class="icon-button" title=t("Download") aria-label=label on:click=move |_| download_entry(&path, &name, is_dir, size)>{icon(Icon::Download)}</button>
     }
 }
 
@@ -602,29 +659,14 @@ fn FileRow(entry: FileEntry, permission: RwSignal<String>) -> impl IntoView {
     } = entry.clone();
     let app = if is_dir { None } else { app_of_name(&name) };
     let opened = entry.clone();
-    // `permission` belongs to the drive, which may be gone by the time a route change reaches
-    // this row: read it with try_get.
-    let can_edit = move || {
-        ui.route.with(Route::lists_my_files)
-            && permission.try_get().is_some_and(|p| p != "view")
-    };
-    let is_home = move || ui.route.with(Route::lists_my_files);
+    let (_, is_home) = row_rights(permission);
     // Recent and Starred mix folders: say where each row lives.
     let in_library = move || matches!(ui.route.get(), Route::Recent | Route::Starred);
     let folder = parent_folder(&path);
     let state = files();
     let row_path = path.clone();
     let is_selected = move || state.selected.with(|set| set.contains(&row_path));
-    let p = path.clone();
-    let action = move |modal: fn(String) -> Modal| {
-        let path = p.clone();
-        move |_| ui.open_modal(modal(path.clone()))
-    };
-    let share_path = path.clone();
-    let open_with_path = path.clone();
     let (check_path, check_name) = (path.clone(), name.clone());
-    let (dl_path, dl_name) = (path.clone(), name.clone());
-    let (star_path, star_name) = (path.clone(), name.clone());
     view! {
         <tr class="row" class:selected=is_selected>
             <td class="name-col"><div class="name-cell">
@@ -649,33 +691,221 @@ fn FileRow(entry: FileEntry, permission: RwSignal<String>) -> impl IntoView {
             <td class="muted">{format_date(modified)}</td>
             <td class="muted">{if is_dir { "—".to_string() } else { format_size(size) }}</td>
             <td class="row-actions">
-                <Show when=move || !is_dir || is_home()>
-                    <RowDownload path=dl_path.clone() name=dl_name.clone() is_dir=is_dir size=size />
-                </Show>
-                <Show when=is_home>
-                    <RowStar path=star_path.clone() name=star_name.clone() />
-                </Show>
-                <Show when=move || !is_dir && (is_home() || matches!(ui.route.get(), Route::Share(_, _)))>
-                    <button type="button" class="icon-button" title=t("Open with…") aria-label=t("Open with") on:click={
-                        let path = open_with_path.clone();
-                        move |_| {
-                            let share = match ui.route.get_untracked() { Route::Share(id, _) => Some(id), _ => None };
-                            ui.open_modal(Modal::OpenWith { path: path.clone(), share });
-                        }
-                    }>{icon(Icon::OpenWith)}</button>
-                </Show>
-                <Show when=can_edit>
-                    <button type="button" class="icon-button" title=t("Share") aria-label=t("Share") on:click={
-                        let path = share_path.clone();
-                        move |_| ui.open_modal(Modal::Share { path: path.clone(), is_dir })
-                    }>{icon(Icon::Share)}</button>
-                    <button type="button" class="icon-button" title=t("Rename") aria-label=t("Rename") on:click=action(|path| Modal::Rename { path })>{icon(Icon::Rename)}</button>
-                    <button type="button" class="icon-button" title=t("Move") aria-label=t("Move") on:click=action(|path| Modal::Transfer { path, copy: false })>{icon(Icon::Move)}</button>
-                    <button type="button" class="icon-button" title=t("Copy") aria-label=t("Copy") on:click=action(|path| Modal::Transfer { path, copy: true })>{icon(Icon::Copy)}</button>
-                    <button type="button" class="icon-button danger" title=t("Move to trash") aria-label=t("Move to trash") on:click=action(|path| Modal::Trash { path })>{icon(Icon::Trash)}</button>
+                <Show when=move || ui.mobile.get() fallback={
+                    let (path, name) = (path.clone(), name.clone());
+                    move || view! { <RowActions path=path.clone() name=name.clone() is_dir=is_dir size=size permission=permission /> }
+                }>
+                    <RowMenu path=path.clone() name=name.clone() is_dir=is_dir size=size permission=permission />
                 </Show>
             </td>
         </tr>
+    }
+}
+
+/// The row's actions as icon buttons: the desktop layout.
+#[component]
+fn RowActions(
+    path: String,
+    name: String,
+    is_dir: bool,
+    size: u64,
+    permission: RwSignal<String>,
+) -> impl IntoView {
+    let ui = ui();
+    let (can_edit, is_home) = row_rights(permission);
+    let share_path = path.clone();
+    let open_with_path = path.clone();
+    let (dl_path, dl_name) = (path.clone(), name.clone());
+    let (star_path, star_name) = (path.clone(), name.clone());
+    let p = path.clone();
+    let action = move |modal: fn(String) -> Modal| {
+        let path = p.clone();
+        move |_| ui.open_modal(modal(path.clone()))
+    };
+    view! {
+        <Show when=move || !is_dir || is_home()>
+            <RowDownload path=dl_path.clone() name=dl_name.clone() is_dir=is_dir size=size />
+        </Show>
+        <Show when=is_home>
+            <RowStar path=star_path.clone() name=star_name.clone() />
+        </Show>
+        <Show when=move || !is_dir && (is_home() || matches!(ui.route.get(), Route::Share(_, _)))>
+            <button type="button" class="icon-button" title=t("Open with…") aria-label=t("Open with") on:click={
+                let path = open_with_path.clone();
+                move |_| {
+                    let share = match ui.route.get_untracked() { Route::Share(id, _) => Some(id), _ => None };
+                    ui.open_modal(Modal::OpenWith { path: path.clone(), share });
+                }
+            }>{icon(Icon::OpenWith)}</button>
+        </Show>
+        <Show when=can_edit>
+            <button type="button" class="icon-button" title=t("Share") aria-label=t("Share") on:click={
+                let path = share_path.clone();
+                move |_| ui.open_modal(Modal::Share { path: path.clone(), is_dir })
+            }>{icon(Icon::Share)}</button>
+            <button type="button" class="icon-button" title=t("Rename") aria-label=t("Rename") on:click=action(|path| Modal::Rename { path })>{icon(Icon::Rename)}</button>
+            <button type="button" class="icon-button" title=t("Move") aria-label=t("Move") on:click=action(|path| Modal::Transfer { path, copy: false })>{icon(Icon::Move)}</button>
+            <button type="button" class="icon-button" title=t("Copy") aria-label=t("Copy") on:click=action(|path| Modal::Transfer { path, copy: true })>{icon(Icon::Copy)}</button>
+            <button type="button" class="icon-button danger" title=t("Move to trash") aria-label=t("Move to trash") on:click=action(|path| Modal::Trash { path })>{icon(Icon::Trash)}</button>
+        </Show>
+    }
+}
+
+/// What the viewer may do with a row: (edit, in their own files).
+fn row_rights(
+    permission: RwSignal<String>,
+) -> (impl Fn() -> bool + Copy, impl Fn() -> bool + Copy) {
+    let ui = ui();
+    // `permission` belongs to the drive, which may be gone by the time a route change reaches
+    // this row: read it with try_get.
+    let can_edit = move || {
+        matches!(ui.route.get(), Route::Files(_))
+            && permission.try_get().is_some_and(|p| p != "view")
+    };
+    let is_home = move || matches!(ui.route.get(), Route::Files(_));
+    (can_edit, is_home)
+}
+
+/// One menu entry of the phone layout; choosing it closes the menu first.
+fn menu_item(glyph: Icon, label: String, danger: bool, run: impl Fn() + 'static) -> impl IntoView {
+    view! {
+        <button type="button" role="menuitem" class="menu-item" class:danger=danger on:click=move |_| {
+            ui().row_menu.set(None);
+            run();
+        }>{icon(glyph)}<span>{label}</span></button>
+    }
+}
+
+/// The row's actions behind one "more" button: the phone layout.
+#[component]
+fn RowMenu(
+    path: String,
+    name: String,
+    is_dir: bool,
+    size: u64,
+    permission: RwSignal<String>,
+) -> impl IntoView {
+    let ui = ui();
+    let state = files();
+    let (can_edit, is_home) = row_rights(permission);
+    let up = RwSignal::new(false);
+    let open = {
+        let path = path.clone();
+        Memo::new(move |_| {
+            ui.row_menu
+                .with(|open| open.as_deref() == Some(path.as_str()))
+        })
+    };
+    let toggle = {
+        let path = path.clone();
+        move |ev: web_sys::MouseEvent| {
+            if open.get() {
+                ui.row_menu.set(None);
+                return;
+            }
+            // Open upwards when the menu would run off the bottom of the window.
+            let room = ev
+                .current_target()
+                .and_then(|t| t.dyn_into::<web_sys::Element>().ok())
+                .zip(web_sys::window().and_then(|w| w.inner_height().ok()?.as_f64()))
+                .map(|(button, height)| height - button.get_bounding_client_rect().bottom());
+            up.set(room.is_some_and(|room| room < 340.0));
+            ui.row_menu.set(Some(path.clone()));
+        }
+    };
+    let label = tf("More actions for {name}", &[("name", &name)]);
+    let (menu_path, menu_name) = (path.clone(), name.clone());
+    let items = move || {
+        let (path, name) = (menu_path.clone(), menu_name.clone());
+        let mut entries = Vec::new();
+        if !is_dir || is_home() {
+            let (path, name) = (path.clone(), name.clone());
+            entries.push(
+                menu_item(
+                    Icon::Download,
+                    t("Download").to_string(),
+                    false,
+                    move || download_entry(&path, &name, is_dir, size),
+                )
+                .into_any(),
+            );
+        }
+        if is_home() {
+            let path = path.clone();
+            let starred = state.starred.with_untracked(|set| set.contains(&path));
+            entries.push(
+                menu_item(
+                    Icon::Star,
+                    if starred { t("Remove star") } else { t("Star") }.to_string(),
+                    false,
+                    move || {
+                        run_bulk(
+                            if starred { "unstar" } else { "star" },
+                            vec![path.clone()],
+                            None,
+                        )
+                    },
+                )
+                .into_any(),
+            );
+        }
+        if !is_dir && (is_home() || matches!(ui.route.get_untracked(), Route::Share(_, _))) {
+            let path = path.clone();
+            entries.push(
+                menu_item(
+                    Icon::OpenWith,
+                    t("Open with…").to_string(),
+                    false,
+                    move || {
+                        let share = match ui.route.get_untracked() {
+                            Route::Share(id, _) => Some(id),
+                            _ => None,
+                        };
+                        ui.open_modal(Modal::OpenWith {
+                            path: path.clone(),
+                            share,
+                        });
+                    },
+                )
+                .into_any(),
+            );
+        }
+        if can_edit() {
+            let modal =
+                |label: &str, glyph: Icon, danger: bool, make: fn(String, bool) -> Modal| {
+                    let path = path.clone();
+                    menu_item(glyph, label.to_string(), danger, move || {
+                        ui.open_modal(make(path.clone(), is_dir))
+                    })
+                    .into_any()
+                };
+            entries.push(modal(t("Share"), Icon::Share, false, |path, is_dir| {
+                Modal::Share { path, is_dir }
+            }));
+            entries.push(modal(t("Rename"), Icon::Rename, false, |path, _| {
+                Modal::Rename { path }
+            }));
+            entries.push(modal(t("Move"), Icon::Move, false, |path, _| {
+                Modal::Transfer { path, copy: false }
+            }));
+            entries.push(modal(t("Copy"), Icon::Copy, false, |path, _| {
+                Modal::Transfer { path, copy: true }
+            }));
+            entries.push(modal(t("Move to trash"), Icon::Trash, true, |path, _| {
+                Modal::Trash { path }
+            }));
+        }
+        entries
+    };
+    view! {
+        <div class="row-menu-wrap">
+            <button type="button" class="icon-button" aria-haspopup="menu" aria-expanded=move || open.get().to_string()
+                title=t("Actions") aria-label=label on:click=toggle>{icon(Icon::More)}</button>
+            {move || open.get().then(|| view! {
+                <div class="menu-scrim" on:click=move |_| ui.row_menu.set(None)></div>
+                <div class="row-menu" class:up=move || up.get() role="menu" aria-label=t("Actions")>{items()}</div>
+            })}
+        </div>
     }
 }
 
@@ -740,7 +970,12 @@ pub fn open_file(kind: SaveKind, path: String, name: String, app: Option<String>
             && matches!(kind, SaveKind::Home)
             && chosen.as_deref().is_none_or(|id| id == "lightcraft")
         {
-            if let Ok(found) = api::file_kind(&path).await {
+            if let Ok(found) = api::file_kind(&crate::storage::with_storage(&format!(
+                "/api/files/kind?path={}",
+                api::enc(&path)
+            )))
+            .await
+            {
                 if found.app.as_deref() == Some("lightcraft") {
                     chosen = Some("lightcraft".into());
                 }
@@ -775,7 +1010,7 @@ pub fn open_file(kind: SaveKind, path: String, name: String, app: Option<String>
         // A LightCraft backup is restored through LightCraft's own menu, not opened as a photo.
         let restore = app_id == "lightcraft" && is_zip;
         let url = match &kind {
-            SaveKind::Home => api::home_content(&path),
+            SaveKind::Home => crate::storage::with_storage(&api::home_content(&path)),
             SaveKind::Share(id) => api::share_content(*id, &path),
             SaveKind::Public(token) => api::public_content(token, &path),
         };
@@ -818,7 +1053,9 @@ pub fn open_file(kind: SaveKind, path: String, name: String, app: Option<String>
 
 fn download_href(route: &Route, path: &str) -> String {
     match route {
-        Route::Files(_) | Route::Recent | Route::Starred => api::home_content(path),
+        Route::Files(_) | Route::Recent | Route::Starred => {
+            crate::storage::with_storage(&api::home_content(path))
+        }
         Route::Share(id, _) => api::share_content(*id, path),
         Route::Public(token) => api::public_content(token, path),
         _ => "#".into(),
@@ -913,7 +1150,15 @@ fn TrashList(rows: RwSignal<Vec<TrashEntry>>) -> impl IntoView {
     let ui = ui();
     // What the cleanup job does, from the first row (every row carries the same window).
     let retention = move || {
-        rows.with(|list| list.first().map(|row| if row.expires_at == 0 { 0 } else { (row.expires_at - row.deleted_at) / 86_400 }))
+        rows.with(|list| {
+            list.first().map(|row| {
+                if row.expires_at == 0 {
+                    0
+                } else {
+                    (row.expires_at - row.deleted_at) / 86_400
+                }
+            })
+        })
     };
     view! {
         <section class="card">
