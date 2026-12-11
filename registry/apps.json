@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "serial": 31,
-  "issued": 1796915613,
-  "expires": 1807283613,
+  "issued": 1797005752,
+  "expires": 1807373752,
   "apps": [
     {
       "id": "wordcraft",
@@ -523,7 +523,7 @@
           "XV6WRgW06/mGhZCHhFVKMIEZDmLevQduZPLSj/UW5zI="
         ]
       },
-      "recommended": "0.17.0",
+      "recommended": "0.17.1",
       "versions": [
         {
           "version": "0.15.0",
@@ -544,11 +544,11 @@
           "status": "ok"
         },
         {
-          "version": "0.17.0",
-          "tag": "v0.17.0",
-          "asset": "mailcraft-web-0.17.0.zip",
-          "sha256": "ce3a31780aaa8743335382d8dd854f221476e0f261e07c5ddcc3c2b1c46fa3cc",
-          "size": 18634235,
+          "version": "0.17.1",
+          "tag": "v0.17.1",
+          "asset": "mailcraft-web-0.17.1.zip",
+          "sha256": "33e3bd54ed1d51875c5065fc0730cc914b3d83d97fa205df8deb76dc4edfb8d1",
+          "size": 18965885,
           "signed": "ed25519",
           "status": "ok"
         }
