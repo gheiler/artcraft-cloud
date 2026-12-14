@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "serial": 31,
-  "issued": 1797171572,
-  "expires": 1807539572,
+  "issued": 1797262112,
+  "expires": 1807630112,
   "apps": [
     {
       "id": "wordcraft",
@@ -350,7 +350,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.22.0",
+      "recommended": "0.23.0",
       "versions": [
         {
           "version": "0.21.1",
@@ -367,6 +367,15 @@
           "asset": "lightcraft-web-0.22.0.zip",
           "sha256": "396e1bc37c89a9066aa11ecc7362aea3842fd9c4cb85c9f8d6e1f2143cd23d28",
           "size": 79720557,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.23.0",
+          "tag": "v0.23.0",
+          "asset": "lightcraft-web-0.23.0.zip",
+          "sha256": "faacfa9880e271130ddb2fa7f732a0fa5c9a10ce9cabe1b9aa8b193b4e60ed27",
+          "size": 92318476,
           "signed": "openpgp",
           "status": "ok"
         }
@@ -523,7 +532,7 @@
           "XV6WRgW06/mGhZCHhFVKMIEZDmLevQduZPLSj/UW5zI="
         ]
       },
-      "recommended": "0.17.1",
+      "recommended": "0.16.0",
       "versions": [
         {
           "version": "0.15.0",
@@ -540,15 +549,6 @@
           "asset": "mailcraft-web-0.16.0.zip",
           "sha256": "be71f9230ac23029e5ff2c9d0d5958bec9f015b348f546c56660821954fcc4cd",
           "size": 16593852,
-          "signed": "ed25519",
-          "status": "ok"
-        },
-        {
-          "version": "0.17.1",
-          "tag": "v0.17.1",
-          "asset": "mailcraft-web-0.17.1.zip",
-          "sha256": "33e3bd54ed1d51875c5065fc0730cc914b3d83d97fa205df8deb76dc4edfb8d1",
-          "size": 18965885,
           "signed": "ed25519",
           "status": "ok"
         }
