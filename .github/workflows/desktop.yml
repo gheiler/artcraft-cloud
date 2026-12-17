@@ -1,0 +1,164 @@
+name: Desktop
+
+# artcraftCloud Desktop (crates/desktop, crates/desktop-core; docs/desktop.md) on Linux, macOS and
+# Windows: clippy, the sync engine and local server tests, and a package per system. Pull requests
+# keep the packages as workflow artifacts; the Release workflow calls this with a tag and the
+# packages are attached to that GitHub release. The server's own CI (ci.yml) and its Docker image
+# never build these crates.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Attach the packages to this existing release (e.g. v0.3.2); empty: artifacts only"
+        required: false
+        default: ""
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
+      release_tag:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RELEASE_TAG: ${{ inputs.release_tag || '' }}
+
+jobs:
+  shell:
+    name: web UI (shell)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: desktop-shell
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/trunk
+          key: trunk-tools-${{ hashFiles('crates/shell/Trunk.toml') }}
+      - name: build the shell
+        run: |
+          curl -fsSL -o /tmp/trunk.tar.gz https://github.com/trunk-rs/trunk/releases/download/v0.22.2/trunk-x86_64-unknown-linux-musl.tar.gz
+          echo "4a90216d93c553f3d8b7401fce0dee588e0fb1eb1c6a379ebac81fabe820f25b  /tmp/trunk.tar.gz" | sha256sum -c -
+          sudo tar -xzf /tmp/trunk.tar.gz -C /usr/local/bin trunk
+          cd crates/shell && trunk build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shell-dist
+          path: crates/shell/dist
+          retention-days: 3
+
+  desktop:
+    name: desktop (${{ matrix.name }})
+    needs: shell
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x86_64
+            os: ubuntu-latest
+          - name: macos-arm64
+            os: macos-latest
+          - name: windows-x86_64
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: desktop-${{ matrix.name }}
+      - name: Linux packages (GTK, appindicator, xdo, D-Bus)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libgtk-3-dev libayatana-appindicator3-dev libxdo-dev libdbus-1-dev
+      - name: clippy
+        run: cargo clippy -p artcraft-cloud-desktop -p artcraft-cloud-desktop-core --all-targets --locked -- -D warnings
+      - name: test (sync engine and local server against a real in-process server)
+        run: cargo test -p artcraft-cloud-desktop-core --locked
+      - name: build
+        run: cargo build --release --locked -p artcraft-cloud-desktop
+      - uses: actions/download-artifact@v4
+        with:
+          name: shell-dist
+          path: shell-dist
+      - name: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
+          name="artcraft-cloud-desktop-${version}-${{ matrix.name }}"
+          mkdir -p dist-desktop
+          case "${{ runner.os }}" in
+            Linux)
+              mkdir -p "pkg/$name"
+              cp target/release/artcraft-cloud-desktop "pkg/$name/"
+              cp -R shell-dist "pkg/$name/shell"
+              cp docs/desktop.md LICENSE-MIT LICENSE-APACHE "pkg/$name/"
+              printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=artcraftCloud' \
+                'Comment=Sync folders with artcraftCloud, or run it on this computer' \
+                'Exec=artcraft-cloud-desktop' 'Icon=folder-remote' 'Categories=Network;FileTransfer;' \
+                > "pkg/$name/artcraft-cloud-desktop.desktop"
+              tar -C pkg -czf "dist-desktop/$name.tar.gz" "$name"
+              ;;
+            macOS)
+              app="pkg/artcraftCloud.app/Contents"
+              mkdir -p "$app/MacOS" "$app/Resources"
+              cp target/release/artcraft-cloud-desktop "$app/MacOS/"
+              cp -R shell-dist "$app/Resources/shell"
+              printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' \
+                '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
+                '<plist version="1.0"><dict>' \
+                '<key>CFBundleName</key><string>artcraftCloud</string>' \
+                '<key>CFBundleDisplayName</key><string>artcraftCloud</string>' \
+                '<key>CFBundleIdentifier</key><string>dev.artcraft.cloud.desktop</string>' \
+                '<key>CFBundleExecutable</key><string>artcraft-cloud-desktop</string>' \
+                '<key>CFBundlePackageType</key><string>APPL</string>' \
+                "<key>CFBundleShortVersionString</key><string>$version</string>" \
+                "<key>CFBundleVersion</key><string>$version</string>" \
+                '<key>LSMinimumSystemVersion</key><string>11.0</string>' \
+                '<key>NSHighResolutionCapable</key><true/>' \
+                '</dict></plist>' > "$app/Info.plist"
+              # Ad-hoc signature only (no Developer ID yet): Gatekeeper asks once (docs/desktop.md).
+              codesign --force --deep --sign - pkg/artcraftCloud.app
+              ditto -c -k --keepParent pkg/artcraftCloud.app "dist-desktop/$name.zip"
+              ;;
+            Windows)
+              mkdir -p "pkg/$name"
+              cp target/release/artcraft-cloud-desktop.exe "pkg/$name/"
+              cp -R shell-dist "pkg/$name/shell"
+              cp docs/desktop.md LICENSE-MIT LICENSE-APACHE "pkg/$name/"
+              (cd pkg && 7z a -tzip "../dist-desktop/$name.zip" "$name" >/dev/null)
+              ;;
+          esac
+          ls -la dist-desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artcraft-cloud-desktop-${{ matrix.name }}
+          path: dist-desktop/*
+          retention-days: 14
+      - name: attach to the release
+        if: env.RELEASE_TAG != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$RELEASE_TAG" dist-desktop/* --clobber -R "${{ github.repository }}"
