@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "serial": 31,
-  "issued": 1797423162,
-  "expires": 1807791162,
+  "serial": 32,
+  "issued": 1797490876,
+  "expires": 1807858876,
   "apps": [
     {
       "id": "wordcraft",
@@ -288,7 +288,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.20.0",
+      "recommended": "0.21.0",
       "versions": [
         {
           "version": "0.18.1",
@@ -314,6 +314,15 @@
           "asset": "figcraft-web-0.20.0.zip",
           "sha256": "cc35a8151ceaf5ebd8651069c8d02279d88e1f6d577175eddf48afd4b77577d8",
           "size": 13022548,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.21.0",
+          "tag": "v0.21.0",
+          "asset": "figcraft-web-0.21.0.zip",
+          "sha256": "d67f3efca648206a0c986edb2a23f1fecb8cab4ec7539682abadf1acdad20be9",
+          "size": 14905529,
           "signed": "openpgp",
           "status": "ok"
         }
