@@ -1,0 +1,37 @@
+[package]
+name = "artcraft-cloud-desktop-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+description = "artcraftCloud Desktop without its window: the two-way WebDAV sync engine, the in-process local server and the settings"
+
+# No GUI dependencies here: this crate builds and tests on a headless Linux runner with the rest of
+# the workspace. The window and the tray icon live in crates/desktop.
+
+[dependencies]
+artcraft-cloud-server = { path = "../server" }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+directories = "6"
+hex = "0.4"
+httpdate = "1"
+notify = "8"
+percent-encoding = "2"
+quick-xml = "0.37"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+rusqlite = { version = "0.34", features = ["bundled"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10"
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+url = "2"
+
+[dev-dependencies]
+artcraft-cloud-types = { path = "../types" }
+serde_json = { workspace = true }
+tempfile = "3"
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
