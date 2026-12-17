@@ -692,3 +692,6 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	krātuves problēma
 {n} people	{n} cilvēki
+No drive save	Nesaglabā Drive
+Standalone: no drive files	Patstāvīga: bez Drive failiem
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Patstāvīga lietotne: tā nevar atvērt failus no jūsu artcraftCloud Drive un nevar tos tur saglabāt. Atveriet un saglabājiet failus pašā lietotnē, izmantojot pārlūka failu dialoglodziņus un lejupielādes.

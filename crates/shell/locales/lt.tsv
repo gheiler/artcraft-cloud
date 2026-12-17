@@ -692,3 +692,6 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	saugyklos problema
 {n} people	{n} žmonių
+No drive save	Neįrašoma į Drive
+Standalone: no drive files	Savarankiška: be Drive failų
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Savarankiška programa: ji negali atverti failų iš jūsų artcraftCloud Drive ir negali jų ten įrašyti. Atverkite ir įrašykite failus pačioje programoje, naudodami naršyklės failų dialogo langus ir atsisiuntimus.

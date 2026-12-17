@@ -594,6 +594,11 @@ pub(crate) fn admin_view_audit(
             title: app.map(|a| a.title.clone()).unwrap_or_else(|| id.clone()),
             publisher: app.map(|a| a.publisher.clone()).unwrap_or_default(),
             blurb: app.map(|a| a.blurb.clone()).unwrap_or_default(),
+            bridge: row
+                .and_then(|r| r.sideload.as_ref())
+                .map(|m| m.bridge)
+                .or_else(|| app.map(|a| a.bridge))
+                .unwrap_or(false),
             repo_url: app
                 .map(|a| format!("https://github.com/{}/{}", a.owner, a.repo))
                 .unwrap_or_default(),

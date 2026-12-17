@@ -692,3 +692,6 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	problemă de stocare
 {n} people	{n} oameni
+No drive save	Fără salvare în Drive
+Standalone: no drive files	Independentă: fără fișiere din Drive
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Aplicație independentă: nu poate deschide fișiere din unitatea artcraftCloud și nici nu le poate salva acolo. Deschideți și salvați fișierele în aplicația însăși, cu dialogurile de fișiere și descărcările browserului.

@@ -692,3 +692,6 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	tallennustilaongelma
 {n} people	{n} henkilöä
+No drive save	Ei tallennusta Driveen
+Standalone: no drive files	Itsenäinen: ei Drive-tiedostoja
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Itsenäinen sovellus: se ei voi avata tiedostoja artcraftCloud-Drivestasi eikä tallentaa niitä sinne. Avaa ja tallenna tiedostot sovelluksessa itsessään selaimen tiedostovalintaikkunoiden ja latausten avulla.

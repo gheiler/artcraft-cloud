@@ -692,3 +692,6 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	težava s shrambo
 {n} people	{n} ljudi
+No drive save	Brez shranjevanja v Drive
+Standalone: no drive files	Samostojna: brez datotek iz Diska
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Samostojna aplikacija: ne more odpirati datotek iz vašega artcraftCloud Drivea niti jih tja shranjevati. Datoteke odpirajte in shranjujte v sami aplikaciji, s pogovornimi okni za datoteke in prenosi v brskalniku.
