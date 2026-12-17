@@ -98,13 +98,16 @@ const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!o
       await page.click('.mobile-bar .icon-button'); await sleep(300);
       await page.evaluate(() => [...document.querySelectorAll('.sidebar .nav')].find(b => b.textContent.includes('People')).click()); await sleep(900);
       check(await page.evaluate(() => !!document.querySelector('.people') && document.querySelector('.mobile-bar .icon-button').getAttribute('aria-expanded') === 'false'), `${w}: choosing People navigates and closes the drawer`);
-      // people form
+      // people form, in the dialog opened from the page header
+      await page.click('.people .toolbar .button.primary'); await page.waitForSelector('.dialog .person-form'); await sleep(300);
       const form = await page.evaluate(() => [...document.querySelectorAll('.person-form .field')].map(f => { const r = f.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; }));
       const cw = await page.evaluate(() => document.querySelector('.person-form').getBoundingClientRect().width);
       console.log('form', JSON.stringify(form), 'form width', cw);
       check(form.length >= 4 && form.every(f => Math.abs(f.w - cw) <= 1 && f.h >= 44), `${w}: add-person fields full width and tall`);
-      const labels = await page.evaluate(() => [...document.querySelectorAll('.person-form .field-label')].map(l => l.getBoundingClientRect().height > 8));
+      const labels = await page.evaluate(() => [...document.querySelectorAll('.dialog .person-form .stack > span')].map(l => l.getBoundingClientRect().height > 8));
       check(labels.length >= 4 && labels.every(Boolean), `${w}: add-person labels visible`);
+      await page.keyboard.press('Escape'); await sleep(300);
+      check(!(await page.$('.dialog')), `${w}: Escape closes the add-person dialog`);
       check(await page.evaluate(() => [...document.querySelectorAll('.accounts-table td.role-cell')].every(c => c.getBoundingClientRect().height > 0)), `${w}: account role shown`);
       if (w === 390) await page.screenshot({ path: `${OUT}/people-390-${scheme}.png`, fullPage: true });
     } else {
@@ -114,8 +117,13 @@ const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!o
       if (w === 1440) await page.screenshot({ path: `${OUT}/files-1440-light.png` });
       await goto(page, '/people');
       if (w === 1440) await page.screenshot({ path: `${OUT}/people-1440-light.png` });
-      const lbl = await page.evaluate(() => [...document.querySelectorAll('.person-form .field-label')].every(l => l.getBoundingClientRect().height <= 1));
-      check(lbl, `${w}: person labels not visible on wide screens`);
+      check(!(await page.$('.people .person-form')), `${w}: no inline add-person form on the People page`);
+      await page.click('.people .toolbar .button.primary'); await page.waitForSelector('.dialog .person-form'); await sleep(300);
+      if (w === 1440) await page.screenshot({ path: `${OUT}/people-add-1440-light.png` });
+      const lbl = await page.evaluate(() => [...document.querySelectorAll('.dialog .person-form .stack > span')].every(l => l.getBoundingClientRect().height > 8));
+      check(lbl, `${w}: add-person dialog shows its field labels`);
+      await page.keyboard.press('Escape'); await sleep(300);
+      check(!(await page.$('.dialog')), `${w}: Escape closes the add-person dialog`);
     }
     await page.close();
   }
