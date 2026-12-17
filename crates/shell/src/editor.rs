@@ -946,6 +946,16 @@ fn flush_app_settings(editor: Editor) {
     });
 }
 
+/// The open app is a standalone file app: it cannot open or save files on the drive.
+fn standalone_open(app: &str) -> bool {
+    app_by_id(app).is_some_and(|item| item.standalone())
+}
+
+/// A subtle badge in the app bar of a standalone file app.
+fn standalone_badge() -> impl IntoView {
+    view! { <span class="badge standalone" title=t("Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.")>{t("No drive save")}</span> }
+}
+
 pub fn iframe_allow(app: &str) -> String {
     let grants = ui().apps.with_untracked(|list| {
         list.iter()
@@ -1120,6 +1130,7 @@ pub fn EditorFrame() -> impl IntoView {
                             <strong>{move || editor.name.get()}</strong>
                             <span class="muted">{move || editor.title.get()}</span>
                             {move || app_by_id(&editor.app.get()).is_some_and(|a| a.unverified).then(|| view! { <span class="badge danger">{t("Unverified")}</span> })}
+                            {move || standalone_open(&editor.app.get()).then(standalone_badge)}
                         </div>
                         <Show when=move || editor.dirty.get()><span class="dot" title=t("Unsaved changes")></span></Show>
                         <p class="status">{move || editor.status.get()}</p>
@@ -1162,6 +1173,7 @@ pub fn EditorFrame() -> impl IntoView {
                         <Show when=move || !pill_collapsed.get()>
                             <button type="button" class="icon-button" title=t("Your files") aria-label=t("Your files") on:click=move |_| leave_doc(None)>{icon(Icon::Home)}</button>
                             <span class="pill-name">{move || editor.name.get()}</span>
+                            {move || standalone_open(&editor.app.get()).then(standalone_badge)}
                             <Show when=move || editor.dirty.get()><span class="dot" title=t("Unsaved changes")></span></Show>
                             <Show when=move || editor.path.get().is_some() && !editor.read_only.get()>
                                 <label class="switch small" title=t("Autosave")>

@@ -747,3 +747,12 @@ select.field { padding-right: var(--space-8); }
 }
 .update-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
 .update-actions .check { margin: 0; }
+
+/* Standalone apps (no host bridge): they cannot open or save files on the drive. */
+.badge.standalone { border: 1px solid var(--line); background: transparent; color: var(--text-2); }
+.standalone-note { flex-basis: 100%; }
+.new-card > .badge.standalone { justify-self: start; height: 20px; }
+@media (max-width: 768px) {
+  /* The phone card is icon | text: keep the badge in the text column, under the name. */
+  .new-card > .badge.standalone { grid-column: 2; }
+}

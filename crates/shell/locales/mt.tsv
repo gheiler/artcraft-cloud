@@ -692,3 +692,6 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	problema mal-ħażna
 {n} people	{n} nies
+No drive save	Ebda ssejvjar fuq Drive
+Standalone: no drive files	Awtonoma: ebda fajl ta' Drive
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	App awtonoma: ma tistax tiftaħ fajls mid-Drive ta' artcraftCloud tiegħek u lanqas tissejvjahom hemm. Iftaħ u ssejvja l-fajls fl-app innifisha, bit-twieqi tal-fajls u t-tniżżil tal-brawżer.
