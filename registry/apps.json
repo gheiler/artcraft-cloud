@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "serial": 32,
-  "issued": 1797490876,
-  "expires": 1807858876,
+  "serial": 33,
+  "issued": 1797575100,
+  "expires": 1807943100,
   "apps": [
     {
       "id": "wordcraft",
@@ -242,7 +242,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.21.0",
+      "recommended": "0.22.1",
       "versions": [
         {
           "version": "0.20.1",
@@ -259,6 +259,15 @@
           "asset": "cadcraft-web-0.21.0.zip",
           "sha256": "196dcb94489b088079790378ee331765d7abf4738da262563ceb08019b408ee3",
           "size": 17897992,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.22.1",
+          "tag": "v0.22.1",
+          "asset": "cadcraft-web-0.22.1.zip",
+          "sha256": "822b417c3f4b176cdff55dbd35748d801ac70863cdfaf99ae61c6c3df490267c",
+          "size": 19257031,
           "signed": "openpgp",
           "status": "ok"
         }
