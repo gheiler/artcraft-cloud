@@ -7,7 +7,7 @@ use leptos::prelude::*;
 
 use crate::api;
 use crate::icons::{icon, Icon};
-use crate::modal::initials;
+use crate::modal::{initials, Dialog};
 use crate::ui::{ui, Modal};
 
 #[component]
@@ -15,16 +15,6 @@ pub fn People() -> impl IntoView {
     let ui = ui();
     let users = RwSignal::new(Vec::<User>::new());
     let groups = RwSignal::new(Vec::<Group>::new());
-    let username = RwSignal::new(String::new());
-    let display = RwSignal::new(String::new());
-    let password = RwSignal::new(String::new());
-    let role = RwSignal::new(String::from("user"));
-    let email = RwSignal::new(String::new());
-    let mailbox = RwSignal::new(true);
-    let served = crate::mail::served_domains();
-    let served_here = move || {
-        crate::mail::domain_of(&email.get()).is_some_and(|d| served.with(|list| list.contains(&d)))
-    };
     let group_name = RwSignal::new(String::new());
     let tick = RwSignal::new(0u32);
     // Every write after an await uses try_set: the page may be gone by the time a reply comes back
@@ -51,66 +41,16 @@ pub fn People() -> impl IntoView {
         let _ = tick.try_update(|n| *n += 1);
     };
     let me = move || ui.user.get();
-    let is_super = move || me().is_some_and(|u| u.super_admin);
     view! {
         <div class="drive people">
-            <header class="toolbar"><nav class="crumbs"><span class="crumb">{t("People")}</span></nav></header>
-            <section class="card">
-                <h2>{t("Add a person")}</h2>
-                <form class="form-row person-form" on:submit=move |ev| {
-                    ev.prevent_default();
-                    let body = serde_json::json!({
-                        "username": username.get_untracked(),
-                        "password": password.get_untracked(),
-                        "display_name": Some(display.get_untracked()).filter(|d| !d.trim().is_empty()),
-                        "role": role.get_untracked(),
-                        "email": Some(email.get_untracked().trim().to_string()).filter(|e| !e.is_empty()),
-                        "create_mailbox": mailbox.get_untracked() && served_here(),
-                    });
-                    let wanted_mailbox = mailbox.get_untracked() && served_here();
-                    wasm_bindgen_futures::spawn_local(async move {
-                        match api::post_json::<_, User>("/api/users", &body).await {
-                            Ok(user) => {
-                                if wanted_mailbox && !user.mailbox {
-                                    ui.say(t("The account was created, but the mail server did not create the mailbox. Try again from Email."));
-                                } else if user.mailbox {
-                                    ui.say(tf("{name} was added with the mailbox {address}.", &[("name", &user.display_name), ("address", &user.email.clone().unwrap_or_default())]));
-                                }
-                                let _ = email.try_set(String::new());
-                                let _ = username.try_set(String::new());
-                                let _ = display.try_set(String::new());
-                                let _ = password.try_set(String::new());
-                                let _ = role.try_set("user".into());
-                                reload();
-                            }
-                            Err(err) => ui.say(err),
-                        }
-                    });
-                }>
-                    <label class="form-field"><span class="field-label">{t("Username")}</span>
-                        <input class="field" placeholder=t("Username") autocomplete="off" autocapitalize="none" spellcheck="false" prop:value=move || username.get() on:input=move |ev| username.set(event_target_value(&ev)) /></label>
-                    <label class="form-field"><span class="field-label">{t("Full name (optional)")}</span>
-                        <input class="field" placeholder=t("Full name (optional)") autocomplete="off" prop:value=move || display.get() on:input=move |ev| display.set(event_target_value(&ev)) /></label>
-                    <label class="form-field"><span class="field-label">{t("Email (optional)")}</span>
-                        <input class="field" type="email" placeholder=t("Email (optional)") autocomplete="off" prop:value=move || email.get() on:input=move |ev| email.set(event_target_value(&ev)) /></label>
-                    <label class="form-field"><span class="field-label">{t("Password (10+ characters)")}</span>
-                        <input class="field" placeholder=t("Password (10+ characters)") type="password" autocomplete="new-password" prop:value=move || password.get() on:input=move |ev| password.set(event_target_value(&ev)) /></label>
-                    <Show when=is_super>
-                        <label class="form-field narrow"><span class="field-label">{t("Role")}</span>
-                            <select class="field narrow" aria-label=t("Role") prop:value=move || role.get() on:change=move |ev| role.set(event_target_value(&ev))>
-                                <option value="user">{t("User")}</option>
-                                <option value="admin">{t("Admin")}</option>
-                            </select></label>
-                    </Show>
-                    <button type="submit" class="button primary" disabled=move || username.get().trim().is_empty() || password.get().len() < 10>{icon(Icon::Plus)}<span>{t("Add")}</span></button>
-                </form>
-                <Show when=served_here>
-                    <label class="check mailbox-check">
-                        <input type="checkbox" prop:checked=move || mailbox.get() on:change=move |ev| mailbox.set(event_target_checked(&ev)) />
-                        <span>{move || tf("Create the mailbox {address} on the mail server", &[("address", &email.get().trim().to_ascii_lowercase())])}</span>
-                    </label>
-                </Show>
-            </section>
+            <header class="toolbar">
+                <nav class="crumbs"><span class="crumb">{t("People")}</span></nav>
+                <div class="tools">
+                    <button type="button" class="button primary" on:click=move |_| ui.open_modal(Modal::AddPerson)>
+                        {icon(Icon::Plus)}<span>{t("Add a person")}</span>
+                    </button>
+                </div>
+            </header>
             <section class="card">
                 <h2>{t("Accounts")}</h2>
                 <table class="file-table accounts-table">
@@ -260,6 +200,104 @@ pub fn People() -> impl IntoView {
                 </ul>
             </section>
         </div>
+    }
+}
+
+/// People › "Add a person": the new account's details in a dialog, opened from the page header.
+/// Errors stay in the dialog next to the form, so nothing typed is lost; on success the dialog
+/// closes and the accounts list reloads.
+#[component]
+pub fn AddPersonDialog() -> impl IntoView {
+    let ui = ui();
+    let username = RwSignal::new(String::new());
+    let display = RwSignal::new(String::new());
+    let password = RwSignal::new(String::new());
+    let role = RwSignal::new(String::from("user"));
+    let email = RwSignal::new(String::new());
+    let mailbox = RwSignal::new(true);
+    let busy = RwSignal::new(false);
+    let error = RwSignal::new(String::new());
+    let served = crate::mail::served_domains();
+    let served_here = move || {
+        crate::mail::domain_of(&email.get()).is_some_and(|d| served.with(|list| list.contains(&d)))
+    };
+    let is_super = move || ui.user.get().is_some_and(|u| u.super_admin);
+    let first = NodeRef::<leptos::html::Input>::new();
+    crate::modal::focus_on_load(first, false);
+    let submit = move |ev: leptos::ev::SubmitEvent| {
+        ev.prevent_default();
+        if busy.get_untracked()
+            || username.get_untracked().trim().is_empty()
+            || password.get_untracked().len() < 10
+        {
+            return;
+        }
+        let body = serde_json::json!({
+            "username": username.get_untracked(),
+            "password": password.get_untracked(),
+            "display_name": Some(display.get_untracked()).filter(|d| !d.trim().is_empty()),
+            "role": role.get_untracked(),
+            "email": Some(email.get_untracked().trim().to_string()).filter(|e| !e.is_empty()),
+            "create_mailbox": mailbox.get_untracked() && served_here(),
+        });
+        let wanted_mailbox = mailbox.get_untracked() && served_here();
+        busy.set(true);
+        error.set(String::new());
+        wasm_bindgen_futures::spawn_local(async move {
+            match api::post_json::<_, User>("/api/users", &body).await {
+                Ok(user) => {
+                    if wanted_mailbox && !user.mailbox {
+                        ui.say(t("The account was created, but the mail server did not create the mailbox. Try again from Email."));
+                    } else if user.mailbox {
+                        ui.say(tf(
+                            "{name} was added with the mailbox {address}.",
+                            &[
+                                ("name", &user.display_name),
+                                ("address", &user.email.clone().unwrap_or_default()),
+                            ],
+                        ));
+                    }
+                    ui.close_modal();
+                    ui.refresh();
+                }
+                Err(err) => {
+                    let _ = error.try_set(err);
+                    let _ = busy.try_set(false);
+                }
+            }
+        });
+    };
+    view! {
+        <Dialog title=t("Add a person").into()>
+            <form class="dialog-body admin-form person-form" on:submit=submit>
+                <label class="stack"><span>{t("Username")}</span>
+                    <input class="field" node_ref=first placeholder=t("Username") autocomplete="off" autocapitalize="none" spellcheck="false" prop:value=move || username.get() on:input=move |ev| username.set(event_target_value(&ev)) /></label>
+                <label class="stack"><span>{t("Full name (optional)")}</span>
+                    <input class="field" placeholder=t("Full name (optional)") autocomplete="off" prop:value=move || display.get() on:input=move |ev| display.set(event_target_value(&ev)) /></label>
+                <label class="stack"><span>{t("Email (optional)")}</span>
+                    <input class="field" type="email" placeholder=t("Email (optional)") autocomplete="off" prop:value=move || email.get() on:input=move |ev| email.set(event_target_value(&ev)) /></label>
+                <Show when=served_here>
+                    <label class="check mailbox-check">
+                        <input type="checkbox" prop:checked=move || mailbox.get() on:change=move |ev| mailbox.set(event_target_checked(&ev)) />
+                        <span>{move || tf("Create the mailbox {address} on the mail server", &[("address", &email.get().trim().to_ascii_lowercase())])}</span>
+                    </label>
+                </Show>
+                <label class="stack"><span>{t("Password (10+ characters)")}</span>
+                    <input class="field" placeholder=t("Password (10+ characters)") type="password" autocomplete="new-password" prop:value=move || password.get() on:input=move |ev| password.set(event_target_value(&ev)) /></label>
+                <Show when=is_super>
+                    <label class="stack"><span>{t("Role")}</span>
+                        <select class="field" aria-label=t("Role") prop:value=move || role.get() on:change=move |ev| role.set(event_target_value(&ev))>
+                            <option value="user">{t("User")}</option>
+                            <option value="admin">{t("Admin")}</option>
+                        </select></label>
+                </Show>
+                {move || (!error.get().is_empty()).then(|| view! { <p class="form-error" role="alert">{error.get()}</p> })}
+                <footer>
+                    <button type="button" class="button" on:click=move |_| ui.close_modal()>{t("Cancel")}</button>
+                    <button type="submit" class="button primary" disabled=move || busy.get() || username.get().trim().is_empty() || password.get().len() < 10>{icon(Icon::Plus)}<span>{t("Add")}</span></button>
+                </footer>
+            </form>
+        </Dialog>
     }
 }
 

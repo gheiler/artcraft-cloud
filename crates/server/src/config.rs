@@ -57,70 +57,64 @@ pub struct Config {
 
 impl Config {
     pub fn from_env() -> Result<Self, Error> {
+        Self::from_vars(|key| std::env::var(key).ok())
+    }
+
+    /// The configuration `from_env` builds, with the variables looked up through `var` instead of
+    /// the process environment. artcraftCloud Desktop uses it to run the server in its own process
+    /// from its settings window (no environment variables to set or leak into child processes).
+    pub fn from_vars(var: impl Fn(&str) -> Option<String>) -> Result<Self, Error> {
+        let env_path = |key: &str| var(key).filter(|s| !s.is_empty()).map(PathBuf::from);
         let data_dir = env_path("ARTCRAFT_DATA")
             .or_else(|| env_path("ARTCRAFT_DATA_DIR"))
             .unwrap_or_else(|| PathBuf::from("data"));
         let storage_dir = env_path("ARTCRAFT_STORAGE_DIR").unwrap_or_else(|| data_dir.clone());
-        let storage_kind =
-            crate::storage::StorageKind::parse(std::env::var("ARTCRAFT_STORAGE").ok().as_deref())?;
-        let storage_label = std::env::var("ARTCRAFT_STORAGE_LABEL")
-            .ok()
+        let storage_kind = crate::storage::StorageKind::parse(var("ARTCRAFT_STORAGE").as_deref())?;
+        let storage_label = var("ARTCRAFT_STORAGE_LABEL")
             .map(|s| s.trim().to_string())
             .filter(|s| !s.is_empty());
-        let listen = std::env::var("ARTCRAFT_LISTEN")
-            .unwrap_or_else(|_| "0.0.0.0:8080".into())
+        let listen = var("ARTCRAFT_LISTEN")
+            .unwrap_or_else(|| "0.0.0.0:8080".into())
             .parse::<SocketAddr>()
             .map_err(|_| Error::Invalid("ARTCRAFT_LISTEN is not a socket address".into()))?;
         let shell_dir =
             env_path("ARTCRAFT_SHELL_DIR").unwrap_or_else(|| PathBuf::from("crates/shell/dist"));
-        let public_url = std::env::var("ARTCRAFT_PUBLIC_URL")
-            .ok()
-            .filter(|s| !s.is_empty());
-        let admin_user = std::env::var("ARTCRAFT_ADMIN_USER").unwrap_or_else(|_| "admin".into());
-        let admin_password = std::env::var("ARTCRAFT_ADMIN_PASSWORD")
-            .ok()
-            .filter(|s| !s.is_empty());
-        let cookie_secure = match std::env::var("ARTCRAFT_COOKIE_SECURE").ok().as_deref() {
+        let public_url = var("ARTCRAFT_PUBLIC_URL").filter(|s| !s.is_empty());
+        let admin_user = var("ARTCRAFT_ADMIN_USER").unwrap_or_else(|| "admin".into());
+        let admin_password = var("ARTCRAFT_ADMIN_PASSWORD").filter(|s| !s.is_empty());
+        let cookie_secure = match var("ARTCRAFT_COOKIE_SECURE").as_deref() {
             Some("1") | Some("true") | Some("yes") => CookieSecure::Yes,
             Some("0") | Some("false") | Some("no") => CookieSecure::No,
             _ => CookieSecure::Auto,
         };
-        let session_ttl_secs = std::env::var("ARTCRAFT_SESSION_HOURS")
-            .ok()
+        let session_ttl_secs = var("ARTCRAFT_SESSION_HOURS")
             .and_then(|h| h.parse::<i64>().ok())
             .filter(|h| *h > 0)
             .map(|h| h.saturating_mul(3600))
             .unwrap_or(14 * 24 * 3600);
         let skip_app_sync = matches!(
-            std::env::var("ARTCRAFT_SKIP_APP_SYNC").ok().as_deref(),
+            var("ARTCRAFT_SKIP_APP_SYNC").as_deref(),
             Some("1") | Some("true") | Some("yes")
         );
-        let max_upload_bytes = std::env::var("ARTCRAFT_MAX_UPLOAD_MB")
-            .ok()
+        let max_upload_bytes = var("ARTCRAFT_MAX_UPLOAD_MB")
             .and_then(|v| v.parse::<u64>().ok())
             .filter(|v| *v > 0)
             .map(|mb| mb.saturating_mul(1024 * 1024))
             .unwrap_or(512 * 1024 * 1024);
-        let trash_days = std::env::var("ARTCRAFT_TRASH_DAYS")
-            .ok()
+        let trash_days = var("ARTCRAFT_TRASH_DAYS")
             .and_then(|v| v.trim().parse::<u32>().ok())
             .map(|d| d.min(3650))
             .unwrap_or(30);
-        let oidc_issuer = std::env::var("ARTCRAFT_OIDC_ISSUER")
-            .ok()
-            .filter(|s| !s.is_empty());
-        let mail_url = std::env::var("ARTCRAFT_MAIL_URL")
-            .ok()
-            .filter(|s| !s.is_empty());
+        let oidc_issuer = var("ARTCRAFT_OIDC_ISSUER").filter(|s| !s.is_empty());
+        let mail_url = var("ARTCRAFT_MAIL_URL").filter(|s| !s.is_empty());
         let mail_auto = !matches!(
-            std::env::var("ARTCRAFT_MAIL_AUTO").ok().as_deref(),
+            var("ARTCRAFT_MAIL_AUTO").as_deref(),
             Some("0") | Some("false") | Some("no")
         );
-        let mail_domain = std::env::var("ARTCRAFT_MAIL_DOMAIN")
-            .ok()
-            .and_then(|d| crate::http::mail::normalize_domain(&d));
+        let mail_domain =
+            var("ARTCRAFT_MAIL_DOMAIN").and_then(|d| crate::http::mail::normalize_domain(&d));
         let apps_url = parse_apps_url(
-            std::env::var("ARTCRAFT_APPS_URL").ok(),
+            var("ARTCRAFT_APPS_URL"),
             public_url.as_deref(),
             listen.port(),
         );
@@ -304,11 +298,4 @@ pub fn host_matches(origin: &str, host_header: &str) -> bool {
         80
     };
     want_port.unwrap_or(default) == got_port.unwrap_or(default)
-}
-
-fn env_path(key: &str) -> Option<PathBuf> {
-    std::env::var(key)
-        .ok()
-        .filter(|s| !s.is_empty())
-        .map(PathBuf::from)
 }

@@ -316,6 +316,7 @@ pub async fn add_version(
             )
         })?;
     let version = new.version.trim_start_matches('v').to_string();
+    let asset_given = new.asset.is_some();
     if reg.apps[index].version(&version).is_some() && !new.replace {
         return Err(format!(
             "{} {version} is already listed (--replace to recompute it)",
@@ -340,10 +341,26 @@ pub async fn add_version(
     };
     let dir = tempdir()?;
     let app = reg.apps[index].clone();
-    let zip = dir.join(&entry.asset);
+    let mut zip = dir.join(&entry.asset);
     let zip_url = app.download_url(&entry);
     println!("downloading {zip_url}");
-    download(&zip_url, &zip).await?;
+    if let Err(error) = download(&zip_url, &zip).await {
+        // Without an explicit `--asset`, a release may ship the web build as `.tar.gz` instead of
+        // `.zip` (MailCraft since 0.18.0).
+        let fallback = format!("{}-web-{version}.tar.gz", new.app);
+        if asset_given || !error.ends_with("404 Not Found") {
+            let _ = fs::remove_dir_all(&dir);
+            return Err(error);
+        }
+        entry.asset = fallback;
+        zip = dir.join(&entry.asset);
+        let url = app.download_url(&entry);
+        println!("downloading {url}");
+        if let Err(second) = download(&url, &zip).await {
+            let _ = fs::remove_dir_all(&dir);
+            return Err(format!("{error}; {second}"));
+        }
+    }
     entry.sha256 = file_sha256(&zip)?;
     entry.size = fs::metadata(&zip).map(|m| m.len()).unwrap_or(0);
     // The app's own signature over SHA256SUMS.txt, when its release has one.

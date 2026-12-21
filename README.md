@@ -29,6 +29,9 @@ save straight into it.
   IMAP/SMTP/CalDAV for other apps.
 - Runs as **one container** (Docker / Podman), with **Compose**, a **Helm chart** or **one
   Kubernetes manifest**.
+- **artcraftCloud Desktop** for macOS, Windows and Linux (Rust, no Electron): two-way folder sync
+  with any artcraftCloud, and artcraftCloud running on your own computer with no VPS or Docker
+  ([docs/desktop.md](docs/desktop.md)).
 
 ## Quick start
 
@@ -91,6 +94,14 @@ Stalwart, connected for you, with a mailbox for everyone ([docs/mail.md](docs/ma
 ([docs/releasing.md](docs/releasing.md)). Later, the super admin's **Updates** page backs up the
 database and updates artcraftCloud and every app in one step, with rollback ([docs/updates.md](docs/updates.md)).
 
+### On your own computer
+
+**artcraftCloud Desktop** runs the same server inside a tray app on a laptop, Mac mini or PC: press
+Start and it opens at `http://127.0.0.1:8080` with an admin login, keeping its data in your user
+folder. Other devices can reach it on your home network or through Tailscale or Cloudflare Tunnel.
+The same app also syncs folders with any artcraftCloud server. Download it from the releases;
+[docs/desktop.md](docs/desktop.md) explains both modes.
+
 ## Apps
 
 | App | Opens | Release tested | Status |
@@ -103,10 +114,11 @@ database and updates artcraftCloud and every app in one step, with rollback ([do
 | FilmCraft | fcproj | 0.20.1 | new, Save As: tested |
 | FigCraft | figcraft, fig | 0.18.1 | handshake tested |
 | LightCraft | jpg, png, webp, gif, bmp, tif, dng | 0.21.1 | handshake and open tested |
+| VectorCraft | svg, vectorcraft | 0.26.0 | open, save back to the drive: tested |
 | CalendarCraft | ics, ical, ifb | 0.2.2 | the person's Stalwart calendar over CalDAV, `.ics` files, feeds: tested against Stalwart |
 | MailCraft | (mail) | 0.15.0 | opens the signed-in person's mailbox through the JMAP proxy: tested against Stalwart |
 
-MailCraft (from [UCS-Care-Group/mailcraft](https://github.com/UCS-Care-Group/mailcraft)) has no host
+MailCraft (from [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft)) has no host
 bridge, so it opens no documents; it is installed like the others (its `SHA256SUMS.txt` is checked
 against MailCraft's ed25519 release key) and opens from its card or *Settings › Account*. See
 [docs/mail.md](docs/mail.md).
@@ -125,6 +137,11 @@ file dialogs and downloads. They are not installed by default; the super admin a
 where they are marked *Standalone: no drive files*. Once added, their card in the launcher and the bar
 above the app say *No drive save*. MailCraft also has no host bridge, but it is the mail client, so it
 is not marked.
+
+VectorCraft is included: its web build 0.26.0 speaks the
+bridge. A file the host opens keeps its name only when VectorCraft's *Save Files Opened by the
+Host Page Back Under Their Name* preference is on, so the shell turns that on through
+VectorCraft's page API before it sends the file; Ctrl+S then saves an `.svg` back as `.svg`.
 
 PhotoCraft and the other Crafting Apps are not included yet: their web builds do not speak the host
 bridge or are not published. `docs/upstream-gaps.md` lists what is missing upstream, with the
@@ -329,6 +346,9 @@ Cargo workspace (a modular monolith, one binary):
 - `crates/cli`: the `artcraft-cloud` binary: `serve`, `healthcheck`, `apps`, `registry`, `user`, `mail`.
 - `crates/shell`: the drive and the app host, compiled to wasm with trunk.
 - `crates/types`: API types and the app catalog, shared by server and shell.
+- `crates/desktop-core` and `crates/desktop`: artcraftCloud Desktop, the two-way WebDAV sync engine and
+  the in-process server, and its window and tray ([docs/desktop.md](docs/desktop.md)). Not default
+  members, so server builds and the image never compile them.
 
 The shell is the parent side of `craft-web-host`: it waits for `<app>:ready`, answers `<app>:host`, sends
 `<app>:open` with the bytes, stores each `<app>:save` with `If-Match`, asks for a name and folder when an
@@ -362,7 +382,7 @@ to a same-origin parent.
 ## Roadmap
 
 - Single sign-on via OIDC (the seam is in `crates/server/src/oidc.rs`).
-- More apps as their web builds gain the bridge (PhotoCraft, VectorCraft, DesignCraft…).
+- More apps as their web builds gain the bridge (PhotoCraft, DesignCraft…).
 - Live collaboration once ArtCraft has it beyond FigCraft (`figcraft-server` could run beside us).
 - WebDAV-backed Open/Save inside the apps, a real host file picker message, read-only sessions (see `docs/upstream-gaps.md`).
 - Quotas per storage.
@@ -376,6 +396,7 @@ ARTCRAFT_ADMIN_PASSWORD=dev-password-123 ARTCRAFT_COOKIE_SECURE=0 cargo run --re
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 cargo clippy -p artcraft-cloud-shell --target wasm32-unknown-unknown -- -D warnings
+cargo run -p artcraft-cloud-desktop             # the desktop app; Linux needs GTK headers, see docs/desktop.md
 ```
 
 The look follows the SnowUI design system (colour, type, radius and spacing tokens taken from its Figma
