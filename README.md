@@ -114,6 +114,7 @@ The same app also syncs folders with any artcraftCloud server. Download it from 
 | FilmCraft | fcproj | 0.20.1 | new, Save As: tested |
 | FigCraft | figcraft, fig | 0.18.1 | handshake tested |
 | LightCraft | jpg, png, webp, gif, bmp, tif, dng | 0.21.1 | handshake and open tested |
+| VectorCraft | svg, vectorcraft | 0.26.0 | open, save back to the drive: tested |
 | CalendarCraft | ics, ical, ifb | 0.2.2 | the person's Stalwart calendar over CalDAV, `.ics` files, feeds: tested against Stalwart |
 | MailCraft | (mail) | 0.15.0 | opens the signed-in person's mailbox through the JMAP proxy: tested against Stalwart |
 
@@ -128,8 +129,11 @@ other calendar accounts and feeds through `/api/calendar/remote` (passwords for 
 sealed in the server vault, never kept in plain text in the browser). See
 [docs/calendar.md](docs/calendar.md).
 
-PhotoCraft, VectorCraft, DesignCraft and the other Crafting Apps are not included yet: their web
-builds do not speak the host bridge. `docs/upstream-gaps.md` lists what is missing upstream, with the
+PhotoCraft, DesignCraft and the other Crafting Apps are not included yet: their web
+builds do not speak the host bridge. VectorCraft is included: its web build 0.26.0 speaks the
+bridge. A file the host opens keeps its name only when VectorCraft's *Save Files Opened by the
+Host Page Back Under Their Name* preference is on, so the shell turns that on through
+VectorCraft's page API before it sends the file; Ctrl+S then saves an `.svg` back as `.svg`. `docs/upstream-gaps.md` lists what is missing upstream, with the
 existing issues and pull requests.
 
 The super admin can also sideload an app that is not on the trust list (Apps › Danger zone, or
@@ -367,7 +371,7 @@ to a same-origin parent.
 ## Roadmap
 
 - Single sign-on via OIDC (the seam is in `crates/server/src/oidc.rs`).
-- More apps as their web builds gain the bridge (PhotoCraft, VectorCraft, DesignCraft…).
+- More apps as their web builds gain the bridge (PhotoCraft, DesignCraft…).
 - Live collaboration once ArtCraft has it beyond FigCraft (`figcraft-server` could run beside us).
 - WebDAV-backed Open/Save inside the apps, a real host file picker message, read-only sessions (see `docs/upstream-gaps.md`).
 - Quotas per storage.

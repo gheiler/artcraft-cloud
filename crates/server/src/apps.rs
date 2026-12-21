@@ -964,6 +964,11 @@ fn archive_has_bridge(zip_path: &Path, app_id: &str, kind: ArchiveKind) -> Resul
     let needles = [
         format!("{app_id}:ready").into_bytes(),
         b"host=parent".to_vec(),
+        // craft-web-host builds "<app>:ready" at runtime. VectorCraft's web build (0.26.0) keeps
+        // neither literal, although it speaks the bridge, but it carries the craft-web-host
+        // page-mode marker `data-host` (as every craft-web-host build checked does; apps without
+        // the bridge don't). The real check stays the runtime handshake in the shell.
+        b"data-host".to_vec(),
     ];
     match open_entries(zip_path, kind)? {
         Entries::Zip(mut archive) => {
@@ -1557,6 +1562,54 @@ mod tests {
                 && manifest.removed == vec!["wordcraft".to_string()]
         );
         assert!(!data.join("apps/wordcraft").exists());
+    }
+
+    #[test]
+    fn bridge_marker_accepts_data_host_builds() {
+        let dir = tempfile::tempdir().unwrap();
+        let write = |name: &str, files: &[(&str, &[u8])]| {
+            let path = dir.path().join(name);
+            let mut writer = ZipWriter::new(File::create(&path).unwrap());
+            for (file, bytes) in files {
+                writer
+                    .start_file(*file, SimpleFileOptions::default())
+                    .unwrap();
+                writer.write_all(bytes).unwrap();
+            }
+            writer.finish().unwrap();
+            path
+        };
+        // VectorCraft 0.26.0: neither `vectorcraft:ready` nor `host=parent` is in the build, only
+        // the craft-web-host page-mode marker on the canvas.
+        let vector = write(
+            "vector.zip",
+            &[
+                (
+                    "vectorcraft-web-0.26.0/index.html",
+                    br#"<canvas id="vectorcraft_canvas"></canvas>"#,
+                ),
+                (
+                    "vectorcraft-web-0.26.0/vectorcraft-web_bg.wasm",
+                    b"\0asm\x01\0\0\0data-host=page",
+                ),
+            ],
+        );
+        archive_has_bridge(&vector, "vectorcraft", ArchiveKind::Zip).unwrap();
+        // The older markers still count on their own.
+        let ready = write("ready.zip", &[("index.html", b"wordcraft:ready")]);
+        archive_has_bridge(&ready, "wordcraft", ArchiveKind::Zip).unwrap();
+        let parent = write("parent.zip", &[("index.html", b"?host=parent")]);
+        archive_has_bridge(&parent, "wordcraft", ArchiveKind::Zip).unwrap();
+        // A build without any marker is still refused.
+        let plain = write(
+            "plain.zip",
+            &[
+                ("index.html", br#"<html><canvas id="app"></canvas></html>"#),
+                ("app_bg.wasm", b"\0asm\x01\0\0\0no bridge here"),
+            ],
+        );
+        let err = archive_has_bridge(&plain, "vectorcraft", ArchiveKind::Zip).unwrap_err();
+        assert!(err.contains("does not contain the host bridge"), "{err}");
     }
 
     fn registry_with(versions: &[(&str, VersionStatus, bool)]) -> Registry {
