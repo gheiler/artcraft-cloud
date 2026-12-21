@@ -324,7 +324,7 @@ Not installed yet	Għadu mhux installat
 Not listed yet	Għadu mhux elenkat
 Not verified	Mhux ivverifikat
 Nothing has been shared with you yet.	Għad ma ġie maqsum xejn miegħek.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Għad m’hemm xejn hawn. Ħalli fajls jew folders kullimkien f’din il-paġna, jew oħloq dokument hawn fuq.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Għadu m’hawn xejn hawnhekk. Qiegħed fajls jew folders kullimkien f’din il-paġna, jew oħloq dokument b’“+ Ġdid”.
 Nothing is starred yet. Star a file or folder to find it here.	Xejn mmarkat bil-kewkba għaddejjin. Immarka bil-kewkba fajl jew folder biex issibu hawn.
 Now in the official registry	Issa fir-reġistru uffiċjali
 Off	Mitfi
@@ -333,7 +333,6 @@ On	Mixgħul
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Bi rclone 1.66 jew aktar ġdid tista' żżid --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Amministraturi biss jimmaniġġjaw in-nies.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Jiġu installati biss ħruġ elenkat fir-reġistru ffirmat tal-apps: apps bil-firma u l-checksum tal-pubblikatur, artcraftCloud bħala l-immaġni uffiċjali bid-digest tagħha.
-Only the super admin manages apps.	Is-super amministratur biss jimmaniġġja l-apps.
 Only the super admin sets up mail.	Is-super amministratur biss jistabbilixxi l-posta.
 Only the super admin updates artcraftCloud.	Is-super amministratur biss jaġġorna artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Jistgħu jiġu installati biss verżjonijiet li r-reġistru tal-apps jippermetti. Kull waħda hija ċċekkjata mas-somma ta’ kontroll tar-reġistru u l-firma tal-pubblikatur.
@@ -695,3 +694,7 @@ storage problem	problema mal-ħażna
 No drive save	Ebda ssejvjar fuq Drive
 Standalone: no drive files	Awtonoma: ebda fajl ta' Drive
 Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	App awtonoma: ma tistax tiftaħ fajls mid-Drive ta' artcraftCloud tiegħek u lanqas tissejvjahom hemm. Iftaħ u ssejvja l-fajls fl-app innifisha, bit-twieqi tal-fajls u t-tniżżil tal-brawżer.
+New	Ġdid
+Open	Iftaħ
+No apps are installed yet.	Għad m’hemm l-ebda app installata.
+Open an app here. To start a new file, use + New on My files.	Iftaħ app hawnhekk. Biex toħloq fajl ġdid, uża “+ Ġdid” fil-Fajls tiegħi.

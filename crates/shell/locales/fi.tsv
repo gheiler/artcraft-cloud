@@ -324,7 +324,7 @@ Not installed yet	Ei vielä asennettu
 Not listed yet	Ei vielä luettelossa
 Not verified	Vahvistamaton
 Nothing has been shared with you yet.	Kanssasi ei ole vielä jaettu mitään.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Täällä ei ole vielä mitään. Pudota tiedostoja tai kansioita mihin tahansa tällä sivulla tai luo asiakirja yllä.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Täällä ei ole vielä mitään. Pudota tiedostoja tai kansioita mihin tahansa tälle sivulle tai luo asiakirja ”+ Uusi” -painikkeella.
 Nothing is starred yet. Star a file or folder to find it here.	Mitään ei ole vielä tähditetty. Lisää tiedostoon tai kansioon tähti löytääksesi sen täältä.
 Now in the official registry	Nyt virallisessa rekisterissä
 Off	Pois
@@ -333,7 +333,6 @@ On	Päällä
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Rclonen versiossa 1.66 tai uudemmassa voit lisätä --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Vain ylläpitäjät hallitsevat ihmisiä.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Vain allekirjoitetussa sovellusrekisterissä luetellut julkaisut asennetaan: sovellukset julkaisijan allekirjoituksella ja tarkistussummalla, artcraftCloud virallisena imagena digestinsä mukaan.
-Only the super admin manages apps.	Vain pääylläpitäjä hallitsee sovelluksia.
 Only the super admin sets up mail.	Vain pääylläpitäjä määrittää sähköpostin.
 Only the super admin updates artcraftCloud.	Vain pääkäyttäjä päivittää artcraftCloudin.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Vain sovellusrekisterin sallimat versiot voidaan asentaa. Jokainen tarkistetaan rekisterin tarkistussummaa ja julkaisijan allekirjoitusta vasten.
@@ -695,3 +694,7 @@ storage problem	tallennustilaongelma
 No drive save	Ei tallennusta Driveen
 Standalone: no drive files	Itsenäinen: ei Drive-tiedostoja
 Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Itsenäinen sovellus: se ei voi avata tiedostoja artcraftCloud-Drivestasi eikä tallentaa niitä sinne. Avaa ja tallenna tiedostot sovelluksessa itsessään selaimen tiedostovalintaikkunoiden ja latausten avulla.
+New	Uusi
+Open	Avaa
+No apps are installed yet.	Sovelluksia ei ole vielä asennettu.
+Open an app here. To start a new file, use + New on My files.	Avaa sovellus täältä. Luo uusi tiedosto Omat tiedostot -näkymän ”+ Uusi” -painikkeella.

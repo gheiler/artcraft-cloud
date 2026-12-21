@@ -141,6 +141,15 @@
 .menu-item:hover { background: var(--hover); }
 .menu-item.danger { color: var(--danger); }
 
+/* "+ New" on My files: a menu of the file types the installed apps create. */
+.new-menu-wrap { position: relative; display: inline-block; }
+.row-menu.new-menu { left: 0; right: auto; min-width: 280px; max-width: calc(100vw - 32px); white-space: normal; max-height: min(70vh, 520px); overflow-y: auto; }
+.new-menu-title { padding: var(--space-8) var(--space-12) var(--space-4); font-size: var(--text-12); line-height: var(--leading-12); color: var(--text-2); font-weight: var(--weight-semibold); }
+.new-menu-item:disabled { opacity: .5; cursor: default; }
+.new-menu-icon { width: 24px; height: 24px; border-radius: var(--radius-8); flex: none; }
+.new-menu-name { flex: 1; white-space: nowrap; }
+.new-menu-item .muted, .new-menu-item .badge { white-space: nowrap; flex: none; }
+
 /* Storage meter: in the sidebar, and under the title on a phone */
 .storage { display: grid; gap: var(--space-8); padding: var(--space-12) var(--space-8) var(--space-8); font-size: var(--text-12); line-height: var(--leading-12); }
 .sidebar .storage { margin-top: auto; }

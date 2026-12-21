@@ -324,7 +324,7 @@ Not installed yet	Még nincs telepítve
 Not listed yet	Még nincs listázva
 Not verified	Nem ellenőrzött
 Nothing has been shared with you yet.	Még semmit nem osztottak meg veled.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Itt még nincs semmi. Engedj el fájlokat vagy mappákat bárhol az oldalon, vagy hozz létre dokumentumot fent.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Itt még nincs semmi. Húzzon fájlokat vagy mappákat bárhová erre az oldalra, vagy hozzon létre egy dokumentumot a „+ Új” gombbal.
 Nothing is starred yet. Star a file or folder to find it here.	Még semmi nincs csillagozva. Jelöljön meg csillaggal egy fájlt vagy mappát, hogy itt megtalálja.
 Now in the official registry	Most már a hivatalos nyilvántartásban
 Off	Ki
@@ -333,7 +333,6 @@ On	Be
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Az rclone 1.66-os vagy újabb verziójában hozzáadhatod: --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Csak a rendszergazdák kezelik a személyeket.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Csak az aláírt alkalmazásnyilvántartásban szereplő kiadások települnek: a kiadó aláírásával és ellenőrző összegével ellátott alkalmazások, az artcraftCloud pedig hivatalos image-ként a digestje alapján.
-Only the super admin manages apps.	Csak a főrendszergazda kezeli az alkalmazásokat.
 Only the super admin sets up mail.	Csak a főrendszergazda állítja be a levelezést.
 Only the super admin updates artcraftCloud.	Az artcraftCloudot csak a főadminisztrátor frissítheti.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Csak az alkalmazásnyilvántartás által engedélyezett verziók telepíthetők. Mindegyiket a nyilvántartás ellenőrzőösszegével és a kiadó aláírásával vetjük össze.
@@ -695,3 +694,7 @@ storage problem	tárolóprobléma
 No drive save	Nincs mentés a Drive-ra
 Standalone: no drive files	Önálló: nincs Drive-fájl
 Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Önálló alkalmazás: nem tud fájlokat megnyitni az artcraftCloud Drive-ról, és nem tud oda menteni. A fájlokat magában az alkalmazásban nyissa meg és mentse, a böngésző fájlpárbeszédablakaival és letöltéseivel.
+New	Új
+Open	Megnyitás
+No apps are installed yet.	Még nincs telepített alkalmazás.
+Open an app here. To start a new file, use + New on My files.	Itt megnyithat egy alkalmazást. Új fájl létrehozásához használja a „+ Új” gombot a Saját fájlok oldalon.
