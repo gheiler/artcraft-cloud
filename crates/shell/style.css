@@ -269,15 +269,6 @@ select.field { padding-right: var(--space-8); }
   background: var(--background-1); border: 1px solid var(--line); border-radius: var(--radius-16);
   padding: var(--space-20); display: grid; gap: var(--space-12); box-shadow: var(--drop-shadow-1);
 }
-.new-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-12); }
-.new-card {
-  display: grid; justify-items: start; gap: var(--space-4); padding: var(--space-16);
-  background: var(--background-1); border: 1px solid var(--line); border-radius: var(--radius-16);
-  text-align: left; cursor: pointer; box-shadow: var(--drop-shadow-1);
-  transition: border-color .12s, box-shadow .12s, transform .12s;
-}
-.new-card:hover:not(:disabled) { border-color: var(--primary); box-shadow: var(--glass-1-shadow), 0 0 0 3px var(--primary-faint); transform: translateY(-1px); }
-.new-card:disabled { opacity: .5; cursor: default; }
 .card-icon { width: 40px; height: 40px; border-radius: var(--radius-12); margin-bottom: var(--space-8); }
 .card-title { font-weight: var(--weight-semibold); }
 .card-blurb { color: var(--text-2); font-size: var(--text-12); line-height: var(--leading-12); }
@@ -494,12 +485,6 @@ select.field { padding-right: var(--space-8); }
   .toolbar { gap: var(--space-8); }
   .crumbs { font-size: var(--text-18); line-height: var(--leading-18); }
 
-  /* App cards: one compact line each, two to a row. */
-  .new-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
-  .new-card { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-8); padding: var(--space-8); border-radius: var(--radius-12); }
-  .new-card .card-icon { width: 28px; height: 28px; margin: 0; border-radius: var(--radius-8); }
-  .new-card .card-blurb { display: none; }
-  .new-card .card-title { font-size: var(--text-12); line-height: var(--leading-12); overflow-wrap: anywhere; }
 
   /* "Files by app" chips: the icon alone; the name stays as label and tooltip. */
   .chips { gap: var(--space-8); }
@@ -768,8 +753,10 @@ select.field { padding-right: var(--space-8); }
 /* Standalone apps (no host bridge): they cannot open or save files on the drive. */
 .badge.standalone { border: 1px solid var(--line); background: transparent; color: var(--text-2); }
 .standalone-note { flex-basis: 100%; }
-.new-card > .badge.standalone { justify-self: start; height: 20px; }
+
+/* Apps for people who are not the super admin: on a phone the single Open button stays beside the app. */
 @media (max-width: 768px) {
-  /* The phone card is icon | text: keep the badge in the text column, under the name. */
-  .new-card > .badge.standalone { grid-column: 2; }
+  .user-apps .app-row { flex-wrap: nowrap; }
+  .user-apps .app-row-text { min-width: 0; }
+  .user-apps .app-row-actions { margin-left: auto; flex: none; }
 }

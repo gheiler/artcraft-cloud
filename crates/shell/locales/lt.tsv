@@ -324,7 +324,7 @@ Not installed yet	Dar neįdiegta
 Not listed yet	Dar nėra sąraše
 Not verified	Nepatikrinta
 Nothing has been shared with you yet.	Su jumis dar niekas nebendrinta.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Čia dar nieko nėra. Numeskite failus ar aplankus bet kur šiame puslapyje arba aukščiau sukurkite dokumentą.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Čia dar nieko nėra. Numeskite failus ar aplankus bet kurioje šio puslapio vietoje arba sukurkite dokumentą naudodami „+ Naujas“.
 Nothing is starred yet. Star a file or folder to find it here.	Kol kas niekas nepažymėta žvaigždute. Pažymėkite failą arba aplanką žvaigždute, kad jį čia rastumėte.
 Now in the official registry	Dabar oficialiame registre
 Off	Išjungta
@@ -333,7 +333,6 @@ On	Įjungta
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Su rclone 1.66 ar naujesne versija gali pridėti --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Asmenis tvarko tik administratoriai.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Diegiami tik pasirašytame programėlių registre išvardyti leidimai: programėlės su leidėjo parašu ir kontroline suma, „artcraftCloud“ kaip oficialus atvaizdas pagal savo digest.
-Only the super admin manages apps.	Programas tvarko tik vyriausiasis administratorius.
 Only the super admin sets up mail.	Paštą nustato tik vyriausiasis administratorius.
 Only the super admin updates artcraftCloud.	„artcraftCloud“ atnaujina tik vyriausiasis administratorius.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Galima įdiegti tik versijas, kurias leidžia programų registras. Kiekviena tikrinama pagal registro kontrolinę sumą ir leidėjo parašą.
@@ -695,3 +694,7 @@ storage problem	saugyklos problema
 No drive save	Neįrašoma į Drive
 Standalone: no drive files	Savarankiška: be Drive failų
 Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Savarankiška programa: ji negali atverti failų iš jūsų artcraftCloud Drive ir negali jų ten įrašyti. Atverkite ir įrašykite failus pačioje programoje, naudodami naršyklės failų dialogo langus ir atsisiuntimus.
+New	Naujas
+Open	Atidaryti
+No apps are installed yet.	Dar neįdiegta jokių programų.
+Open an app here. To start a new file, use + New on My files.	Atidarykite programą čia. Norėdami sukurti naują failą, naudokite „+ Naujas“ skiltyje Mano failai.

@@ -324,7 +324,7 @@ Not installed yet	Endnu ikke installeret
 Not listed yet	Ikke på listen endnu
 Not verified	Ikke verificeret
 Nothing has been shared with you yet.	Der er endnu ikke delt noget med dig.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Intet her endnu. Slip filer eller mapper et vilkårligt sted på siden, eller opret et dokument ovenfor.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Intet her endnu. Slip filer eller mapper hvor som helst på denne side, eller opret et dokument med „+ Ny“.
 Nothing is starred yet. Star a file or folder to find it here.	Intet er stjernemarkeret endnu. Stjernemarkér en fil eller mappe for at finde den her.
 Now in the official registry	Nu i det officielle register
 Off	Fra
@@ -333,7 +333,6 @@ On	Til
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Med rclone 1.66 eller nyere kan du tilføje --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Kun administratorer styrer personer.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Kun udgivelser på listen i det signerede appregister installeres: apps med udgiverens signatur og kontrolsum, artcraftCloud som det officielle image ud fra dets digest.
-Only the super admin manages apps.	Kun superadministratoren styrer apps.
 Only the super admin sets up mail.	Kun superadministratoren opsætter mail.
 Only the super admin updates artcraftCloud.	Kun superadministratoren opdaterer artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Kun versioner, som app-registeret tillader, kan installeres. Hver version kontrolleres mod registerets kontrolsum og udgiverens signatur.
@@ -695,3 +694,7 @@ storage problem	lagerproblem
 No drive save	Ingen lagring i drevet
 Standalone: no drive files	Selvstændig: ingen filer i drevet
 Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Selvstændig app: den kan ikke åbne filer fra dit artcraftCloud-drev eller gemme dem der. Åbn og gem filer inde i appen med browserens fildialoger og downloads.
+New	Ny
+Open	Åbn
+No apps are installed yet.	Ingen apps er installeret endnu.
+Open an app here. To start a new file, use + New on My files.	Åbn en app her. Brug „+ Ny“ under Mine filer for at oprette en ny fil.

@@ -324,7 +324,7 @@ Not installed yet	Še ni nameščeno
 Not listed yet	Še ni na seznamu
 Not verified	Ni preverjeno
 Nothing has been shared with you yet.	Z vami še ni bilo deljeno nič.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Tu še ni ničesar. Spustite datoteke ali mape kamor koli na tej strani ali zgoraj ustvarite dokument.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Tukaj še ni ničesar. Spustite datoteke ali mape kamor koli na tej strani ali ustvarite dokument z »+ Novo«.
 Nothing is starred yet. Star a file or folder to find it here.	Nič še ni označeno z zvezdico. Označite datoteko ali mapo z zvezdico, da jo najdete tukaj.
 Now in the official registry	Zdaj v uradnem registru
 Off	Izklopljeno
@@ -333,7 +333,6 @@ On	Vklopljeno
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Z rclone 1.66 ali novejšim lahko dodaš --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Osebe upravljajo samo skrbniki.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Namestijo se samo izdaje s seznama v podpisanem registru aplikacij: aplikacije s podpisom in nadzorno vsoto izdajatelja, artcraftCloud kot uradna slika po svojem digestu.
-Only the super admin manages apps.	Aplikacije upravlja samo glavni skrbnik.
 Only the super admin sets up mail.	Pošto nastavi samo glavni skrbnik.
 Only the super admin updates artcraftCloud.	artcraftCloud posodablja samo glavni skrbnik.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Namestiti je mogoče samo različice, ki jih dovoljuje register aplikacij. Vsaka se preveri s kontrolno vsoto registra in podpisom izdajatelja.
@@ -695,3 +694,7 @@ storage problem	težava s shrambo
 No drive save	Brez shranjevanja v Drive
 Standalone: no drive files	Samostojna: brez datotek iz Diska
 Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Samostojna aplikacija: ne more odpirati datotek iz vašega artcraftCloud Drivea niti jih tja shranjevati. Datoteke odpirajte in shranjujte v sami aplikaciji, s pogovornimi okni za datoteke in prenosi v brskalniku.
+New	Novo
+Open	Odpri
+No apps are installed yet.	Nobena aplikacija še ni nameščena.
+Open an app here. To start a new file, use + New on My files.	Tukaj odprite aplikacijo. Za ustvarjanje nove datoteke uporabite »+ Novo« v Moje datoteke.

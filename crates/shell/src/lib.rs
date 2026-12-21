@@ -340,13 +340,13 @@ fn Workspace() -> impl IntoView {
                     {nav(t("Shared"), Icon::Shared, Route::Shared)}
                     {nav(t("Trash"), Icon::Trash, Route::Trash)}
                     {nav(t("Settings"), Icon::Settings, Route::Settings)}
+                    {nav(t("Apps"), Icon::Apps, Route::Apps)}
                     <Show when=move || ui.is_admin()>
                         {nav(t("People"), Icon::People, Route::People)}
                         {nav(t("Storages"), Icon::Folder, Route::Storages)}
                     </Show>
                     <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin))>
                         {nav(t("Mail"), Icon::Mail, Route::Mail)}
-                        {nav(t("Apps"), Icon::Apps, Route::Apps)}
                         {nav(t("Updates"), Icon::Update, Route::Updates)}
                     </Show>
                 </nav>
@@ -394,7 +394,7 @@ fn Workspace() -> impl IntoView {
                                     </Show>
                                 </Show>
                             }>
-                                <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin)) fallback=|| view! { <p class="empty">{t("Only the super admin manages apps.")}</p> }>
+                                <Show when=move || ui.user.with(|u| u.as_ref().is_some_and(|u| u.super_admin)) fallback=|| view! { <apps_admin::UserAppsPage /> }>
                                     <apps_admin::AppsPage />
                                 </Show>
                             </Show>

@@ -324,7 +324,7 @@ Not installed yet	Zatiaľ nenainštalované
 Not listed yet	Zatiaľ nie je v zozname
 Not verified	Neoverené
 Nothing has been shared with you yet.	Zatiaľ s vami nikto nič nezdieľal.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Zatiaľ tu nič nie je. Pustite súbory alebo priečinky kdekoľvek na tejto stránke alebo vyššie vytvorte dokument.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Zatiaľ tu nič nie je. Presuňte súbory alebo priečinky kamkoľvek na túto stránku alebo vytvorte dokument pomocou „+ Nový“.
 Nothing is starred yet. Star a file or folder to find it here.	Zatiaľ nie je nič označené hviezdičkou. Označte súbor alebo priečinok hviezdičkou a nájdete ho tu.
 Now in the official registry	Teraz v oficiálnom registri
 Off	Vypnuté
@@ -333,7 +333,6 @@ On	Zapnuté
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	S rclone 1.66 alebo novším môžeš pridať --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Ľudí spravujú iba správcovia.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Inštalujú sa len vydania uvedené v podpísanom registri aplikácií: aplikácie s podpisom a kontrolným súčtom vydavateľa, artcraftCloud ako oficiálny obraz podľa svojho digestu.
-Only the super admin manages apps.	Aplikácie spravuje iba hlavný správca.
 Only the super admin sets up mail.	Poštu nastavuje iba hlavný správca.
 Only the super admin updates artcraftCloud.	artcraftCloud aktualizuje iba hlavný správca.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Inštalovať sa dajú iba verzie, ktoré register aplikácií povoľuje. Každá sa kontroluje voči kontrolnému súčtu registra a podpisu vydavateľa.
@@ -695,3 +694,7 @@ storage problem	problém úložiska
 No drive save	Bez ukladania na Drive
 Standalone: no drive files	Samostatná: bez súborov z Drive
 Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Samostatná aplikácia: nemôže otvárať súbory z vášho úložiska artcraftCloud ani ich tam ukladať. Súbory otvárajte a ukladajte v samotnej aplikácii pomocou dialógov a sťahovania prehliadača.
+New	Nový
+Open	Otvoriť
+No apps are installed yet.	Zatiaľ nie sú nainštalované žiadne aplikácie.
+Open an app here. To start a new file, use + New on My files.	Aplikáciu otvoríte tu. Nový súbor vytvoríte pomocou „+ Nový“ v časti Moje súbory.

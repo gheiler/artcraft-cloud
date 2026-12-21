@@ -314,7 +314,7 @@ Not installed yet	Aún no instalada
 Not listed yet	Aún no listado
 Not verified	No verificada
 Nothing has been shared with you yet.	Todavía no se ha compartido nada contigo.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Aún no hay nada. Suelta archivos o carpetas en cualquier parte de esta página, o crea un documento arriba.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Todavía no hay nada aquí. Suelta archivos o carpetas en cualquier parte de esta página, o crea un documento con «+ Nuevo».
 Nothing is starred yet. Star a file or folder to find it here.	Aún no hay nada destacado. Destaca un archivo o carpeta para encontrarlo aquí.
 Now in the official registry	Ya está en el registro oficial
 Off	Desactivadas
@@ -323,7 +323,6 @@ On	Activadas
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	En rclone 1.66 o posterior puede añadir --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Solo los administradores gestionan a las personas.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Solo se instalan versiones de la lista de apps firmada: apps con la firma y la suma de comprobación del editor, y artcraftCloud como imagen oficial por su digest.
-Only the super admin manages apps.	Solo el superadministrador gestiona las apps.
 Only the super admin sets up mail.	Solo el superadministrador configura el correo.
 Only the super admin updates artcraftCloud.	Solo el superadministrador actualiza artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Solo se pueden instalar las versiones que permite el registro de apps. Cada una se comprueba con la suma de verificación del registro y la firma del editor.
@@ -695,3 +694,7 @@ storage problem	problema de almacenamiento
 No drive save	Sin guardado en Drive
 Standalone: no drive files	Independiente: sin archivos de Drive
 Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Aplicación independiente: no puede abrir archivos de tu unidad de artcraftCloud ni guardarlos allí. Abre y guarda los archivos dentro de la aplicación, con los diálogos de archivos y las descargas del navegador.
+New	Nuevo
+Open	Abrir
+No apps are installed yet.	Todavía no hay apps instaladas.
+Open an app here. To start a new file, use + New on My files.	Abre una app aquí. Para crear un archivo nuevo, usa «+ Nuevo» en Mis archivos.

@@ -324,7 +324,7 @@ Not installed yet	Nog niet geïnstalleerd
 Not listed yet	Nog niet vermeld
 Not verified	Niet geverifieerd
 Nothing has been shared with you yet.	Er is nog niets met je gedeeld.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Hier is nog niets. Laat bestanden of mappen overal op deze pagina los, of maak hierboven een document.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Hier is nog niets. Sleep bestanden of mappen naar een willekeurige plek op deze pagina, of maak een document met ‘+ Nieuw’.
 Nothing is starred yet. Star a file or folder to find it here.	Nog niets met een ster gemarkeerd. Markeer een bestand of map met een ster om het hier te vinden.
 Now in the official registry	Nu in het officiële register
 Off	Uit
@@ -333,7 +333,6 @@ On	Aan
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Met rclone 1.66 of nieuwer kun je --create-empty-src-dirs --compare size,modtime --resilient toevoegen.
 Only admins manage people.	Alleen beheerders beheren mensen.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Alleen releases uit het ondertekende appregister worden geïnstalleerd: apps met de handtekening en checksum van de uitgever, artcraftCloud als officieel image via zijn digest.
-Only the super admin manages apps.	Alleen de superbeheerder beheert apps.
 Only the super admin sets up mail.	Alleen de superbeheerder richt mail in.
 Only the super admin updates artcraftCloud.	Alleen de superbeheerder werkt artcraftCloud bij.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Alleen versies die het app-register toestaat kunnen worden geïnstalleerd. Elke versie wordt gecontroleerd aan de hand van de controlesom van het register en de handtekening van de uitgever.
@@ -695,3 +694,7 @@ storage problem	opslagprobleem
 No drive save	Niet opgeslagen in Drive
 Standalone: no drive files	Zelfstandig: geen Drive-bestanden
 Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Zelfstandige app: deze kan geen bestanden uit je artcraftCloud-Drive openen of daar opslaan. Open en bewaar bestanden in de app zelf, met de bestandsdialogen en downloads van je browser.
+New	Nieuw
+Open	Openen
+No apps are installed yet.	Er zijn nog geen apps geïnstalleerd.
+Open an app here. To start a new file, use + New on My files.	Open hier een app. Gebruik ‘+ Nieuw’ in Mijn bestanden om een nieuw bestand te maken.

@@ -28,8 +28,10 @@ const OUT = process.env.OUT || 'shots';
   await page.focus('.dialog input'); await page.keyboard.type('a'); await sleep(500);
   await page.screenshot({ path: OUT + '/share-dialog.png' });
   await page.keyboard.press('Escape'); await sleep(300);
-  // New-file cards close-up
-  const cards = await page.$('.new-cards'); await cards.screenshot({ path: OUT + '/new-file-cards.png' });
+  // + New menu close-up
+  await page.click('.new-button'); await page.waitForSelector('.new-menu'); await sleep(300);
+  await page.screenshot({ path: OUT + '/new-file-menu.png' });
+  await page.click('.menu-scrim'); await sleep(300);
   // Open a doc from the drive
   await page.evaluate(() => [...document.querySelectorAll('.file-name')].find(b => b.textContent.includes('hello.docx')).click());
   await page.waitForSelector('section.editor iframe'); await sleep(9000);

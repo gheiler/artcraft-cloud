@@ -324,7 +324,7 @@ Not installed yet	Δεν έχει εγκατασταθεί ακόμη
 Not listed yet	Δεν έχει καταχωριστεί ακόμη
 Not verified	Μη επαληθευμένο
 Nothing has been shared with you yet.	Δεν έχει μοιραστεί ακόμη τίποτα μαζί σας.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Δεν υπάρχει τίποτα εδώ ακόμη. Αφήστε αρχεία ή φακέλους οπουδήποτε σε αυτήν τη σελίδα ή δημιουργήστε ένα έγγραφο παραπάνω.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Δεν υπάρχει τίποτα εδώ ακόμα. Αποθέστε αρχεία ή φακέλους οπουδήποτε σε αυτή τη σελίδα ή δημιουργήστε ένα έγγραφο με το «+ Νέο».
 Nothing is starred yet. Star a file or folder to find it here.	Δεν έχει μπει αστέρι σε τίποτα ακόμη. Βάλτε αστέρι σε αρχείο ή φάκελο για να το βρείτε εδώ.
 Now in the official registry	Τώρα στο επίσημο μητρώο
 Off	Ανενεργό
@@ -333,7 +333,6 @@ On	Ενεργό
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Με rclone 1.66 ή νεότερο μπορείς να προσθέσεις --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Μόνο οι διαχειριστές διαχειρίζονται τα άτομα.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Εγκαθίστανται μόνο εκδόσεις που περιλαμβάνονται στο υπογεγραμμένο μητρώο εφαρμογών: εφαρμογές με την υπογραφή και το άθροισμα ελέγχου του εκδότη, το artcraftCloud ως επίσημη εικόνα με βάση το digest της.
-Only the super admin manages apps.	Μόνο ο υπερδιαχειριστής διαχειρίζεται τις εφαρμογές.
 Only the super admin sets up mail.	Μόνο ο υπερδιαχειριστής ρυθμίζει την αλληλογραφία.
 Only the super admin updates artcraftCloud.	Μόνο ο κύριος διαχειριστής ενημερώνει το artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Μπορούν να εγκατασταθούν μόνο εκδόσεις που επιτρέπει το μητρώο εφαρμογών. Καθεμία ελέγχεται με βάση το άθροισμα ελέγχου του μητρώου και την υπογραφή του εκδότη.
@@ -695,3 +694,7 @@ storage problem	πρόβλημα αποθήκευσης
 No drive save	Χωρίς αποθήκευση στο Drive
 Standalone: no drive files	Αυτόνομη: χωρίς αρχεία Drive
 Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Αυτόνομη εφαρμογή: δεν μπορεί να ανοίξει αρχεία από το artcraftCloud Drive σας ούτε να τα αποθηκεύσει εκεί. Ανοίγετε και αποθηκεύετε αρχεία μέσα στην εφαρμογή, με τα παράθυρα αρχείων και τις λήψεις του προγράμματος περιήγησης.
+New	Νέο
+Open	Άνοιγμα
+No apps are installed yet.	Δεν έχουν εγκατασταθεί ακόμη εφαρμογές.
+Open an app here. To start a new file, use + New on My files.	Ανοίξτε μια εφαρμογή εδώ. Για να δημιουργήσετε νέο αρχείο, χρησιμοποιήστε το «+ Νέο» στα Αρχεία μου.

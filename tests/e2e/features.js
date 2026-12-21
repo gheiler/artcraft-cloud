@@ -90,8 +90,9 @@ async function back(page) { await page.click('.doc-bar button[aria-label="Back t
     console.log('E escape closes', !(await page.$('.dialog')));
   }
   if (only === 'all' || only === 'new') {
-    await page.goto(BASE + '/', { waitUntil: 'networkidle0' }); await page.waitForSelector('.new-card');
-    await page.evaluate(() => [...document.querySelectorAll('.new-card')].find(b => b.textContent.includes('WordCraft')).click());
+    await page.goto(BASE + '/', { waitUntil: 'networkidle0' }); await page.waitForSelector('.new-button');
+    await page.click('.new-button'); await page.waitForSelector('.new-menu');
+    await page.evaluate(() => [...document.querySelectorAll('.new-menu-item')].find(b => b.textContent.includes('WordCraft')).click());
     await page.waitForSelector('section.editor iframe'); await sleep(9000);
     console.log('F new url', page.url());
     await frame(page).evaluate(() => window.wordcraft.execute('file.new', {})).catch(e => console.log('file.new', e.message)); await sleep(2500);

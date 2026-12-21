@@ -324,7 +324,7 @@ Not installed yet	Încă neinstalat
 Not listed yet	Încă nelistată
 Not verified	Neverificat
 Nothing has been shared with you yet.	Nimic nu a fost partajat încă cu dvs.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Nimic aici încă. Trageți fișiere sau dosare oriunde pe această pagină sau creați un document mai sus.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Încă nu este nimic aici. Plasați fișiere sau dosare oriunde pe această pagină sau creați un document cu „+ Nou”.
 Nothing is starred yet. Star a file or folder to find it here.	Nimic nu este marcat cu stea încă. Marcați un fișier sau un dosar cu stea pentru a-l găsi aici.
 Now in the official registry	Acum în registrul oficial
 Off	Dezactivat
@@ -333,7 +333,6 @@ On	Activat
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Cu rclone 1.66 sau mai nou poți adăuga --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Doar administratorii gestionează persoanele.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Se instalează doar versiunile listate în registrul semnat de aplicații: aplicații cu semnătura și suma de control a editorului, artcraftCloud ca imagine oficială după digest-ul său.
-Only the super admin manages apps.	Doar superadministratorul gestionează aplicațiile.
 Only the super admin sets up mail.	Doar superadministratorul configurează e-mailul.
 Only the super admin updates artcraftCloud.	Doar superadministratorul actualizează artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Pot fi instalate doar versiunile pe care le permite registrul de aplicații. Fiecare este verificată față de suma de control a registrului și semnătura editorului.
@@ -695,3 +694,7 @@ storage problem	problemă de stocare
 No drive save	Fără salvare în Drive
 Standalone: no drive files	Independentă: fără fișiere din Drive
 Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Aplicație independentă: nu poate deschide fișiere din unitatea artcraftCloud și nici nu le poate salva acolo. Deschideți și salvați fișierele în aplicația însăși, cu dialogurile de fișiere și descărcările browserului.
+New	Nou
+Open	Deschide
+No apps are installed yet.	Nu este instalată încă nicio aplicație.
+Open an app here. To start a new file, use + New on My files.	Deschideți o aplicație aici. Pentru a crea un fișier nou, folosiți „+ Nou” în Fișierele mele.

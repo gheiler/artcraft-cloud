@@ -1,7 +1,7 @@
 const puppeteer = require('puppeteer-core');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // Phone layout (390 dark and light, 768) and desktop (1440): no sideways scroll on any page, the drawer
-// menu, one overflow menu per file row, icon-only app chips, compact app cards, the add-person form.
+// menu, one overflow menu per file row, icon-only app chips, + New menu, the add-person form.
 // Needs a server with the apps installed, as ui-check.js, an admin (ARTCRAFT_ADMIN_PASSWORD) with a
 // few files (a folder, a .docx, a .pdf, a .xlsx) and Meeting-notes.docx, and at least one more person.
 const BASE = process.env.BASE || 'http://127.0.0.1:8090';
@@ -61,9 +61,13 @@ const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!o
       const chips = await page.evaluate(() => [...document.querySelectorAll('.chip')].map(c => ({ t: c.title, a: c.getAttribute('aria-label'), vis: c.querySelector('.chip-label') ? c.querySelector('.chip-label').getBoundingClientRect().width : -1, h: c.getBoundingClientRect().height, w: c.getBoundingClientRect().width })));
       console.log('chips', JSON.stringify(chips));
       check(chips.filter(c => c.vis >= 0).every(c => c.vis <= 1 && c.a && c.a === c.t), `${w}: app chips icon-only with label+tooltip`);
-      const cards = await page.evaluate(() => [...document.querySelectorAll('.new-card')].map(c => Math.round(c.getBoundingClientRect().height)));
-      console.log('card heights', cards.join(','));
-      check(cards.length > 0 && Math.max(...cards) <= 56, `${w}: app cards compact`);
+      check(!(await page.$('.new-cards')) && !!(await page.$('.new-button')), `${w}: My files has + New and no app cards`);
+      await page.click('.new-button'); await page.waitForSelector('.new-menu'); await sleep(300);
+      const menu = await page.evaluate(() => { const m = document.querySelector('.new-menu').getBoundingClientRect(); return { l: Math.round(m.left), r: Math.round(m.right), items: [...document.querySelectorAll('.new-menu-item')].map(i => i.textContent.trim()) }; });
+      console.log('new menu', JSON.stringify(menu));
+      check(menu.l >= 0 && menu.r <= w && menu.items.length > 0 && !menu.items.some(i => i.includes('MailCraft')), `${w}: + New menu fits and lists file apps only`);
+      await page.screenshot({ path: `${OUT}/new-menu-${w}-${scheme}.png` });
+      await page.click('.menu-scrim'); await sleep(200);
       if (w === 390 && scheme === 'dark') await page.screenshot({ path: `${OUT}/files-390-dark.png` });
       // row menu
       await page.click('.files-table tbody tr.row:not(.up) td.row-actions button');
