@@ -241,6 +241,7 @@ fn NewCards() -> impl IntoView {
                     }>
                     {app_icon(&app.id, "card-icon")}
                     <span class="card-title">{app.title.clone()}{app.unverified.then(|| view! { <span class="badge danger">{t("Unverified")}</span> })}</span>
+                    {artcraft_cloud_types::runs_standalone(&app.id, app.bridge).then(|| view! { <span class="badge standalone" title=t("Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.")>{t("No drive save")}</span> })}
                     <span class="card-blurb">{if app.installed { app.blurb.clone() } else { t("Downloading…").to_string() }}</span>
                 </button>
             </For>

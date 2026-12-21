@@ -692,3 +692,6 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	problema de almacenamiento
 {n} people	{n} personas
+No drive save	Sin guardado en Drive
+Standalone: no drive files	Independiente: sin archivos de Drive
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Aplicación independiente: no puede abrir archivos de tu unidad de artcraftCloud ni guardarlos allí. Abre y guarda los archivos dentro de la aplicación, con los diálogos de archivos y las descargas del navegador.

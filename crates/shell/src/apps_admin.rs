@@ -114,6 +114,17 @@ pub(crate) fn state_title(state: &str) -> String {
     }
 }
 
+/// For a standalone file app (no host bridge, and not the mail client): a badge saying that it
+/// cannot open or save files on the drive, so the admin decides knowing that.
+fn standalone_badge(app: &AdminApp) -> Option<impl IntoView> {
+    artcraft_cloud_types::runs_standalone(&app.id, app.bridge).then(|| {
+        view! {
+            <span class="badge standalone" title=t("Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.")>{t("Standalone: no drive files")}</span>
+            <span class="muted standalone-note">{t("Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.")}</span>
+        }
+    })
+}
+
 pub(crate) fn signature_label(signature: &str) -> String {
     match signature {
         "verified" | "openpgp" | "ed25519" => t("Signed by the publisher").to_string(),
@@ -438,6 +449,7 @@ pub fn AppsPage() -> impl IntoView {
                     <strong>{app.title.clone()}" "<span class="muted">{version.clone()}</span></strong>
                     <span class="muted">{app.publisher.clone()}" · "{signature_label(app.signature.as_deref().unwrap_or(""))}</span>
                     <span class="app-row-badges">
+                        {standalone_badge(&app)}
                         {app.unverified.then(|| view! { <span class="badge danger">{t("Unverified")}</span> })}
                         {(state != "ok").then(|| view! { <span class="badge" class:danger=state == "blocked" || state == "incompatible" title=state_title(&state)>{state_label(&state)}</span> })}
                         {app.reason.clone().map(|r| view! { <span class="muted">{r}</span> })}
@@ -488,6 +500,7 @@ pub fn AppsPage() -> impl IntoView {
                     <strong>{app.title.clone()}</strong>
                     <span class="muted">{app.blurb.clone()}" · "{app.publisher.clone()}</span>
                     <span class="app-row-badges">
+                        {standalone_badge(&app)}
                         {target.clone().map(|v| view! { <span class="badge">{v}</span> })}
                         {job.map(|j| view! { <span class="badge">{phase_label(&j)}</span> })}
                         <a class="muted" href=app.repo_url.clone() target="_blank" rel="noopener">{t("Source code")}</a>

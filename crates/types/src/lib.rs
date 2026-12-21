@@ -60,7 +60,20 @@ pub struct CraftApp {
     pub isolation: &'static str,
 }
 
+/// An app that runs on its own: its web build has no host bridge and it is not the mail client.
+/// It opens from its card, and files are opened and saved inside the app, with the browser's own
+/// dialogs and downloads, never from or to the artcraftCloud drive. MailCraft has no host bridge
+/// because it is a mail client, not a file app, so it is not one.
+pub fn runs_standalone(id: &str, bridge: bool) -> bool {
+    !bridge && id != "mailcraft"
+}
+
 impl CraftApp {
+    /// See [`runs_standalone`].
+    pub fn standalone(&self) -> bool {
+        runs_standalone(self.id, self.bridge)
+    }
+
     /// Strings leaked to live as long as the page (the shell builds the catalog a few times per
     /// visit; a few kilobytes each).
     pub fn leak(app: &AppStatus) -> CraftApp {
@@ -716,6 +729,10 @@ pub struct AdminApp {
     pub title: String,
     pub publisher: String,
     pub blurb: String,
+    /// The web build speaks the host bridge (opens and saves drive files). Apps without it run on
+    /// their own: MailCraft as the mail client, the others as standalone file apps.
+    #[serde(default)]
+    pub bridge: bool,
     pub repo_url: String,
     pub in_registry: bool,
     pub installed: Option<String>,
@@ -1086,6 +1103,43 @@ mod tests {
                 "{} has an installable version",
                 app.id
             );
+        }
+    }
+
+    #[test]
+    fn standalone_apps_are_offered_but_not_installed_by_default() {
+        let reg = snapshot();
+        for id in [
+            "designcraft",
+            "effectcraft",
+            "soundcraft",
+            "texturecraft",
+            "materialcraft",
+            "craft-anything",
+            "chromaforge",
+        ] {
+            let app = reg
+                .app(id)
+                .unwrap_or_else(|| panic!("{id} is in the registry"));
+            assert!(!app.bridge, "{id} has no host bridge");
+            assert!(
+                !app.default_install,
+                "{id} is installed only when an admin adds it"
+            );
+            assert!(app.extensions.is_empty(), "{id} opens no drive files");
+            assert!(runs_standalone(&app.id, app.bridge), "{id} is standalone");
+            assert!(
+                app.versions.iter().all(|v| v.signed != "none"),
+                "{id} releases are signed by their publisher"
+            );
+        }
+        // MailCraft has no host bridge either, but it is the mail client, not a standalone file app.
+        let mail = reg.app("mailcraft").unwrap();
+        assert!(!mail.bridge && !runs_standalone(&mail.id, mail.bridge));
+        assert!(!runs_standalone("wordcraft", true));
+        // Every default app speaks the host bridge or is the mail client.
+        for app in reg.apps.iter().filter(|a| a.default_install) {
+            assert!(!runs_standalone(&app.id, app.bridge), "{}", app.id);
         }
     }
 

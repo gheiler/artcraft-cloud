@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "serial": 34,
+  "serial": 36,
   "issued": 1797746483,
   "expires": 1808114483,
   "apps": [
@@ -604,6 +604,244 @@
           "asset": "mailcraft-web-0.16.0.zip",
           "sha256": "be71f9230ac23029e5ff2c9d0d5958bec9f015b348f546c56660821954fcc4cd",
           "size": 16593852,
+          "signed": "ed25519",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "designcraft",
+      "title": "DesignCraft",
+      "publisher": "Storytold",
+      "owner": "storytold",
+      "repo": "designcraft",
+      "blurb": "Page layout and publishing",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/gheiler/artcraft-cloud/main/registry/icons/designcraft.png",
+        "sha256": "b980ccf0b60e34f6f51c7a2286de7aeb7a93d32642a4def0d0e89facab1e3c44"
+      },
+      "extensions": [],
+      "author_query": false,
+      "chrome_query": false,
+      "bridge": false,
+      "default_install": false,
+      "keys": {
+        "openpgp": [
+          "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
+        ]
+      },
+      "recommended": "0.22.0",
+      "versions": [
+        {
+          "version": "0.22.0",
+          "tag": "v0.22.0",
+          "asset": "designcraft-web-0.22.0.zip",
+          "sha256": "8c7359147ee37299e06c3b3a1bac14bdae28abe1f69f6c0a05522358959ddaa9",
+          "size": 32451081,
+          "signed": "openpgp",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "effectcraft",
+      "title": "EffectCraft",
+      "publisher": "Storytold",
+      "owner": "storytold",
+      "repo": "effectcraft",
+      "blurb": "Motion graphics and visual effects",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/gheiler/artcraft-cloud/main/registry/icons/effectcraft.png",
+        "sha256": "162bd216eab3bd64b26ed2b21184530269113b2f7599fd7ce0ab68bc13b09473"
+      },
+      "extensions": [],
+      "author_query": false,
+      "chrome_query": false,
+      "bridge": false,
+      "default_install": false,
+      "keys": {
+        "openpgp": [
+          "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
+        ]
+      },
+      "recommended": "0.26.0",
+      "versions": [
+        {
+          "version": "0.26.0",
+          "tag": "v0.26.0",
+          "asset": "effectcraft-web-0.26.0.zip",
+          "sha256": "90a61a506926a33ea283c4949bbb3eb0856373e91dae989dd5ce2b213e663c9a",
+          "size": 28492575,
+          "signed": "openpgp",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "soundcraft",
+      "title": "SoundCraft",
+      "publisher": "Storytold",
+      "owner": "storytold",
+      "repo": "soundcraft",
+      "blurb": "Recording, editing and mixing audio",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/gheiler/artcraft-cloud/main/registry/icons/soundcraft.png",
+        "sha256": "b914186976f63ad03206bd6de40ebf59a04b3d5063f90e8e28d0a3989f005222"
+      },
+      "extensions": [],
+      "author_query": false,
+      "chrome_query": false,
+      "bridge": false,
+      "default_install": false,
+      "keys": {
+        "openpgp": [
+          "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
+        ]
+      },
+      "recommended": "0.21.0",
+      "versions": [
+        {
+          "version": "0.21.0",
+          "tag": "v0.21.0",
+          "asset": "soundcraft-web-0.21.0.zip",
+          "sha256": "ab702786b24d2fcfde729825b606500f7ff602bd5c41552599e052a82eadd4e7",
+          "size": 11978345,
+          "signed": "openpgp",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "texturecraft",
+      "title": "TextureCraft",
+      "publisher": "Storytold",
+      "owner": "storytold",
+      "repo": "texturecraft",
+      "blurb": "3D texture painting",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/gheiler/artcraft-cloud/main/registry/icons/texturecraft.png",
+        "sha256": "64ac66b1ac82986d1d807f440bee4d8395eaa6c4bf10f63c366f47f04e1dacad"
+      },
+      "extensions": [],
+      "author_query": false,
+      "chrome_query": false,
+      "bridge": false,
+      "default_install": false,
+      "keys": {
+        "openpgp": [
+          "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
+        ]
+      },
+      "recommended": "0.7.3",
+      "versions": [
+        {
+          "version": "0.7.3",
+          "tag": "v0.7.3",
+          "asset": "texturecraft-web-0.7.3.zip",
+          "sha256": "ea71c7c287b6677c04d00c2b74957206679dc54454273330f79855cc144280d0",
+          "size": 11707293,
+          "signed": "openpgp",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "materialcraft",
+      "title": "MaterialCraft",
+      "publisher": "Storytold",
+      "owner": "storytold",
+      "repo": "materialcraft",
+      "blurb": "Procedural material design",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/gheiler/artcraft-cloud/main/registry/icons/materialcraft.png",
+        "sha256": "9a6e3394e2dd79aeb6aa4a5851c088c3e04b94d9772fe214fd16d6572ccb8291"
+      },
+      "extensions": [],
+      "author_query": false,
+      "chrome_query": false,
+      "bridge": false,
+      "default_install": false,
+      "keys": {
+        "openpgp": [
+          "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
+        ]
+      },
+      "recommended": "0.5.0",
+      "versions": [
+        {
+          "version": "0.5.0",
+          "tag": "v0.5.0",
+          "asset": "materialcraft-web-0.5.0.zip",
+          "sha256": "fe7f3c7295f7ab709702c5c8f23beee7b68eafdf06e73d55208fc29d7fa57120",
+          "size": 30465277,
+          "signed": "openpgp",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "craft-anything",
+      "title": "Craft Anything",
+      "publisher": "Storytold",
+      "owner": "storytold",
+      "repo": "craft-anything",
+      "blurb": "File inspector",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/gheiler/artcraft-cloud/main/registry/icons/craft-anything.png",
+        "sha256": "736f1e81255b22d35679243f7964c395ece99041cf20068860de5641cdf1ce60"
+      },
+      "extensions": [],
+      "author_query": false,
+      "chrome_query": false,
+      "bridge": false,
+      "default_install": false,
+      "keys": {
+        "openpgp": [
+          "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
+        ]
+      },
+      "recommended": "0.7.0",
+      "versions": [
+        {
+          "version": "0.7.0",
+          "tag": "v0.7.0",
+          "asset": "craft-anything-web-0.7.0.zip",
+          "sha256": "3138e0beded43946368a98e5d270c4201b67fbc0a61f4312cd0782fba27e91c3",
+          "size": 2782584,
+          "signed": "openpgp",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "chromaforge",
+      "title": "Chromaforge",
+      "publisher": "Chromaforge contributors",
+      "owner": "emmertex",
+      "repo": "chromaforge",
+      "blurb": "Photo library and raw development",
+      "icon": {
+        "url": "https://raw.githubusercontent.com/gheiler/artcraft-cloud/main/registry/icons/chromaforge.png",
+        "sha256": "582bd7a6b26393b2677703f2c2d71e82c9fd35a3e75ff504178e909972206554"
+      },
+      "extensions": [],
+      "author_query": false,
+      "chrome_query": false,
+      "bridge": false,
+      "default_install": false,
+      "keys": {
+        "ed25519": [
+          "PtE/NoJCHCje8yQ9XftBT1GN6aT/5TSu6URW9Vp1aaI="
+        ]
+      },
+      "recommended": "26.51.0",
+      "versions": [
+        {
+          "version": "26.51.0",
+          "tag": "v26.51.0",
+          "asset": "chromaforge-web-26.51.0.zip",
+          "sha256": "464a309583da33348593111e4523aedfcf92fbbaf05b287e8c5f5f548cc55dbf",
+          "size": 118613698,
           "signed": "ed25519",
           "status": "ok"
         }

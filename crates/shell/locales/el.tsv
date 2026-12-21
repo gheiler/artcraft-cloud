@@ -692,3 +692,6 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	πρόβλημα αποθήκευσης
 {n} people	{n} άτομα
+No drive save	Χωρίς αποθήκευση στο Drive
+Standalone: no drive files	Αυτόνομη: χωρίς αρχεία Drive
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Αυτόνομη εφαρμογή: δεν μπορεί να ανοίξει αρχεία από το artcraftCloud Drive σας ούτε να τα αποθηκεύσει εκεί. Ανοίγετε και αποθηκεύετε αρχεία μέσα στην εφαρμογή, με τα παράθυρα αρχείων και τις λήψεις του προγράμματος περιήγησης.

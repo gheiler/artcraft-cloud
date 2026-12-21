@@ -692,3 +692,6 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	tárolóprobléma
 {n} people	{n} ember
+No drive save	Nincs mentés a Drive-ra
+Standalone: no drive files	Önálló: nincs Drive-fájl
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Önálló alkalmazás: nem tud fájlokat megnyitni az artcraftCloud Drive-ról, és nem tud oda menteni. A fájlokat magában az alkalmazásban nyissa meg és mentse, a böngésző fájlpárbeszédablakaival és letöltéseivel.

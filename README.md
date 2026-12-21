@@ -129,11 +129,22 @@ other calendar accounts and feeds through `/api/calendar/remote` (passwords for 
 sealed in the server vault, never kept in plain text in the browser). See
 [docs/calendar.md](docs/calendar.md).
 
-PhotoCraft, DesignCraft and the other Crafting Apps are not included yet: their web
-builds do not speak the host bridge. VectorCraft is included: its web build 0.26.0 speaks the
+DesignCraft 0.22.0, EffectCraft 0.26.0, SoundCraft 0.21.0, TextureCraft 0.7.3, MaterialCraft 0.5.0,
+Craft Anything 0.7.0 and the community app Chromaforge 26.51.0 are on the trust list as **standalone**
+apps. Their web builds run in the browser but do not speak the host bridge, so they cannot open files
+from the drive or save them there: people open and save files inside the app, with the browser's own
+file dialogs and downloads. They are not installed by default; the super admin adds them on *Apps*,
+where they are marked *Standalone: no drive files*. Once added, their card in the launcher and the bar
+above the app say *No drive save*. MailCraft also has no host bridge, but it is the mail client, so it
+is not marked.
+
+VectorCraft is included: its web build 0.26.0 speaks the
 bridge. A file the host opens keeps its name only when VectorCraft's *Save Files Opened by the
 Host Page Back Under Their Name* preference is on, so the shell turns that on through
-VectorCraft's page API before it sends the file; Ctrl+S then saves an `.svg` back as `.svg`. `docs/upstream-gaps.md` lists what is missing upstream, with the
+VectorCraft's page API before it sends the file; Ctrl+S then saves an `.svg` back as `.svg`.
+
+PhotoCraft and the other Crafting Apps are not included yet: their web builds do not speak the host
+bridge or are not published. `docs/upstream-gaps.md` lists what is missing upstream, with the
 existing issues and pull requests.
 
 The super admin can also sideload an app that is not on the trust list (Apps › Danger zone, or
