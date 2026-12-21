@@ -2,13 +2,13 @@
 
 artcraftCloud does not include a mail server. It connects to a [Stalwart](https://stalw.art)
 server (1.x, the JMAP management API) over HTTP, creates mailboxes there for the people you give an
-email address, and lets [MailCraft](https://github.com/UCS-Care-Group/mailcraft) open each person's
+email address, and lets [MailCraft](https://github.com/UCSLabs/mailcraft) open each person's
 mailbox without a password. Each mailbox's password is the person's artcraftCloud password, so
 they can also use it in any other mail app (IMAP/SMTP). The compose file has an opt-in `mail` profile that runs Stalwart in its
 own container (`docker compose --profile mail up -d`). Stalwart is AGPL-3.0; it is never linked into
 artcraftCloud, which stays MIT OR Apache-2.0.
 
-**Trust.** MailCraft comes from UCS-Care-Group, not from the ArtCraft project, and runs on the same
+**Trust.** MailCraft comes from UCSLabs, not from the ArtCraft project, and runs on the same
 origin as the rest of artcraftCloud (it can call the API as the signed-in person, like every app
 here). Trusting it is a deliberate, approved choice: its web builds are installed only when they
 carry a valid ed25519 signature from MailCraft's release key, pinned in artcraftCloud's catalog

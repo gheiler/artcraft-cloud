@@ -70,14 +70,17 @@ async function signIn(browser, user, pass) {
   // 2. People: a new person with a mailbox, then the Email dialog.
   const who = 'e2email' + Date.now().toString(36).slice(-4);
   const WHO_PASS = 'pass-e2e-12345';
-  await admin.goto(BASE + '/people', { waitUntil: 'networkidle0' }); await admin.waitForSelector('.people form');
-  await admin.type('.people form input[placeholder=Username]', who);
-  await admin.type('.people form input[placeholder="Full name (optional)"]', 'Lena Vogel');
-  await admin.type('.people form input[type=email]', `${who}@${DOMAIN}`);
-  await admin.type('.people form input[type=password]', WHO_PASS);
-  await admin.waitForSelector('.mailbox-check', { timeout: 5000 });
-  check(await admin.$eval('.mailbox-check input', e => e.checked), '"Create the mailbox" offered and on for a served domain');
-  await admin.click('.people form button[type=submit]'); await sleep(1500);
+  await admin.goto(BASE + '/people', { waitUntil: 'networkidle0' }); await admin.waitForSelector('.people .toolbar .button.primary');
+  check(!(await admin.$('.people .person-form')), 'no inline add-person form on the People page');
+  await admin.click('.people .toolbar .button.primary'); await admin.waitForSelector('.dialog .person-form');
+  await admin.type('.dialog .person-form input[placeholder=Username]', who);
+  await admin.type('.dialog .person-form input[placeholder="Full name (optional)"]', 'Lena Vogel');
+  await admin.type('.dialog .person-form input[type=email]', `${who}@${DOMAIN}`);
+  await admin.type('.dialog .person-form input[type=password]', WHO_PASS);
+  await admin.waitForSelector('.dialog .mailbox-check', { timeout: 5000 });
+  check(await admin.$eval('.dialog .mailbox-check input', e => e.checked), '"Create the mailbox" offered and on for a served domain');
+  await admin.click('.dialog .person-form button[type=submit]'); await sleep(1500);
+  check(!(await admin.$('.dialog')), 'the add-person dialog closes after a successful create');
   check((await toast(admin)).includes('with the mailbox'), 'created with a mailbox: ' + await toast(admin));
   const users = (await api(admin, 'GET', '/api/users')).json;
   const lena = users.find(u => u.username === who);
