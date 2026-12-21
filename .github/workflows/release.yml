@@ -27,6 +27,9 @@ jobs:
   release:
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.state.outputs.version }}
+      new_release: ${{ steps.state.outputs.tag_exists == 'no' && 'yes' || 'no' }}
     env:
       SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
@@ -89,3 +92,14 @@ jobs:
         run: |
           gh release create "v${{ steps.state.outputs.version }}" --generate-notes \
             || echo "release object already exists; continuing"
+
+  # artcraftCloud Desktop packages for macOS, Windows and Linux, attached to the new release.
+  desktop:
+    needs: release
+    if: needs.release.outputs.new_release == 'yes'
+    uses: ./.github/workflows/desktop.yml
+    permissions:
+      contents: write
+    with:
+      ref: ${{ github.event.workflow_run.head_sha }}
+      release_tag: v${{ needs.release.outputs.version }}
