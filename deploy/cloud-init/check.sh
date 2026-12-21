@@ -196,7 +196,7 @@ if grep -q 'Gen3rated' "$work/mail-log"; then echo 'secret in the log'; exit 1; 
 
 # 4. update.sh: the running image checks the request, then the new one is pulled by digest and
 # started; a refused request changes nothing; a server that does not come up is put back.
-ref="ghcr.io/gheiler/artcraft-cloud:0.3.1@sha256:$(printf 'a%.0s' $(seq 64))"
+ref="ghcr.io/gheiler/artcraft-cloud:0.4.0@sha256:$(printf 'a%.0s' $(seq 64))"
 u="$work/u"
 mkdir -p "$u/bin" "$u/root/data/updates" "$u/root/data/backups/1700000000-abcdef" "$u/root/data/registry"
 cp "$work/root/update.sh" "$u/root/update.sh"
@@ -217,7 +217,7 @@ chmod +x "$u/bin/"*
 update() { # update [restore_backup]: one request, one run of update.sh
   printf 'ARTCRAFT_DOMAIN=cloud.example.eu\nARTCRAFT_IMAGE=ghcr.io/gheiler/artcraft-cloud:0.3.0\n' > "$u/root/.env"
   printf '{"id":"1700000001-abcdef","action":"x"}' > "$u/root/data/updates/request.json"
-  printf 'id=1700000001-abcdef\naction=%s\nversion=0.3.1\nreference=%s\nrestore_backup=%s\n' \
+  printf 'id=1700000001-abcdef\naction=%s\nversion=0.4.0\nreference=%s\nrestore_backup=%s\n' \
     "$([ -n "${1:-}" ] && echo rollback || echo update)" "$ref" "${1:-}" > "$u/checked"
   : > "$u/calls"
   env PATH="$u/bin:$PATH" ARTCRAFT_ROOT="$u/root" ARTCRAFT_UPDATE_LOG="$u/log" ARTCRAFT_WAIT_SECONDS=0 \

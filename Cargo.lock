@@ -323,7 +323,7 @@ checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
 
 [[package]]
 name = "artcraft-cloud"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "artcraft-cloud-server",
  "artcraft-cloud-types",
@@ -338,7 +338,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-cloud-desktop"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "artcraft-cloud-desktop-core",
  "auto-launch",
@@ -355,7 +355,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-cloud-desktop-core"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "artcraft-cloud-server",
  "artcraft-cloud-types",
@@ -381,7 +381,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-cloud-server"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "argon2",
  "artcraft-cloud-types",
@@ -420,7 +420,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-cloud-shell"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "artcraft-cloud-types",
  "console_error_panic_hook",
@@ -435,7 +435,7 @@ dependencies = [
 
 [[package]]
 name = "artcraft-cloud-types"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "serde",
  "serde_json",
