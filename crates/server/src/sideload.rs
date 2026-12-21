@@ -406,7 +406,7 @@ async fn github_versions(app_id: &str, repo: &str) -> Result<Vec<SourceVersion>,
     }
     if out.is_empty() {
         return Err(format!(
-            "no {app_id}-web-<version>.zip releases with SHA256SUMS.txt on {repo}"
+            "no {app_id}-web-<version>.zip or .tar.gz releases with SHA256SUMS.txt on {repo}"
         ));
     }
     Ok(out)
@@ -414,7 +414,11 @@ async fn github_versions(app_id: &str, repo: &str) -> Result<Vec<SourceVersion>,
 
 fn version_from_asset(app_id: &str, name: &str) -> Option<String> {
     let prefix = format!("{app_id}-web-");
-    let rest = name.strip_prefix(&prefix)?.strip_suffix(".zip")?;
+    let rest = name.strip_prefix(&prefix)?;
+    // `.zip`, or `.tar.gz` since MailCraft 0.18.0.
+    let rest = rest
+        .strip_suffix(".zip")
+        .or_else(|| rest.strip_suffix(".tar.gz"))?;
     if rest.is_empty() {
         return None;
     }
@@ -608,4 +612,33 @@ pub fn look_up_installed(data: &Path, id: &str) -> Option<crate::manifest::Insta
 /// A short helper so HTTP and CLI can record that official now lists this sideload.
 pub fn official_notice(id: &str) -> String {
     format!("The app registry now lists {id}. You can switch this install to the trusted build.")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn web_build_assets_are_zip_or_tar_gz() {
+        assert_eq!(
+            version_from_asset("mailcraft", "mailcraft-web-0.17.1.zip").as_deref(),
+            Some("0.17.1")
+        );
+        assert_eq!(
+            version_from_asset("mailcraft", "mailcraft-web-0.18.0.tar.gz").as_deref(),
+            Some("0.18.0")
+        );
+        assert_eq!(
+            version_from_asset("mailcraft", "mailcraft-web-.tar.gz"),
+            None
+        );
+        assert_eq!(
+            version_from_asset("mailcraft", "mailcraft-0.18.0-linux-x86_64.tar.gz"),
+            None
+        );
+        assert_eq!(
+            version_from_asset("wordcraft", "mailcraft-web-0.18.0.tar.gz"),
+            None
+        );
+    }
 }
