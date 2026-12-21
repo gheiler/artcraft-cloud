@@ -106,7 +106,7 @@ database and updates artcraftCloud and every app in one step, with rollback ([do
 | CalendarCraft | ics, ical, ifb | 0.2.2 | the person's Stalwart calendar over CalDAV, `.ics` files, feeds: tested against Stalwart |
 | MailCraft | (mail) | 0.15.0 | opens the signed-in person's mailbox through the JMAP proxy: tested against Stalwart |
 
-MailCraft (from [UCS-Care-Group/mailcraft](https://github.com/UCS-Care-Group/mailcraft)) has no host
+MailCraft (from [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft)) has no host
 bridge, so it opens no documents; it is installed like the others (its `SHA256SUMS.txt` is checked
 against MailCraft's ed25519 release key) and opens from its card or *Settings › Account*. See
 [docs/mail.md](docs/mail.md).
