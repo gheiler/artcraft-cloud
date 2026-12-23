@@ -28,7 +28,7 @@ pub mod updates;
 mod vault;
 mod webdav;
 
-pub use config::Config;
+pub use config::{Config, CookieSecure};
 pub use db::{Account, Db};
 pub use error::Error;
 pub use manifest::{
@@ -38,6 +38,7 @@ pub use manifest::{
 pub use password::hash_password;
 pub use paths::{check_password_policy, normalize_username};
 pub use state::{bootstrap, print_generated_password, AppState, Boot};
+pub use storage::StorageKind;
 
 pub fn router(state: AppState) -> axum::Router {
     http::router(state)
@@ -45,16 +46,34 @@ pub fn router(state: AppState) -> axum::Router {
 
 pub async fn serve(state: AppState, listen: std::net::SocketAddr) -> Result<(), std::io::Error> {
     let listener = tokio::net::TcpListener::bind(listen).await?;
+    serve_until(state, listener, shutdown_signal()).await
+}
+
+/// Serve on an already bound listener until `shutdown` resolves, then finish the requests in
+/// flight and stop the background loops. `serve` uses it with Ctrl-C/SIGTERM; artcraftCloud
+/// Desktop runs the server inside its own process and stops it from its Stop button.
+pub async fn serve_until(
+    state: AppState,
+    listener: tokio::net::TcpListener,
+    shutdown: impl std::future::Future<Output = ()> + Send + 'static,
+) -> Result<(), std::io::Error> {
+    let listen = listener.local_addr()?;
     tracing::info!(%listen, "artcraftCloud listening");
-    // Mailbox password changes that could not reach the mail server are retried from here.
-    tokio::spawn(http::mail::retry_loop(state.clone()));
-    // The app registry, its blocks, auto-updates, and the default apps of a new install.
-    tokio::spawn(http::apps::apps_loop(state.clone()));
-    // Items that have been in the trash longer than ARTCRAFT_TRASH_DAYS are removed for good.
-    tokio::spawn(library::trash_loop(state.clone()));
-    axum::serve(listener, router(state))
-        .with_graceful_shutdown(shutdown_signal())
-        .await
+    let loops = [
+        // Mailbox password changes that could not reach the mail server are retried from here.
+        tokio::spawn(http::mail::retry_loop(state.clone())),
+        // The app registry, its blocks, auto-updates, and the default apps of a new install.
+        tokio::spawn(http::apps::apps_loop(state.clone())),
+        // Items that have been in the trash longer than ARTCRAFT_TRASH_DAYS are removed for good.
+        tokio::spawn(library::trash_loop(state.clone())),
+    ];
+    let result = axum::serve(listener, router(state))
+        .with_graceful_shutdown(shutdown)
+        .await;
+    for task in loops {
+        task.abort();
+    }
+    result
 }
 
 /// Connect the mail server outside the web UI (`artcraft-cloud mail connect`); returns what is

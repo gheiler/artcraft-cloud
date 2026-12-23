@@ -531,6 +531,51 @@ fn on_ready(editor: Editor, frame: &HtmlIFrameElement) {
         }
     }
     post(frame, &app, "host", &host_fields, None);
+    if app == "vectorcraft" && editor.bytes.with_untracked(Option::is_some) {
+        // VectorCraft opens a file the host sends untitled unless its hostSaveInPlace preference
+        // is on: Save then asks for a name and suggests `<name>.vectorcraft`, which the drive
+        // stores as a new file next to the opened one. Turn it on through the page API before the
+        // file is sent, so Save writes the opened file back (an .svg stays an .svg).
+        if let Some(promise) = vectorcraft_save_in_place(frame) {
+            let frame = frame.clone();
+            wasm_bindgen_futures::spawn_local(async move {
+                let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
+                send_open(editor, &frame);
+            });
+            let _ = editor.sent.try_set(true);
+            return;
+        }
+    }
+    send_open(editor, frame);
+    let _ = editor.sent.try_set(true);
+}
+
+/// `window.vectorcraft.execute("prefs.set", {key: "hostSaveInPlace", value: true})`, or `None`
+/// when the build has no page API.
+fn vectorcraft_save_in_place(frame: &HtmlIFrameElement) -> Option<js_sys::Promise> {
+    let window = frame.content_window()?;
+    let api = js_sys::Reflect::get(&window, &JsValue::from_str("vectorcraft")).ok()?;
+    let execute = js_sys::Reflect::get(&api, &JsValue::from_str("execute"))
+        .ok()?
+        .dyn_into::<js_sys::Function>()
+        .ok()?;
+    let params = js_sys::Object::new();
+    js_sys::Reflect::set(
+        &params,
+        &JsValue::from_str("key"),
+        &JsValue::from_str("hostSaveInPlace"),
+    )
+    .ok()?;
+    js_sys::Reflect::set(&params, &JsValue::from_str("value"), &JsValue::TRUE).ok()?;
+    execute
+        .call2(&api, &JsValue::from_str("prefs.set"), &params)
+        .ok()?
+        .dyn_into::<js_sys::Promise>()
+        .ok()
+}
+
+/// Hand the opened drive file to the app (`<app>:open`).
+fn send_open(editor: Editor, frame: &HtmlIFrameElement) {
     if let Some(bytes) = editor.bytes.try_update(|slot| slot.take()).flatten() {
         let name = editor.name.get_untracked();
         let buffer = bytes_to_buffer(&bytes);
@@ -557,7 +602,6 @@ fn on_ready(editor: Editor, frame: &HtmlIFrameElement) {
         );
         let _ = editor.status.try_set(String::new());
     }
-    let _ = editor.sent.try_set(true);
 }
 
 fn on_save(editor: Editor, data: &JsValue) {
@@ -946,6 +990,16 @@ fn flush_app_settings(editor: Editor) {
     });
 }
 
+/// The open app is a standalone file app: it cannot open or save files on the drive.
+fn standalone_open(app: &str) -> bool {
+    app_by_id(app).is_some_and(|item| item.standalone())
+}
+
+/// A subtle badge in the app bar of a standalone file app.
+fn standalone_badge() -> impl IntoView {
+    view! { <span class="badge standalone" title=t("Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.")>{t("No drive save")}</span> }
+}
+
 pub fn iframe_allow(app: &str) -> String {
     let grants = ui().apps.with_untracked(|list| {
         list.iter()
@@ -1120,6 +1174,7 @@ pub fn EditorFrame() -> impl IntoView {
                             <strong>{move || editor.name.get()}</strong>
                             <span class="muted">{move || editor.title.get()}</span>
                             {move || app_by_id(&editor.app.get()).is_some_and(|a| a.unverified).then(|| view! { <span class="badge danger">{t("Unverified")}</span> })}
+                            {move || standalone_open(&editor.app.get()).then(standalone_badge)}
                         </div>
                         <Show when=move || editor.dirty.get()><span class="dot" title=t("Unsaved changes")></span></Show>
                         <p class="status">{move || editor.status.get()}</p>
@@ -1162,6 +1217,7 @@ pub fn EditorFrame() -> impl IntoView {
                         <Show when=move || !pill_collapsed.get()>
                             <button type="button" class="icon-button" title=t("Your files") aria-label=t("Your files") on:click=move |_| leave_doc(None)>{icon(Icon::Home)}</button>
                             <span class="pill-name">{move || editor.name.get()}</span>
+                            {move || standalone_open(&editor.app.get()).then(standalone_badge)}
                             <Show when=move || editor.dirty.get()><span class="dot" title=t("Unsaved changes")></span></Show>
                             <Show when=move || editor.path.get().is_some() && !editor.read_only.get()>
                                 <label class="switch small" title=t("Autosave")>

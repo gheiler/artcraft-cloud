@@ -77,6 +77,12 @@ pub enum Modal {
     },
     /// The app wants to create a file or save a copy; the user picks the folder and name.
     SaveAs,
+    /// People: add a person.
+    AddPerson,
+    /// Storages: add a storage, or change `editing`.
+    StorageForm {
+        editing: Option<artcraft_cloud_types::AdminStorage>,
+    },
 }
 
 #[derive(Clone, Copy)]

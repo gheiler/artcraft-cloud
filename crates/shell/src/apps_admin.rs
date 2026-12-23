@@ -13,6 +13,67 @@ use crate::modal::Dialog;
 use crate::route::Route;
 use crate::ui::{ui, Ui};
 
+/// Open an installed app the way its old card on My files did: `/new/<app>`. For a file app
+/// that starts a new document; MailCraft and standalone apps just open.
+fn open_app(id: &str) {
+    let ui = ui();
+    ui.from_drive.set(false);
+    ui.go(Route::New {
+        app: id.to_string(),
+        folder: String::new(),
+    });
+}
+
+/// Apps for everyone who is not the super admin: the installed apps, each with Open. Installing,
+/// updating and removing apps stays with the super admin, and `/api/apps` (the only call here)
+/// lists just the apps people can use.
+#[component]
+pub fn UserAppsPage() -> impl IntoView {
+    let ui = ui();
+    Effect::new(move |_| {
+        wasm_bindgen_futures::spawn_local(async move {
+            if let Ok(list) = api::apps().await {
+                crate::catalog::adopt(ui, list);
+            }
+        });
+    });
+    view! {
+        <section class="drive settings-page apps-page user-apps">
+            <header class="toolbar"><nav class="crumbs"><span class="crumb">{t("Apps")}</span></nav></header>
+            <p class="muted intro">{t("Open an app here. To start a new file, use + New on My files.")}</p>
+            <section class="card settings-card">
+                <h2>{t("Installed")}</h2>
+                <Show when=move || !ui.apps.with(Vec::is_empty) fallback=|| view! { <p class="empty">{t("No apps are installed yet.")}</p> }>
+                    <ul class="app-list">
+                        <For each=move || ui.apps.get() key=|app| (app.id.clone(), app.installed) let(app)>
+                            <li class="app-row">
+                                {app_icon(&app.id, "app-row-icon")}
+                                <div class="app-row-text">
+                                    <strong>{app.title.clone()}</strong>
+                                    <span class="muted">{app.blurb.clone()}</span>
+                                    <span class="app-row-badges">
+                                        {artcraft_cloud_types::runs_standalone(&app.id, app.bridge).then(|| view! { <span class="badge standalone" title=t("Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.")>{t("No drive save")}</span> })}
+                                        {app.unverified.then(|| view! { <span class="badge danger">{t("Unverified")}</span> })}
+                                        {(!app.installed).then(|| view! { <span class="badge">{t("Downloading…")}</span> })}
+                                    </span>
+                                </div>
+                                <div class="app-row-actions">
+                                    <button type="button" class="button small" disabled=!app.installed
+                                        title=if app.installed { tf("Open {app}", &[("app", &app.title)]) } else { tf("{app} is still downloading", &[("app", &app.title)]) }
+                                        on:click={
+                                            let id = app.id.clone();
+                                            move |_| open_app(&id)
+                                        }>{t("Open")}</button>
+                                </div>
+                            </li>
+                        </For>
+                    </ul>
+                </Show>
+            </section>
+        </section>
+    }
+}
+
 /// Read the admin view now (alerts included). Super admins only.
 pub fn load_alerts(ui: Ui) {
     wasm_bindgen_futures::spawn_local(async move {
@@ -112,6 +173,17 @@ pub(crate) fn state_title(state: &str) -> String {
         "unlisted" => t("This version is not in the signed app registry.").to_string(),
         _ => String::new(),
     }
+}
+
+/// For a standalone file app (no host bridge, and not the mail client): a badge saying that it
+/// cannot open or save files on the drive, so the admin decides knowing that.
+fn standalone_badge(app: &AdminApp) -> Option<impl IntoView> {
+    artcraft_cloud_types::runs_standalone(&app.id, app.bridge).then(|| {
+        view! {
+            <span class="badge standalone" title=t("Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.")>{t("Standalone: no drive files")}</span>
+            <span class="muted standalone-note">{t("Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.")}</span>
+        }
+    })
 }
 
 pub(crate) fn signature_label(signature: &str) -> String {
@@ -438,6 +510,7 @@ pub fn AppsPage() -> impl IntoView {
                     <strong>{app.title.clone()}" "<span class="muted">{version.clone()}</span></strong>
                     <span class="muted">{app.publisher.clone()}" · "{signature_label(app.signature.as_deref().unwrap_or(""))}</span>
                     <span class="app-row-badges">
+                        {standalone_badge(&app)}
                         {app.unverified.then(|| view! { <span class="badge danger">{t("Unverified")}</span> })}
                         {(state != "ok").then(|| view! { <span class="badge" class:danger=state == "blocked" || state == "incompatible" title=state_title(&state)>{state_label(&state)}</span> })}
                         {app.reason.clone().map(|r| view! { <span class="muted">{r}</span> })}
@@ -449,6 +522,11 @@ pub fn AppsPage() -> impl IntoView {
                     </span>
                 </div>
                 <div class="app-row-actions">
+                    {(!disabled).then(|| {
+                        let id = id.clone();
+                        let title = app.title.clone();
+                        view! { <button type="button" class="button small" title=tf("Open {app}", &[("app", &title)]) on:click=move |_| open_app(&id)>{t("Open")}</button> }
+                    })}
                     {app.official_available.then(|| {
                         let id = id.clone();
                         view! { <button type="button" class="button small primary" on:click=move |_| {
@@ -488,6 +566,7 @@ pub fn AppsPage() -> impl IntoView {
                     <strong>{app.title.clone()}</strong>
                     <span class="muted">{app.blurb.clone()}" · "{app.publisher.clone()}</span>
                     <span class="app-row-badges">
+                        {standalone_badge(&app)}
                         {target.clone().map(|v| view! { <span class="badge">{v}</span> })}
                         {job.map(|j| view! { <span class="badge">{phase_label(&j)}</span> })}
                         <a class="muted" href=app.repo_url.clone() target="_blank" rel="noopener">{t("Source code")}</a>

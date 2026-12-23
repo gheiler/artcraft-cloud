@@ -324,7 +324,7 @@ Not installed yet	Vēl nav instalēts
 Not listed yet	Vēl nav sarakstā
 Not verified	Nepārbaudīts
 Nothing has been shared with you yet.	Ar jums vēl nekas nav kopīgots.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Šeit vēl nekā nav. Nometiet failus vai mapes jebkur šajā lapā vai izveidojiet dokumentu augstāk.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Šeit vēl nekā nav. Nometiet failus vai mapes jebkurā šīs lapas vietā vai izveidojiet dokumentu ar “+ Jauns”.
 Nothing is starred yet. Star a file or folder to find it here.	Vēl nekas nav atzīmēts ar zvaigznīti. Atzīmējiet failu vai mapi ar zvaigznīti, lai to atrastu šeit.
 Now in the official registry	Tagad oficiālajā reģistrā
 Off	Izslēgts
@@ -333,7 +333,6 @@ On	Ieslēgts
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Ar rclone 1.66 vai jaunāku vari pievienot --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Personas pārvalda tikai administratori.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Tiek instalēti tikai izlaidumi, kas norādīti parakstītajā lietotņu reģistrā: lietotnes ar izdevēja parakstu un kontrolsummu, artcraftCloud kā oficiāls attēls pēc sava digest.
-Only the super admin manages apps.	Lietotnes pārvalda tikai galvenais administrators.
 Only the super admin sets up mail.	Pastu iestata tikai galvenais administrators.
 Only the super admin updates artcraftCloud.	artcraftCloud atjaunina tikai galvenais administrators.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Var instalēt tikai versijas, ko atļauj lietotņu reģistrs. Katra tiek pārbaudīta pret reģistra kontrolsummu un izdevēja parakstu.
@@ -692,3 +691,10 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	krātuves problēma
 {n} people	{n} cilvēki
+No drive save	Nesaglabā Drive
+Standalone: no drive files	Patstāvīga: bez Drive failiem
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Patstāvīga lietotne: tā nevar atvērt failus no jūsu artcraftCloud Drive un nevar tos tur saglabāt. Atveriet un saglabājiet failus pašā lietotnē, izmantojot pārlūka failu dialoglodziņus un lejupielādes.
+New	Jauns
+Open	Atvērt
+No apps are installed yet.	Vēl nav instalēta neviena lietotne.
+Open an app here. To start a new file, use + New on My files.	Atveriet lietotni šeit. Lai izveidotu jaunu failu, izmantojiet “+ Jauns” sadaļā Mani faili.

@@ -1,7 +1,7 @@
 const puppeteer = require('puppeteer-core');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // Phone layout (390 dark and light, 768) and desktop (1440): no sideways scroll on any page, the drawer
-// menu, one overflow menu per file row, icon-only app chips, compact app cards, the add-person form.
+// menu, one overflow menu per file row, icon-only app chips, + New menu, the add-person form.
 // Needs a server with the apps installed, as ui-check.js, an admin (ARTCRAFT_ADMIN_PASSWORD) with a
 // few files (a folder, a .docx, a .pdf, a .xlsx) and Meeting-notes.docx, and at least one more person.
 const BASE = process.env.BASE || 'http://127.0.0.1:8090';
@@ -61,9 +61,13 @@ const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!o
       const chips = await page.evaluate(() => [...document.querySelectorAll('.chip')].map(c => ({ t: c.title, a: c.getAttribute('aria-label'), vis: c.querySelector('.chip-label') ? c.querySelector('.chip-label').getBoundingClientRect().width : -1, h: c.getBoundingClientRect().height, w: c.getBoundingClientRect().width })));
       console.log('chips', JSON.stringify(chips));
       check(chips.filter(c => c.vis >= 0).every(c => c.vis <= 1 && c.a && c.a === c.t), `${w}: app chips icon-only with label+tooltip`);
-      const cards = await page.evaluate(() => [...document.querySelectorAll('.new-card')].map(c => Math.round(c.getBoundingClientRect().height)));
-      console.log('card heights', cards.join(','));
-      check(cards.length > 0 && Math.max(...cards) <= 56, `${w}: app cards compact`);
+      check(!(await page.$('.new-cards')) && !!(await page.$('.new-button')), `${w}: My files has + New and no app cards`);
+      await page.click('.new-button'); await page.waitForSelector('.new-menu'); await sleep(300);
+      const menu = await page.evaluate(() => { const m = document.querySelector('.new-menu').getBoundingClientRect(); return { l: Math.round(m.left), r: Math.round(m.right), items: [...document.querySelectorAll('.new-menu-item')].map(i => i.textContent.trim()) }; });
+      console.log('new menu', JSON.stringify(menu));
+      check(menu.l >= 0 && menu.r <= w && menu.items.length > 0 && !menu.items.some(i => i.includes('MailCraft')), `${w}: + New menu fits and lists file apps only`);
+      await page.screenshot({ path: `${OUT}/new-menu-${w}-${scheme}.png` });
+      await page.click('.menu-scrim'); await sleep(200);
       if (w === 390 && scheme === 'dark') await page.screenshot({ path: `${OUT}/files-390-dark.png` });
       // row menu
       await page.click('.files-table tbody tr.row:not(.up) td.row-actions button');
@@ -98,13 +102,16 @@ const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!o
       await page.click('.mobile-bar .icon-button'); await sleep(300);
       await page.evaluate(() => [...document.querySelectorAll('.sidebar .nav')].find(b => b.textContent.includes('People')).click()); await sleep(900);
       check(await page.evaluate(() => !!document.querySelector('.people') && document.querySelector('.mobile-bar .icon-button').getAttribute('aria-expanded') === 'false'), `${w}: choosing People navigates and closes the drawer`);
-      // people form
+      // people form, in the dialog opened from the page header
+      await page.click('.people .toolbar .button.primary'); await page.waitForSelector('.dialog .person-form'); await sleep(300);
       const form = await page.evaluate(() => [...document.querySelectorAll('.person-form .field')].map(f => { const r = f.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; }));
       const cw = await page.evaluate(() => document.querySelector('.person-form').getBoundingClientRect().width);
       console.log('form', JSON.stringify(form), 'form width', cw);
       check(form.length >= 4 && form.every(f => Math.abs(f.w - cw) <= 1 && f.h >= 44), `${w}: add-person fields full width and tall`);
-      const labels = await page.evaluate(() => [...document.querySelectorAll('.person-form .field-label')].map(l => l.getBoundingClientRect().height > 8));
+      const labels = await page.evaluate(() => [...document.querySelectorAll('.dialog .person-form .stack > span')].map(l => l.getBoundingClientRect().height > 8));
       check(labels.length >= 4 && labels.every(Boolean), `${w}: add-person labels visible`);
+      await page.keyboard.press('Escape'); await sleep(300);
+      check(!(await page.$('.dialog')), `${w}: Escape closes the add-person dialog`);
       check(await page.evaluate(() => [...document.querySelectorAll('.accounts-table td.role-cell')].every(c => c.getBoundingClientRect().height > 0)), `${w}: account role shown`);
       if (w === 390) await page.screenshot({ path: `${OUT}/people-390-${scheme}.png`, fullPage: true });
     } else {
@@ -114,8 +121,13 @@ const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!o
       if (w === 1440) await page.screenshot({ path: `${OUT}/files-1440-light.png` });
       await goto(page, '/people');
       if (w === 1440) await page.screenshot({ path: `${OUT}/people-1440-light.png` });
-      const lbl = await page.evaluate(() => [...document.querySelectorAll('.person-form .field-label')].every(l => l.getBoundingClientRect().height <= 1));
-      check(lbl, `${w}: person labels not visible on wide screens`);
+      check(!(await page.$('.people .person-form')), `${w}: no inline add-person form on the People page`);
+      await page.click('.people .toolbar .button.primary'); await page.waitForSelector('.dialog .person-form'); await sleep(300);
+      if (w === 1440) await page.screenshot({ path: `${OUT}/people-add-1440-light.png` });
+      const lbl = await page.evaluate(() => [...document.querySelectorAll('.dialog .person-form .stack > span')].every(l => l.getBoundingClientRect().height > 8));
+      check(lbl, `${w}: add-person dialog shows its field labels`);
+      await page.keyboard.press('Escape'); await sleep(300);
+      check(!(await page.$('.dialog')), `${w}: Escape closes the add-person dialog`);
     }
     await page.close();
   }

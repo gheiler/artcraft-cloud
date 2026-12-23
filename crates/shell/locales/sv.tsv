@@ -324,7 +324,7 @@ Not installed yet	Inte installerad ännu
 Not listed yet	Inte listad än
 Not verified	Inte verifierad
 Nothing has been shared with you yet.	Ingenting har delats med dig ännu.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Inget här ännu. Släpp filer eller mappar var som helst på den här sidan, eller skapa ett dokument ovan.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Inget här än. Släpp filer eller mappar var som helst på den här sidan, eller skapa ett dokument med ”+ Ny”.
 Nothing is starred yet. Star a file or folder to find it here.	Inget är stjärnmärkt än. Stjärnmärk en fil eller mapp för att hitta den här.
 Now in the official registry	Nu i det officiella registret
 Off	Av
@@ -333,7 +333,6 @@ On	På
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Med rclone 1.66 eller nyare kan du lägga till --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Endast administratörer hanterar personer.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Bara utgåvor som finns i det signerade appregistret installeras: appar med utgivarens signatur och kontrollsumma, artcraftCloud som den officiella avbilden via sin digest.
-Only the super admin manages apps.	Endast superadministratören hanterar appar.
 Only the super admin sets up mail.	Endast superadministratören ställer in e-post.
 Only the super admin updates artcraftCloud.	Bara superadministratören uppdaterar artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Endast versioner som appregistret tillåter kan installeras. Varje version kontrolleras mot registrets kontrollsumma och utgivarens signatur.
@@ -692,3 +691,10 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	lagringsproblem
 {n} people	{n} personer
+No drive save	Ingen lagring i Drive
+Standalone: no drive files	Fristående: inga Drive-filer
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Fristående app: den kan inte öppna filer från din artcraftCloud-Drive eller spara dem där. Öppna och spara filer i själva appen, med webbläsarens fildialoger och nedladdningar.
+New	Ny
+Open	Öppna
+No apps are installed yet.	Inga appar är installerade än.
+Open an app here. To start a new file, use + New on My files.	Öppna en app här. Använd ”+ Ny” under Mina filer för att skapa en ny fil.

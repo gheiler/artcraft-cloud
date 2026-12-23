@@ -324,7 +324,7 @@ Not installed yet	Pole veel paigaldatud
 Not listed yet	Veel nimekirjas pole
 Not verified	Kontrollimata
 Nothing has been shared with you yet.	Sinuga pole veel midagi jagatud.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Siin pole veel midagi. Lase failid või kaustad lahti kuhu tahes sellel lehel või loo ülal dokument.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Siin pole veel midagi. Lohista failid või kaustad selle lehe suvalisse kohta või loo dokument nupuga „+ Uus“.
 Nothing is starred yet. Star a file or folder to find it here.	Mitut üksust pole veel tähega märgitud. Märgi fail või kaust tähega, et leida see siit.
 Now in the official registry	Nüüd ametlikus registris
 Off	Väljas
@@ -333,7 +333,6 @@ On	Sees
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	rclone'i versioonis 1.66 või uuemas saad lisada --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Inimesi haldavad ainult administraatorid.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Paigaldatakse ainult allkirjastatud rakenduste registris loetletud väljaanded: rakendused väljaandja allkirja ja kontrollsummaga, artcraftCloud ametliku pildina oma digesti järgi.
-Only the super admin manages apps.	Rakendusi haldab ainult superadministraator.
 Only the super admin sets up mail.	Meili seadistab ainult superadministraator.
 Only the super admin updates artcraftCloud.	artcraftCloudi värskendab ainult peaadministraator.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Paigaldada saab ainult versioone, mida rakenduste register lubab. Igaüht kontrollitakse registri kontrollsumma ja avaldaja allkirja vastu.
@@ -692,3 +691,10 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	salvestuskoha probleem
 {n} people	{n} inimest
+No drive save	Drive'i ei salvestata
+Standalone: no drive files	Iseseisev: Drive'i faile ei kasuta
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Iseseisev rakendus: see ei saa avada faile teie artcraftCloudi Drive'ist ega neid sinna salvestada. Avage ja salvestage failid rakenduses endas, brauseri failidialoogide ja allalaadimiste kaudu.
+New	Uus
+Open	Ava
+No apps are installed yet.	Ühtegi rakendust pole veel paigaldatud.
+Open an app here. To start a new file, use + New on My files.	Ava rakendus siin. Uue faili loomiseks kasuta jaotises Minu failid nuppu „+ Uus“.

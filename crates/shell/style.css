@@ -261,7 +261,7 @@ select.field { padding-right: var(--space-8); }
 /* The storage form: a grid of roomy fields (endpoints, keys and secrets are long values). */
 .storages-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-12) var(--space-16); align-items: start; }
 .storages-form .field { height: 40px; }
-.storages-form .check, .storages-form .storages-access, .storages-form .form-row, .storages-form > p { grid-column: 1 / -1; }
+.storages-form .check, .storages-form .storages-access, .storages-form .form-row, .storages-form > p, .storages-form > footer { grid-column: 1 / -1; }
 .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--primary-soft); border-top-color: var(--primary-strong); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -269,15 +269,6 @@ select.field { padding-right: var(--space-8); }
   background: var(--background-1); border: 1px solid var(--line); border-radius: var(--radius-16);
   padding: var(--space-20); display: grid; gap: var(--space-12); box-shadow: var(--drop-shadow-1);
 }
-.new-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-12); }
-.new-card {
-  display: grid; justify-items: start; gap: var(--space-4); padding: var(--space-16);
-  background: var(--background-1); border: 1px solid var(--line); border-radius: var(--radius-16);
-  text-align: left; cursor: pointer; box-shadow: var(--drop-shadow-1);
-  transition: border-color .12s, box-shadow .12s, transform .12s;
-}
-.new-card:hover:not(:disabled) { border-color: var(--primary); box-shadow: var(--glass-1-shadow), 0 0 0 3px var(--primary-faint); transform: translateY(-1px); }
-.new-card:disabled { opacity: .5; cursor: default; }
 .card-icon { width: 40px; height: 40px; border-radius: var(--radius-12); margin-bottom: var(--space-8); }
 .card-title { font-weight: var(--weight-semibold); }
 .card-blurb { color: var(--text-2); font-size: var(--text-12); line-height: var(--leading-12); }
@@ -343,6 +334,23 @@ select.field { padding-right: var(--space-8); }
 .dialog > header h2 { font-size: var(--text-18); line-height: var(--leading-18); }
 .dialog-body { padding: var(--space-16) var(--space-20) var(--space-20); display: grid; gap: var(--space-12); }
 .dialog-body footer { display: flex; justify-content: flex-end; gap: var(--space-8); padding-top: var(--space-8); flex-wrap: wrap; }
+/* Admin forms (add a person, add or edit a storage) inside a dialog: one labelled field per line,
+   full width on a phone, two columns for the storage fields when the dialog is wide enough. */
+.dialog-body.admin-form { gap: var(--space-12); }
+.dialog-body.admin-form .field { width: 100%; }
+.dialog-body.admin-form .stack > span, .dialog-body.admin-form .field-label {
+  position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal;
+  font-size: var(--text-12); line-height: var(--leading-12); font-weight: var(--weight-semibold); color: var(--black-80);
+}
+.dialog-body.admin-form footer .button { white-space: nowrap; }
+.dialog-body.admin-form .check { align-items: flex-start; }
+.dialog-body.admin-form .check input { flex: none; margin-top: 2px; }
+.dialog-body.admin-form .storages-access { display: grid; gap: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-12); padding: var(--space-8) var(--space-12); margin: 0; max-height: 220px; overflow: auto; }
+.dialog-body.admin-form .form-error { margin-top: 0; }
+@media (max-width: 768px) {
+  .dialog-body.admin-form .field, .dialog-body.admin-form .field.narrow { height: 44px; font-size: var(--text-16); }
+  .dialog-body.admin-form footer .button { flex: 1 1 auto; justify-content: center; height: 44px; }
+}
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px) scale(.98); } }
 
@@ -477,12 +485,6 @@ select.field { padding-right: var(--space-8); }
   .toolbar { gap: var(--space-8); }
   .crumbs { font-size: var(--text-18); line-height: var(--leading-18); }
 
-  /* App cards: one compact line each, two to a row. */
-  .new-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
-  .new-card { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-8); padding: var(--space-8); border-radius: var(--radius-12); }
-  .new-card .card-icon { width: 28px; height: 28px; margin: 0; border-radius: var(--radius-8); }
-  .new-card .card-blurb { display: none; }
-  .new-card .card-title { font-size: var(--text-12); line-height: var(--leading-12); overflow-wrap: anywhere; }
 
   /* "Files by app" chips: the icon alone; the name stays as label and tooltip. */
   .chips { gap: var(--space-8); }
@@ -747,3 +749,14 @@ select.field { padding-right: var(--space-8); }
 }
 .update-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
 .update-actions .check { margin: 0; }
+
+/* Standalone apps (no host bridge): they cannot open or save files on the drive. */
+.badge.standalone { border: 1px solid var(--line); background: transparent; color: var(--text-2); }
+.standalone-note { flex-basis: 100%; }
+
+/* Apps for people who are not the super admin: on a phone the single Open button stays beside the app. */
+@media (max-width: 768px) {
+  .user-apps .app-row { flex-wrap: nowrap; }
+  .user-apps .app-row-text { min-width: 0; }
+  .user-apps .app-row-actions { margin-left: auto; flex: none; }
+}

@@ -324,7 +324,7 @@ Not installed yet	Gan suiteáil go fóill
 Not listed yet	Gan liostú go fóill
 Not verified	Neamhdheimhnithe
 Nothing has been shared with you yet.	Níor comhroinneadh aon rud leat go fóill.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Níl aon rud anseo go fóill. Scaoil comhaid nó fillteáin áit ar bith ar an leathanach seo, nó cruthaigh cáipéis thuas.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Níl aon rud anseo fós. Scaoil comhaid nó fillteáin áit ar bith ar an leathanach seo, nó cruthaigh cáipéis le „+ Nua“.
 Nothing is starred yet. Star a file or folder to find it here.	Níl aon réalta curtha le faic fós. Cuir réalta le comhad nó le fillteán chun é a aimsiú anseo.
 Now in the official registry	Anois sa chlárlann oifigiúil
 Off	As
@@ -333,7 +333,6 @@ On	Air
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	Le rclone 1.66 nó níos nuaí, is féidir leat --create-empty-src-dirs --compare size,modtime --resilient a chur leis.
 Only admins manage people.	Ní bhainistíonn ach riarthóirí daoine.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Ní shuiteáiltear ach eisiúintí atá liostaithe sa chlár sínithe aipeanna: aipeanna le síniú agus seicsum an fhoilsitheora, artcraftCloud mar an íomhá oifigiúil de réir a digest.
-Only the super admin manages apps.	Ní bhainistíonn ach an forriarthóir aipeanna.
 Only the super admin sets up mail.	Ní shocraíonn ach an forriarthóir an post.
 Only the super admin updates artcraftCloud.	Ní nuashonraíonn ach an super-riarthóir artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Ní féidir ach leaganacha a cheadaíonn clárlann na n-aipeanna a shuiteáil. Seiceáiltear gach ceann in aghaidh sheicsuim na clárlainne agus shíniú an fhoilsitheora.
@@ -692,3 +691,10 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	fadhb leis an stór
 {n} people	{n} duine
+No drive save	Gan sábháil sa Drive
+Standalone: no drive files	Neamhspleách: gan comhaid Drive
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Aip neamhspleách: ní féidir léi comhaid a oscailt ó do Drive artcraftCloud ná iad a shábháil ann. Oscail agus sábháil comhaid san aip féin, le dialóga comhad agus íoslódálacha do bhrabhsálaí.
+New	Nua
+Open	Oscail
+No apps are installed yet.	Níl aon aip suiteáilte fós.
+Open an app here. To start a new file, use + New on My files.	Oscail aip anseo. Chun comhad nua a chruthú, úsáid „+ Nua“ i Mo chomhaid.

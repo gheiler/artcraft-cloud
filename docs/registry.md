@@ -80,7 +80,15 @@ does the same for every block, `warn` never acts. `"status": "incompatible"` wit
 
 - `extensions`: file types the app opens (lower case, unique across apps). `bridge`: the web build
   speaks the host contract (opens and saves drive files); MailCraft does not.
+- **Standalone apps**: an app with `bridge: false` other than MailCraft (DesignCraft, EffectCraft,
+  SoundCraft, TextureCraft, MaterialCraft, Craft Anything, Chromaforge) runs on its own and cannot
+  open or save files on the drive. The Apps page marks it *Standalone: no drive files* and explains
+  it; the launcher card and the bar above the app say *No drive save*. These apps are listed with
+  `default_install: false`, so an admin decides whether to add them.
 - `default_install`: installed on a new server. Other apps appear under **Available** on Apps.
+- `versions[].asset`: the web build archive in the release. By default `registry add-version` and
+  `registry bump` use `<app>-web-<version>.zip`; when that is missing (404) they try
+  `<app>-web-<version>.tar.gz`, which MailCraft ships since 0.18.0. Servers install both formats.
 - `versions[].url`: optional; by default
   `https://github.com/<owner>/<repo>/releases/download/<tag>/<asset>`. `SHA256SUMS.txt` and its
   signature are fetched from the same directory.

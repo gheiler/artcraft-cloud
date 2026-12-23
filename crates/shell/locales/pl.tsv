@@ -324,7 +324,7 @@ Not installed yet	Jeszcze nie zainstalowano
 Not listed yet	Jeszcze nie na liście
 Not verified	Niezweryfikowane
 Nothing has been shared with you yet.	Nic jeszcze Ci nie udostępniono.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Nic tu jeszcze nie ma. Upuść pliki lub foldery w dowolnym miejscu tej strony albo utwórz dokument powyżej.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Jeszcze nic tu nie ma. Upuść pliki lub foldery w dowolnym miejscu na tej stronie albo utwórz dokument za pomocą „+ Nowy”.
 Nothing is starred yet. Star a file or folder to find it here.	Jeszcze nic nie jest oznaczone gwiazdką. Oznacz gwiazdką plik lub folder, aby znaleźć go tutaj.
 Now in the official registry	Teraz w oficjalnym rejestrze
 Off	Wył.
@@ -333,7 +333,6 @@ On	Wł.
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	W rclone 1.66 lub nowszym możesz dodać --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Osobami zarządzają tylko administratorzy.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Instalowane są tylko wydania z podpisanego rejestru aplikacji: aplikacje z podpisem i sumą kontrolną wydawcy, artcraftCloud jako oficjalny obraz według swojego digestu.
-Only the super admin manages apps.	Aplikacjami zarządza tylko superadministrator.
 Only the super admin sets up mail.	Pocztę konfiguruje tylko superadministrator.
 Only the super admin updates artcraftCloud.	Tylko główny administrator aktualizuje artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Można instalować tylko wersje, na które pozwala rejestr aplikacji. Każda jest sprawdzana względem sumy kontrolnej rejestru i podpisu wydawcy.
@@ -692,3 +691,10 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	problem z magazynem
 {n} people	{n} osób
+No drive save	Bez zapisu na Dysku
+Standalone: no drive files	Samodzielna: bez plików z Dysku
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Aplikacja samodzielna: nie może otwierać plików z Twojego Dysku artcraftCloud ani ich tam zapisywać. Otwieraj i zapisuj pliki w samej aplikacji, korzystając z okien plików i pobierania w przeglądarce.
+New	Nowy
+Open	Otwórz
+No apps are installed yet.	Nie zainstalowano jeszcze żadnych aplikacji.
+Open an app here. To start a new file, use + New on My files.	Tutaj otworzysz aplikację. Aby utworzyć nowy plik, użyj „+ Nowy” w Moje pliki.

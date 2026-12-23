@@ -582,10 +582,11 @@ pub fn install_zip_ex(
     if !actual.eq_ignore_ascii_case(sha256) {
         return Err(format!("sha256 mismatch for {app_id}"));
     }
+    let kind = archive_kind(zip_path)?;
     if bridge {
-        archive_has_bridge(zip_path, app_id)?;
+        archive_has_bridge(zip_path, app_id, kind)?;
     } else {
-        archive_names_are_safe(zip_path)?;
+        archive_names_are_safe(zip_path, kind)?;
     }
     let size = fs::metadata(zip_path).map(|m| m.len()).unwrap_or(0);
     with_lock(data, || {
@@ -595,7 +596,7 @@ pub fn install_zip_ex(
         ));
         let _ = fs::remove_dir_all(&staging);
         fs::create_dir_all(&staging).map_err(|err| err.to_string())?;
-        extract_zip(zip_path, &staging)?;
+        extract_archive(zip_path, &staging, kind)?;
         hoist_index(&staging)?;
         precompress_tree(&staging)?;
         let final_dir = version_dir(data, app_id, version);
@@ -923,22 +924,78 @@ pub fn expected_sha256(sums: &str, filename: &str) -> Result<String, String> {
     Err(format!("SHA256SUMS.txt has no line for {filename}"))
 }
 
-fn archive_has_bridge(zip_path: &Path, app_id: &str) -> Result<(), String> {
+/// The archive format of a web build, told from its first bytes (not its name: a sideload from a
+/// source is saved under a `.zip` name whatever the release shipped).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ArchiveKind {
+    Zip,
+    /// MailCraft 0.18.0 and later ship the browser version as `.tar.gz`.
+    TarGz,
+}
+
+fn archive_kind(path: &Path) -> Result<ArchiveKind, String> {
+    let mut magic = [0u8; 4];
+    let mut file = File::open(path).map_err(|err| err.to_string())?;
+    let mut read = 0;
+    while read < magic.len() {
+        match file.read(&mut magic[read..]) {
+            Ok(0) => break,
+            Ok(n) => read += n,
+            Err(err) if err.kind() == io::ErrorKind::Interrupted => {}
+            Err(err) => return Err(err.to_string()),
+        }
+    }
+    if read >= 2 && magic[..2] == [0x1f, 0x8b] {
+        Ok(ArchiveKind::TarGz)
+    } else if read >= 4 && &magic == b"PK\x03\x04" {
+        Ok(ArchiveKind::Zip)
+    } else {
+        Err("web build is neither a zip nor a .tar.gz archive".into())
+    }
+}
+
+/// Every entry of a web build as (name, is_dir, contents reader), for both formats.
+enum Entries {
+    Zip(Box<ZipArchive<File>>),
+    TarGz(Box<tar::Archive<flate2::read::GzDecoder<File>>>),
+}
+
+fn archive_has_bridge(zip_path: &Path, app_id: &str, kind: ArchiveKind) -> Result<(), String> {
     let needles = [
         format!("{app_id}:ready").into_bytes(),
         b"host=parent".to_vec(),
+        // craft-web-host builds "<app>:ready" at runtime. VectorCraft's web build (0.26.0) keeps
+        // neither literal, although it speaks the bridge, but it carries the craft-web-host
+        // page-mode marker `data-host` (as every craft-web-host build checked does; apps without
+        // the bridge don't). The real check stays the runtime handshake in the shell.
+        b"data-host".to_vec(),
     ];
-    let mut archive = ZipArchive::new(File::open(zip_path).map_err(|err| err.to_string())?)
-        .map_err(|err| err.to_string())?;
-    for index in 0..archive.len() {
-        let mut file = archive.by_index(index).map_err(|err| err.to_string())?;
-        let name = file.name().to_string();
-        check_zip_name(&name)?;
-        if file.is_dir() {
-            continue;
+    match open_entries(zip_path, kind)? {
+        Entries::Zip(mut archive) => {
+            for index in 0..archive.len() {
+                let mut file = archive.by_index(index).map_err(|err| err.to_string())?;
+                let name = file.name().to_string();
+                check_zip_name(&name)?;
+                if file.is_dir() {
+                    continue;
+                }
+                if file_contains(&mut file, &needles)? {
+                    return Ok(());
+                }
+            }
         }
-        if file_contains(&mut file, &needles)? {
-            return Ok(());
+        Entries::TarGz(mut archive) => {
+            for entry in archive.entries().map_err(|err| err.to_string())? {
+                let mut entry = entry.map_err(|err| err.to_string())?;
+                let name = tar_name(&entry)?;
+                check_zip_name(&name)?;
+                if !entry.header().entry_type().is_file() {
+                    continue;
+                }
+                if file_contains(&mut entry, &needles)? {
+                    return Ok(());
+                }
+            }
         }
     }
     Err(format!(
@@ -946,11 +1003,45 @@ fn archive_has_bridge(zip_path: &Path, app_id: &str) -> Result<(), String> {
     ))
 }
 
-fn archive_names_are_safe(zip_path: &Path) -> Result<(), String> {
-    let archive = ZipArchive::new(File::open(zip_path).map_err(|err| err.to_string())?)
-        .map_err(|err| err.to_string())?;
-    for name in archive.file_names() {
-        check_zip_name(name)?;
+fn open_entries(path: &Path, kind: ArchiveKind) -> Result<Entries, String> {
+    let file = File::open(path).map_err(|err| err.to_string())?;
+    Ok(match kind {
+        ArchiveKind::Zip => Entries::Zip(Box::new(
+            ZipArchive::new(file).map_err(|err| err.to_string())?,
+        )),
+        ArchiveKind::TarGz => Entries::TarGz(Box::new(tar::Archive::new(
+            flate2::read::GzDecoder::new(file),
+        ))),
+    })
+}
+
+fn tar_name<R: Read>(entry: &tar::Entry<'_, R>) -> Result<String, String> {
+    let path = entry.path().map_err(|err| err.to_string())?;
+    path.to_str()
+        .map(str::to_string)
+        .ok_or_else(|| "tar entry name is not UTF-8".to_string())
+}
+
+fn archive_names_are_safe(zip_path: &Path, kind: ArchiveKind) -> Result<(), String> {
+    match open_entries(zip_path, kind)? {
+        Entries::Zip(archive) => {
+            for name in archive.file_names() {
+                check_zip_name(name)?;
+            }
+        }
+        Entries::TarGz(mut archive) => {
+            for entry in archive.entries().map_err(|err| err.to_string())? {
+                let entry = entry.map_err(|err| err.to_string())?;
+                check_zip_name(&tar_name(&entry)?)?;
+                let kind = entry.header().entry_type();
+                if !(kind.is_file() || kind.is_dir()) {
+                    return Err(format!(
+                        "tar entry {} is not a file or a folder",
+                        tar_name(&entry)?
+                    ));
+                }
+            }
+        }
     }
     Ok(())
 }
@@ -981,6 +1072,49 @@ pub fn verify_ed25519(keys: &[String], message: &[u8], signature_b64: &str) -> R
         }
     }
     Err("SHA256SUMS.txt.sig matches none of the app's release keys".into())
+}
+
+fn extract_archive(path: &Path, dest: &Path, kind: ArchiveKind) -> Result<(), String> {
+    match kind {
+        ArchiveKind::Zip => extract_zip(path, dest),
+        ArchiveKind::TarGz => extract_tar_gz(path, dest),
+    }
+}
+
+/// Unpack a `.tar.gz` web build. Only files and folders are written; links and special files are
+/// refused, and names go through the same checks as zip entries.
+fn extract_tar_gz(path: &Path, dest: &Path) -> Result<(), String> {
+    let mut archive = tar::Archive::new(flate2::read::GzDecoder::new(
+        File::open(path).map_err(|err| err.to_string())?,
+    ));
+    let mut total = 0u64;
+    for entry in archive.entries().map_err(|err| err.to_string())? {
+        let mut entry = entry.map_err(|err| err.to_string())?;
+        let name = tar_name(&entry)?;
+        let relative = check_zip_name(&name)?;
+        let target = dest.join(&relative);
+        if !target.starts_with(dest) {
+            return Err(format!("tar path escapes: {name}"));
+        }
+        let kind = entry.header().entry_type();
+        if kind.is_dir() {
+            fs::create_dir_all(&target).map_err(|err| err.to_string())?;
+            continue;
+        }
+        if !kind.is_file() {
+            return Err(format!("tar entry {name} is not a file or a folder"));
+        }
+        if let Some(parent) = target.parent() {
+            fs::create_dir_all(parent).map_err(|err| err.to_string())?;
+        }
+        let mut output = File::create(&target).map_err(|err| err.to_string())?;
+        let copied = io::copy(&mut entry, &mut output).map_err(|err| err.to_string())?;
+        total = total.saturating_add(copied);
+        if total > MAX_UNPACKED {
+            return Err("unpacked app is larger than 800 MiB".into());
+        }
+    }
+    Ok(())
 }
 
 fn extract_zip(zip_path: &Path, dest: &Path) -> Result<(), String> {
@@ -1430,6 +1564,54 @@ mod tests {
         assert!(!data.join("apps/wordcraft").exists());
     }
 
+    #[test]
+    fn bridge_marker_accepts_data_host_builds() {
+        let dir = tempfile::tempdir().unwrap();
+        let write = |name: &str, files: &[(&str, &[u8])]| {
+            let path = dir.path().join(name);
+            let mut writer = ZipWriter::new(File::create(&path).unwrap());
+            for (file, bytes) in files {
+                writer
+                    .start_file(*file, SimpleFileOptions::default())
+                    .unwrap();
+                writer.write_all(bytes).unwrap();
+            }
+            writer.finish().unwrap();
+            path
+        };
+        // VectorCraft 0.26.0: neither `vectorcraft:ready` nor `host=parent` is in the build, only
+        // the craft-web-host page-mode marker on the canvas.
+        let vector = write(
+            "vector.zip",
+            &[
+                (
+                    "vectorcraft-web-0.26.0/index.html",
+                    br#"<canvas id="vectorcraft_canvas"></canvas>"#,
+                ),
+                (
+                    "vectorcraft-web-0.26.0/vectorcraft-web_bg.wasm",
+                    b"\0asm\x01\0\0\0data-host=page",
+                ),
+            ],
+        );
+        archive_has_bridge(&vector, "vectorcraft", ArchiveKind::Zip).unwrap();
+        // The older markers still count on their own.
+        let ready = write("ready.zip", &[("index.html", b"wordcraft:ready")]);
+        archive_has_bridge(&ready, "wordcraft", ArchiveKind::Zip).unwrap();
+        let parent = write("parent.zip", &[("index.html", b"?host=parent")]);
+        archive_has_bridge(&parent, "wordcraft", ArchiveKind::Zip).unwrap();
+        // A build without any marker is still refused.
+        let plain = write(
+            "plain.zip",
+            &[
+                ("index.html", br#"<html><canvas id="app"></canvas></html>"#),
+                ("app_bg.wasm", b"\0asm\x01\0\0\0no bridge here"),
+            ],
+        );
+        let err = archive_has_bridge(&plain, "vectorcraft", ArchiveKind::Zip).unwrap_err();
+        assert!(err.contains("does not contain the host bridge"), "{err}");
+    }
+
     fn registry_with(versions: &[(&str, VersionStatus, bool)]) -> Registry {
         Registry {
             schema: REGISTRY_SCHEMA,
@@ -1590,6 +1772,107 @@ mod tests {
         );
         fs::write(&message, b"tampered").unwrap();
         assert!(verify_openpgp(&key, &message, &sig, &prints).is_err());
+    }
+
+    fn write_app_tar_gz(path: &Path, app: &str, extra: Option<(&str, tar::EntryType)>) {
+        let encoder = flate2::write::GzEncoder::new(
+            File::create(path).unwrap(),
+            flate2::Compression::default(),
+        );
+        let mut builder = tar::Builder::new(encoder);
+        let files = [
+            (
+                format!("{app}-web-0.18.0/index.html"),
+                format!("<html>{app}</html>"),
+            ),
+            (
+                format!("{app}-web-0.18.0/app.js"),
+                "console.log('ok')".to_string(),
+            ),
+        ];
+        for (name, body) in &files {
+            let mut header = tar::Header::new_gnu();
+            header.set_size(body.len() as u64);
+            header.set_mode(0o644);
+            header.set_entry_type(tar::EntryType::Regular);
+            header.set_cksum();
+            builder
+                .append_data(&mut header, name, body.as_bytes())
+                .unwrap();
+        }
+        if let Some((name, kind)) = extra {
+            let mut header = tar::Header::new_gnu();
+            header.set_size(0);
+            header.set_mode(0o777);
+            header.set_entry_type(kind);
+            if kind.is_symlink() {
+                header.set_link_name("/etc/passwd").unwrap();
+            }
+            header.set_cksum();
+            if name.contains("..") {
+                // The tar crate won't write `..`; put it in the header by hand.
+                header.as_gnu_mut().unwrap().name[..name.len()].copy_from_slice(name.as_bytes());
+                header.set_cksum();
+                builder.append(&header, &b""[..]).unwrap();
+            } else {
+                builder.append_data(&mut header, name, &b""[..]).unwrap();
+            }
+        }
+        builder.into_inner().unwrap().finish().unwrap();
+    }
+
+    #[test]
+    fn installs_a_tar_gz_web_build_and_refuses_links_in_it() {
+        let dir = tempfile::tempdir().unwrap();
+        let data = dir.path();
+        // MailCraft 0.18.0 ships `.tar.gz`; a sideload from a source keeps a `.zip` file name.
+        let archive = data.join("mailcraft-web-0.18.0.zip");
+        write_app_tar_gz(&archive, "mailcraft", None);
+        assert_eq!(archive_kind(&archive).unwrap(), ArchiveKind::TarGz);
+        let sha = file_sha256(&archive).unwrap();
+        install_zip(
+            data,
+            "mailcraft",
+            false,
+            "0.18.0",
+            &archive,
+            &sha,
+            "registry",
+        )
+        .unwrap();
+        let installed = version_dir(data, "mailcraft", "0.18.0");
+        assert!(installed.join("index.html").is_file());
+        assert!(installed.join("app.js").is_file());
+        assert!(!installed.join("mailcraft-web-0.18.0").exists());
+
+        let linked = data.join("linked.tar.gz");
+        write_app_tar_gz(
+            &linked,
+            "mailcraft",
+            Some(("mailcraft-web-0.18.0/link", tar::EntryType::Symlink)),
+        );
+        let sha = file_sha256(&linked).unwrap();
+        let err = install_zip(
+            data,
+            "mailcraft",
+            false,
+            "0.18.1",
+            &linked,
+            &sha,
+            "registry",
+        )
+        .unwrap_err();
+        assert!(err.contains("not a file or a folder"), "{err}");
+
+        let slip = data.join("slip.tar.gz");
+        write_app_tar_gz(
+            &slip,
+            "mailcraft",
+            Some(("../escape.txt", tar::EntryType::Regular)),
+        );
+        let sha = file_sha256(&slip).unwrap();
+        assert!(install_zip(data, "mailcraft", false, "0.18.2", &slip, &sha, "registry").is_err());
+        assert!(!data.parent().unwrap().join("escape.txt").exists());
     }
 
     pub(crate) fn write_app_zip(path: &Path, app: &str, marker: &str) {

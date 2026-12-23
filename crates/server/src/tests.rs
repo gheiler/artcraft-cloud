@@ -3533,6 +3533,127 @@ fn host_req(
     builder.body(Body::from(body)).unwrap()
 }
 
+/// A standalone app (bridge: false, not installed by default) is offered on the Apps page only,
+/// installs on the admin's request although its archive has no bridge marker, and the admin view
+/// and the catalog say it has no bridge, so the shell can label it.
+#[tokio::test]
+async fn a_standalone_app_is_offered_and_installed_only_when_the_admin_adds_it() {
+    use crate::registry::{public_key, sign};
+    use sha2::{Digest, Sha256};
+
+    let engine = base64::engine::general_purpose::STANDARD;
+    let registry_seed = engine.encode([7u8; 32]);
+    let (base, files) = fake_registry::start().await;
+    let registry_url = format!("{base}/apps.json");
+    let env = Env::boot_with(|config| {
+        config.registry = crate::registry::RegistryConfig {
+            url: registry_url.clone(),
+            keys: vec![public_key(&registry_seed).unwrap()],
+            custom_keys: true,
+        };
+    })
+    .await;
+    let get = |uri: &str| Request::builder().uri(uri).body(Body::empty()).unwrap();
+    let send = |method: &str, uri: &str, body: &str| {
+        Request::builder()
+            .method(method)
+            .uri(uri)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+
+    // A web build without any bridge marker, unsigned (checksum from the registry only).
+    let zip = {
+        use std::io::Write;
+        let mut out = std::io::Cursor::new(Vec::new());
+        let mut zip = zip::ZipWriter::new(&mut out);
+        zip.start_file("index.html", zip::write::SimpleFileOptions::default())
+            .unwrap();
+        write!(zip, "<!doctype html><title>DesignCraft 0.22.0</title>").unwrap();
+        zip.finish().unwrap();
+        out.into_inner()
+    };
+    let sha = hex::encode(Sha256::digest(&zip));
+    let now = crate::registry::unix_now();
+    let registry = serde_json::json!({"schema": 1, "serial": 5, "issued": now, "expires": now + 30 * 86400, "apps": [{
+        "id": "designcraft", "title": "DesignCraft", "publisher": "Storytold", "owner": "storytold", "repo": "designcraft",
+        "blurb": "Page layout and publishing", "extensions": [], "bridge": false, "default_install": false,
+        "versions": [{"version": "0.22.0", "tag": "v0.22.0", "asset": "designcraft-web-0.22.0.zip",
+            "url": format!("{base}/designcraft/0.22.0/designcraft-web-0.22.0.zip"), "sha256": sha, "signed": "none", "status": "ok"}],
+    }]});
+    let bytes = serde_json::to_vec_pretty(&registry).unwrap();
+    {
+        let mut files = files.lock().unwrap();
+        files.insert("designcraft/0.22.0/designcraft-web-0.22.0.zip".into(), zip);
+        files.insert(
+            "apps.json.sig".into(),
+            sign(&bytes, &registry_seed).unwrap().into_bytes(),
+        );
+        files.insert("apps.json".into(), bytes);
+    }
+    let admin = |body: &[u8]| -> artcraft_cloud_types::AdminApps { json(body) };
+
+    let (status, _, _) = env.call(send("POST", "/api/admin/apps/refresh", "")).await;
+    assert_eq!(status, StatusCode::OK);
+    crate::apps::sync_missing(
+        &env.state.config.data_dir,
+        &env.state.registry.current().unwrap(),
+    )
+    .await
+    .unwrap();
+    let (_, _, body) = env.call(get("/api/admin/apps")).await;
+    let design = admin(&body)
+        .apps
+        .into_iter()
+        .find(|a| a.id == "designcraft")
+        .unwrap();
+    assert_eq!(design.installed, None, "not installed by itself");
+    assert!(!design.bridge, "the admin view says it has no host bridge");
+    let (_, _, body) = env.call(get("/api/catalog")).await;
+    assert!(
+        json::<Vec<artcraft_cloud_types::AppStatus>>(&body).is_empty(),
+        "offered on the Apps page, not in the launcher"
+    );
+
+    // The admin adds it: no bridge marker is needed for an app without the bridge.
+    let (status, _, _) = env
+        .call(send(
+            "POST",
+            "/api/admin/apps/designcraft/install",
+            r#"{"version":"0.22.0"}"#,
+        ))
+        .await;
+    assert_eq!(status, StatusCode::ACCEPTED);
+    let mut design = None;
+    for _ in 0..200 {
+        let (_, _, body) = env.call(get("/api/admin/apps")).await;
+        let app = admin(&body)
+            .apps
+            .into_iter()
+            .find(|a| a.id == "designcraft")
+            .unwrap();
+        if app.job.as_ref().is_none_or(|j| j.done) && app.installed.is_some() {
+            design = Some(app);
+            break;
+        }
+        if let Some(err) = app.job.as_ref().and_then(|j| j.error.clone()) {
+            panic!("install failed: {err}");
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+    }
+    let design = design.expect("the install did not finish");
+    assert_eq!(design.installed.as_deref(), Some("0.22.0"));
+    assert!(!design.bridge);
+    let (_, _, body) = env.call(get("/api/catalog")).await;
+    let catalog: Vec<artcraft_cloud_types::AppStatus> = json(&body);
+    let app = catalog.iter().find(|a| a.id == "designcraft").unwrap();
+    assert!(app.installed && !app.bridge && app.extensions.is_empty());
+    assert!(artcraft_cloud_types::runs_standalone(&app.id, app.bridge));
+    let (status, _, body) = env.call(get("/apps/designcraft/")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(String::from_utf8_lossy(&body).contains("DesignCraft 0.22.0"));
+}
+
 #[tokio::test]
 async fn sideloaded_apps_are_isolated_updated_blocked_and_audited() {
     use sha2::{Digest, Sha256};

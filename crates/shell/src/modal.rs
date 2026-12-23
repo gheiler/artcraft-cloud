@@ -55,6 +55,10 @@ pub fn Modals() -> impl IntoView {
             Modal::UserEmail { id, username } => view! { <crate::mail::UserEmailDialog id=id username=username /> }.into_any(),
             Modal::Unverified { app, title } => view! { <UnverifiedDialog app=app title=title /> }.into_any(),
             Modal::SaveAs => view! { <SaveAsDialog /> }.into_any(),
+            Modal::AddPerson => view! { <crate::people::AddPersonDialog /> }.into_any(),
+            Modal::StorageForm { editing } => {
+                view! { <crate::storages_admin::StorageFormDialog editing=editing /> }.into_any()
+            }
             Modal::ResetPassword { id, username } => view! { <NameDialog title=tf("New password for {username}", &[("username", &username)]) label=t("Password (at least 10 characters)").into() initial=String::new() confirm=t("Set password").into() password=true
                 on_ok=Callback::new(move |password: String| reset_password(id, password)) /> }.into_any(),
         })
@@ -131,7 +135,7 @@ pub fn Dialog(
     }
 }
 
-fn focus_on_load(node: NodeRef<leptos::html::Input>, select_stem: bool) {
+pub(crate) fn focus_on_load(node: NodeRef<leptos::html::Input>, select_stem: bool) {
     Effect::new(move |_| {
         let Some(input) = node.get() else { return };
         let input: web_sys::HtmlInputElement = input;

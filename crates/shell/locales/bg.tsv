@@ -324,7 +324,7 @@ Not installed yet	Все още не е инсталирано
 Not listed yet	Още не е в списъка
 Not verified	Непроверено
 Nothing has been shared with you yet.	Все още нищо не е споделено с вас.
-Nothing here yet. Drop files or folders anywhere on this page, or create a document above.	Още нищо няма тук. Пуснете файлове или папки навсякъде на тази страница или създайте документ по-горе.
+Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New.	Все още няма нищо тук. Пуснете файлове или папки навсякъде на тази страница или създайте документ с „+ Нов“.
 Nothing is starred yet. Star a file or folder to find it here.	Все още няма нищо със звезда. Маркирайте файл или папка със звезда, за да го намерите тук.
 Now in the official registry	Вече е в официалния регистър
 Off	Изключено
@@ -333,7 +333,6 @@ On	Включено
 On rclone 1.66 or newer you can add --create-empty-src-dirs --compare size,modtime --resilient.	С rclone 1.66 или по-нова можете да добавите --create-empty-src-dirs --compare size,modtime --resilient.
 Only admins manage people.	Само администраторите управляват хората.
 Only releases listed in the signed app registry are installed: apps with the publisher's signature and checksum, artcraftCloud as the official image by its digest.	Инсталират се само издания от подписания регистър на приложенията: приложения с подписа и контролната сума на издателя, artcraftCloud като официален образ по своя digest.
-Only the super admin manages apps.	Само главният администратор управлява приложенията.
 Only the super admin sets up mail.	Само главният администратор настройва пощата.
 Only the super admin updates artcraftCloud.	Само главният администратор актуализира artcraftCloud.
 Only versions the app registry allows can be installed. Each is checked against the registry's checksum and the publisher's signature.	Могат да се инсталират само версии, които регистърът на приложенията позволява. Всяка се проверява спрямо контролната сума на регистъра и подписа на издателя.
@@ -692,3 +691,10 @@ my-bucket	my-bucket
 s3.example.eu	s3.example.eu
 storage problem	проблем с хранилището
 {n} people	{n} души
+No drive save	Без запис в Drive
+Standalone: no drive files	Самостоятелно: без файлове от Drive
+Standalone app: it cannot open files from your artcraftCloud drive or save them there. Open and save files inside the app, with your browser's file dialogs and downloads.	Самостоятелно приложение: не може да отваря файлове от вашето artcraftCloud Drive, нито да ги записва там. Отваряйте и записвайте файловете в самото приложение, чрез диалозите за файлове и изтеглянията на браузъра.
+New	Нов
+Open	Отваряне
+No apps are installed yet.	Все още няма инсталирани приложения.
+Open an app here. To start a new file, use + New on My files.	Отворете приложение тук. За да създадете нов файл, използвайте „+ Нов“ в „Моите файлове“.

@@ -96,6 +96,7 @@ pub fn Drive() -> impl IntoView {
                     <crate::storage::StoragePicker />
                     <Show when=move || busy.get()><span class="spinner" aria-label=t("Loading")></span></Show>
                     <Show when=move || matches!(ui.route.get(), Route::Files(_))>
+                        <NewMenu />
                         <label class="button">
                             {icon(Icon::Upload)}<span>{t("Upload")}</span>
                             <input type="file" class="hidden" multiple on:change=move |ev| {
@@ -131,9 +132,6 @@ pub fn Drive() -> impl IntoView {
             </header>
             <Show when=move || ui.route.with(|r| r.lists_my_files() || matches!(r, Route::Trash))>
                 <crate::storage::StorageMeter inline=true />
-            </Show>
-            <Show when=move || matches!(ui.route.get(), Route::Files(_))>
-                <NewCards />
             </Show>
             <Show when=move || public_needs_password.try_get().unwrap_or(false)>
                 <PublicUnlock />
@@ -222,29 +220,51 @@ fn Crumbs() -> impl IntoView {
     }
 }
 
-/// "New" cards, one per app, with the app's own icon.
+/// The installed apps that create files on the drive: they have the host bridge (so not
+/// MailCraft or a standalone app), and they are ready.
+pub fn new_file_apps(apps: &[AppStatus]) -> Vec<AppStatus> {
+    apps.iter().filter(|app| app.bridge).cloned().collect()
+}
+
+/// "+ New": a menu of the file types the installed apps create. Picking one starts a new
+/// document in the folder on screen, as the old app cards did.
 #[component]
-fn NewCards() -> impl IntoView {
+fn NewMenu() -> impl IntoView {
     let ui = ui();
+    let open = RwSignal::new(false);
+    let items = move || new_file_apps(&ui.apps.get());
     view! {
-        <section class="new-cards" aria-label=t("New document")>
-            <For each=move || ui.apps.get() key=|app| (app.id.clone(), app.installed) let(app)>
-                <button type="button" class="new-card" disabled=!app.installed
-                    title=if !app.installed { tf("{app} is still downloading", &[("app", &app.title)]) } else if app_by_id(&app.id).is_some_and(|a| !a.bridge) { tf("Open {app}", &[("app", &app.title)]) } else { tf("New {app} document", &[("app", &app.title)]) }
-                    on:click={
-                        let id = app.id.clone();
-                        move |_| {
-                            let Route::Files(folder) = ui.route.get_untracked() else { return };
-                            ui.from_drive.set(true);
-                            ui.go(Route::New { app: id.clone(), folder });
-                        }
-                    }>
-                    {app_icon(&app.id, "card-icon")}
-                    <span class="card-title">{app.title.clone()}{app.unverified.then(|| view! { <span class="badge danger">{t("Unverified")}</span> })}</span>
-                    <span class="card-blurb">{if app.installed { app.blurb.clone() } else { t("Downloading…").to_string() }}</span>
-                </button>
-            </For>
-        </section>
+        <div class="new-menu-wrap">
+            <button type="button" class="button primary new-button" aria-haspopup="menu"
+                aria-expanded=move || open.get().to_string()
+                on:click=move |ev| { ev.stop_propagation(); open.update(|o| *o = !*o); }>
+                {icon(Icon::Plus)}<span>{t("New")}</span>
+            </button>
+            {move || open.get().then(|| view! {
+                <div class="menu-scrim" on:click=move |_| open.set(false)></div>
+                <div class="row-menu new-menu" role="menu" aria-label=t("New document")
+                    on:keydown=move |ev: web_sys::KeyboardEvent| if ev.key() == "Escape" { open.set(false); }>
+                    <div class="new-menu-title" aria-hidden="true">{t("New document")}</div>
+                    <For each=items key=|app| (app.id.clone(), app.installed) let(app)>
+                        <button type="button" class="menu-item new-menu-item" role="menuitem" disabled=!app.installed
+                            title=if !app.installed { tf("{app} is still downloading", &[("app", &app.title)]) } else { tf("New {app} document", &[("app", &app.title)]) }
+                            on:click={
+                                let id = app.id.clone();
+                                move |_| {
+                                    let Route::Files(folder) = ui.route.get_untracked() else { return };
+                                    ui.from_drive.set(true);
+                                    ui.go(Route::New { app: id.clone(), folder });
+                                }
+                            }>
+                            {app_icon(&app.id, "new-menu-icon")}
+                            <span class="new-menu-name">{app.title.clone()}</span>
+                            {app.unverified.then(|| view! { <span class="badge danger">{t("Unverified")}</span> })}
+                            {(!app.installed).then(|| view! { <span class="muted">{t("Downloading…")}</span> })}
+                        </button>
+                    </For>
+                </div>
+            })}
+        </div>
     }
 }
 
@@ -482,10 +502,10 @@ fn FileTable(
                     <FileRow entry=entry permission=permission />
                 </For>
                 <Show when=move || visible().is_empty()>
-                    <tr><td colspan=colspan() class="empty">{move || if filter.get().is_some() { t("No files of that kind here.") } else { match ui.route.get() {
+                    <tr><td colspan=colspan() class="empty">{move || if filter.try_get().flatten().is_some() { t("No files of that kind here.") } else { match ui.route.get() {
                         Route::Recent => t("No files yet. The ones you add or change show up here."),
                         Route::Starred => t("Nothing is starred yet. Star a file or folder to find it here."),
-                        _ => t("Nothing here yet. Drop files or folders anywhere on this page, or create a document above."),
+                        _ => t("Nothing here yet. Drop files or folders anywhere on this page, or create a document with + New."),
                     } }}</td></tr>
                 </Show>
             </tbody>
@@ -1303,6 +1323,17 @@ mod tests {
             bridge: true,
             ..AppStatus::default()
         }
+    }
+
+    #[test]
+    fn new_menu_lists_only_apps_that_save_to_the_drive() {
+        let mut mail = app("mailcraft", "MailCraft", &[]);
+        mail.bridge = false;
+        let mut design = app("designcraft", "DesignCraft", &[]);
+        design.bridge = false;
+        let list = vec![app("wordcraft", "WordCraft", &["docx"]), mail, design];
+        let ids: Vec<String> = new_file_apps(&list).into_iter().map(|a| a.id).collect();
+        assert_eq!(ids, ["wordcraft"]);
     }
 
     #[test]

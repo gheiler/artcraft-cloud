@@ -203,10 +203,14 @@ function fileOnDisk(name) {
   fs.mkdirSync(filesDir, { recursive: true });
   fs.writeFileSync(fileOnDisk('hello.side'), 'hello from sideload');
   await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
-  await page.waitForSelector('.file-table, .new-cards');
+  await page.waitForSelector('.file-table');
   await sleep(800);
-  const hasTile = await page.evaluate(() => document.body.innerText.includes('SideCraft'));
-  log('launcher has SideCraft', hasTile);
+  await page.goto(BASE + '/admin/apps', { waitUntil: 'networkidle0' });
+  await page.waitForSelector('.apps-page .app-row'); await sleep(800);
+  const hasTile = await page.evaluate(() => [...document.querySelectorAll('.apps-page .app-row')].some(r => r.textContent.includes('SideCraft') && [...r.querySelectorAll('button')].some(b => b.textContent.trim() === 'Open')));
+  log('Apps page lists SideCraft with Open', hasTile);
+  await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
+  await page.waitForSelector('.file-table'); await sleep(500);
   await page.screenshot({ path: path.join(OUT, 'sideload-v2-4-launcher.png') });
   const opened = await page.evaluate(() => {
     const name = [...document.querySelectorAll('.file-table .file-name, .file-name')].find(b => b.textContent.trim() === 'hello.side');
