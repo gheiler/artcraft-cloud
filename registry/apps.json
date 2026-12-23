@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "serial": 42,
-  "issued": 1797924463,
-  "expires": 1808292463,
+  "issued": 1798009205,
+  "expires": 1808377205,
   "apps": [
     {
       "id": "wordcraft",
