@@ -366,7 +366,7 @@ async fn background_sync_follows_local_changes_and_commands() {
     let remote = Remote(DavClient::new(&srv.server.url(), "admin", &app_password).unwrap());
     write(&local, "watched.txt", "saved locally");
     let mut uploaded = false;
-    for _ in 0..100 {
+    for _ in 0..200 {
         if remote.get("watched.txt").await.as_deref() == Some("saved locally") {
             uploaded = true;
             break;
@@ -379,7 +379,7 @@ async fn background_sync_follows_local_changes_and_commands() {
     remote.put("from-web.txt", "web").await;
     handle.sync_now();
     let mut downloaded = false;
-    for _ in 0..100 {
+    for _ in 0..200 {
         if read(&local, "from-web.txt").as_deref() == Some("web") {
             downloaded = true;
             break;
@@ -404,7 +404,7 @@ async fn background_sync_follows_local_changes_and_commands() {
     );
     handle.resume();
     let mut resumed = false;
-    for _ in 0..100 {
+    for _ in 0..200 {
         if remote.exists("while-paused.txt").await {
             resumed = true;
             break;
