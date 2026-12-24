@@ -698,6 +698,11 @@ New	Uusi
 Open	Avaa
 No apps are installed yet.	Sovelluksia ei ole vielä asennettu.
 Open an app here. To start a new file, use + New on My files.	Avaa sovellus täältä. Luo uusi tiedosto Omat tiedostot -näkymän ”+ Uusi” -painikkeella.
+Everyone has one role. The role decides what a person can manage besides their own files.	Jokaisella henkilöllä on yksi rooli. Rooli määrittää, mitä henkilö voi hallita omien tiedostojensa lisäksi.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Kaikki, mitä käyttäjä voi tehdä, sekä Henkilöt (henkilöiden lisääminen, salasanojen nollaus, tilien poistaminen käytöstä, ryhmät) ja Tallennustilat. Ei voi muuttaa ylläpitäjiä eikä pääylläpitäjää.
+Roles	Roolit
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Ensimmäinen ylläpitäjä, joka luodaan palvelimen käynnistyessä. Kaikki, mitä ylläpitäjä voi tehdä, sekä ylläpitäjien nimittäminen tai poistaminen ja sivut Sovellukset, Sähköposti ja Päivitykset.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Käyttää omia tiedostojaan ja sovelluksia sekä tiedostoja, joita muut jakavat hänelle. Ei näe ylläpitosivuja.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Pyydä uutta sovellusta sovellusrekisteriin, ehdota muutosta tai parannusta tai ilmoita virheestä. Jokainen linkki avaa uuden issuen artcraftCloudin GitHubissa, jossa pyyntöjä seurataan.
 Buy me a coffee	Tarjoa minulle kahvi
 Contact and feedback	Yhteystiedot ja palaute

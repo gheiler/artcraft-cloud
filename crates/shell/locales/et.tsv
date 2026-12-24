@@ -698,6 +698,11 @@ New	Uus
 Open	Ava
 No apps are installed yet.	Ühtegi rakendust pole veel paigaldatud.
 Open an app here. To start a new file, use + New on My files.	Ava rakendus siin. Uue faili loomiseks kasuta jaotises Minu failid nuppu „+ Uus“.
+Everyone has one role. The role decides what a person can manage besides their own files.	Igal inimesel on üks roll. Roll määrab, mida inimene saab peale oma failide hallata.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Kõik, mida saab kasutaja, ning lisaks Inimesed (inimeste lisamine, paroolide lähtestamine, kontode keelamine, rühmad) ja Hoidlad. Ei saa muuta administraatoreid ega superadministraatorit.
+Roles	Rollid
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Esimene administraator, kes luuakse serveri käivitamisel. Kõik, mida saab administraator, ning lisaks administraatorite määramine või eemaldamine ja lehed Rakendused, E-post ja Uuendused.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Kasutab oma faile ja rakendusi ning faile, mida teised temaga jagavad. Ei näe halduslehti.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Küsi rakenduste registrisse uut rakendust, paku välja muudatus või täiustus või teata veast. Iga link avab artcraftCloudi GitHubis uue issue, kus taotlusi jälgitakse.
 Buy me a coffee	Osta mulle kohv
 Contact and feedback	Kontakt ja tagasiside

@@ -698,6 +698,11 @@ New	Nový
 Open	Otvoriť
 No apps are installed yet.	Zatiaľ nie sú nainštalované žiadne aplikácie.
 Open an app here. To start a new file, use + New on My files.	Aplikáciu otvoríte tu. Nový súbor vytvoríte pomocou „+ Nový“ v časti Moje súbory.
+Everyone has one role. The role decides what a person can manage besides their own files.	Každá osoba má jednu rolu. Rola určuje, čo môže osoba spravovať okrem vlastných súborov.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Všetko, čo môže používateľ, a navyše Ľudia (pridávanie osôb, reset hesiel, deaktivácia účtov, skupiny) a Úložiská. Nemôže meniť správcov ani supersprávcu.
+Roles	Roly
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Prvý správca, vytvorený pri spustení servera. Všetko, čo môže správca, a navyše menovanie alebo odoberanie správcov a stránky Aplikácie, Pošta a Aktualizácie.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Používa vlastné súbory a aplikácie a súbory, ktoré s ním zdieľajú ostatní. Nevidí stránky správy.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Požiadajte o novú aplikáciu v registri aplikácií, navrhnite zmenu alebo vylepšenie, alebo nahláste chybu. Každý odkaz otvorí nový issue na GitHube artcraftCloud, kde sa požiadavky sledujú.
 Buy me a coffee	Kúpte mi kávu
 Contact and feedback	Kontakt a spätná väzba
