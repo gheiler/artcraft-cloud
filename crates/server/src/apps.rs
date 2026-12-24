@@ -1273,6 +1273,36 @@ pub fn file_sha256(path: &Path) -> Result<String, String> {
     Ok(hex::encode(hasher.finalize()))
 }
 
+/// A fresh, short, private (`0700`) homedir for an ephemeral `gpg` command.
+///
+/// GnuPG derives the `gpg-agent` Unix socket path from `--homedir`, and macOS
+/// limits Unix socket paths (`sun_path`) to 104 bytes (Linux to 108). A homedir
+/// inside the fetch directory (`data/tmp/fetch-<app>-<version>-<pid>/gpg-<pid>`)
+/// exceeds that limit, causing `gpg --import` to exit non-zero with
+/// `can't connect to the gpg-agent: File name too long` even after importing
+/// the key. Using `tempfile::Builder` also creates the directory atomically
+/// with mode `0700` on Unix (avoiding gpg's "unsafe permissions on homedir"
+/// warning and predictable-path races in `/tmp`) and removes it on drop.
+fn fresh_gpg_home(tag: &str) -> Result<tempfile::TempDir, String> {
+    let prefix = format!("ac-gpg-{tag}-");
+    let mut builder = tempfile::Builder::new();
+    builder.prefix(&prefix);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        builder.permissions(fs::Permissions::from_mode(0o700));
+    }
+    for base in ["/tmp", "/var/tmp"] {
+        let dir = Path::new(base);
+        if dir.is_dir() {
+            if let Ok(temp) = builder.tempdir_in(dir) {
+                return Ok(temp);
+            }
+        }
+    }
+    builder.tempdir().map_err(|err| err.to_string())
+}
+
 /// Check an OpenPGP detached signature over `message` with the release's key, and that the key
 /// that signed it is one the registry pins (by primary or signing key fingerprint): a release can
 /// carry a key, but not choose which key is trusted.
@@ -1282,96 +1312,90 @@ pub fn verify_openpgp(
     signature: &Path,
     fingerprints: &[String],
 ) -> Result<(), String> {
-    let home = message
-        .parent()
-        .unwrap_or(Path::new("."))
-        .join(format!("gpg-{}", std::process::id()));
-    let _ = fs::remove_dir_all(&home);
-    fs::create_dir_all(&home).map_err(|err| err.to_string())?;
-    let result = (|| {
-        let gpg = || {
-            let mut command = Command::new("gpg");
-            command
-                .arg("--batch")
-                .arg("--no-default-keyring")
-                .arg("--homedir")
-                .arg(&home);
-            command
-        };
-        let imported = gpg()
-            .arg("--import")
-            .arg(key_armor)
-            .output()
-            .map_err(|_| "gpg is not installed; refusing a signed app update".to_string())?;
-        if !imported.status.success() {
-            return Err(format!(
-                "gpg import failed: {}",
-                String::from_utf8_lossy(&imported.stderr)
-            ));
-        }
-        let verified = gpg()
-            .arg("--status-fd")
-            .arg("1")
-            .arg("--verify")
-            .arg(signature)
-            .arg(message)
-            .output()
-            .map_err(|err| err.to_string())?;
-        if !verified.status.success() {
-            return Err(format!(
-                "signature rejected: {}",
-                String::from_utf8_lossy(&verified.stderr)
-            ));
-        }
-        let status = String::from_utf8_lossy(&verified.stdout);
-        let signers: Vec<String> = status
-            .lines()
-            .filter_map(|line| line.strip_prefix("[GNUPG:] VALIDSIG "))
-            .flat_map(|rest| {
-                let fields: Vec<&str> = rest.split_whitespace().collect();
-                [fields.first().copied(), fields.last().copied()]
-                    .into_iter()
-                    .flatten()
-                    .map(|f| f.to_ascii_uppercase())
-                    .collect::<Vec<_>>()
-            })
-            .collect();
-        if signers.is_empty() {
-            return Err("gpg reported no valid signature".into());
-        }
-        if fingerprints
-            .iter()
-            .any(|pinned| signers.iter().any(|s| s.eq_ignore_ascii_case(pinned)))
-        {
-            Ok(())
-        } else {
-            Err(format!(
-                "signed by {}, which the registry does not pin for this app",
-                signers.join(" / ")
-            ))
-        }
-    })();
-    let _ = fs::remove_dir_all(&home);
-    result
+    let home = fresh_gpg_home("verify")?;
+    let gpg = || {
+        let mut command = Command::new("gpg");
+        command
+            .arg("--batch")
+            .arg("--no-default-keyring")
+            .arg("--no-autostart")
+            .arg("--homedir")
+            .arg(home.path());
+        command
+    };
+    let imported = gpg()
+        .arg("--import")
+        .arg(key_armor)
+        .output()
+        .map_err(|_| "gpg is not installed; refusing a signed app update".to_string())?;
+    if !imported.status.success() {
+        return Err(format!(
+            "gpg import failed: {}",
+            String::from_utf8_lossy(&imported.stderr)
+        ));
+    }
+    let verified = gpg()
+        .arg("--status-fd")
+        .arg("1")
+        .arg("--verify")
+        .arg(signature)
+        .arg(message)
+        .output()
+        .map_err(|err| err.to_string())?;
+    if !verified.status.success() {
+        return Err(format!(
+            "signature rejected: {}",
+            String::from_utf8_lossy(&verified.stderr)
+        ));
+    }
+    let status = String::from_utf8_lossy(&verified.stdout);
+    let signers: Vec<String> = status
+        .lines()
+        .filter_map(|line| line.strip_prefix("[GNUPG:] VALIDSIG "))
+        .flat_map(|rest| {
+            let fields: Vec<&str> = rest.split_whitespace().collect();
+            [fields.first().copied(), fields.last().copied()]
+                .into_iter()
+                .flatten()
+                .map(|f| f.to_ascii_uppercase())
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    if signers.is_empty() {
+        return Err("gpg reported no valid signature".into());
+    }
+    if fingerprints
+        .iter()
+        .any(|pinned| signers.iter().any(|s| s.eq_ignore_ascii_case(pinned)))
+    {
+        Ok(())
+    } else {
+        Err(format!(
+            "signed by {}, which the registry does not pin for this app",
+            signers.join(" / ")
+        ))
+    }
 }
 
 /// The primary key fingerprints in an armored OpenPGP key file (the maintainer tool pins them).
 pub fn openpgp_fingerprints(key_armor: &Path) -> Result<Vec<String>, String> {
-    let home = key_armor
-        .parent()
-        .unwrap_or(Path::new("."))
-        .join(format!("gpg-show-{}", std::process::id()));
-    let _ = fs::create_dir_all(&home);
+    let home = fresh_gpg_home("show")?;
     let out = Command::new("gpg")
         .arg("--batch")
+        .arg("--no-autostart")
         .arg("--homedir")
-        .arg(&home)
+        .arg(home.path())
         .arg("--with-colons")
         .arg("--show-keys")
         .arg(key_armor)
         .output()
         .map_err(|_| "gpg is not installed".to_string())?;
-    let _ = fs::remove_dir_all(&home);
+    if !out.status.success() {
+        return Err(format!(
+            "gpg --show-keys failed: {}",
+            String::from_utf8_lossy(&out.stderr)
+        ));
+    }
     let text = String::from_utf8_lossy(&out.stdout);
     let mut prints = Vec::new();
     let mut after_pub = false;
@@ -1770,8 +1794,43 @@ mod tests {
                 .contains("does not pin"),
             "a key the release carries is not trusted by itself"
         );
+        // Verification and key inspection also succeed when the input files live
+        // under a deeply nested directory whose path exceeds macOS's 104-byte
+        // Unix socket limit (which previously broke gpg-agent inside --homedir).
+        let deep = dir.path().join("a".repeat(60)).join("b".repeat(60));
+        fs::create_dir_all(&deep).unwrap();
+        let deep_key = deep.join("release-signing-key.asc");
+        let deep_msg = deep.join("SHA256SUMS.txt");
+        let deep_sig = deep.join("SHA256SUMS.txt.asc");
+        fs::copy(&key, &deep_key).unwrap();
+        fs::copy(&message, &deep_msg).unwrap();
+        fs::copy(&sig, &deep_sig).unwrap();
+        assert!(deep.to_string_lossy().len() > 104);
+        assert_eq!(openpgp_fingerprints(&deep_key).unwrap(), prints);
+        verify_openpgp(&deep_key, &deep_msg, &deep_sig, &prints).unwrap();
+
         fs::write(&message, b"tampered").unwrap();
         assert!(verify_openpgp(&key, &message, &sig, &prints).is_err());
+    }
+
+    #[test]
+    fn gpg_home_stays_short_private_and_cleans_up() {
+        let home = fresh_gpg_home("test").unwrap();
+        let path = home.path().to_path_buf();
+        // macOS caps Unix socket paths at 104 chars; the agent socket name is appended.
+        assert!(
+            path.to_string_lossy().len() + "/S.gpg-agent".len() < 104,
+            "homedir too long for the gpg-agent socket: {}",
+            path.display()
+        );
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = fs::metadata(&path).unwrap().permissions().mode() & 0o777;
+            assert_eq!(mode, 0o700);
+        }
+        drop(home);
+        assert!(!path.exists(), "temp gpg homedir should be removed on drop");
     }
 
     fn write_app_tar_gz(path: &Path, app: &str, extra: Option<(&str, tar::EntryType)>) {
