@@ -1,0 +1,6 @@
+[Unit]
+Description=artcraftCloud: wait for an update asked for on the Updates page
+[Path]
+PathExists=/opt/artcraft/data/updates/request.json
+[Install]
+WantedBy=multi-user.target

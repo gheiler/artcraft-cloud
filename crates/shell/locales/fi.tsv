@@ -700,9 +700,7 @@ No apps are installed yet.	Sovelluksia ei ole vielä asennettu.
 Open an app here. To start a new file, use + New on My files.	Avaa sovellus täältä. Luo uusi tiedosto Omat tiedostot -näkymän ”+ Uusi” -painikkeella.
 Add mail to this server	Lisää sähköposti tähän palvelimeen
 In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Käynnistä compose.yaml-tiedoston kansiossa valinnainen Stalwart-kontti, viimeistele sitten Stalwartin oma asennus docs/mail.md-ohjeen mukaisesti ja yhdistä se alla.
-No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Sähköpostipalvelinta ei ole vielä yhdistetty. Voit lisätä sen milloin tahansa samalla tavalla kuin palvelimen ensimmäisessä asennuksessa. Lue ensin roskapostia koskevat huomiot docs/mail.md-tiedostosta: lähettäminen vaatii kiinteän IP-osoitteen, jossa on käänteis-DNS, ja avoimen portin 25.
 On Kubernetes	Kubernetesissa
-On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Aseta palvelimella SSH-yhteyden kautta ARTCRAFT_MAIL=1 tiedostoon /opt/artcraft/.env ja suorita asennusohjelma uudelleen. Se käynnistää Stalwart-sähköpostipalvelimen, avaa sähköpostiportit (25, 465, 993), määrittää Stalwartin verkkotunnuksellesi ja yhdistää sen tähän, jolloin jokainen saa postilaatikon. Sähköposti vaatii oman verkkotunnuksen (ARTCRAFT_DOMAIN).
 Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Kun yhteys on muodostettu, tämä sivu luettelee jokaisen verkkotunnuksen ja DNS-tietueet, jotka on julkaistava DNS-palveluntarjoajallasi (MX, SPF, DKIM ja DMARC), samoin kuin käyttöönottotoiminto ne näyttää.
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Palvelin, joka on asennettu artcraftCloud-reseptillä tai artcraftcloud.comin toiminnolla
 Server started with Docker Compose	Palvelin, joka on käynnistetty Docker Composella
@@ -718,3 +716,16 @@ Contact and feedback	Yhteystiedot ja palaute
 Report a bug	Ilmoita virheestä
 Request a new app	Pyydä uutta sovellusta
 Suggest a change	Ehdota muutosta
+Add mail	Lisää sähköposti
+Add mail to this server?	Lisätäänkö sähköposti tähän palvelimeen?
+Mail could not be set up.	Sähköpostia ei voitu ottaa käyttöön.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Sähköposti tarvitsee oman verkkotunnuksen, eikä tällä palvelimella ole sellaista (ARTCRAFT_DOMAIN). Aseta ensin verkkotunnus tälle palvelimelle; sen jälkeen voit lisätä sähköpostin täällä.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Sähköposti tarvitsee oman verkkotunnuksen. Tämä palvelin käyttää osoitetta {domain}, joka ei ole sellainen, joten sähköpostia ei voi lisätä täällä.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Uudesta tai vaihtuvasta IP-osoitteesta lähetetty posti päätyy usein roskapostiin: käytä kiinteää IP-osoitetta, jolla on käänteis-DNS, ja varmista, että palveluntarjoajasi sallii portin 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Sähköpostipalvelinta ei ole vielä yhdistetty. Voit lisätä sellaisen milloin tahansa. Lue ensin roskapostia koskevat huomiot tiedostosta docs/mail.md: lähettäminen vaatii kiinteän IP-osoitteen, jolla on käänteis-DNS, ja avoimen portin 25.
+Read more in docs/mail.md	Lue lisää: docs/mail.md
+Set up mail	Ota sähköposti käyttöön
+Setting up mail… This can take a few minutes. You can leave this page.	Sähköpostia otetaan käyttöön… Tämä voi kestää muutaman minuutin. Voit poistua tältä sivulta.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Sähköpostipalvelin käynnistetään ja otetaan käyttöön taustalla, ja sähköpostiportit (25, 465, 993) avataan. Sen jälkeen jokainen saa postilaatikon.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Tämän palvelimen isäntäkomentosarjat ovat vanhemmasta versiosta eivätkä voi vielä ottaa sähköpostia käyttöön tältä sivulta. docs/mail.md kertoo, miten sähköpostin voi lisätä sillä välin ja miten isäntäkomentosarjat päivitetään, jotta tämä painike tulee näkyviin.
+Try again	Yritä uudelleen

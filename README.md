@@ -89,7 +89,8 @@ with HTTPS. Paste it into the host's "user data" or "cloud-init" box when you cr
 filling in your domain at the top (or leave it empty to get `https://<ip>.sslip.io`). It installs
 Docker, opens 22/80/443 in ufw, runs artcraftCloud behind Caddy (automatic Let's Encrypt), and
 saves the admin login to `/root/artcraft-admin-password.txt`. Set `ARTCRAFT_MAIL=1` to also start
-Stalwart, connected for you, with a mailbox for everyone ([docs/mail.md](docs/mail.md)).
+Stalwart, connected for you, with a mailbox for everyone ([docs/mail.md](docs/mail.md)). If mail was
+left off, the super admin can add it later with **Add mail** on the **Mail** page, without SSH.
 `deploy/cloud-init/check.sh` dry-runs it. The recipe pulls the image of its own release
 ([docs/releasing.md](docs/releasing.md)). Later, the super admin's **Updates** page backs up the
 database and updates artcraftCloud and every app in one step, with rollback ([docs/updates.md](docs/updates.md)).

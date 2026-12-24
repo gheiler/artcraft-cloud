@@ -72,6 +72,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends gpg gpg-agent t
 COPY --from=build /src/target/release/artcraft-cloud /usr/local/bin/artcraft-cloud
 COPY --from=build /src/crates/shell/dist /opt/artcraft-cloud/shell
 COPY scripts/update-apps.sh /usr/local/bin/update-apps
+# The cloud-init recipe's host files (scripts, compose file, systemd units). After an update the
+# recipe's update.sh copies newer ones onto the host, so older servers get new host helpers too.
+COPY deploy/cloud-init/host /usr/share/artcraft/host
+COPY deploy/cloud-init/host-files.sha256 /usr/share/artcraft/host-files.sha256
 ENV ARTCRAFT_DATA=/data \
     ARTCRAFT_LISTEN=0.0.0.0:8080 \
     ARTCRAFT_SHELL_DIR=/opt/artcraft-cloud/shell \

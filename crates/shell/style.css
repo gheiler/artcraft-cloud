@@ -776,3 +776,8 @@ select.field { padding-right: var(--space-8); }
 /* Settings: contact and feedback (#34). */
 .contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-12); }
 .contact-actions a.button { text-decoration: none; }
+.mail-later .mail-note { margin: var(--space-8) 0 var(--space-12); padding: var(--space-8) var(--space-12); border-radius: var(--radius-8, 8px); background: var(--primary-soft); overflow-wrap: anywhere; }
+.mail-later .mail-note.bad { background: var(--danger-soft); color: var(--danger); }
+.mail-later .mail-confirm { margin-top: var(--space-8); padding: var(--space-12); border: 1px solid var(--border, #ddd); border-radius: var(--radius-8, 8px); }
+.mail-later .mail-confirm p { margin: var(--space-4) 0; }
+.mail-later .button.primary { margin-top: var(--space-4); }

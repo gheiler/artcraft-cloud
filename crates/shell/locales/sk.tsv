@@ -700,9 +700,7 @@ No apps are installed yet.	Zatiaľ nie sú nainštalované žiadne aplikácie.
 Open an app here. To start a new file, use + New on My files.	Aplikáciu otvoríte tu. Nový súbor vytvoríte pomocou „+ Nový“ v časti Moje súbory.
 Add mail to this server	Pridať poštu k tomuto serveru
 In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	V priečinku so súborom compose.yaml spustite voliteľný kontajner Stalwart, potom dokončite vlastné nastavenie Stalwartu podľa docs/mail.md a pripojte ho nižšie.
-No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Zatiaľ nie je pripojený žiadny poštový server. Môžete ho pridať kedykoľvek, rovnako ako pri prvom nastavení servera. Skôr než začnete, prečítajte si poznámky o spame v docs/mail.md: odosielanie vyžaduje statickú IP s reverzným DNS a otvorený port 25.
 On Kubernetes	V Kubernetes
-On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Na serveri cez SSH nastavte ARTCRAFT_MAIL=1 v /opt/artcraft/.env a znova spustite inštalátor. Spustí poštový server Stalwart, otvorí poštové porty (25, 465, 993), nastaví Stalwart pre vašu doménu a pripojí ho tu, takže každá osoba dostane schránku. Pošta vyžaduje vlastnú doménu (ARTCRAFT_DOMAIN).
 Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Po pripojení táto stránka vypíše každú doménu so záznamami DNS, ktoré treba zverejniť u vášho poskytovateľa DNS (MX, SPF, DKIM a DMARC), tak ako ich ukazuje sprievodca nasadením.
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server nastavený pomocou receptu artcraftCloud alebo sprievodcu na artcraftcloud.com
 Server started with Docker Compose	Server spustený pomocou Docker Compose
@@ -718,3 +716,16 @@ Contact and feedback	Kontakt a spätná väzba
 Report a bug	Nahlásiť chybu
 Request a new app	Požiadať o novú aplikáciu
 Suggest a change	Navrhnúť zmenu
+Add mail	Pridať poštu
+Add mail to this server?	Pridať poštu na tento server?
+Mail could not be set up.	Poštu sa nepodarilo nastaviť.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Pošta vyžaduje vlastnú doménu a tento server žiadnu nemá (ARTCRAFT_DOMAIN). Najprv nastavte doménu pre tento server; potom tu môžete poštu pridať.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Pošta vyžaduje vlastnú doménu. Tento server používa {domain}, čo doména nie je, takže tu poštu nemožno pridať.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Pošta odosielaná z novej alebo dynamickej IP často končí v spame: použite pevnú IP s reverzným DNS a overte, že váš poskytovateľ povoľuje port 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Zatiaľ nie je pripojený žiadny poštový server. Môžete ho pridať kedykoľvek. Skôr než začnete, prečítajte si poznámky o spame v docs/mail.md: odosielanie vyžaduje pevnú IP s reverzným DNS a otvorený port 25.
+Read more in docs/mail.md	Viac v docs/mail.md
+Set up mail	Nastaviť poštu
+Setting up mail… This can take a few minutes. You can leave this page.	Pošta sa nastavuje… Môže to trvať niekoľko minút. Túto stránku môžete opustiť.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Poštový server sa spustí a nastaví na pozadí a otvoria sa poštové porty (25, 465, 993). Potom každý získa schránku.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Hostiteľské skripty tohto servera pochádzajú zo staršej verzie a zatiaľ nedokážu nastaviť poštu z tejto stránky. docs/mail.md vysvetľuje, ako medzitým poštu pridať a ako hostiteľské skripty aktualizovať, aby sa toto tlačidlo zobrazilo.
+Try again	Skúsiť znova

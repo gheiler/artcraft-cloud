@@ -241,6 +241,33 @@ pub struct MailConfig {
     pub public_host: String,
 }
 
+/// `GET /api/mail/setup` and `POST /api/mail/setup`: adding mail later from the Mail page.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct MailSetupStatus {
+    /// The mail choice stored in the database (seeded from `ARTCRAFT_MAIL=1` or a connection).
+    #[serde(default)]
+    pub enabled: bool,
+    /// A mail server is connected.
+    #[serde(default)]
+    pub connected: bool,
+    /// `host` when the host helper can set mail up, `outdated` on a recipe server whose host
+    /// scripts predate it, `kubernetes` or `manual`.
+    #[serde(default)]
+    pub helper: String,
+    /// The domain of `ARTCRAFT_PUBLIC_URL`.
+    #[serde(default)]
+    pub domain: String,
+    /// Whether that is an own domain, which mail needs.
+    #[serde(default)]
+    pub domain_ok: bool,
+    /// `idle`, `queued`, `running`, `done` or `failed`.
+    #[serde(default)]
+    pub state: String,
+    /// The host helper's last message (progress or the error).
+    #[serde(default)]
+    pub message: String,
+}
+
 /// `PUT /api/mail/config`.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct MailConfigUpdate {

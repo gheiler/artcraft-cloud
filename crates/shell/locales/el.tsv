@@ -700,9 +700,7 @@ No apps are installed yet.	Δεν έχουν εγκατασταθεί ακόμη
 Open an app here. To start a new file, use + New on My files.	Ανοίξτε μια εφαρμογή εδώ. Για να δημιουργήσετε νέο αρχείο, χρησιμοποιήστε το «+ Νέο» στα Αρχεία μου.
 Add mail to this server	Προσθήκη αλληλογραφίας σε αυτόν τον διακομιστή
 In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Στον φάκελο με το compose.yaml, ξεκινήστε το προαιρετικό κοντέινερ του Stalwart, έπειτα ολοκληρώστε τη δική του ρύθμιση όπως περιγράφει το docs/mail.md και συνδέστε τον παρακάτω.
-No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Δεν έχει συνδεθεί ακόμη διακομιστής αλληλογραφίας. Μπορείτε να προσθέσετε έναν οποιαδήποτε στιγμή, όπως και κατά την πρώτη εγκατάσταση του διακομιστή. Πριν ξεκινήσετε, διαβάστε τις σημειώσεις για τα ανεπιθύμητα στο docs/mail.md: η αποστολή χρειάζεται στατική IP με αντίστροφο DNS και ανοιχτή θύρα 25.
 On Kubernetes	Σε Kubernetes
-On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Στον διακομιστή, μέσω SSH, ορίστε ARTCRAFT_MAIL=1 στο /opt/artcraft/.env και εκτελέστε ξανά το πρόγραμμα εγκατάστασης. Ξεκινά τον διακομιστή αλληλογραφίας Stalwart, ανοίγει τις θύρες αλληλογραφίας (25, 465, 993), ρυθμίζει το Stalwart για τον τομέα σας και τον συνδέει εδώ, ώστε κάθε άτομο να αποκτά γραμματοκιβώτιο. Η αλληλογραφία χρειάζεται δικό σας τομέα (ARTCRAFT_DOMAIN).
 Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Μόλις συνδεθεί, αυτή η σελίδα παραθέτει κάθε τομέα με τις εγγραφές DNS που πρέπει να δημοσιεύσετε στον πάροχο DNS σας (MX, SPF, DKIM και DMARC), όπως τις εμφανίζει ο οδηγός ανάπτυξης.
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Διακομιστής που εγκαταστάθηκε με τη συνταγή του artcraftCloud ή τον οδηγό του artcraftcloud.com
 Server started with Docker Compose	Διακομιστής που ξεκίνησε με Docker Compose
@@ -718,3 +716,16 @@ Contact and feedback	Επικοινωνία και σχόλια
 Report a bug	Αναφορά σφάλματος
 Request a new app	Αίτημα για νέα εφαρμογή
 Suggest a change	Πρόταση αλλαγής
+Add mail	Προσθήκη αλληλογραφίας
+Add mail to this server?	Προσθήκη αλληλογραφίας σε αυτόν τον διακομιστή;
+Mail could not be set up.	Δεν ήταν δυνατή η ρύθμιση της αλληλογραφίας.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Η αλληλογραφία χρειάζεται δικό σας τομέα, και αυτός ο διακομιστής δεν έχει (ARTCRAFT_DOMAIN). Ορίστε πρώτα έναν τομέα για αυτόν τον διακομιστή· μετά μπορείτε να προσθέσετε αλληλογραφία εδώ.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Η αλληλογραφία χρειάζεται δικό σας τομέα. Αυτός ο διακομιστής χρησιμοποιεί το {domain}, που δεν είναι, οπότε δεν μπορεί να προστεθεί αλληλογραφία εδώ.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Η αλληλογραφία που στέλνεται από νέα ή δυναμική IP καταλήγει συχνά στα ανεπιθύμητα: χρησιμοποιήστε στατική IP με αντίστροφο DNS και βεβαιωθείτε ότι ο πάροχός σας επιτρέπει τη θύρα 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Δεν έχει συνδεθεί ακόμη διακομιστής αλληλογραφίας. Μπορείτε να προσθέσετε έναν οποτεδήποτε. Πριν ξεκινήσετε, διαβάστε τις σημειώσεις για τα ανεπιθύμητα στο docs/mail.md: η αποστολή χρειάζεται στατική IP με αντίστροφο DNS και ανοιχτή θύρα 25.
+Read more in docs/mail.md	Περισσότερα στο docs/mail.md
+Set up mail	Ρύθμιση αλληλογραφίας
+Setting up mail… This can take a few minutes. You can leave this page.	Γίνεται ρύθμιση της αλληλογραφίας… Μπορεί να διαρκέσει λίγα λεπτά. Μπορείτε να φύγετε από αυτή τη σελίδα.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Ο διακομιστής αλληλογραφίας ξεκινά και ρυθμίζεται στο παρασκήνιο, και ανοίγουν οι θύρες αλληλογραφίας (25, 465, 993). Στη συνέχεια όλοι αποκτούν γραμματοκιβώτιο.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Τα σενάρια κεντρικού υπολογιστή αυτού του διακομιστή προέρχονται από παλαιότερη έκδοση και δεν μπορούν ακόμη να ρυθμίσουν την αλληλογραφία από αυτή τη σελίδα. Το docs/mail.md εξηγεί πώς να προσθέσετε αλληλογραφία στο μεταξύ και πώς να ενημερώσετε τα σενάρια ώστε να εμφανιστεί αυτό το κουμπί.
+Try again	Δοκιμάστε ξανά

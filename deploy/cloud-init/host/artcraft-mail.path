@@ -1,0 +1,6 @@
+[Unit]
+Description=artcraftCloud: wait for mail asked for on the Mail page
+[Path]
+PathExists=/opt/artcraft/data/mail/request.json
+[Install]
+WantedBy=multi-user.target

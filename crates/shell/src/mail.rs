@@ -5,9 +5,10 @@
 //! this page. MailCraft gets a short-lived token instead (`/api/mail/mailcraft.js`).
 
 use artcraft_cloud_types::{
-    MailClient, MailConfig, MailDomain, MailTest, PasswordChanged, User, UserMail,
+    MailClient, MailConfig, MailDomain, MailSetupStatus, MailTest, PasswordChanged, User, UserMail,
 };
 use leptos::prelude::*;
+use wasm_bindgen::JsCast;
 
 use crate::api;
 use crate::i18n::{t, tf};
@@ -48,6 +49,16 @@ pub fn MailPage() -> impl IntoView {
     let domains = RwSignal::new(Vec::<MailDomain>::new());
     let new_domain = RwSignal::new(String::new());
     let tick = RwSignal::new(0u32);
+    let setup = RwSignal::new(None::<MailSetupStatus>);
+    let confirm = RwSignal::new(false);
+    let load_setup = move || {
+        wasm_bindgen_futures::spawn_local(async move {
+            if let Ok(status) = api::get_json::<MailSetupStatus>("/api/mail/setup").await {
+                let _ = setup.try_set(Some(status));
+            }
+        });
+    };
+    let reload_config = RwSignal::new(0u32);
     let load_domains = move || {
         wasm_bindgen_futures::spawn_local(async move {
             match api::get_json::<Vec<MailDomain>>("/api/mail/domains").await {
@@ -65,6 +76,8 @@ pub fn MailPage() -> impl IntoView {
     };
     Effect::new(move |_| {
         tick.get();
+        reload_config.get();
+        load_setup();
         wasm_bindgen_futures::spawn_local(async move {
             match api::get_json::<MailConfig>("/api/mail/config").await {
                 Ok(c) => {
@@ -180,19 +193,7 @@ pub fn MailPage() -> impl IntoView {
             <p class="muted intro">{t("Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.")}</p>
 
             <Show when=move || config.with(|c| c.base_url.is_empty())>
-                <section class="card settings-card mail-later">
-                    <h2>{t("Add mail to this server")}</h2>
-                    <p class="muted">{t("No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.")}</p>
-                    <h3>{t("Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard")}</h3>
-                    <p class="muted">{t("On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).")}</p>
-                    <pre class="command"><code>{"sudo sed -i 's/^ARTCRAFT_MAIL=.*/ARTCRAFT_MAIL=1/' /opt/artcraft/.env\nsudo bash /opt/artcraft/install.sh"}</code></pre>
-                    <h3>{t("Server started with Docker Compose")}</h3>
-                    <p class="muted">{t("In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.")}</p>
-                    <pre class="command"><code>{"docker compose --profile mail up -d"}</code></pre>
-                    <h3>{t("On Kubernetes")}</h3>
-                    <p class="muted">{t("Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.")}</p>
-                    <p class="muted">{t("Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.")}</p>
-                </section>
+                <AddMail setup=setup confirm=confirm tick=tick reload_config=reload_config />
             </Show>
 
             <form class="card settings-card" on:submit=save>
@@ -291,6 +292,164 @@ pub fn MailPage() -> impl IntoView {
                 <button type="button" class="button" on:click=move |_| ui.go(Route::People)>{icon(Icon::People)}<span>{t("Open People")}</span></button>
             </section>
         </section>
+    }
+}
+
+/// "Add mail to this server": on a server set up with the recipe, a button asks the host to set
+/// mail up in the background; elsewhere the short manual steps.
+#[component]
+fn AddMail(
+    setup: RwSignal<Option<MailSetupStatus>>,
+    confirm: RwSignal<bool>,
+    tick: RwSignal<u32>,
+    reload_config: RwSignal<u32>,
+) -> impl IntoView {
+    let ui = ui();
+    let polling = RwSignal::new(false);
+    let starting = RwSignal::new(false);
+    let state = move || setup.with(|s| s.as_ref().map(|s| s.state.clone()).unwrap_or_default());
+    let busy = move || matches!(state().as_str(), "queued" | "running");
+    // While the host works, ask again every few seconds; once mail is connected, reload the mail
+    // server, and the page shows the domains and their DNS records.
+    let again = StoredValue::new(None::<Callback<()>>);
+    let check_later_again = move || {
+        if let Some(cb) = again.try_get_value().flatten() {
+            cb.run(());
+        }
+    };
+    let check_later = move || {
+        if polling.get_untracked() {
+            return;
+        }
+        let _ = polling.try_set(true);
+        after(3000, move || {
+            let _ = polling.try_set(false);
+            if setup.is_disposed() {
+                return;
+            }
+            wasm_bindgen_futures::spawn_local(async move {
+                let status = api::get_json::<MailSetupStatus>("/api/mail/setup")
+                    .await
+                    .ok();
+                if setup.is_disposed() {
+                    return;
+                }
+                let Some(status) = status else {
+                    // The server may be restarting; keep asking while it says it works.
+                    if setup.try_with_untracked(|s| {
+                        s.as_ref()
+                            .is_some_and(|s| matches!(s.state.as_str(), "queued" | "running"))
+                    }) == Some(true)
+                    {
+                        check_later_again();
+                    }
+                    return;
+                };
+                let done = status.connected || status.state == "done";
+                let working = matches!(status.state.as_str(), "queued" | "running");
+                let _ = setup.try_set(Some(status));
+                if done {
+                    let _ = reload_config.try_update(|n| *n += 1);
+                    let _ = tick.try_update(|n| *n += 1);
+                } else if working {
+                    check_later_again();
+                }
+            });
+        });
+    };
+    let _ = again.try_set_value(Some(Callback::new(move |()| check_later())));
+    Effect::new(move |_| {
+        if busy() {
+            check_later_again();
+        }
+    });
+    let start = move |_| {
+        let _ = starting.try_set(true);
+        wasm_bindgen_futures::spawn_local(async move {
+            let result =
+                api::json::<MailSetupStatus>("POST", "/api/mail/setup", &serde_json::json!({}))
+                    .await;
+            let _ = starting.try_set(false);
+            let _ = confirm.try_set(false);
+            match result {
+                Ok(status) => {
+                    let _ = setup.try_set(Some(status));
+                }
+                Err(err) => {
+                    ui.say(err);
+                    let _ = reload_config.try_update(|n| *n += 1);
+                }
+            }
+        });
+    };
+    let docs = "https://github.com/gheiler/artcraft-cloud/blob/main/docs/mail.md";
+    view! {
+        <section class="card settings-card mail-later">
+            <h2>{t("Add mail to this server")}</h2>
+            {move || {
+                let status = setup.get()?;
+                let host = status.helper == "host";
+                let working = matches!(status.state.as_str(), "queued" | "running");
+                let failed = status.state == "failed";
+                let domain = status.domain.clone();
+                Some(view! {
+                    <p class="muted">{t("No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.")}</p>
+                    {host.then(|| view! {
+                        {(!status.domain_ok).then(|| view! {
+                            <p class="mail-note bad" role="status">{if domain.is_empty() {
+                                t("Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.").to_string()
+                            } else {
+                                tf("Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.", &[("domain", &domain)])
+                            }}</p>
+                        })}
+                        {working.then(|| view! {
+                            <p class="mail-note" role="status">
+                                {if status.message.is_empty() { t("Setting up mail… This can take a few minutes. You can leave this page.").to_string() } else { status.message.clone() }}
+                            </p>
+                        })}
+                        {(failed && !working).then(|| view! {
+                            <p class="mail-note bad" role="alert"><strong>{t("Mail could not be set up.")}</strong>" "{status.message.clone()}</p>
+                        })}
+                        <Show when=move || !busy() && !confirm.get()>
+                            <button type="button" class="button primary" disabled=move || !setup.with(|s| s.as_ref().is_some_and(|s| s.domain_ok)) || starting.get()
+                                on:click=move |_| confirm.set(true)>{icon(Icon::Mail)}<span>{move || if state() == "failed" { t("Try again") } else { t("Add mail") }}</span></button>
+                        </Show>
+                        <Show when=move || confirm.get() && !busy()>
+                            <div class="mail-confirm" role="group" aria-label=t("Add mail to this server?")>
+                                <strong>{t("Add mail to this server?")}</strong>
+                                <p class="muted">{t("The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.")}</p>
+                                <p class="muted">{t("Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.")}
+                                    " "<a href=docs target="_blank" rel="noopener noreferrer">{t("Read more in docs/mail.md")}</a></p>
+                                <div class="form-actions">
+                                    <button type="button" class="button" on:click=move |_| confirm.set(false)>{t("Cancel")}</button>
+                                    <button type="button" class="button primary" disabled=move || starting.get() on:click=start>{t("Set up mail")}</button>
+                                </div>
+                            </div>
+                        </Show>
+                    })}
+                    {(!host).then(|| view! {
+                        {(status.helper == "outdated").then(|| view! {
+                            <h3>{t("Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard")}</h3>
+                            <p class="muted">{t("This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.")}</p>
+                        })}
+                        <h3>{t("Server started with Docker Compose")}</h3>
+                        <p class="muted">{t("In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.")}</p>
+                        <pre class="command"><code>{"docker compose --profile mail up -d"}</code></pre>
+                        <h3>{t("On Kubernetes")}</h3>
+                        <p class="muted">{t("Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.")}</p>
+                    })}
+                    <p class="muted">{t("Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.")}</p>
+                })
+            }}
+        </section>
+    }
+}
+
+fn after(ms: i32, run: impl FnOnce() + 'static) {
+    let callback = wasm_bindgen::closure::Closure::once_into_js(run);
+    if let Some(window) = web_sys::window() {
+        let _ = window
+            .set_timeout_with_callback_and_timeout_and_arguments_0(callback.unchecked_ref(), ms);
     }
 }
 

@@ -700,9 +700,7 @@ No apps are installed yet.	Dar neįdiegta jokių programų.
 Open an app here. To start a new file, use + New on My files.	Atidarykite programą čia. Norėdami sukurti naują failą, naudokite „+ Naujas“ skiltyje Mano failai.
 Add mail to this server	Pridėti paštą prie šio serverio
 In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Aplanke su compose.yaml paleiskite pasirenkamą Stalwart konteinerį, tada užbaikite paties Stalwart sąranką, kaip aprašyta docs/mail.md, ir prijunkite jį žemiau.
-No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Pašto serveris dar neprijungtas. Galite jį pridėti bet kada, taip pat kaip pirmą kartą nustatant serverį. Prieš pradėdami perskaitykite pastabas apie šlamštą docs/mail.md: siuntimui reikia statinio IP su atvirkštiniu DNS ir atviro 25 prievado.
 On Kubernetes	Kubernetes aplinkoje
-On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Serveryje per SSH nustatykite ARTCRAFT_MAIL=1 faile /opt/artcraft/.env ir vėl paleiskite diegimo programą. Ji paleidžia Stalwart pašto serverį, atveria pašto prievadus (25, 465, 993), sukonfigūruoja Stalwart jūsų domenui ir prijungia jį čia, todėl kiekvienas asmuo gauna pašto dėžutę. Paštui reikia jūsų paties domeno (ARTCRAFT_DOMAIN).
 Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Prijungus, šiame puslapyje pateikiamas kiekvienas domenas su DNS įrašais, kuriuos reikia paskelbti pas savo DNS teikėją (MX, SPF, DKIM ir DMARC), taip, kaip juos rodo diegimo vedlys.
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Serveris, nustatytas naudojant artcraftCloud receptą arba artcraftcloud.com vedlį
 Server started with Docker Compose	Serveris, paleistas naudojant Docker Compose
@@ -718,3 +716,16 @@ Contact and feedback	Kontaktai ir atsiliepimai
 Report a bug	Pranešti apie klaidą
 Request a new app	Paprašyti naujos programėlės
 Suggest a change	Pasiūlyti pakeitimą
+Add mail	Pridėti paštą
+Add mail to this server?	Pridėti paštą prie šio serverio?
+Mail could not be set up.	Pašto nepavyko nustatyti.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Paštui reikia jūsų nuosavo domeno, o šis serveris jo neturi (ARTCRAFT_DOMAIN). Pirmiausia nustatykite šio serverio domeną; tada čia galėsite pridėti paštą.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Paštui reikia jūsų nuosavo domeno. Šis serveris naudoja {domain}, kuris toks nėra, todėl čia pašto pridėti negalima.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Iš naujo ar dinaminio IP siunčiamas paštas dažnai patenka į šlamštą: naudokite statinį IP su atvirkštiniu DNS ir įsitikinkite, kad jūsų tiekėjas leidžia 25 prievadą.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Pašto serveris dar neprijungtas. Jį galite pridėti bet kada. Prieš pradėdami perskaitykite pastabas apie šlamštą faile docs/mail.md: siuntimui reikia statinio IP su atvirkštiniu DNS ir atviro 25 prievado.
+Read more in docs/mail.md	Daugiau: docs/mail.md
+Set up mail	Nustatyti paštą
+Setting up mail… This can take a few minutes. You can leave this page.	Paštas nustatomas… Tai gali užtrukti kelias minutes. Galite palikti šį puslapį.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Pašto serveris paleidžiamas ir nustatomas fone, ir atidaromi pašto prievadai (25, 465, 993). Tada kiekvienas gauna pašto dėžutę.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Šio serverio pagrindinio kompiuterio scenarijai yra iš senesnės versijos ir dar negali nustatyti pašto iš šio puslapio. docs/mail.md paaiškina, kaip tuo tarpu pridėti paštą ir kaip atnaujinti scenarijus, kad atsirastų šis mygtukas.
+Try again	Bandyti dar kartą

@@ -700,9 +700,7 @@ No apps are installed yet.	Ingen apps er installeret endnu.
 Open an app here. To start a new file, use + New on My files.	Åbn en app her. Brug „+ Ny“ under Mine filer for at oprette en ny fil.
 Add mail to this server	Tilføj mail til denne server
 In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Start den valgfri Stalwart-container i mappen med compose.yaml, fuldfør derefter Stalwarts egen opsætning som beskrevet i docs/mail.md, og forbind den nedenfor.
-No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Der er endnu ikke forbundet nogen mailserver. Du kan tilføje en når som helst, på samme måde som da serveren først blev sat op. Læs først noterne om spam i docs/mail.md: afsendelse kræver en fast IP med omvendt DNS og åben port 25.
 On Kubernetes	På Kubernetes
-On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Sæt ARTCRAFT_MAIL=1 i /opt/artcraft/.env på serveren via SSH, og kør installationsscriptet igen. Det starter mailserveren Stalwart, åbner mailportene (25, 465, 993), sætter Stalwart op til dit domæne og forbinder den her, så alle får en postkasse. Mail kræver dit eget domæne (ARTCRAFT_DOMAIN).
 Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Når forbindelsen er oprettet, viser denne side hvert domæne med de DNS-poster, der skal offentliggøres hos din DNS-udbyder (MX, SPF, DKIM og DMARC), ligesom installationsguiden viser dem.
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server sat op med artcraftCloud-opskriften eller guiden på artcraftcloud.com
 Server started with Docker Compose	Server startet med Docker Compose
@@ -718,3 +716,16 @@ Contact and feedback	Kontakt og feedback
 Report a bug	Rapportér en fejl
 Request a new app	Bed om en ny app
 Suggest a change	Foreslå en ændring
+Add mail	Tilføj mail
+Add mail to this server?	Tilføj mail til denne server?
+Mail could not be set up.	Mail kunne ikke sættes op.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Mail kræver dit eget domæne, og denne server har ikke noget (ARTCRAFT_DOMAIN). Angiv først et domæne for denne server; derefter kan du tilføje mail her.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Mail kræver dit eget domæne. Denne server bruger {domain}, som ikke er et, så mail kan ikke tilføjes her.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Mail sendt fra en ny eller dynamisk IP ender ofte i spam: brug en fast IP med reverse DNS, og sørg for, at din udbyder tillader port 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Ingen mailserver er forbundet endnu. Du kan tilføje en når som helst. Læs først bemærkningerne om spam i docs/mail.md: afsendelse kræver en fast IP med reverse DNS og åben port 25.
+Read more in docs/mail.md	Læs mere i docs/mail.md
+Set up mail	Sæt mail op
+Setting up mail… This can take a few minutes. You can leave this page.	Mail sættes op… Det kan tage et par minutter. Du kan forlade denne side.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Mailserveren startes og sættes op i baggrunden, og mailportene (25, 465, 993) åbnes. Derefter får alle en postkasse.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Denne servers værtsscripts er fra en ældre udgave og kan endnu ikke sætte mail op fra denne side. docs/mail.md forklarer, hvordan du tilføjer mail i mellemtiden, og hvordan du opdaterer værtsscripts, så denne knap vises.
+Try again	Prøv igen

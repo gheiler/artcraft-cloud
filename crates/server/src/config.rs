@@ -39,6 +39,8 @@ pub struct Config {
     pub argon_time: u32,
     pub argon_parallelism: u32,
     pub oidc_issuer: Option<String>,
+    /// Mail was turned on at deploy time (`ARTCRAFT_MAIL=1`): seeds the stored mail choice.
+    pub mail_enabled_env: bool,
     /// Mail server base URL to suggest in Settings › Mail (`ARTCRAFT_MAIL_URL`).
     pub mail_url: Option<String>,
     /// Give every person a mailbox without being asked (`ARTCRAFT_MAIL_AUTO`, default on): new
@@ -106,6 +108,10 @@ impl Config {
             .map(|d| d.min(3650))
             .unwrap_or(30);
         let oidc_issuer = var("ARTCRAFT_OIDC_ISSUER").filter(|s| !s.is_empty());
+        let mail_enabled_env = matches!(
+            var("ARTCRAFT_MAIL").as_deref().map(str::trim),
+            Some("1") | Some("true") | Some("yes")
+        );
         let mail_url = var("ARTCRAFT_MAIL_URL").filter(|s| !s.is_empty());
         let mail_auto = !matches!(
             var("ARTCRAFT_MAIL_AUTO").as_deref(),
@@ -137,6 +143,7 @@ impl Config {
             argon_time: 2,
             argon_parallelism: 1,
             oidc_issuer,
+            mail_enabled_env,
             mail_url,
             mail_auto,
             mail_domain,
@@ -166,6 +173,7 @@ impl Config {
             argon_time: 1,
             argon_parallelism: 1,
             oidc_issuer: None,
+            mail_enabled_env: false,
             mail_url: None,
             mail_auto: true,
             mail_domain: None,

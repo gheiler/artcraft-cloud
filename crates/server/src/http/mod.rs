@@ -55,6 +55,10 @@ pub fn router(state: AppState) -> Router {
                 .put(mail::put_config)
                 .delete(mail::delete_config),
         )
+        .route(
+            "/api/mail/setup",
+            get(mail::get_setup).post(mail::post_setup),
+        )
         .route("/api/mail/test", post(mail::test))
         .route(
             "/api/mail/domains",

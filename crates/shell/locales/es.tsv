@@ -700,9 +700,7 @@ No apps are installed yet.	Todavía no hay apps instaladas.
 Open an app here. To start a new file, use + New on My files.	Abre una app aquí. Para crear un archivo nuevo, usa «+ Nuevo» en Mis archivos.
 Add mail to this server	Añadir correo a este servidor
 In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	En la carpeta con compose.yaml, inicia el contenedor opcional de Stalwart, termina la configuración propia de Stalwart como describe docs/mail.md y conéctalo abajo.
-No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Todavía no hay ningún servidor de correo conectado. Puedes añadir uno en cualquier momento, igual que cuando se configuró el servidor por primera vez. Antes de empezar, lee las notas sobre el spam en docs/mail.md: para enviar hace falta una IP fija con DNS inverso y el puerto 25 abierto.
 On Kubernetes	En Kubernetes
-On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	En el servidor, por SSH, pon ARTCRAFT_MAIL=1 en /opt/artcraft/.env y vuelve a ejecutar el instalador. Inicia el servidor de correo Stalwart, abre los puertos de correo (25, 465, 993), configura Stalwart para tu dominio y lo conecta aquí, de modo que cada persona recibe un buzón. El correo necesita tu propio dominio (ARTCRAFT_DOMAIN).
 Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Una vez conectado, esta página muestra cada dominio con los registros DNS que hay que publicar en tu proveedor de DNS (MX, SPF, DKIM y DMARC), igual que los muestra el asistente de despliegue.
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Servidor configurado con la receta de artcraftCloud o el asistente de artcraftcloud.com
 Server started with Docker Compose	Servidor iniciado con Docker Compose
@@ -718,3 +716,16 @@ Contact and feedback	Contacto y comentarios
 Report a bug	Informar de un error
 Request a new app	Pedir una nueva app
 Suggest a change	Sugerir un cambio
+Add mail	Añadir correo
+Add mail to this server?	¿Añadir correo a este servidor?
+Mail could not be set up.	No se pudo configurar el correo.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	El correo necesita su propio dominio, y este servidor no tiene ninguno (ARTCRAFT_DOMAIN). Configure primero un dominio para este servidor; después podrá añadir el correo aquí.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	El correo necesita su propio dominio. Este servidor usa {domain}, que no lo es, así que no se puede añadir el correo aquí.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	El correo enviado desde una IP nueva o dinámica suele acabar en spam: use una IP fija con DNS inverso y asegúrese de que su proveedor permite el puerto 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Todavía no hay ningún servidor de correo conectado. Puede añadir uno en cualquier momento. Antes de empezar, lea las notas sobre spam en docs/mail.md: para enviar hace falta una IP fija con DNS inverso y el puerto 25 abierto.
+Read more in docs/mail.md	Más información en docs/mail.md
+Set up mail	Configurar correo
+Setting up mail… This can take a few minutes. You can leave this page.	Configurando el correo… Puede tardar unos minutos. Puede salir de esta página.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	El servidor de correo se inicia y se configura en segundo plano, y se abren los puertos de correo (25, 465, 993). Después, cada persona recibe un buzón.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Los scripts de host de este servidor son de una versión anterior y aún no pueden configurar el correo desde esta página. docs/mail.md explica cómo añadir el correo mientras tanto y cómo actualizar los scripts de host para que aparezca este botón.
+Try again	Intentar de nuevo

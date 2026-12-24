@@ -10,6 +10,7 @@ mod db;
 mod error;
 mod http;
 mod library;
+mod mail_setup;
 mod manifest;
 mod oidc;
 mod password;

@@ -68,7 +68,7 @@ const noSidewaysScroll = page => page.evaluate(() => document.documentElement.sc
       if (kind === 'super') {
         await go(page, 'Mail', width);
         const later = await page.evaluate(() => document.querySelector('.mail-later')?.innerText || '');
-        check(tag + ' Mail explains how to add mail later', /Add mail to this server/.test(later) && /ARTCRAFT_MAIL=1/.test(later) && /docker compose --profile mail up -d/.test(later), later.replace(/\s+/g, ' ').slice(0, 120));
+        check(tag + ' Mail offers to add mail later, without SSH', /Add mail to this server/.test(later) && !/SSH/.test(later) && !/ARTCRAFT_MAIL=1/.test(later), later.replace(/\s+/g, ' ').slice(0, 120));
         check(tag + ' Mail has no sideways scroll', await noSidewaysScroll(page));
         await page.screenshot({ path: OUT + '/mail-later-' + tag + '.png', fullPage: true });
       }

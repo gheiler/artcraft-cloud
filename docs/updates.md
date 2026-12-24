@@ -54,6 +54,14 @@ tells the server that the host can update it. Log: `/var/log/artcraft-update.log
 `data/updates/status.json`. `deploy/cloud-init/check.sh` runs `update.sh` with stubs (update, a
 refused request, a failed start that reverts, a rollback with database restore).
 
+From 0.4.1 the image also carries the recipe's host files (scripts, `compose.yaml` and the systemd
+units, in `/usr/share/artcraft/host`). After a successful server update, or after a failed one was
+reverted, `update.sh` copies newer ones from that image onto the host, runs `systemctl
+daemon-reload` and enables new units such as `artcraft-mail.path` (the Mail page's **Add mail**,
+[mail.md](mail.md#adding-mail-later-from-the-mail-page)). They come from the official image only,
+never from the data folder. An `update.sh` installed before 0.4.1 does not do this, so the update
+that brings 0.4.1 does not refresh the host files yet; the next server update does.
+
 ### Servers set up before 0.3.0
 
 They have no `update.sh` yet, so their Updates page updates the apps and shows the commands for the

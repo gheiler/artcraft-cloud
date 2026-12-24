@@ -700,9 +700,7 @@ No apps are installed yet.	Vēl nav instalēta neviena lietotne.
 Open an app here. To start a new file, use + New on My files.	Atveriet lietotni šeit. Lai izveidotu jaunu failu, izmantojiet “+ Jauns” sadaļā Mani faili.
 Add mail to this server	Pievienot pastu šim serverim
 In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Mapē ar compose.yaml palaidiet neobligāto Stalwart konteineru, pēc tam pabeidziet Stalwart paša iestatīšanu, kā aprakstīts docs/mail.md, un savienojiet to zemāk.
-No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Pasta serveris vēl nav savienots. To var pievienot jebkurā laikā, tāpat kā servera pirmās iestatīšanas laikā. Pirms sākat, izlasiet piezīmes par surogpastu docs/mail.md: sūtīšanai vajadzīga statiska IP adrese ar reverso DNS un atvērts 25. ports.
 On Kubernetes	Kubernetes vidē
-On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Serverī, izmantojot SSH, iestatiet ARTCRAFT_MAIL=1 failā /opt/artcraft/.env un palaidiet instalētāju vēlreiz. Tas palaiž Stalwart pasta serveri, atver pasta portus (25, 465, 993), iestata Stalwart jūsu domēnam un savieno to šeit, lai katra persona saņemtu pastkasti. Pastam nepieciešams jūsu pašu domēns (ARTCRAFT_DOMAIN).
 Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Pēc savienošanas šī lapa uzskaita katru domēnu ar DNS ierakstiem, kas jāpublicē pie jūsu DNS pakalpojumu sniedzēja (MX, SPF, DKIM un DMARC), tāpat kā tos rāda izvietošanas vednis.
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Serveris, kas iestatīts ar artcraftCloud recepti vai artcraftcloud.com vedni
 Server started with Docker Compose	Serveris, kas palaists ar Docker Compose
@@ -718,3 +716,16 @@ Contact and feedback	Kontakti un atsauksmes
 Report a bug	Ziņot par kļūdu
 Request a new app	Pieprasīt jaunu lietotni
 Suggest a change	Ieteikt izmaiņas
+Add mail	Pievienot pastu
+Add mail to this server?	Pievienot pastu šim serverim?
+Mail could not be set up.	Pastu neizdevās iestatīt.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Pastam ir nepieciešams savs domēns, un šim serverim tāda nav (ARTCRAFT_DOMAIN). Vispirms iestatiet domēnu šim serverim; pēc tam šeit varat pievienot pastu.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Pastam ir nepieciešams savs domēns. Šis serveris izmanto {domain}, kas tāds nav, tāpēc šeit nevar pievienot pastu.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Pasts, kas nosūtīts no jaunas vai dinamiskas IP adreses, bieži nonāk mēstulēs: izmantojiet statisku IP ar reverso DNS un pārliecinieties, ka jūsu pakalpojumu sniedzējs atļauj 25. portu.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Pasta serveris vēl nav pievienots. To var pievienot jebkurā laikā. Pirms sākat, izlasiet piezīmes par mēstulēm failā docs/mail.md: sūtīšanai ir nepieciešama statiska IP ar reverso DNS un atvērts 25. ports.
+Read more in docs/mail.md	Vairāk: docs/mail.md
+Set up mail	Iestatīt pastu
+Setting up mail… This can take a few minutes. You can leave this page.	Pasts tiek iestatīts… Tas var ilgt dažas minūtes. Varat pamest šo lapu.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Pasta serveris tiek palaists un iestatīts fonā, un tiek atvērti pasta porti (25, 465, 993). Pēc tam katrs saņem pastkasti.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Šī servera resursdatora skripti ir no vecākas versijas un vēl nevar iestatīt pastu no šīs lapas. docs/mail.md paskaidro, kā pa to laiku pievienot pastu un kā atjaunināt resursdatora skriptus, lai parādītos šī poga.
+Try again	Mēģināt vēlreiz

@@ -700,9 +700,7 @@ No apps are installed yet.	Nu este instalată încă nicio aplicație.
 Open an app here. To start a new file, use + New on My files.	Deschideți o aplicație aici. Pentru a crea un fișier nou, folosiți „+ Nou” în Fișierele mele.
 Add mail to this server	Adaugă email la acest server
 In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	În folderul cu compose.yaml, pornește containerul opțional Stalwart, apoi finalizează configurarea proprie a Stalwart așa cum descrie docs/mail.md și conectează-l mai jos.
-No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Încă nu este conectat niciun server de email. Poți adăuga unul oricând, la fel ca la prima configurare a serverului. Înainte de a începe, citește notele despre spam din docs/mail.md: trimiterea necesită un IP static cu DNS invers și portul 25 deschis.
 On Kubernetes	Pe Kubernetes
-On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Pe server, prin SSH, setează ARTCRAFT_MAIL=1 în /opt/artcraft/.env și rulează din nou programul de instalare. Acesta pornește serverul de email Stalwart, deschide porturile de email (25, 465, 993), configurează Stalwart pentru domeniul tău și îl conectează aici, astfel încât fiecare persoană primește o căsuță poștală. Emailul necesită propriul tău domeniu (ARTCRAFT_DOMAIN).
 Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	După conectare, această pagină listează fiecare domeniu cu înregistrările DNS de publicat la furnizorul tău DNS (MX, SPF, DKIM și DMARC), așa cum le arată asistentul de instalare.
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server configurat cu rețeta artcraftCloud sau cu asistentul de pe artcraftcloud.com
 Server started with Docker Compose	Server pornit cu Docker Compose
@@ -718,3 +716,16 @@ Contact and feedback	Contact și feedback
 Report a bug	Raportează o eroare
 Request a new app	Cere o aplicație nouă
 Suggest a change	Propune o modificare
+Add mail	Adaugă email
+Add mail to this server?	Adăugați email pe acest server?
+Mail could not be set up.	Emailul nu a putut fi configurat.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Emailul necesită propriul domeniu, iar acest server nu are niciunul (ARTCRAFT_DOMAIN). Setați mai întâi un domeniu pentru acest server; apoi puteți adăuga emailul aici.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Emailul necesită propriul domeniu. Acest server folosește {domain}, care nu este unul, deci emailul nu poate fi adăugat aici.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Emailurile trimise de pe un IP nou sau dinamic ajung adesea în spam: folosiți un IP static cu DNS invers și asigurați-vă că furnizorul permite portul 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Niciun server de email nu este conectat încă. Puteți adăuga unul oricând. Înainte de a începe, citiți notele despre spam din docs/mail.md: trimiterea necesită un IP static cu DNS invers și portul 25 deschis.
+Read more in docs/mail.md	Mai multe în docs/mail.md
+Set up mail	Configurează emailul
+Setting up mail… This can take a few minutes. You can leave this page.	Se configurează emailul… Poate dura câteva minute. Puteți părăsi această pagină.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Serverul de email este pornit și configurat în fundal, iar porturile de email (25, 465, 993) sunt deschise. Apoi fiecare persoană primește o căsuță poștală.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Scripturile gazdă ale acestui server sunt dintr-o versiune mai veche și nu pot încă configura emailul din această pagină. docs/mail.md explică cum să adăugați emailul între timp și cum să actualizați scripturile gazdă pentru ca acest buton să apară.
+Try again	Încercați din nou
