@@ -698,3 +698,8 @@ New	Ġdid
 Open	Iftaħ
 No apps are installed yet.	Għad m’hemm l-ebda app installata.
 Open an app here. To start a new file, use + New on My files.	Iftaħ app hawnhekk. Biex toħloq fajl ġdid, uża “+ Ġdid” fil-Fajls tiegħi.
+Everyone has one role. The role decides what a person can manage besides their own files.	Kull persuna għandha rwol wieħed. Ir-rwol jiddeċiedi x'tista' timmaniġġja persuna minbarra l-fajls tagħha.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Dak kollu li jista' jagħmel utent, flimkien ma' Persuni (żieda ta' persuni, reset tal-passwords, diżattivazzjoni ta' kontijiet, gruppi) u Ħażniet. Ma jistax ibiddel lill-amministraturi jew lis-super amministratur.
+Roles	Rwoli
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	L-ewwel amministratur, maħluq meta jibda s-server. Dak kollu li jista' jagħmel amministratur, flimkien mal-ħatra jew it-tneħħija ta' amministraturi, u l-paġni Apps, Posta u Aġġornamenti.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Juża l-fajls tiegħu u l-apps, u fajls li oħrajn jaqsmu miegħu. Ma jarax paġni tal-amministrazzjoni.

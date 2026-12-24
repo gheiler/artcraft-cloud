@@ -698,3 +698,8 @@ New	Нов
 Open	Отваряне
 No apps are installed yet.	Все още няма инсталирани приложения.
 Open an app here. To start a new file, use + New on My files.	Отворете приложение тук. За да създадете нов файл, използвайте „+ Нов“ в „Моите файлове“.
+Everyone has one role. The role decides what a person can manage besides their own files.	Всеки човек има една роля. Ролята определя какво може да управлява човек освен собствените си файлове.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Всичко, което може потребител, плюс Хора (добавяне на хора, нулиране на пароли, деактивиране на акаунти, групи) и Хранилища. Не може да променя администратори или главния администратор.
+Roles	Роли
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Първият администратор, създаден при стартиране на сървъра. Всичко, което може администратор, плюс назначаване или премахване на администратори и страниците Приложения, Поща и Актуализации.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Използва собствените си файлове и приложенията, както и файлове, които други споделят с него. Не вижда администраторски страници.

@@ -698,3 +698,8 @@ New	Nowy
 Open	Otwórz
 No apps are installed yet.	Nie zainstalowano jeszcze żadnych aplikacji.
 Open an app here. To start a new file, use + New on My files.	Tutaj otworzysz aplikację. Aby utworzyć nowy plik, użyj „+ Nowy” w Moje pliki.
+Everyone has one role. The role decides what a person can manage besides their own files.	Każda osoba ma jedną rolę. Rola określa, czym osoba może zarządzać poza własnymi plikami.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Wszystko, co może użytkownik, a ponadto Osoby (dodawanie osób, resetowanie haseł, wyłączanie kont, grupy) i Magazyny. Nie może zmieniać administratorów ani superadministratora.
+Roles	Role
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Pierwszy administrator, tworzony przy starcie serwera. Wszystko, co może administrator, a ponadto nadawanie i odbieranie uprawnień administratora oraz strony Aplikacje, Poczta i Aktualizacje.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Korzysta z własnych plików i aplikacji oraz z plików, które udostępniają mu inni. Nie widzi stron administracyjnych.

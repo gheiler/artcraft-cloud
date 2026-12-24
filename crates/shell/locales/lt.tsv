@@ -698,3 +698,8 @@ New	Naujas
 Open	Atidaryti
 No apps are installed yet.	Dar neįdiegta jokių programų.
 Open an app here. To start a new file, use + New on My files.	Atidarykite programą čia. Norėdami sukurti naują failą, naudokite „+ Naujas“ skiltyje Mano failai.
+Everyone has one role. The role decides what a person can manage besides their own files.	Kiekvienas asmuo turi vieną vaidmenį. Vaidmuo nustato, ką asmuo gali tvarkyti be savo failų.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Viskas, ką gali naudotojas, ir dar Asmenys (asmenų pridėjimas, slaptažodžių nustatymas iš naujo, paskyrų išjungimas, grupės) ir Saugyklos. Negali keisti administratorių ar vyriausiojo administratoriaus.
+Roles	Vaidmenys
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Pirmasis administratorius, sukuriamas paleidus serverį. Viskas, ką gali administratorius, ir dar administratorių skyrimas ar šalinimas bei puslapiai Programėlės, Paštas ir Atnaujinimai.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Naudoja savo failus ir programėles bei failus, kuriais kiti su juo dalijasi. Nemato administravimo puslapių.

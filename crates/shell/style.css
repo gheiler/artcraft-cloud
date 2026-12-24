@@ -760,3 +760,13 @@ select.field { padding-right: var(--space-8); }
   .user-apps .app-row-text { min-width: 0; }
   .user-apps .app-row-actions { margin-left: auto; flex: none; }
 }
+
+/* People: what each role can do (#33). */
+.role-list { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-8) var(--space-16); margin: var(--space-8) 0 0; align-items: baseline; }
+.role-list dt { margin: 0; }
+.role-list dd { margin: 0; font-size: var(--text-14); }
+@media (max-width: 760px) {
+  .role-list { grid-template-columns: 1fr; gap: var(--space-4); }
+  .role-list dd { margin-bottom: var(--space-8); }
+}
+

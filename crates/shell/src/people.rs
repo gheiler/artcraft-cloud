@@ -112,6 +112,18 @@ pub fn People() -> impl IntoView {
                     </tbody>
                 </table>
             </section>
+            <section class="card roles-card">
+                <h2>{t("Roles")}</h2>
+                <p class="muted">{t("Everyone has one role. The role decides what a person can manage besides their own files.")}</p>
+                <dl class="role-list">
+                    <dt><span class="muted">{t("User")}</span></dt>
+                    <dd>{t("Uses their own files and the apps, and files others share with them. Sees no admin pages.")}</dd>
+                    <dt><span class="badge">{t("Admin")}</span></dt>
+                    <dd>{t("Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.")}</dd>
+                    <dt><span class="badge primary">{icon(Icon::Shield)}{t("Super admin")}</span></dt>
+                    <dd>{t("The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.")}</dd>
+                </dl>
+            </section>
             <section class="card">
                 <div class="files-head">
                     <h2>{t("Groups")}</h2>

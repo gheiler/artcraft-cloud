@@ -698,3 +698,8 @@ New	Νέο
 Open	Άνοιγμα
 No apps are installed yet.	Δεν έχουν εγκατασταθεί ακόμη εφαρμογές.
 Open an app here. To start a new file, use + New on My files.	Ανοίξτε μια εφαρμογή εδώ. Για να δημιουργήσετε νέο αρχείο, χρησιμοποιήστε το «+ Νέο» στα Αρχεία μου.
+Everyone has one role. The role decides what a person can manage besides their own files.	Κάθε άτομο έχει έναν ρόλο. Ο ρόλος καθορίζει τι μπορεί να διαχειριστεί ένα άτομο εκτός από τα δικά του αρχεία.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Όλα όσα μπορεί να κάνει ένας χρήστης, συν Άτομα (προσθήκη ατόμων, επαναφορά κωδικών, απενεργοποίηση λογαριασμών, ομάδες) και Χώροι αποθήκευσης. Δεν μπορεί να αλλάξει διαχειριστές ή τον υπερχρήστη διαχειριστή.
+Roles	Ρόλοι
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Ο πρώτος διαχειριστής, που δημιουργείται κατά την εκκίνηση του διακομιστή. Όλα όσα μπορεί να κάνει ένας διαχειριστής, συν τον ορισμό ή την αφαίρεση διαχειριστών και τις σελίδες Εφαρμογές, Αλληλογραφία και Ενημερώσεις.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Χρησιμοποιεί τα δικά του αρχεία και τις εφαρμογές, καθώς και αρχεία που μοιράζονται άλλοι μαζί του. Δεν βλέπει σελίδες διαχείρισης.
