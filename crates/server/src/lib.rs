@@ -70,8 +70,11 @@ pub async fn serve_until(
     let result = axum::serve(listener, router(state))
         .with_graceful_shutdown(shutdown)
         .await;
-    for task in loops {
+    for task in &loops {
         task.abort();
+    }
+    for task in loops {
+        let _ = task.await;
     }
     result
 }
