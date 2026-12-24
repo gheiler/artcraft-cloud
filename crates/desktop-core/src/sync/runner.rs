@@ -248,10 +248,17 @@ async fn run(
                 ),
                 Some(err) => SyncStatus::Error(err.to_string()),
             };
+            // Our own local writes show up as file events; drain them before publishing Idle so
+            // a save made right after Idle is observed cannot be discarded.
+            let wrote_local = report.downloaded > 0
+                || report.deleted_local > 0
+                || report.created_dirs > 0
+                || !report.conflicts.is_empty();
+            if wrote_local {
+                while fs_rx.try_recv().is_ok() {}
+            }
             tracing::info!(changes = report.changes(), errors = report.errors.len(), status = ?next, "sync pass");
             let _ = status.send(next);
-            // Our own downloads show up as file events; they are no news.
-            while fs_rx.try_recv().is_ok() {}
         }
         run_now = false;
         let wait = if offline {
@@ -269,15 +276,33 @@ async fn run(
                 }
                 Some(Cmd::Resume) => {
                     paused = false;
+                    while fs_rx.try_recv().is_ok() {}
                     run_now = true;
                 }
                 None => break,
             },
-            Some(()) = fs_rx.recv() => {
-                // Let a burst of saves settle before syncing.
-                tokio::time::sleep(Duration::from_millis(800)).await;
-                while fs_rx.try_recv().is_ok() {}
-                run_now = true;
+            Some(()) = fs_rx.recv(), if !paused => {
+                // Let a burst of saves settle before syncing, while still reacting to commands.
+                tokio::select! {
+                    _ = &mut stop => break,
+                    c = cmd.recv() => match c {
+                        Some(Cmd::SyncNow) => run_now = true,
+                        Some(Cmd::Pause) => {
+                            paused = true;
+                            let _ = status.send(SyncStatus::Paused);
+                        }
+                        Some(Cmd::Resume) => {
+                            paused = false;
+                            while fs_rx.try_recv().is_ok() {}
+                            run_now = true;
+                        }
+                        None => break,
+                    },
+                    _ = tokio::time::sleep(Duration::from_millis(800)) => {
+                        while fs_rx.try_recv().is_ok() {}
+                        run_now = true;
+                    }
+                }
             }
             _ = tokio::time::sleep(wait) => run_now = true,
         }
@@ -295,11 +320,12 @@ fn watch_folder(
         if event.kind.is_access() {
             return;
         }
-        let relevant = event.paths.iter().any(|p| {
-            !p.file_name()
-                .and_then(|n| n.to_str())
-                .is_some_and(super::engine::is_ignored)
-        });
+        let relevant = event.need_rescan()
+            || event.paths.iter().any(|p| {
+                !p.file_name()
+                    .and_then(|n| n.to_str())
+                    .is_some_and(super::engine::is_ignored)
+            });
         if relevant {
             let _ = tx.send(());
         }
