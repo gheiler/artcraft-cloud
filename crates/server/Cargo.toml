@@ -39,11 +39,11 @@ tracing = { workspace = true }
 url = "2"
 zip = { version = "2", default-features = false, features = ["deflate"] }
 tar = "0.4"
+tempfile = "3"
 
 [dev-dependencies]
 base64 = "0.22"
 http-body-util = "0.1"
 serde_json = { workspace = true }
-tempfile = "3"
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
 tower = { version = "0.5", features = ["util"] }
