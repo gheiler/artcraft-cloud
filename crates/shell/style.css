@@ -760,3 +760,7 @@ select.field { padding-right: var(--space-8); }
   .user-apps .app-row-text { min-width: 0; }
   .user-apps .app-row-actions { margin-left: auto; flex: none; }
 }
+
+/* Mail: adding a mail server after installation (#35). */
+.mail-later h3 { font-size: var(--text-14); margin: var(--space-12) 0 var(--space-4); }
+.mail-later .command { margin: var(--space-8) 0; }

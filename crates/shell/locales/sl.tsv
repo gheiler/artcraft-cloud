@@ -698,3 +698,12 @@ New	Novo
 Open	Odpri
 No apps are installed yet.	Nobena aplikacija še ni nameščena.
 Open an app here. To start a new file, use + New on My files.	Tukaj odprite aplikacijo. Za ustvarjanje nove datoteke uporabite »+ Novo« v Moje datoteke.
+Add mail to this server	Dodaj pošto temu strežniku
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	V mapi z datoteko compose.yaml zaženite izbirni vsebnik Stalwart, nato dokončajte lastno nastavitev Stalwarta, kot opisuje docs/mail.md, in ga povežite spodaj.
+No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Poštni strežnik še ni povezan. Dodate ga lahko kadar koli, enako kot pri prvi nastavitvi strežnika. Preden začnete, preberite opombe o neželeni pošti v docs/mail.md: pošiljanje potrebuje statični IP s povratnim DNS in odprta vrata 25.
+On Kubernetes	V Kubernetesu
+On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Na strežniku prek SSH nastavite ARTCRAFT_MAIL=1 v /opt/artcraft/.env in znova zaženite namestitveni program. Ta zažene poštni strežnik Stalwart, odpre poštna vrata (25, 465, 993), nastavi Stalwart za vašo domeno in ga poveže tukaj, tako da vsaka oseba dobi nabiralnik. Pošta potrebuje vašo lastno domeno (ARTCRAFT_DOMAIN).
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Ko je povezan, ta stran navede vsako domeno z zapisi DNS, ki jih je treba objaviti pri vašem ponudniku DNS (MX, SPF, DKIM in DMARC), tako kot jih prikaže čarovnik za namestitev.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Strežnik, nastavljen z receptom artcraftCloud ali čarovnikom na artcraftcloud.com
+Server started with Docker Compose	Strežnik, zagnan z Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Vklopite Stalwart v chartu (stalwart.enabled=true) ali usmerite mailUrl na svoj Stalwart, nato ga povežite spodaj.

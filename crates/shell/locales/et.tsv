@@ -698,3 +698,12 @@ New	Uus
 Open	Ava
 No apps are installed yet.	Ühtegi rakendust pole veel paigaldatud.
 Open an app here. To start a new file, use + New on My files.	Ava rakendus siin. Uue faili loomiseks kasuta jaotises Minu failid nuppu „+ Uus“.
+Add mail to this server	Lisa sellele serverile e-post
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Käivita kaustas, kus on compose.yaml, valikuline Stalwarti konteiner, seejärel lõpeta Stalwarti enda seadistus, nagu kirjeldab docs/mail.md, ja ühenda see allpool.
+No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	E-postiserver pole veel ühendatud. Saad selle lisada igal ajal, samamoodi nagu serveri esmasel seadistamisel. Enne alustamist loe rämpsposti märkusi failis docs/mail.md: saatmiseks on vaja staatilist IP-d koos pöörd-DNS-iga ja avatud porti 25.
+On Kubernetes	Kuberneteses
+On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Määra serveris SSH kaudu failis /opt/artcraft/.env ARTCRAFT_MAIL=1 ja käivita paigaldaja uuesti. See käivitab Stalwarti e-postiserveri, avab e-posti pordid (25, 465, 993), seadistab Stalwarti sinu domeeni jaoks ja ühendab selle siin, nii et iga inimene saab postkasti. E-post vajab sinu enda domeeni (ARTCRAFT_DOMAIN).
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Pärast ühendamist loetleb see leht iga domeeni koos DNS-kirjetega, mis tuleb avaldada sinu DNS-teenuse pakkuja juures (MX, SPF, DKIM ja DMARC), nii nagu juurutusviisard neid näitab.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server, mis on seadistatud artcraftCloudi retsepti või artcraftcloud.com-i viisardiga
+Server started with Docker Compose	Server, mis on käivitatud Docker Compose'iga
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Lülita charti Stalwart sisse (stalwart.enabled=true) või suuna mailUrl oma Stalwartile ja ühenda see seejärel allpool.

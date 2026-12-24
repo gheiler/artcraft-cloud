@@ -698,3 +698,12 @@ New	Ny
 Open	Öppna
 No apps are installed yet.	Inga appar är installerade än.
 Open an app here. To start a new file, use + New on My files.	Öppna en app här. Använd ”+ Ny” under Mina filer för att skapa en ny fil.
+Add mail to this server	Lägg till e-post på den här servern
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Starta den valfria Stalwart-containern i mappen med compose.yaml, slutför sedan Stalwarts egen installation enligt docs/mail.md och anslut den nedan.
+No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Ingen e-postserver är ansluten ännu. Du kan lägga till en när som helst, på samma sätt som när servern först installerades. Läs först om skräppost i docs/mail.md: för att skicka krävs en fast IP med omvänd DNS och öppen port 25.
+On Kubernetes	På Kubernetes
+On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Ange ARTCRAFT_MAIL=1 i /opt/artcraft/.env på servern, via SSH, och kör installationsskriptet igen. Det startar e-postservern Stalwart, öppnar e-postportarna (25, 465, 993), ställer in Stalwart för din domän och ansluter den här, så att alla får en brevlåda. E-post kräver din egen domän (ARTCRAFT_DOMAIN).
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	När anslutningen är klar listar den här sidan varje domän med de DNS-poster som ska publiceras hos din DNS-leverantör (MX, SPF, DKIM och DMARC), precis som installationsguiden visar dem.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server installerad med artcraftCloud-receptet eller guiden på artcraftcloud.com
+Server started with Docker Compose	Server startad med Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Slå på chartets Stalwart (stalwart.enabled=true) eller peka mailUrl mot din egen Stalwart, och anslut den sedan nedan.

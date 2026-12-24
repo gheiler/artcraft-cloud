@@ -698,3 +698,12 @@ New	Nuovo
 Open	Apri
 No apps are installed yet.	Non è ancora installata alcuna app.
 Open an app here. To start a new file, use + New on My files.	Apri un’app qui. Per creare un nuovo file, usa “+ Nuovo” in I miei file.
+Add mail to this server	Aggiungi la posta a questo server
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Nella cartella con compose.yaml, avvia il container Stalwart facoltativo, poi completa la configurazione di Stalwart come descritto in docs/mail.md e collegalo qui sotto.
+No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Nessun server di posta è ancora collegato. Puoi aggiungerne uno in qualsiasi momento, come alla prima configurazione del server. Prima di iniziare, leggi le note sullo spam in docs/mail.md: per inviare servono un IP statico con DNS inverso e la porta 25 aperta.
+On Kubernetes	Su Kubernetes
+On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Sul server, via SSH, imposta ARTCRAFT_MAIL=1 in /opt/artcraft/.env ed esegui di nuovo l'installer. Avvia il server di posta Stalwart, apre le porte della posta (25, 465, 993), configura Stalwart per il tuo dominio e lo collega qui, così ogni persona riceve una casella. La posta richiede un tuo dominio (ARTCRAFT_DOMAIN).
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Una volta collegato, questa pagina elenca ogni dominio con i record DNS da pubblicare presso il tuo provider DNS (MX, SPF, DKIM e DMARC), come li mostra la procedura guidata di deploy.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server configurato con la ricetta artcraftCloud o con la procedura guidata di artcraftcloud.com
+Server started with Docker Compose	Server avviato con Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Attiva lo Stalwart del chart (stalwart.enabled=true) oppure punta mailUrl al tuo Stalwart, poi collegalo qui sotto.

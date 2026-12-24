@@ -698,3 +698,12 @@ New	Nový
 Open	Otevřít
 No apps are installed yet.	Zatím nejsou nainstalovány žádné aplikace.
 Open an app here. To start a new file, use + New on My files.	Aplikaci otevřete zde. Nový soubor vytvoříte pomocí „+ Nový“ v sekci Moje soubory.
+Add mail to this server	Přidat poštu k tomuto serveru
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Ve složce se souborem compose.yaml spusťte volitelný kontejner Stalwart, poté dokončete vlastní nastavení Stalwartu podle docs/mail.md a připojte jej níže.
+No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Zatím není připojen žádný poštovní server. Můžete jej přidat kdykoli, stejně jako při prvním nastavení serveru. Než začnete, přečtěte si poznámky o spamu v docs/mail.md: odesílání vyžaduje statickou IP s reverzním DNS a otevřený port 25.
+On Kubernetes	V Kubernetes
+On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Na serveru přes SSH nastavte ARTCRAFT_MAIL=1 v /opt/artcraft/.env a znovu spusťte instalátor. Spustí poštovní server Stalwart, otevře poštovní porty (25, 465, 993), nastaví Stalwart pro vaši doménu a připojí jej zde, takže každá osoba dostane schránku. Pošta vyžaduje vlastní doménu (ARTCRAFT_DOMAIN).
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Po připojení tato stránka vypíše každou doménu se záznamy DNS, které je třeba zveřejnit u vašeho poskytovatele DNS (MX, SPF, DKIM a DMARC), stejně jako je ukazuje průvodce nasazením.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server nastavený pomocí receptu artcraftCloud nebo průvodce na artcraftcloud.com
+Server started with Docker Compose	Server spuštěný pomocí Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Zapněte Stalwart v chartu (stalwart.enabled=true) nebo nasměrujte mailUrl na vlastní Stalwart a poté jej připojte níže.

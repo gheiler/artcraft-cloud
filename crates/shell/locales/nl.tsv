@@ -698,3 +698,12 @@ New	Nieuw
 Open	Openen
 No apps are installed yet.	Er zijn nog geen apps geïnstalleerd.
 Open an app here. To start a new file, use + New on My files.	Open hier een app. Gebruik ‘+ Nieuw’ in Mijn bestanden om een nieuw bestand te maken.
+Add mail to this server	Mail aan deze server toevoegen
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Start in de map met compose.yaml de optionele Stalwart-container, rond daarna de eigen installatie van Stalwart af zoals beschreven in docs/mail.md en verbind hem hieronder.
+No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Er is nog geen mailserver verbonden. Je kunt er op elk moment een toevoegen, net zoals bij de eerste installatie van de server. Lees eerst de opmerkingen over spam in docs/mail.md: verzenden vereist een vast IP-adres met reverse DNS en een open poort 25.
+On Kubernetes	Op Kubernetes
+On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).	Stel op de server, via SSH, ARTCRAFT_MAIL=1 in /opt/artcraft/.env in en voer het installatiescript opnieuw uit. Het start de Stalwart-mailserver, opent de mailpoorten (25, 465, 993), stelt Stalwart in voor je domein en verbindt hem hier, zodat iedereen een postvak krijgt. Mail vereist je eigen domein (ARTCRAFT_DOMAIN).
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Na het verbinden toont deze pagina elk domein met de DNS-records die je bij je DNS-provider moet publiceren (MX, SPF, DKIM en DMARC), zoals de deploy-wizard ze toont.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server geïnstalleerd met het artcraftCloud-recept of de wizard van artcraftcloud.com
+Server started with Docker Compose	Server gestart met Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Zet de Stalwart van de chart aan (stalwart.enabled=true) of laat mailUrl naar je eigen Stalwart wijzen, en verbind hem daarna hieronder.

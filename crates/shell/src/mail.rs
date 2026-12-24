@@ -179,6 +179,22 @@ pub fn MailPage() -> impl IntoView {
             <header class="toolbar"><nav class="crumbs"><span class="crumb">{t("Mail")}</span></nav></header>
             <p class="muted intro">{t("Connect a Stalwart mail server. People whose email address is on one of its domains can get a mailbox there. MailCraft opens it without asking for a password, and other mail apps sign in with the address and the artcraftCloud password.")}</p>
 
+            <Show when=move || config.with(|c| c.base_url.is_empty())>
+                <section class="card settings-card mail-later">
+                    <h2>{t("Add mail to this server")}</h2>
+                    <p class="muted">{t("No mail server is connected yet. You can add one at any time, the same way as when the server was first set up. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.")}</p>
+                    <h3>{t("Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard")}</h3>
+                    <p class="muted">{t("On the server, over SSH, set ARTCRAFT_MAIL=1 in /opt/artcraft/.env and run the installer again. It starts the Stalwart mail server, opens the mail ports (25, 465, 993), sets Stalwart up for your domain and connects it here, so everyone gets a mailbox. Mail needs your own domain (ARTCRAFT_DOMAIN).")}</p>
+                    <pre class="command"><code>{"sudo sed -i 's/^ARTCRAFT_MAIL=.*/ARTCRAFT_MAIL=1/' /opt/artcraft/.env\nsudo bash /opt/artcraft/install.sh"}</code></pre>
+                    <h3>{t("Server started with Docker Compose")}</h3>
+                    <p class="muted">{t("In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.")}</p>
+                    <pre class="command"><code>{"docker compose --profile mail up -d"}</code></pre>
+                    <h3>{t("On Kubernetes")}</h3>
+                    <p class="muted">{t("Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.")}</p>
+                    <p class="muted">{t("Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.")}</p>
+                </section>
+            </Show>
+
             <form class="card settings-card" on:submit=save>
                 <h2>{t("Mail server")}</h2>
                 <div class="setting">
