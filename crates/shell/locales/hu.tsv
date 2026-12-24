@@ -707,6 +707,11 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Az artcraftCloud recepttel vagy az artcraftcloud.com varázslójával beállított kiszolgáló
 Server started with Docker Compose	Docker Compose-zal indított kiszolgáló
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Kapcsolja be a chart Stalwartját (stalwart.enabled=true), vagy irányítsa a mailUrl értékét a saját Stalwartjára, majd csatlakoztassa alább.
+Everyone has one role. The role decides what a person can manage besides their own files.	Minden személynek egy szerepe van. A szerep határozza meg, hogy a személy a saját fájljain kívül mit kezelhet.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Minden, amit egy felhasználó megtehet, továbbá Személyek (személyek hozzáadása, jelszavak visszaállítása, fiókok letiltása, csoportok) és Tárhelyek. Nem módosíthatja az adminisztrátorokat és a főadminisztrátort.
+Roles	Szerepek
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Az első adminisztrátor, aki a kiszolgáló indulásakor jön létre. Minden, amit egy adminisztrátor megtehet, továbbá adminisztrátorok kinevezése vagy eltávolítása, valamint az Alkalmazások, Levél és Frissítések oldalak.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	A saját fájljait és az alkalmazásokat használja, valamint azokat a fájlokat, amelyeket mások megosztanak vele. Nem lát adminisztrációs oldalakat.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Kérjen új alkalmazást az alkalmazásjegyzékbe, javasoljon módosítást vagy fejlesztést, vagy jelentsen hibát. Minden hivatkozás új issue-t nyit az artcraftCloud GitHubján, ahol a kéréseket nyomon követik.
 Buy me a coffee	Hívj meg egy kávéra
 Contact and feedback	Kapcsolat és visszajelzés

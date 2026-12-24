@@ -707,6 +707,11 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server, der mit dem artcraftCloud-Rezept oder dem Assistenten von artcraftcloud.com eingerichtet wurde
 Server started with Docker Compose	Server, der mit Docker Compose gestartet wurde
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Schalten Sie den Stalwart des Charts ein (stalwart.enabled=true) oder verweisen Sie mit mailUrl auf Ihren eigenen Stalwart, und verbinden Sie ihn dann unten.
+Everyone has one role. The role decides what a person can manage besides their own files.	Jede Person hat eine Rolle. Die Rolle legt fest, was eine Person neben ihren eigenen Dateien verwalten darf.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Alles, was ein Benutzer kann, plus Personen (Personen hinzufügen, Passwörter zurücksetzen, Konten deaktivieren, Gruppen) und Speicher. Kann Admins oder den Super-Admin nicht ändern.
+Roles	Rollen
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Der erste Admin, beim Start des Servers eingerichtet. Alles, was ein Admin kann, plus Admins ernennen oder entfernen sowie die Seiten Apps, Mail und Updates.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Nutzt die eigenen Dateien und die Apps sowie Dateien, die andere mit ihm teilen. Sieht keine Admin-Seiten.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Fragen Sie nach einer neuen App in der App-Registry, schlagen Sie eine Änderung oder Verbesserung vor oder melden Sie einen Fehler. Jeder Link öffnet ein neues Issue auf dem GitHub von artcraftCloud, wo Anfragen verfolgt werden.
 Buy me a coffee	Spendier mir einen Kaffee
 Contact and feedback	Kontakt und Feedback

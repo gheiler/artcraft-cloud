@@ -707,6 +707,11 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server configurat cu rețeta artcraftCloud sau cu asistentul de pe artcraftcloud.com
 Server started with Docker Compose	Server pornit cu Docker Compose
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Activează Stalwart din chart (stalwart.enabled=true) sau îndreaptă mailUrl către propriul Stalwart, apoi conectează-l mai jos.
+Everyone has one role. The role decides what a person can manage besides their own files.	Fiecare persoană are un rol. Rolul stabilește ce poate gestiona o persoană pe lângă propriile fișiere.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Tot ce poate face un utilizator, plus Persoane (adăugarea de persoane, resetarea parolelor, dezactivarea conturilor, grupuri) și Spații de stocare. Nu poate modifica administratorii sau super-administratorul.
+Roles	Roluri
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Primul administrator, creat la pornirea serverului. Tot ce poate face un administrator, plus numirea sau eliminarea administratorilor și paginile Aplicații, Email și Actualizări.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Folosește propriile fișiere și aplicațiile, precum și fișierele pe care alții le partajează cu ea. Nu vede pagini de administrare.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Cere o aplicație nouă în registrul de aplicații, propune o modificare sau o îmbunătățire ori raportează o eroare. Fiecare link deschide un issue nou pe GitHub-ul artcraftCloud, unde cererile sunt urmărite.
 Buy me a coffee	Fă-mi cinste cu o cafea
 Contact and feedback	Contact și feedback

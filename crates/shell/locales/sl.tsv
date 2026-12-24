@@ -707,6 +707,11 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Strežnik, nastavljen z receptom artcraftCloud ali čarovnikom na artcraftcloud.com
 Server started with Docker Compose	Strežnik, zagnan z Docker Compose
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Vklopite Stalwart v chartu (stalwart.enabled=true) ali usmerite mailUrl na svoj Stalwart, nato ga povežite spodaj.
+Everyone has one role. The role decides what a person can manage besides their own files.	Vsaka oseba ima eno vlogo. Vloga določa, kaj lahko oseba upravlja poleg svojih datotek.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Vse, kar lahko uporabnik, poleg tega Osebe (dodajanje oseb, ponastavitev gesel, onemogočanje računov, skupine) in Shrambe. Ne more spreminjati skrbnikov ali glavnega skrbnika.
+Roles	Vloge
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Prvi skrbnik, ustvarjen ob zagonu strežnika. Vse, kar lahko skrbnik, poleg tega imenovanje ali odstranjevanje skrbnikov ter strani Aplikacije, Pošta in Posodobitve.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Uporablja svoje datoteke in aplikacije ter datoteke, ki jih drugi delijo z njim. Ne vidi skrbniških strani.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Zaprosite za novo aplikacijo v registru aplikacij, predlagajte spremembo ali izboljšavo ali prijavite napako. Vsaka povezava odpre nov issue na GitHubu artcraftCloud, kjer se zahteve spremljajo.
 Buy me a coffee	Časti mi kavo
 Contact and feedback	Stik in povratne informacije

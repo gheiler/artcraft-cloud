@@ -707,6 +707,11 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Freastalaí a socraíodh le hoideas artcraftCloud nó le draoi artcraftcloud.com
 Server started with Docker Compose	Freastalaí a cuireadh ar siúl le Docker Compose
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Cuir Stalwart an chart ar siúl (stalwart.enabled=true) nó dírigh mailUrl ar do Stalwart féin, ansin ceangail é thíos.
+Everyone has one role. The role decides what a person can manage besides their own files.	Tá ról amháin ag gach duine. Cinneann an ról cad is féidir le duine a bhainistiú seachas a chuid comhad féin.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Gach rud is féidir le húsáideoir a dhéanamh, móide Daoine (daoine a chur leis, pasfhocail a athshocrú, cuntais a dhíchumasú, grúpaí) agus Stórais. Ní féidir leis riarthóirí ná an príomhriarthóir a athrú.
+Roles	Róil
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	An chéad riarthóir, a chruthaítear nuair a thosaíonn an freastalaí. Gach rud is féidir le riarthóir a dhéanamh, móide riarthóirí a cheapadh nó a bhaint, agus na leathanaigh Aipeanna, Ríomhphost agus Nuashonruithe.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Úsáideann sé a chuid comhad féin agus na haipeanna, agus comhaid a roinneann daoine eile leis. Ní fheiceann sé leathanaigh riaracháin.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Iarr aip nua sa chlár aipeanna, mol athrú nó feabhsúchán, nó tuairiscigh fabht. Osclaíonn gach nasc issue nua ar GitHub artcraftCloud, áit a leantar iarratais.
 Buy me a coffee	Ceannaigh caife dom
 Contact and feedback	Teagmháil agus aiseolas

@@ -707,6 +707,11 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server geïnstalleerd met het artcraftCloud-recept of de wizard van artcraftcloud.com
 Server started with Docker Compose	Server gestart met Docker Compose
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Zet de Stalwart van de chart aan (stalwart.enabled=true) of laat mailUrl naar je eigen Stalwart wijzen, en verbind hem daarna hieronder.
+Everyone has one role. The role decides what a person can manage besides their own files.	Iedereen heeft één rol. De rol bepaalt wat iemand naast zijn eigen bestanden kan beheren.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Alles wat een gebruiker kan, plus Personen (personen toevoegen, wachtwoorden resetten, accounts uitschakelen, groepen) en Opslag. Kan admins of de superadmin niet wijzigen.
+Roles	Rollen
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	De eerste admin, ingesteld bij het starten van de server. Alles wat een admin kan, plus admins maken of verwijderen, en de pagina's Apps, Mail en Updates.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Gebruikt zijn eigen bestanden en de apps, en bestanden die anderen met hem delen. Ziet geen beheerpagina's.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Vraag een nieuwe app in de app-registry aan, stel een wijziging of verbetering voor, of meld een bug. Elke link opent een nieuwe issue op de GitHub van artcraftCloud, waar verzoeken worden bijgehouden.
 Buy me a coffee	Trakteer me op een koffie
 Contact and feedback	Contact en feedback

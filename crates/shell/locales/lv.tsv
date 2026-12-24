@@ -707,6 +707,11 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Serveris, kas iestatīts ar artcraftCloud recepti vai artcraftcloud.com vedni
 Server started with Docker Compose	Serveris, kas palaists ar Docker Compose
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Ieslēdziet chart Stalwart (stalwart.enabled=true) vai norādiet mailUrl uz savu Stalwart, pēc tam savienojiet to zemāk.
+Everyone has one role. The role decides what a person can manage besides their own files.	Katrai personai ir viena loma. Loma nosaka, ko persona var pārvaldīt papildus saviem failiem.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Viss, ko var lietotājs, kā arī Personas (personu pievienošana, paroļu atiestatīšana, kontu deaktivizēšana, grupas) un Krātuves. Nevar mainīt administratorus vai galveno administratoru.
+Roles	Lomas
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Pirmais administrators, kas tiek izveidots, startējot serveri. Viss, ko var administrators, kā arī administratoru iecelšana vai noņemšana un lapas Lietotnes, Pasts un Atjauninājumi.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Izmanto savus failus un lietotnes, kā arī failus, ko citi ar to koplieto. Neredz administrēšanas lapas.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Pieprasiet jaunu lietotni lietotņu reģistrā, iesakiet izmaiņas vai uzlabojumus vai ziņojiet par kļūdu. Katra saite atver jaunu issue artcraftCloud GitHub, kur pieprasījumi tiek uzskaitīti.
 Buy me a coffee	Uzsauciet man kafiju
 Contact and feedback	Kontakti un atsauksmes

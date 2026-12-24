@@ -707,6 +707,11 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Διακομιστής που εγκαταστάθηκε με τη συνταγή του artcraftCloud ή τον οδηγό του artcraftcloud.com
 Server started with Docker Compose	Διακομιστής που ξεκίνησε με Docker Compose
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Ενεργοποιήστε το Stalwart του chart (stalwart.enabled=true) ή στρέψτε το mailUrl στο δικό σας Stalwart και έπειτα συνδέστε το παρακάτω.
+Everyone has one role. The role decides what a person can manage besides their own files.	Κάθε άτομο έχει έναν ρόλο. Ο ρόλος καθορίζει τι μπορεί να διαχειριστεί ένα άτομο εκτός από τα δικά του αρχεία.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Όλα όσα μπορεί να κάνει ένας χρήστης, συν Άτομα (προσθήκη ατόμων, επαναφορά κωδικών, απενεργοποίηση λογαριασμών, ομάδες) και Χώροι αποθήκευσης. Δεν μπορεί να αλλάξει διαχειριστές ή τον υπερχρήστη διαχειριστή.
+Roles	Ρόλοι
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Ο πρώτος διαχειριστής, που δημιουργείται κατά την εκκίνηση του διακομιστή. Όλα όσα μπορεί να κάνει ένας διαχειριστής, συν τον ορισμό ή την αφαίρεση διαχειριστών και τις σελίδες Εφαρμογές, Αλληλογραφία και Ενημερώσεις.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Χρησιμοποιεί τα δικά του αρχεία και τις εφαρμογές, καθώς και αρχεία που μοιράζονται άλλοι μαζί του. Δεν βλέπει σελίδες διαχείρισης.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Ζητήστε μια νέα εφαρμογή στο μητρώο εφαρμογών, προτείνετε μια αλλαγή ή βελτίωση ή αναφέρετε ένα σφάλμα. Κάθε σύνδεσμος ανοίγει ένα νέο issue στο GitHub του artcraftCloud, όπου παρακολουθούνται τα αιτήματα.
 Buy me a coffee	Κέρασέ με έναν καφέ
 Contact and feedback	Επικοινωνία και σχόλια

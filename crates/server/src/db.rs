@@ -211,9 +211,11 @@ impl Db {
             std::fs::create_dir_all(parent)?;
         }
         let conn = Connection::open(path)?;
+        // Set busy_timeout before journal_mode=WAL so opening right after a previous server stops
+        // waits for any in-flight WAL checkpoint instead of failing immediately with SQLITE_BUSY.
+        conn.pragma_update(None, "busy_timeout", "5000")?;
         conn.pragma_update(None, "journal_mode", "WAL")?;
         conn.pragma_update(None, "foreign_keys", "ON")?;
-        conn.pragma_update(None, "busy_timeout", "5000")?;
         conn.pragma_update(None, "synchronous", "NORMAL")?;
         conn.execute_batch(SCHEMA)?;
         migrate(&conn)?;

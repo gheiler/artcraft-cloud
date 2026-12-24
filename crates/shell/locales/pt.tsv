@@ -707,6 +707,11 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Servidor configurado com a receita do artcraftCloud ou com o assistente do artcraftcloud.com
 Server started with Docker Compose	Servidor iniciado com Docker Compose
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Ative o Stalwart do chart (stalwart.enabled=true) ou aponte o mailUrl para o seu próprio Stalwart, depois ligue-o abaixo.
+Everyone has one role. The role decides what a person can manage besides their own files.	Cada pessoa tem um papel. O papel decide o que uma pessoa pode gerir além dos seus próprios ficheiros.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Tudo o que um utilizador pode fazer, mais Pessoas (adicionar pessoas, repor palavras-passe, desativar contas, grupos) e Armazenamentos. Não pode alterar administradores nem o superadministrador.
+Roles	Papéis
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	O primeiro administrador, criado quando o servidor arranca. Tudo o que um administrador pode fazer, mais nomear ou remover administradores, e as páginas Apps, Email e Atualizações.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Usa os seus próprios ficheiros e as apps, e os ficheiros que outros partilham consigo. Não vê páginas de administração.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Peça uma nova app no registo de apps, sugira uma alteração ou melhoria, ou comunique um erro. Cada ligação abre uma nova issue no GitHub do artcraftCloud, onde os pedidos são acompanhados.
 Buy me a coffee	Pague-me um café
 Contact and feedback	Contacto e comentários
