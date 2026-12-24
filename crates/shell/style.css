@@ -760,3 +760,7 @@ select.field { padding-right: var(--space-8); }
   .user-apps .app-row-text { min-width: 0; }
   .user-apps .app-row-actions { margin-left: auto; flex: none; }
 }
+
+/* Settings: contact and feedback (#34). */
+.contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-12); }
+.contact-actions a.button { text-decoration: none; }
