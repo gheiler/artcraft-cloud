@@ -698,6 +698,11 @@ New	Nuevo
 Open	Abrir
 No apps are installed yet.	Todavía no hay apps instaladas.
 Open an app here. To start a new file, use + New on My files.	Abre una app aquí. Para crear un archivo nuevo, usa «+ Nuevo» en Mis archivos.
+Everyone has one role. The role decides what a person can manage besides their own files.	Cada persona tiene un rol. El rol decide qué puede gestionar una persona además de sus propios archivos.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Todo lo que puede hacer un usuario, además de Personas (añadir personas, restablecer contraseñas, desactivar cuentas, grupos) y Almacenamientos. No puede cambiar a los administradores ni al superadministrador.
+Roles	Roles
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	El primer administrador, creado al arrancar el servidor. Todo lo que puede hacer un administrador, además de nombrar o quitar administradores y las páginas Apps, Correo y Actualizaciones.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Usa sus propios archivos y las apps, y los archivos que otros comparten con él. No ve páginas de administración.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Pide una nueva app en el registro de apps, sugiere un cambio o una mejora, o informa de un error. Cada enlace abre una nueva incidencia en el GitHub de artcraftCloud, donde se hace el seguimiento de las peticiones.
 Buy me a coffee	Invítame a un café
 Contact and feedback	Contacto y comentarios

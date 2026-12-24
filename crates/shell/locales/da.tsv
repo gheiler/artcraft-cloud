@@ -698,6 +698,11 @@ New	Ny
 Open	Åbn
 No apps are installed yet.	Ingen apps er installeret endnu.
 Open an app here. To start a new file, use + New on My files.	Åbn en app her. Brug „+ Ny“ under Mine filer for at oprette en ny fil.
+Everyone has one role. The role decides what a person can manage besides their own files.	Hver person har én rolle. Rollen afgør, hvad en person kan administrere ud over sine egne filer.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Alt det, en bruger kan, plus Personer (tilføje personer, nulstille adgangskoder, deaktivere konti, grupper) og Lagre. Kan ikke ændre administratorer eller superadministratoren.
+Roles	Roller
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Den første administrator, der oprettes, når serveren starter. Alt det, en administrator kan, plus at udnævne eller fjerne administratorer, og siderne Apps, Mail og Opdateringer.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Bruger sine egne filer og appsene samt filer, som andre deler med personen. Ser ingen administratorsider.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Bed om en ny app i app-registret, foreslå en ændring eller forbedring, eller rapportér en fejl. Hvert link åbner et nyt issue på artcraftClouds GitHub, hvor anmodninger følges.
 Buy me a coffee	Giv mig en kop kaffe
 Contact and feedback	Kontakt og feedback

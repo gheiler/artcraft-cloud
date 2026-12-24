@@ -698,6 +698,11 @@ New	Novo
 Open	Otvori
 No apps are installed yet.	Još nema instaliranih aplikacija.
 Open an app here. To start a new file, use + New on My files.	Ovdje otvorite aplikaciju. Za izradu nove datoteke upotrijebite „+ Novo” u Moje datoteke.
+Everyone has one role. The role decides what a person can manage besides their own files.	Svaka osoba ima jednu ulogu. Uloga određuje čime osoba može upravljati osim vlastitih datoteka.
+Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Sve što može korisnik, uz to Osobe (dodavanje osoba, poništavanje lozinki, onemogućivanje računa, grupe) i Pohrane. Ne može mijenjati administratore ni glavnog administratora.
+Roles	Uloge
+The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Prvi administrator, stvoren pri pokretanju poslužitelja. Sve što može administrator, uz to imenovanje ili uklanjanje administratora te stranice Aplikacije, Pošta i Ažuriranja.
+Uses their own files and the apps, and files others share with them. Sees no admin pages.	Koristi vlastite datoteke i aplikacije te datoteke koje drugi dijele s njim. Ne vidi administratorske stranice.
 Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Zatražite novu aplikaciju u registru aplikacija, predložite promjenu ili poboljšanje ili prijavite grešku. Svaka poveznica otvara novi issue na GitHubu artcraftCloud, gdje se zahtjevi prate.
 Buy me a coffee	Časti me kavom
 Contact and feedback	Kontakt i povratne informacije
