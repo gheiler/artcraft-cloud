@@ -764,3 +764,6 @@ select.field { padding-right: var(--space-8); }
 /* Mail: adding a mail server after installation (#35). */
 .mail-later h3 { font-size: var(--text-14); margin: var(--space-12) 0 var(--space-4); }
 .mail-later .command { margin: var(--space-8) 0; }
+/* Settings: contact and feedback (#34). */
+.contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-12); }
+.contact-actions a.button { text-decoration: none; }

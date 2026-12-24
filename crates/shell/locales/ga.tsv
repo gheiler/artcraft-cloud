@@ -707,3 +707,9 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Freastalaí a socraíodh le hoideas artcraftCloud nó le draoi artcraftcloud.com
 Server started with Docker Compose	Freastalaí a cuireadh ar siúl le Docker Compose
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Cuir Stalwart an chart ar siúl (stalwart.enabled=true) nó dírigh mailUrl ar do Stalwart féin, ansin ceangail é thíos.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Iarr aip nua sa chlár aipeanna, mol athrú nó feabhsúchán, nó tuairiscigh fabht. Osclaíonn gach nasc issue nua ar GitHub artcraftCloud, áit a leantar iarratais.
+Buy me a coffee	Ceannaigh caife dom
+Contact and feedback	Teagmháil agus aiseolas
+Report a bug	Tuairiscigh fabht
+Request a new app	Iarr aip nua
+Suggest a change	Mol athrú

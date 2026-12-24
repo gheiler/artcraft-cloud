@@ -707,3 +707,9 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Διακομιστής που εγκαταστάθηκε με τη συνταγή του artcraftCloud ή τον οδηγό του artcraftcloud.com
 Server started with Docker Compose	Διακομιστής που ξεκίνησε με Docker Compose
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Ενεργοποιήστε το Stalwart του chart (stalwart.enabled=true) ή στρέψτε το mailUrl στο δικό σας Stalwart και έπειτα συνδέστε το παρακάτω.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Ζητήστε μια νέα εφαρμογή στο μητρώο εφαρμογών, προτείνετε μια αλλαγή ή βελτίωση ή αναφέρετε ένα σφάλμα. Κάθε σύνδεσμος ανοίγει ένα νέο issue στο GitHub του artcraftCloud, όπου παρακολουθούνται τα αιτήματα.
+Buy me a coffee	Κέρασέ με έναν καφέ
+Contact and feedback	Επικοινωνία και σχόλια
+Report a bug	Αναφορά σφάλματος
+Request a new app	Αίτημα για νέα εφαρμογή
+Suggest a change	Πρόταση αλλαγής

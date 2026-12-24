@@ -707,3 +707,9 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Az artcraftCloud recepttel vagy az artcraftcloud.com varázslójával beállított kiszolgáló
 Server started with Docker Compose	Docker Compose-zal indított kiszolgáló
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Kapcsolja be a chart Stalwartját (stalwart.enabled=true), vagy irányítsa a mailUrl értékét a saját Stalwartjára, majd csatlakoztassa alább.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Kérjen új alkalmazást az alkalmazásjegyzékbe, javasoljon módosítást vagy fejlesztést, vagy jelentsen hibát. Minden hivatkozás új issue-t nyit az artcraftCloud GitHubján, ahol a kéréseket nyomon követik.
+Buy me a coffee	Hívj meg egy kávéra
+Contact and feedback	Kapcsolat és visszajelzés
+Report a bug	Hiba jelentése
+Request a new app	Új alkalmazás kérése
+Suggest a change	Módosítás javaslása

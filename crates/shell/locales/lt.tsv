@@ -707,3 +707,9 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Serveris, nustatytas naudojant artcraftCloud receptą arba artcraftcloud.com vedlį
 Server started with Docker Compose	Serveris, paleistas naudojant Docker Compose
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Įjunkite chart Stalwart (stalwart.enabled=true) arba nukreipkite mailUrl į savo Stalwart, tada prijunkite jį žemiau.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Paprašykite naujos programėlės programėlių registre, pasiūlykite pakeitimą ar patobulinimą arba praneškite apie klaidą. Kiekviena nuoroda atveria naują issue artcraftCloud GitHub, kur prašymai sekami.
+Buy me a coffee	Pavaišinkite mane kava
+Contact and feedback	Kontaktai ir atsiliepimai
+Report a bug	Pranešti apie klaidą
+Request a new app	Paprašyti naujos programėlės
+Suggest a change	Pasiūlyti pakeitimą

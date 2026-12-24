@@ -707,3 +707,9 @@ Once connected, this page lists each domain with the DNS records to publish at y
 Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server sat op med artcraftCloud-opskriften eller guiden på artcraftcloud.com
 Server started with Docker Compose	Server startet med Docker Compose
 Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Slå chartets Stalwart til (stalwart.enabled=true), eller lad mailUrl pege på din egen Stalwart, og forbind den derefter nedenfor.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Bed om en ny app i app-registret, foreslå en ændring eller forbedring, eller rapportér en fejl. Hvert link åbner et nyt issue på artcraftClouds GitHub, hvor anmodninger følges.
+Buy me a coffee	Giv mig en kop kaffe
+Contact and feedback	Kontakt og feedback
+Report a bug	Rapportér en fejl
+Request a new app	Bed om en ny app
+Suggest a change	Foreslå en ændring
