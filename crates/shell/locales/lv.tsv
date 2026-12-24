@@ -703,3 +703,9 @@ Everything a user can do, plus People (add people, reset passwords, disable acco
 Roles	Lomas
 The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Pirmais administrators, kas tiek izveidots, startējot serveri. Viss, ko var administrators, kā arī administratoru iecelšana vai noņemšana un lapas Lietotnes, Pasts un Atjauninājumi.
 Uses their own files and the apps, and files others share with them. Sees no admin pages.	Izmanto savus failus un lietotnes, kā arī failus, ko citi ar to koplieto. Neredz administrēšanas lapas.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Pieprasiet jaunu lietotni lietotņu reģistrā, iesakiet izmaiņas vai uzlabojumus vai ziņojiet par kļūdu. Katra saite atver jaunu issue artcraftCloud GitHub, kur pieprasījumi tiek uzskaitīti.
+Buy me a coffee	Uzsauciet man kafiju
+Contact and feedback	Kontakti un atsauksmes
+Report a bug	Ziņot par kļūdu
+Request a new app	Pieprasīt jaunu lietotni
+Suggest a change	Ieteikt izmaiņas

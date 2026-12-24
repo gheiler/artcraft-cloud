@@ -703,3 +703,9 @@ Everything a user can do, plus People (add people, reset passwords, disable acco
 Roles	Roolit
 The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Ensimmäinen ylläpitäjä, joka luodaan palvelimen käynnistyessä. Kaikki, mitä ylläpitäjä voi tehdä, sekä ylläpitäjien nimittäminen tai poistaminen ja sivut Sovellukset, Sähköposti ja Päivitykset.
 Uses their own files and the apps, and files others share with them. Sees no admin pages.	Käyttää omia tiedostojaan ja sovelluksia sekä tiedostoja, joita muut jakavat hänelle. Ei näe ylläpitosivuja.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Pyydä uutta sovellusta sovellusrekisteriin, ehdota muutosta tai parannusta tai ilmoita virheestä. Jokainen linkki avaa uuden issuen artcraftCloudin GitHubissa, jossa pyyntöjä seurataan.
+Buy me a coffee	Tarjoa minulle kahvi
+Contact and feedback	Yhteystiedot ja palaute
+Report a bug	Ilmoita virheestä
+Request a new app	Pyydä uutta sovellusta
+Suggest a change	Ehdota muutosta

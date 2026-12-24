@@ -703,3 +703,9 @@ Everything a user can do, plus People (add people, reset passwords, disable acco
 Roles	Szerepek
 The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Az első adminisztrátor, aki a kiszolgáló indulásakor jön létre. Minden, amit egy adminisztrátor megtehet, továbbá adminisztrátorok kinevezése vagy eltávolítása, valamint az Alkalmazások, Levél és Frissítések oldalak.
 Uses their own files and the apps, and files others share with them. Sees no admin pages.	A saját fájljait és az alkalmazásokat használja, valamint azokat a fájlokat, amelyeket mások megosztanak vele. Nem lát adminisztrációs oldalakat.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Kérjen új alkalmazást az alkalmazásjegyzékbe, javasoljon módosítást vagy fejlesztést, vagy jelentsen hibát. Minden hivatkozás új issue-t nyit az artcraftCloud GitHubján, ahol a kéréseket nyomon követik.
+Buy me a coffee	Hívj meg egy kávéra
+Contact and feedback	Kapcsolat és visszajelzés
+Report a bug	Hiba jelentése
+Request a new app	Új alkalmazás kérése
+Suggest a change	Módosítás javaslása

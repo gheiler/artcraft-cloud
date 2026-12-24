@@ -703,3 +703,9 @@ Everything a user can do, plus People (add people, reset passwords, disable acco
 Roles	Rôles
 The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Le premier admin, créé au démarrage du serveur. Tout ce qu'un admin peut faire, plus nommer ou retirer des admins, et les pages Apps, Courriel et Mises à jour.
 Uses their own files and the apps, and files others share with them. Sees no admin pages.	Utilise ses propres fichiers et les apps, ainsi que les fichiers que d'autres partagent avec lui. Ne voit aucune page d'administration.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Demandez une nouvelle app dans le registre d'apps, proposez un changement ou une amélioration, ou signalez un bug. Chaque lien ouvre une nouvelle issue sur le GitHub d'artcraftCloud, où les demandes sont suivies.
+Buy me a coffee	Offrez-moi un café
+Contact and feedback	Contact et retours
+Report a bug	Signaler un bug
+Request a new app	Demander une nouvelle app
+Suggest a change	Proposer un changement

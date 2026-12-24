@@ -703,3 +703,9 @@ Everything a user can do, plus People (add people, reset passwords, disable acco
 Roles	Rollid
 The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Esimene administraator, kes luuakse serveri käivitamisel. Kõik, mida saab administraator, ning lisaks administraatorite määramine või eemaldamine ja lehed Rakendused, E-post ja Uuendused.
 Uses their own files and the apps, and files others share with them. Sees no admin pages.	Kasutab oma faile ja rakendusi ning faile, mida teised temaga jagavad. Ei näe halduslehti.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Küsi rakenduste registrisse uut rakendust, paku välja muudatus või täiustus või teata veast. Iga link avab artcraftCloudi GitHubis uue issue, kus taotlusi jälgitakse.
+Buy me a coffee	Osta mulle kohv
+Contact and feedback	Kontakt ja tagasiside
+Report a bug	Teata veast
+Request a new app	Küsi uut rakendust
+Suggest a change	Paku välja muudatus

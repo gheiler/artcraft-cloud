@@ -703,3 +703,9 @@ Everything a user can do, plus People (add people, reset passwords, disable acco
 Roles	Roluri
 The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Primul administrator, creat la pornirea serverului. Tot ce poate face un administrator, plus numirea sau eliminarea administratorilor și paginile Aplicații, Email și Actualizări.
 Uses their own files and the apps, and files others share with them. Sees no admin pages.	Folosește propriile fișiere și aplicațiile, precum și fișierele pe care alții le partajează cu ea. Nu vede pagini de administrare.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Cere o aplicație nouă în registrul de aplicații, propune o modificare sau o îmbunătățire ori raportează o eroare. Fiecare link deschide un issue nou pe GitHub-ul artcraftCloud, unde cererile sunt urmărite.
+Buy me a coffee	Fă-mi cinste cu o cafea
+Contact and feedback	Contact și feedback
+Report a bug	Raportează o eroare
+Request a new app	Cere o aplicație nouă
+Suggest a change	Propune o modificare

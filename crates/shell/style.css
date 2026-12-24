@@ -770,3 +770,6 @@ select.field { padding-right: var(--space-8); }
   .role-list dd { margin-bottom: var(--space-8); }
 }
 
+/* Settings: contact and feedback (#34). */
+.contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-12); }
+.contact-actions a.button { text-decoration: none; }

@@ -703,3 +703,9 @@ Everything a user can do, plus People (add people, reset passwords, disable acco
 Roles	Vloge
 The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	Prvi skrbnik, ustvarjen ob zagonu strežnika. Vse, kar lahko skrbnik, poleg tega imenovanje ali odstranjevanje skrbnikov ter strani Aplikacije, Pošta in Posodobitve.
 Uses their own files and the apps, and files others share with them. Sees no admin pages.	Uporablja svoje datoteke in aplikacije ter datoteke, ki jih drugi delijo z njim. Ne vidi skrbniških strani.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Zaprosite za novo aplikacijo v registru aplikacij, predlagajte spremembo ali izboljšavo ali prijavite napako. Vsaka povezava odpre nov issue na GitHubu artcraftCloud, kjer se zahteve spremljajo.
+Buy me a coffee	Časti mi kavo
+Contact and feedback	Stik in povratne informacije
+Report a bug	Prijavi napako
+Request a new app	Zaprosi za novo aplikacijo
+Suggest a change	Predlagaj spremembo

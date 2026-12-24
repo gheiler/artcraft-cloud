@@ -300,6 +300,16 @@ pub fn Settings() -> impl IntoView {
                 </div>
                 {reaches(None)}
             </div>
+            <div class="card settings-card contact-card">
+                <h2>{t("Contact and feedback")}</h2>
+                <p class="muted">{t("Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.")}</p>
+                <div class="contact-actions">
+                    <a class="button" href="https://github.com/gheiler/artcraft-cloud/issues/new?template=feature_request.yml&title=New%20app%20for%20the%20registry%3A%20" target="_blank" rel="noopener noreferrer">{t("Request a new app")}</a>
+                    <a class="button" href="https://github.com/gheiler/artcraft-cloud/issues/new?template=feature_request.yml" target="_blank" rel="noopener noreferrer">{t("Suggest a change")}</a>
+                    <a class="button" href="https://github.com/gheiler/artcraft-cloud/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">{t("Report a bug")}</a>
+                    <a class="button primary" href="https://buymeacoffee.com/gheiler" target="_blank" rel="noopener noreferrer">{t("Buy me a coffee")}</a>
+                </div>
+            </div>
         </section>
     }
 }

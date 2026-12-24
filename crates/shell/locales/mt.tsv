@@ -703,3 +703,9 @@ Everything a user can do, plus People (add people, reset passwords, disable acco
 Roles	Rwoli
 The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	L-ewwel amministratur, maħluq meta jibda s-server. Dak kollu li jista' jagħmel amministratur, flimkien mal-ħatra jew it-tneħħija ta' amministraturi, u l-paġni Apps, Posta u Aġġornamenti.
 Uses their own files and the apps, and files others share with them. Sees no admin pages.	Juża l-fajls tiegħu u l-apps, u fajls li oħrajn jaqsmu miegħu. Ma jarax paġni tal-amministrazzjoni.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Itlob app ġdida fir-reġistru tal-apps, issuġġerixxi bidla jew titjib, jew irrapporta bug. Kull link jiftaħ issue ġdida fuq il-GitHub ta' artcraftCloud, fejn it-talbiet jiġu segwiti.
+Buy me a coffee	Offrili kafè
+Contact and feedback	Kuntatt u feedback
+Report a bug	Irrapporta bug
+Request a new app	Itlob app ġdida
+Suggest a change	Issuġġerixxi bidla

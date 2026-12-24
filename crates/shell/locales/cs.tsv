@@ -703,3 +703,9 @@ Everything a user can do, plus People (add people, reset passwords, disable acco
 Roles	Role
 The first admin, set up when the server starts. Everything an admin can do, plus making or removing admins, managing apps, and the Mail and Updates pages.	První správce, vytvořený při spuštění serveru. Vše, co může správce, a navíc jmenování nebo odebírání správců a stránky Aplikace, Pošta a Aktualizace.
 Uses their own files and the apps, and files others share with them. Sees no admin pages.	Používá vlastní soubory a aplikace a soubory, které s ním sdílejí ostatní. Nevidí stránky správy.
+Ask for a new app in the app registry, suggest a change or improvement, or report a bug. Each link opens a new issue on artcraftCloud's GitHub, where requests are tracked.	Požádejte o novou aplikaci v registru aplikací, navrhněte změnu nebo vylepšení, nebo nahlaste chybu. Každý odkaz otevře nový issue na GitHubu artcraftCloud, kde se požadavky sledují.
+Buy me a coffee	Kupte mi kávu
+Contact and feedback	Kontakt a zpětná vazba
+Report a bug	Nahlásit chybu
+Request a new app	Požádat o novou aplikaci
+Suggest a change	Navrhnout změnu
