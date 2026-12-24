@@ -1746,7 +1746,18 @@ mod tests {
     fn openpgp_signature_needs_a_pinned_key() {
         let dir = tempfile::tempdir().unwrap();
         let home = dir.path().join("home");
-        fs::create_dir_all(&home).unwrap();
+        fs::create_dir(&home).unwrap();
+        // Keep the throwaway key-generation home private, so gpg does not print
+        // "WARNING: unsafe permissions on homedir" into the test output.
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(&home, fs::Permissions::from_mode(0o700)).unwrap();
+            assert_eq!(
+                fs::metadata(&home).unwrap().permissions().mode() & 0o777,
+                0o700
+            );
+        }
         let batch = dir.path().join("batch");
         fs::write(&batch, "Key-Type: eddsa\nKey-Curve: ed25519\nName-Real: artcraft test\nName-Email: test@example.com\nExpire-Date: 0\n%no-protection\n%commit\n").unwrap();
         let status = Command::new("gpg")
