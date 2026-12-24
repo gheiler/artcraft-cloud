@@ -1077,6 +1077,58 @@ pub struct HealthBody {
     pub version: String,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct SetRoleRequest {
+    /// `admin` or `user`.
+    pub role: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Group {
+    pub id: i64,
+    pub name: String,
+    /// Usernames of the members.
+    pub members: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct CreateGroupRequest {
+    pub name: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct GroupMemberRequest {
+    pub username: String,
+}
+
+/// Who a file can be shared with: every other enabled account, and every group.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]
+pub struct Directory {
+    pub users: Vec<DirectoryUser>,
+    pub groups: Vec<DirectoryGroup>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct DirectoryUser {
+    pub username: String,
+    pub display_name: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct DirectoryGroup {
+    pub name: String,
+    pub members: usize,
+}
+
+/// What `GET /api/files/kind` found out about a file from its content.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]
+pub struct FileKind {
+    /// App id that should open it, when the content says so (for example a LightCraft library backup zip).
+    pub app: Option<String>,
+    /// Short label of what the file is, for example `LightCraft library backup`.
+    pub label: Option<String>,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1185,56 +1237,4 @@ mod tests {
         );
         assert_eq!(conflict_copy_name("README", 1), "README (copy)");
     }
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct SetRoleRequest {
-    /// `admin` or `user`.
-    pub role: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct Group {
-    pub id: i64,
-    pub name: String,
-    /// Usernames of the members.
-    pub members: Vec<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct CreateGroupRequest {
-    pub name: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct GroupMemberRequest {
-    pub username: String,
-}
-
-/// Who a file can be shared with: every other enabled account, and every group.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]
-pub struct Directory {
-    pub users: Vec<DirectoryUser>,
-    pub groups: Vec<DirectoryGroup>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct DirectoryUser {
-    pub username: String,
-    pub display_name: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct DirectoryGroup {
-    pub name: String,
-    pub members: usize,
-}
-
-/// What `GET /api/files/kind` found out about a file from its content.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]
-pub struct FileKind {
-    /// App id that should open it, when the content says so (for example a LightCraft library backup zip).
-    pub app: Option<String>,
-    /// Short label of what the file is, for example `LightCraft library backup`.
-    pub label: Option<String>,
 }

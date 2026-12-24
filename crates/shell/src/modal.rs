@@ -608,7 +608,7 @@ fn parse_date(value: &str) -> Option<i64> {
             "{value}T23:59:59"
         )))
         .get_time();
-        (!ms.is_nan()).then(|| (ms / 1000.0) as i64)
+        (!ms.is_nan()).then_some((ms / 1000.0) as i64)
     }
     #[cfg(not(target_arch = "wasm32"))]
     {
