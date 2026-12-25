@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Mail wi
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Der Mailserver wird im Hintergrund gestartet und eingerichtet, und die Mail-Ports (25, 465, 993) werden geöffnet. Danach erhält jede Person ein Postfach.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Die Host-Skripte dieses Servers stammen aus einer älteren Version und können Mail noch nicht von dieser Seite aus einrichten. docs/mail.md erklärt, wie Sie in der Zwischenzeit Mail hinzufügen und wie Sie die Host-Skripte aktualisieren, damit diese Schaltfläche erscheint.
 Try again	Erneut versuchen
+Mail could not be turned off.	Mail konnte nicht ausgeschaltet werden.
+View details	Details anzeigen
+Mail log	Mail-Protokoll
+The end of the log of the last try, with passwords and keys removed.	Das Ende des Protokolls des letzten Versuchs, ohne Passwörter und Schlüssel.
+No details were saved for this error.	Für diesen Fehler wurden keine Details gespeichert.
+Turning off mail… This can take a minute. You can leave this page.	Mail wird ausgeschaltet… Das kann eine Minute dauern. Sie können diese Seite verlassen.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Mail ist ausgeschaltet. Die Postfächer bleiben auf diesem Server; „Mail hinzufügen“ schaltet es wieder ein.
+Turn off mail	Mail ausschalten
+Turn off mail?	Mail ausschalten?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Der Mailserver wird gestoppt, artcraftCloud wird von ihm getrennt, und die Mail-Ports (25, 465, 993) werden geschlossen. MailCraft und andere Mail-Apps können die Postfächer erst wieder nutzen, wenn Mail wieder eingeschaltet ist.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Es wird keine Mail gelöscht: Die Postfächer und ihre Mails bleiben auf diesem Server. Sie können Mail später mit „Mail hinzufügen“ wieder einschalten.
+Mail on this server	Mail auf diesem Server
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Ein Mailserver ist verbunden. Sie können Mail hier ausschalten; die Postfächer und ihre Mails bleiben auf diesem Server, und Sie können Mail später wieder einschalten.

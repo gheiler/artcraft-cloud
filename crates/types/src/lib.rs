@@ -266,6 +266,19 @@ pub struct MailSetupStatus {
     /// The host helper's last message (progress or the error).
     #[serde(default)]
     pub message: String,
+    /// What the last request asked for: `enable` or `disable`.
+    #[serde(default)]
+    pub action: String,
+    /// The host helper saved a log excerpt for the last failure ("View details").
+    #[serde(default)]
+    pub details: bool,
+}
+
+/// `GET /api/mail/setup/log`: the log excerpt of the last failed mail setup or turn-off.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct MailSetupLog {
+    #[serde(default)]
+    pub log: String,
 }
 
 /// `PUT /api/mail/config`.

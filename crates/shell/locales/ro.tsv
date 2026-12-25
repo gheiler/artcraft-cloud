@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Se conf
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Serverul de email este pornit și configurat în fundal, iar porturile de email (25, 465, 993) sunt deschise. Apoi fiecare persoană primește o căsuță poștală.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Scripturile gazdă ale acestui server sunt dintr-o versiune mai veche și nu pot încă configura emailul din această pagină. docs/mail.md explică cum să adăugați emailul între timp și cum să actualizați scripturile gazdă pentru ca acest buton să apară.
 Try again	Încercați din nou
+Mail could not be turned off.	E-mailul nu a putut fi dezactivat.
+View details	Vezi detaliile
+Mail log	Jurnal de e-mail
+The end of the log of the last try, with passwords and keys removed.	Sfârșitul jurnalului ultimei încercări, fără parole și chei.
+No details were saved for this error.	Nu au fost salvate detalii pentru această eroare.
+Turning off mail… This can take a minute. You can leave this page.	Se dezactivează e-mailul… Poate dura un minut. Puteți părăsi această pagină.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	E-mailul este dezactivat. Căsuțele poștale rămân pe acest server; „Adaugă email” îl activează din nou.
+Turn off mail	Dezactivează e-mailul
+Turn off mail?	Dezactivați e-mailul?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Serverul de e-mail este oprit, artcraftCloud este deconectat de la el, iar porturile de e-mail (25, 465, 993) sunt închise. MailCraft și alte aplicații de e-mail nu pot folosi căsuțele poștale până când e-mailul nu este activat din nou.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Nu se șterge niciun e-mail: căsuțele poștale și mesajele lor rămân pe acest server. Puteți activa din nou e-mailul mai târziu cu „Adaugă email”.
+Mail on this server	E-mail pe acest server
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Un server de e-mail este conectat. Puteți dezactiva e-mailul aici; căsuțele poștale și mesajele lor rămân pe acest server, iar e-mailul poate fi activat din nou mai târziu.

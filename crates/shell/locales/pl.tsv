@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Konfigu
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Serwer poczty zostanie uruchomiony i skonfigurowany w tle, a porty poczty (25, 465, 993) zostaną otwarte. Potem każda osoba otrzyma skrzynkę.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Skrypty hosta tego serwera pochodzą ze starszej wersji i nie mogą jeszcze skonfigurować poczty z tej strony. docs/mail.md wyjaśnia, jak w międzyczasie dodać pocztę i jak zaktualizować skrypty hosta, aby pojawił się ten przycisk.
 Try again	Spróbuj ponownie
+Mail could not be turned off.	Nie udało się wyłączyć poczty.
+View details	Pokaż szczegóły
+Mail log	Dziennik poczty
+The end of the log of the last try, with passwords and keys removed.	Koniec dziennika ostatniej próby, bez haseł i kluczy.
+No details were saved for this error.	Dla tego błędu nie zapisano szczegółów.
+Turning off mail… This can take a minute. You can leave this page.	Wyłączanie poczty… Może to potrwać minutę. Możesz opuścić tę stronę.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Poczta jest wyłączona. Skrzynki pozostają na tym serwerze; „Dodaj pocztę” włącza ją ponownie.
+Turn off mail	Wyłącz pocztę
+Turn off mail?	Wyłączyć pocztę?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Serwer poczty zostanie zatrzymany, artcraftCloud zostanie od niego odłączony, a porty poczty (25, 465, 993) zostaną zamknięte. MailCraft i inne aplikacje pocztowe nie mogą korzystać ze skrzynek, dopóki poczta nie zostanie ponownie włączona.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Żadna poczta nie zostanie usunięta: skrzynki i ich wiadomości pozostają na tym serwerze. Pocztę można później włączyć ponownie przez „Dodaj pocztę”.
+Mail on this server	Poczta na tym serwerze
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Serwer poczty jest połączony. Możesz tutaj wyłączyć pocztę; skrzynki i ich wiadomości pozostają na tym serwerze, a pocztę można później włączyć ponownie.

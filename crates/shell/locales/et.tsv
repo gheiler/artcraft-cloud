@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	E-posti
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	E-postiserver käivitatakse ja seadistatakse taustal ning e-posti pordid (25, 465, 993) avatakse. Seejärel saab igaüks postkasti.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Selle serveri hostiskriptid pärinevad vanemast väljalaskest ega saa veel e-posti sellelt lehelt seadistada. docs/mail.md selgitab, kuidas vahepeal e-posti lisada ja kuidas hostiskripte uuendada, et see nupp ilmuks.
 Try again	Proovi uuesti
+Mail could not be turned off.	E-posti ei õnnestunud välja lülitada.
+View details	Vaata üksikasju
+Mail log	E-posti logi
+The end of the log of the last try, with passwords and keys removed.	Viimase katse logi lõpp, ilma paroolide ja võtmeteta.
+No details were saved for this error.	Selle vea kohta ei salvestatud üksikasju.
+Turning off mail… This can take a minute. You can leave this page.	E-posti lülitatakse välja… See võib võtta minuti. Võite sellelt lehelt lahkuda.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	E-post on välja lülitatud. Postkastid jäävad sellesse serverisse; „Lisa e-post“ lülitab selle uuesti sisse.
+Turn off mail	Lülita e-post välja
+Turn off mail?	Kas lülitada e-post välja?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	E-postiserver peatatakse, artcraftCloud ühendatakse sellest lahti ja e-posti pordid (25, 465, 993) suletakse. MailCraft ja teised e-postirakendused ei saa postkaste kasutada, kuni e-post on uuesti sisse lülitatud.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Ühtegi kirja ei kustutata: postkastid ja nende kirjad jäävad sellesse serverisse. E-posti saab hiljem uuesti sisse lülitada nupuga „Lisa e-post“.
+Mail on this server	E-post selles serveris
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	E-postiserver on ühendatud. E-posti saab siin välja lülitada; postkastid ja nende kirjad jäävad sellesse serverisse ning e-posti saab hiljem uuesti sisse lülitada.

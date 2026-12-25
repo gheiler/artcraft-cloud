@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Paštas
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Pašto serveris paleidžiamas ir nustatomas fone, ir atidaromi pašto prievadai (25, 465, 993). Tada kiekvienas gauna pašto dėžutę.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Šio serverio pagrindinio kompiuterio scenarijai yra iš senesnės versijos ir dar negali nustatyti pašto iš šio puslapio. docs/mail.md paaiškina, kaip tuo tarpu pridėti paštą ir kaip atnaujinti scenarijus, kad atsirastų šis mygtukas.
 Try again	Bandyti dar kartą
+Mail could not be turned off.	Pašto nepavyko išjungti.
+View details	Rodyti išsamią informaciją
+Mail log	Pašto žurnalas
+The end of the log of the last try, with passwords and keys removed.	Paskutinio bandymo žurnalo pabaiga, be slaptažodžių ir raktų.
+No details were saved for this error.	Apie šią klaidą neišsaugota išsami informacija.
+Turning off mail… This can take a minute. You can leave this page.	Paštas išjungiamas… Tai gali užtrukti minutę. Galite palikti šį puslapį.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Paštas išjungtas. Pašto dėžutės lieka šiame serveryje; „Pridėti paštą“ jį vėl įjungia.
+Turn off mail	Išjungti paštą
+Turn off mail?	Išjungti paštą?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Pašto serveris sustabdomas, artcraftCloud nuo jo atjungiamas, o pašto prievadai (25, 465, 993) uždaromi. MailCraft ir kitos pašto programos negali naudoti pašto dėžučių, kol paštas vėl neįjungtas.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Jokie laiškai neištrinami: pašto dėžutės ir jų laiškai lieka šiame serveryje. Paštą vėliau galima vėl įjungti naudojant „Pridėti paštą“.
+Mail on this server	Paštas šiame serveryje
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Pašto serveris prijungtas. Paštą galite išjungti čia; pašto dėžutės ir jų laiškai lieka šiame serveryje, o paštą vėliau galima vėl įjungti.

@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Post á
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Cuirtear an freastalaí poist ar siúl agus socraítear é sa chúlra, agus osclaítear poirt an phoist (25, 465, 993). Ansin faigheann gach duine bosca poist.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Is ó eisiúint níos sine scripteanna óstaigh an fhreastalaí seo agus ní féidir leo post a shocrú ón leathanach seo fós. Míníonn docs/mail.md conas post a chur leis idir an dá linn, agus conas na scripteanna óstaigh a nuashonrú ionas go dtaispeánfar an cnaipe seo.
 Try again	Bain triail eile as
+Mail could not be turned off.	Níorbh fhéidir an ríomhphost a chasadh as.
+View details	Féach ar na sonraí
+Mail log	Loga ríomhphoist
+The end of the log of the last try, with passwords and keys removed.	Deireadh loga na hiarrachta deireanaí, gan pasfhocail ná heochracha.
+No details were saved for this error.	Níor sábháladh sonraí don earráid seo.
+Turning off mail… This can take a minute. You can leave this page.	An ríomhphost á chasadh as… D’fhéadfadh sé seo nóiméad a thógáil. Is féidir leat an leathanach seo a fhágáil.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Tá an ríomhphost casta as. Fanann na boscaí poist ar an bhfreastalaí seo; casann “Cuir post leis” air arís é.
+Turn off mail	Cas an ríomhphost as
+Turn off mail?	An ríomhphost a chasadh as?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Stopfar an freastalaí ríomhphoist, dícheanglófar artcraftCloud uaidh, agus dúnfar na poirt ríomhphoist (25, 465, 993). Ní féidir le MailCraft ná le haipeanna ríomhphoist eile na boscaí poist a úsáid go dtí go gcastar an ríomhphost air arís.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Ní scriostar aon ríomhphost: fanann na boscaí poist agus a gcuid ríomhphoist ar an bhfreastalaí seo. Is féidir leat an ríomhphost a chasadh air arís níos déanaí le “Cuir post leis”.
+Mail on this server	Ríomhphost ar an bhfreastalaí seo
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Tá freastalaí ríomhphoist ceangailte. Is féidir leat an ríomhphost a chasadh as anseo; fanann na boscaí poist agus a gcuid ríomhphoist ar an bhfreastalaí seo, agus is féidir leat é a chasadh air arís níos déanaí.

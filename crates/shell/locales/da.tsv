@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Mail s�
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Mailserveren startes og sættes op i baggrunden, og mailportene (25, 465, 993) åbnes. Derefter får alle en postkasse.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Denne servers værtsscripts er fra en ældre udgave og kan endnu ikke sætte mail op fra denne side. docs/mail.md forklarer, hvordan du tilføjer mail i mellemtiden, og hvordan du opdaterer værtsscripts, så denne knap vises.
 Try again	Prøv igen
+Mail could not be turned off.	Mail kunne ikke slås fra.
+View details	Vis detaljer
+Mail log	Maillog
+The end of the log of the last try, with passwords and keys removed.	Slutningen af loggen fra sidste forsøg, uden adgangskoder og nøgler.
+No details were saved for this error.	Der blev ikke gemt detaljer for denne fejl.
+Turning off mail… This can take a minute. You can leave this page.	Slår mail fra… Det kan tage et minut. Du kan forlade denne side.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Mail er slået fra. Postkasserne bliver på denne server; ”Tilføj mail” slår det til igen.
+Turn off mail	Slå mail fra
+Turn off mail?	Slå mail fra?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Mailserveren stoppes, artcraftCloud afbrydes fra den, og mailportene (25, 465, 993) lukkes. MailCraft og andre mailapps kan ikke bruge postkasserne, før mail slås til igen.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Ingen mail slettes: postkasserne og deres mails bliver på denne server. Du kan slå mail til igen senere med ”Tilføj mail”.
+Mail on this server	Mail på denne server
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	En mailserver er forbundet. Du kan slå mail fra her; postkasserne og deres mails bliver på denne server, og du kan slå mail til igen senere.

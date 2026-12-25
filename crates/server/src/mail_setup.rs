@@ -46,6 +46,9 @@ pub struct HostStatus {
     pub message: String,
     #[serde(default)]
     pub at: i64,
+    /// `enable` or `disable` (missing in status files from before turning mail off existed).
+    #[serde(default)]
+    pub action: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -145,6 +148,40 @@ pub fn progress(data: &Path) -> (String, String) {
     }
 }
 
+/// The action of the last request, `enable` or `disable`.
+pub fn last_action(data: &Path) -> String {
+    let action = request(data)
+        .map(|r| r.action)
+        .or_else(|| host_status(data).map(|s| s.action))
+        .unwrap_or_default();
+    if action == "disable" {
+        "disable".into()
+    } else {
+        "enable".into()
+    }
+}
+
+/// Largest log excerpt kept for "View details".
+const LOG_LIMIT: u64 = 64 * 1024;
+
+/// The log excerpt the host helper saved when the last run failed (`mail/setup.log`), at most
+/// the last 64 KiB. Empty when there is none.
+pub fn log_details(data: &Path) -> String {
+    use std::io::{Read, Seek, SeekFrom};
+    let Ok(mut file) = fs::File::open(dir(data).join("setup.log")) else {
+        return String::new();
+    };
+    let len = file.metadata().map(|m| m.len()).unwrap_or(0);
+    if len > LOG_LIMIT && file.seek(SeekFrom::Start(len - LOG_LIMIT)).is_err() {
+        return String::new();
+    }
+    let mut bytes = Vec::new();
+    if file.take(LOG_LIMIT).read_to_end(&mut bytes).is_err() {
+        return String::new();
+    }
+    String::from_utf8_lossy(&bytes).into_owned()
+}
+
 pub fn busy(data: &Path) -> bool {
     matches!(progress(data).0.as_str(), "queued" | "running")
 }
@@ -154,7 +191,7 @@ pub fn busy(data: &Path) -> bool {
 pub fn write_request(data: &Path, req: &MailRequest) -> Result<(), String> {
     let dir = dir(data);
     fs::create_dir_all(&dir).map_err(|err| err.to_string())?;
-    for name in ["request.processing.json", "status.json"] {
+    for name in ["request.processing.json", "status.json", "setup.log"] {
         let _ = fs::remove_file(dir.join(name));
     }
     let bytes = serde_json::to_vec_pretty(req).map_err(|err| err.to_string())?;
@@ -242,7 +279,17 @@ pub fn view(state: &crate::AppState) -> MailSetupStatus {
         domain,
         state: state_,
         message,
+        action: last_action(data),
+        details: !log_details(data).trim().is_empty(),
     }
+}
+
+/// Forget the mail connection and store the choice "off" (`mail.enabled` = `0`), so the Mail
+/// page offers to add mail again and a later restart does not seed it back from
+/// `ARTCRAFT_MAIL=1`. Mailboxes on the mail server stay.
+pub fn turn_off(state: &crate::AppState) -> Result<(), crate::error::Error> {
+    state.db.clear_mail_config()?;
+    state.db.set_server_setting(ENABLED_KEY, "0")
 }
 
 #[cfg(test)]

@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Mail wo
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	De mailserver wordt op de achtergrond gestart en ingesteld, en de mailpoorten (25, 465, 993) worden geopend. Daarna krijgt iedereen een postvak.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	De hostscripts van deze server zijn van een oudere versie en kunnen mail nog niet vanaf deze pagina instellen. docs/mail.md legt uit hoe u intussen mail toevoegt en hoe u de hostscripts bijwerkt zodat deze knop verschijnt.
 Try again	Opnieuw proberen
+Mail could not be turned off.	Mail kon niet worden uitgeschakeld.
+View details	Details bekijken
+Mail log	Maillogboek
+The end of the log of the last try, with passwords and keys removed.	Het einde van het logboek van de laatste poging, zonder wachtwoorden en sleutels.
+No details were saved for this error.	Voor deze fout zijn geen details opgeslagen.
+Turning off mail… This can take a minute. You can leave this page.	Mail wordt uitgeschakeld… Dit kan een minuut duren. U kunt deze pagina verlaten.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Mail is uitgeschakeld. De postvakken blijven op deze server; ‘Mail toevoegen’ schakelt het weer in.
+Turn off mail	Mail uitschakelen
+Turn off mail?	Mail uitschakelen?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	De mailserver wordt gestopt, artcraftCloud wordt ervan losgekoppeld en de mailpoorten (25, 465, 993) worden gesloten. MailCraft en andere mailapps kunnen de postvakken pas weer gebruiken als mail weer is ingeschakeld.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Er wordt geen mail verwijderd: de postvakken en hun mail blijven op deze server. U kunt mail later weer inschakelen met ‘Mail toevoegen’.
+Mail on this server	Mail op deze server
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Er is een mailserver verbonden. U kunt mail hier uitschakelen; de postvakken en hun mail blijven op deze server, en u kunt mail later weer inschakelen.

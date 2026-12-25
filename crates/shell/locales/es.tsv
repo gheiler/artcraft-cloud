@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Configu
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	El servidor de correo se inicia y se configura en segundo plano, y se abren los puertos de correo (25, 465, 993). Después, cada persona recibe un buzón.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Los scripts de host de este servidor son de una versión anterior y aún no pueden configurar el correo desde esta página. docs/mail.md explica cómo añadir el correo mientras tanto y cómo actualizar los scripts de host para que aparezca este botón.
 Try again	Intentar de nuevo
+Mail could not be turned off.	No se pudo desactivar el correo.
+View details	Ver detalles
+Mail log	Registro de correo
+The end of the log of the last try, with passwords and keys removed.	El final del registro del último intento, sin contraseñas ni claves.
+No details were saved for this error.	No se guardaron detalles para este error.
+Turning off mail… This can take a minute. You can leave this page.	Desactivando el correo… Puede tardar un minuto. Puede salir de esta página.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	El correo está desactivado. Los buzones permanecen en este servidor; «Añadir correo» lo vuelve a activar.
+Turn off mail	Desactivar correo
+Turn off mail?	¿Desactivar el correo?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Se detiene el servidor de correo, artcraftCloud se desconecta de él y se cierran los puertos de correo (25, 465, 993). MailCraft y otras aplicaciones de correo no pueden usar los buzones hasta que el correo se vuelva a activar.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	No se borra ningún correo: los buzones y sus mensajes permanecen en este servidor. Puede volver a activar el correo más tarde con «Añadir correo».
+Mail on this server	Correo en este servidor
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Hay un servidor de correo conectado. Puede desactivar el correo aquí; los buzones y sus mensajes permanecen en este servidor, y puede volver a activarlo más tarde.

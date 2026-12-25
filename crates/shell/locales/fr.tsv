@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Configu
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Le serveur de messagerie est démarré et configuré en arrière-plan, et les ports de messagerie (25, 465, 993) sont ouverts. Chaque personne reçoit ensuite une boîte aux lettres.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Les scripts hôte de ce serveur datent d'une version antérieure et ne peuvent pas encore configurer la messagerie depuis cette page. docs/mail.md explique comment ajouter la messagerie en attendant et comment mettre à jour les scripts hôte pour que ce bouton apparaisse.
 Try again	Réessayer
+Mail could not be turned off.	La messagerie n’a pas pu être désactivée.
+View details	Voir les détails
+Mail log	Journal de la messagerie
+The end of the log of the last try, with passwords and keys removed.	La fin du journal de la dernière tentative, sans les mots de passe ni les clés.
+No details were saved for this error.	Aucun détail n’a été enregistré pour cette erreur.
+Turning off mail… This can take a minute. You can leave this page.	Désactivation de la messagerie… Cela peut prendre une minute. Vous pouvez quitter cette page.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	La messagerie est désactivée. Les boîtes aux lettres restent sur ce serveur ; « Ajouter la messagerie » la réactive.
+Turn off mail	Désactiver la messagerie
+Turn off mail?	Désactiver la messagerie ?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Le serveur de messagerie est arrêté, artcraftCloud en est déconnecté et les ports de messagerie (25, 465, 993) sont fermés. MailCraft et les autres applications de messagerie ne peuvent plus utiliser les boîtes aux lettres tant que la messagerie n’est pas réactivée.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Aucun message n’est supprimé : les boîtes aux lettres et leurs messages restent sur ce serveur. Vous pourrez réactiver la messagerie plus tard avec « Ajouter la messagerie ».
+Mail on this server	Messagerie sur ce serveur
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Un serveur de messagerie est connecté. Vous pouvez désactiver la messagerie ici ; les boîtes aux lettres et leurs messages restent sur ce serveur, et vous pourrez la réactiver plus tard.

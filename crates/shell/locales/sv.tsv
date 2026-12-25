@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	E-post 
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	E-postservern startas och ställs in i bakgrunden, och e-postportarna (25, 465, 993) öppnas. Därefter får alla en brevlåda.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Den här serverns värdskript kommer från en äldre version och kan ännu inte ställa in e-post från den här sidan. docs/mail.md förklarar hur du lägger till e-post under tiden och hur du uppdaterar värdskripten så att den här knappen visas.
 Try again	Försök igen
+Mail could not be turned off.	Det gick inte att stänga av e-post.
+View details	Visa detaljer
+Mail log	E-postlogg
+The end of the log of the last try, with passwords and keys removed.	Slutet av loggen från senaste försöket, utan lösenord och nycklar.
+No details were saved for this error.	Inga detaljer sparades för det här felet.
+Turning off mail… This can take a minute. You can leave this page.	Stänger av e-post… Det kan ta en minut. Du kan lämna den här sidan.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	E-post är avstängt. Brevlådorna finns kvar på den här servern; ”Lägg till e-post” slår på det igen.
+Turn off mail	Stäng av e-post
+Turn off mail?	Stänga av e-post?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	E-postservern stoppas, artcraftCloud kopplas bort från den och e-postportarna (25, 465, 993) stängs. MailCraft och andra e-postappar kan inte använda brevlådorna förrän e-post slås på igen.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Ingen e-post raderas: brevlådorna och deras e-post finns kvar på den här servern. Du kan slå på e-post igen senare med ”Lägg till e-post”.
+Mail on this server	E-post på den här servern
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	En e-postserver är ansluten. Du kan stänga av e-post här; brevlådorna och deras e-post finns kvar på den här servern, och du kan slå på e-post igen senare.

@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	A confi
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	O servidor de email é iniciado e configurado em segundo plano, e as portas de email (25, 465, 993) são abertas. Depois, cada pessoa recebe uma caixa de correio.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Os scripts de host deste servidor são de uma versão anterior e ainda não conseguem configurar o email a partir desta página. docs/mail.md explica como adicionar o email entretanto e como atualizar os scripts de host para que este botão apareça.
 Try again	Tentar novamente
+Mail could not be turned off.	Não foi possível desativar o correio.
+View details	Ver detalhes
+Mail log	Registo do correio
+The end of the log of the last try, with passwords and keys removed.	O fim do registo da última tentativa, sem palavras-passe nem chaves.
+No details were saved for this error.	Não foram guardados detalhes para este erro.
+Turning off mail… This can take a minute. You can leave this page.	A desativar o correio… Pode demorar um minuto. Pode sair desta página.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	O correio está desativado. As caixas de correio ficam neste servidor; «Adicionar email» volta a ativá-lo.
+Turn off mail	Desativar correio
+Turn off mail?	Desativar o correio?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	O servidor de correio é parado, o artcraftCloud é desligado dele e as portas de correio (25, 465, 993) são fechadas. O MailCraft e outras aplicações de correio não podem usar as caixas de correio até o correio ser reativado.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Nenhum correio é eliminado: as caixas de correio e as suas mensagens ficam neste servidor. Pode voltar a ativar o correio mais tarde com «Adicionar email».
+Mail on this server	Correio neste servidor
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Está ligado um servidor de correio. Pode desativar o correio aqui; as caixas de correio e as suas mensagens ficam neste servidor, e pode voltar a ativá-lo mais tarde.

@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Pošta 
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Poštový server sa spustí a nastaví na pozadí a otvoria sa poštové porty (25, 465, 993). Potom každý získa schránku.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Hostiteľské skripty tohto servera pochádzajú zo staršej verzie a zatiaľ nedokážu nastaviť poštu z tejto stránky. docs/mail.md vysvetľuje, ako medzitým poštu pridať a ako hostiteľské skripty aktualizovať, aby sa toto tlačidlo zobrazilo.
 Try again	Skúsiť znova
+Mail could not be turned off.	Poštu sa nepodarilo vypnúť.
+View details	Zobraziť podrobnosti
+Mail log	Protokol pošty
+The end of the log of the last try, with passwords and keys removed.	Koniec protokolu posledného pokusu, bez hesiel a kľúčov.
+No details were saved for this error.	K tejto chybe neboli uložené žiadne podrobnosti.
+Turning off mail… This can take a minute. You can leave this page.	Pošta sa vypína… Môže to trvať minútu. Túto stránku môžete opustiť.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Pošta je vypnutá. Schránky zostávajú na tomto serveri; „Pridať poštu“ ju znova zapne.
+Turn off mail	Vypnúť poštu
+Turn off mail?	Vypnúť poštu?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Poštový server sa zastaví, artcraftCloud sa od neho odpojí a poštové porty (25, 465, 993) sa zatvoria. MailCraft a ďalšie poštové aplikácie nemôžu schránky používať, kým nebude pošta znova zapnutá.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Žiadna pošta sa nevymaže: schránky a ich správy zostávajú na tomto serveri. Poštu môžete neskôr znova zapnúť pomocou „Pridať poštu“.
+Mail on this server	Pošta na tomto serveri
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Poštový server je pripojený. Poštu tu môžete vypnúť; schránky a ich správy zostávajú na tomto serveri a poštu môžete neskôr znova zapnúť.

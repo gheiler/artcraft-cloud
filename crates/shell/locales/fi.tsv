@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Sähkö
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Sähköpostipalvelin käynnistetään ja otetaan käyttöön taustalla, ja sähköpostiportit (25, 465, 993) avataan. Sen jälkeen jokainen saa postilaatikon.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Tämän palvelimen isäntäkomentosarjat ovat vanhemmasta versiosta eivätkä voi vielä ottaa sähköpostia käyttöön tältä sivulta. docs/mail.md kertoo, miten sähköpostin voi lisätä sillä välin ja miten isäntäkomentosarjat päivitetään, jotta tämä painike tulee näkyviin.
 Try again	Yritä uudelleen
+Mail could not be turned off.	Sähköpostia ei voitu poistaa käytöstä.
+View details	Näytä tiedot
+Mail log	Sähköpostiloki
+The end of the log of the last try, with passwords and keys removed.	Viimeisimmän yrityksen lokin loppu ilman salasanoja ja avaimia.
+No details were saved for this error.	Tästä virheestä ei tallennettu tietoja.
+Turning off mail… This can take a minute. You can leave this page.	Sähköpostia poistetaan käytöstä… Tämä voi kestää minuutin. Voit poistua tältä sivulta.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Sähköposti on poissa käytöstä. Postilaatikot jäävät tälle palvelimelle; ”Lisää sähköposti” ottaa sen taas käyttöön.
+Turn off mail	Poista sähköposti käytöstä
+Turn off mail?	Poistetaanko sähköposti käytöstä?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Sähköpostipalvelin pysäytetään, artcraftCloud irrotetaan siitä ja sähköpostiportit (25, 465, 993) suljetaan. MailCraft ja muut sähköpostisovellukset eivät voi käyttää postilaatikoita, ennen kuin sähköposti otetaan taas käyttöön.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Sähköposteja ei poisteta: postilaatikot ja niiden viestit jäävät tälle palvelimelle. Voit ottaa sähköpostin myöhemmin taas käyttöön valitsemalla ”Lisää sähköposti”.
+Mail on this server	Sähköposti tällä palvelimella
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Sähköpostipalvelin on yhdistetty. Voit poistaa sähköpostin käytöstä täällä; postilaatikot ja niiden viestit jäävät tälle palvelimelle, ja voit ottaa sähköpostin myöhemmin taas käyttöön.

@@ -288,6 +288,8 @@ echo "docker \$*" >> "$m/calls"
 case "\$*" in
   *"mail test"*) [ -e "$m/connected" ] ;;
   *"up -d stalwart"*) [ -e "$m/nostart" ] && exit 1; touch "$m/connected"; exit 0 ;;
+  *"rm -sf stalwart"*) [ -e "$m/nostop" ] && { echo "cannot stop" >&2; exit 1; }; rm -f "$m/connected"; exit 0 ;;
+  *"mail disconnect"*) exit 0 ;;
   "create "*) echo cid123; exit 0 ;;
   "cp "*)
     case "\$2" in
@@ -337,6 +339,59 @@ if grep -q 'up -d stalwart' "$m/calls"; then echo 'started mail without a domain
 : > "$m/calls"
 env PATH="$m/bin:$PATH" ARTCRAFT_ROOT="$m/root" ARTCRAFT_MAIL_LOG="$m/log" bash "$m/root/mail-enable.sh"
 [ ! -s "$m/calls" ]
+
+# 6b. Turning mail off: action "disable" sets ARTCRAFT_MAIL=0, disconnects artcraftCloud, stops and
+#     removes the Stalwart container (volumes kept) and closes the mail ports; mail can be added
+#     again afterwards. A failure saves the end of the log, without secrets, for "View details".
+sed -i.bak 's/^ARTCRAFT_DOMAIN=.*/ARTCRAFT_DOMAIN=cloud.example.eu/; s/^ARTCRAFT_MAIL=.*/ARTCRAFT_MAIL=1/' "$m/root/.env"
+printf 'ARTCRAFT_ADMIN_PASSWORD=Sup3rSecretPw\n' >> "$m/root/.env"
+disable_mail() {
+  printf '{"id":"%s","action":"disable","requested_by":"admin"}' "${1:-1700000004-abcdef}" > "$m/root/data/mail/request.json"
+  : > "$m/calls"
+  env PATH="$m/bin:$PATH" ARTCRAFT_ROOT="$m/root" ARTCRAFT_MAIL_LOG="$m/log" \
+    bash "$m/root/mail-enable.sh" > /dev/null 2>&1 || true
+}
+# Stopping the mail server fails: reported as a turn-off, with the log excerpt and no secrets.
+touch "$m/nostop"
+echo 'password: Sup3rSecretPw' >> "$m/log"
+echo 'Authorization: Bearer abcdefghijklmnop' >> "$m/log"
+disable_mail
+[ "$(mstate)" = "failed 1700000004-abcdef" ]
+python3 -c 'import json, sys; s = json.load(open(sys.argv[1])); assert s["action"] == "disable", s' "$m/root/data/mail/status.json"
+if grep -q 'details: /var/log' "$m/root/data/mail/status.json"; then echo 'log path shown to the user'; exit 1; fi
+[ -s "$m/root/data/mail/setup.log" ]
+grep -q 'artcraftCloud mail request' "$m/root/data/mail/setup.log"
+if grep -q 'Sup3rSecretPw' "$m/root/data/mail/setup.log"; then echo 'secret in the log excerpt'; exit 1; fi
+if grep -q 'abcdefghijklmnop' "$m/root/data/mail/setup.log"; then echo 'token in the log excerpt'; exit 1; fi
+grep -q 'mail disconnect' "$m/calls"
+[ ! -e "$m/root/data/mail/request.processing.json" ]
+# Try again: succeeds.
+rm "$m/nostop"
+disable_mail 1700000005-abcdef
+[ "$(mstate)" = "done 1700000005-abcdef" ]
+grep -qx 'ARTCRAFT_MAIL=0' "$m/root/.env"
+grep -q 'compose --profile mail exec -T artcraft-cloud artcraft-cloud mail disconnect' "$m/calls"
+grep -q 'compose --profile mail rm -sf stalwart' "$m/calls"
+if grep -q 'rm .* -v\|down -v\|--volumes' "$m/calls"; then echo 'mail volumes removed'; exit 1; fi
+grep -q '^ufw delete allow 25/tcp' "$m/calls" && grep -q '^ufw delete allow 465/tcp' "$m/calls" && grep -q '^ufw delete allow 993/tcp' "$m/calls"
+[ ! -e "$m/root/data/mail/setup.log" ]
+# Again when mail is already off: still done (idempotent).
+disable_mail 1700000006-abcdef
+[ "$(mstate)" = "done 1700000006-abcdef" ]
+# Add mail again after turning it off.
+rm -f "$m/connected"
+enable_mail
+[ "$(mstate)" = "done 1700000003-abcdef" ]
+grep -qx 'ARTCRAFT_MAIL=1' "$m/root/.env"
+grep -q 'docker compose --profile mail up -d stalwart' "$m/calls"
+python3 -c 'import json, sys; s = json.load(open(sys.argv[1])); assert s.get("action") == "enable", s' "$m/root/data/mail/status.json"
+# An enable failure also saves the log excerpt, and names no log path.
+touch "$m/nostart"
+enable_mail
+[ "$(mstate)" = "failed 1700000003-abcdef" ]
+[ -s "$m/root/data/mail/setup.log" ]
+if grep -q 'details: /var/log' "$m/root/data/mail/status.json"; then echo 'log path shown to the user'; exit 1; fi
+rm "$m/nostart"
 
 # 7. After an update, update.sh refreshes the recipe's host files from the new image, so a server
 #    set up with an older recipe gets mail-enable.sh and the artcraft-mail units.

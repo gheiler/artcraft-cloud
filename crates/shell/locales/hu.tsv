@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	A level
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	A levelezőkiszolgáló a háttérben elindul és beállításra kerül, és megnyílnak a levelezési portok (25, 465, 993). Ezután mindenki kap egy postafiókot.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Ennek a kiszolgálónak a gazdagépszkriptjei régebbi kiadásból származnak, és erről az oldalról még nem tudják beállítani a levelezést. A docs/mail.md elmagyarázza, hogyan adhat hozzá addig levelezést, és hogyan frissítheti a gazdagépszkripteket, hogy ez a gomb megjelenjen.
 Try again	Próbálja újra
+Mail could not be turned off.	A levelezést nem sikerült kikapcsolni.
+View details	Részletek megtekintése
+Mail log	Levelezési napló
+The end of the log of the last try, with passwords and keys removed.	Az utolsó próbálkozás naplójának vége, jelszavak és kulcsok nélkül.
+No details were saved for this error.	Ehhez a hibához nem lettek részletek mentve.
+Turning off mail… This can take a minute. You can leave this page.	Levelezés kikapcsolása… Ez eltarthat egy percig. Elhagyhatja ezt az oldalt.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	A levelezés ki van kapcsolva. A postafiókok a kiszolgálón maradnak; a „Levelezés hozzáadása” újra bekapcsolja.
+Turn off mail	Levelezés kikapcsolása
+Turn off mail?	Kikapcsolja a levelezést?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	A levelezőkiszolgáló leáll, az artcraftCloud leválik róla, és a levelezési portok (25, 465, 993) bezárulnak. A MailCraft és más levelezőprogramok nem használhatják a postafiókokat, amíg a levelezés újra be nincs kapcsolva.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Semmilyen levél nem törlődik: a postafiókok és leveleik a kiszolgálón maradnak. A levelezést később a „Levelezés hozzáadása” gombbal újra bekapcsolhatja.
+Mail on this server	Levelezés ezen a kiszolgálón
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Egy levelezőkiszolgáló csatlakozik. Itt kikapcsolhatja a levelezést; a postafiókok és leveleik a kiszolgálón maradnak, és a levelezést később újra bekapcsolhatja.

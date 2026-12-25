@@ -780,4 +780,20 @@ select.field { padding-right: var(--space-8); }
 .mail-later .mail-note.bad { background: var(--danger-soft); color: var(--danger); }
 .mail-later .mail-confirm { margin-top: var(--space-8); padding: var(--space-12); border: 1px solid var(--border, #ddd); border-radius: var(--radius-8, 8px); }
 .mail-later .mail-confirm p { margin: var(--space-4) 0; }
-.mail-later .button.primary { margin-top: var(--space-4); }
+/* Buttons in a row share one height and baseline (the Add mail button alone keeps a small gap). */
+.mail-later .mail-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-top: var(--space-4); }
+.mail-later .mail-confirm .form-actions { align-items: center; }
+.mail-later .mail-confirm .form-actions .button { margin: 0; height: 32px; }
+/* "View details" in the error note, and the log excerpt in its popup. */
+.mail-later .link-button { border: 0; padding: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+.mail-later .link-button:hover { text-decoration-thickness: 2px; }
+.mail-log-dialog .dialog-body { min-width: 0; }
+.mail-log {
+  margin: 0; padding: var(--space-12); max-height: min(50vh, 420px); overflow: auto;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); font-size: var(--text-12); line-height: 1.5;
+  white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface-2); border-radius: var(--radius-8); color: var(--text-1);
+}
+@media (max-width: 480px) {
+  .mail-log-dialog { max-height: 88vh; }
+  .mail-log { max-height: 55vh; }
+}

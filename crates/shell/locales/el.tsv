@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Γίν�
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Ο διακομιστής αλληλογραφίας ξεκινά και ρυθμίζεται στο παρασκήνιο, και ανοίγουν οι θύρες αλληλογραφίας (25, 465, 993). Στη συνέχεια όλοι αποκτούν γραμματοκιβώτιο.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Τα σενάρια κεντρικού υπολογιστή αυτού του διακομιστή προέρχονται από παλαιότερη έκδοση και δεν μπορούν ακόμη να ρυθμίσουν την αλληλογραφία από αυτή τη σελίδα. Το docs/mail.md εξηγεί πώς να προσθέσετε αλληλογραφία στο μεταξύ και πώς να ενημερώσετε τα σενάρια ώστε να εμφανιστεί αυτό το κουμπί.
 Try again	Δοκιμάστε ξανά
+Mail could not be turned off.	Δεν ήταν δυνατή η απενεργοποίηση του email.
+View details	Προβολή λεπτομερειών
+Mail log	Αρχείο καταγραφής email
+The end of the log of the last try, with passwords and keys removed.	Το τέλος του αρχείου καταγραφής της τελευταίας προσπάθειας, χωρίς κωδικούς πρόσβασης και κλειδιά.
+No details were saved for this error.	Δεν αποθηκεύτηκαν λεπτομέρειες για αυτό το σφάλμα.
+Turning off mail… This can take a minute. You can leave this page.	Απενεργοποίηση του email… Μπορεί να διαρκέσει ένα λεπτό. Μπορείτε να φύγετε από αυτή τη σελίδα.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Το email είναι απενεργοποιημένο. Τα γραμματοκιβώτια παραμένουν σε αυτόν τον διακομιστή· η «Προσθήκη αλληλογραφίας» το ενεργοποιεί ξανά.
+Turn off mail	Απενεργοποίηση email
+Turn off mail?	Απενεργοποίηση email;
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Ο διακομιστής email σταματά, το artcraftCloud αποσυνδέεται από αυτόν και οι θύρες email (25, 465, 993) κλείνουν. Το MailCraft και άλλες εφαρμογές email δεν μπορούν να χρησιμοποιήσουν τα γραμματοκιβώτια μέχρι να ενεργοποιηθεί ξανά το email.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Δεν διαγράφεται κανένα email: τα γραμματοκιβώτια και τα μηνύματά τους παραμένουν σε αυτόν τον διακομιστή. Μπορείτε να ενεργοποιήσετε ξανά το email αργότερα με την «Προσθήκη αλληλογραφίας».
+Mail on this server	Email σε αυτόν τον διακομιστή
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Ένας διακομιστής email είναι συνδεδεμένος. Μπορείτε να απενεργοποιήσετε το email εδώ· τα γραμματοκιβώτια και τα μηνύματά τους παραμένουν σε αυτόν τον διακομιστή και μπορείτε να το ενεργοποιήσετε ξανά αργότερα.

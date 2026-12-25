@@ -67,9 +67,36 @@ If mail was left off when the server was created (`ARTCRAFT_MAIL=0`), the super 
 4. The script reports progress and errors to `data/mail/status.json`, which the page shows. When
    it is done, **Mail** lists the domain with the DNS records to publish.
 
-Every step is safe to repeat, so after an error **Try again** runs the same setup again. Log:
-`/var/log/artcraft-mail.log`. Only the super admin can read or start this
-(`GET/POST /api/mail/setup`).
+Every step is safe to repeat, so after an error **Try again** runs the same setup again. When a
+run fails, the page shows the error with **View details**: a popup with the end of the log (the
+last 64 KiB of `/var/log/artcraft-mail.log`, with passwords and keys removed), which the script
+copies to `data/mail/setup.log`, and a **Copy** button. Only the super admin can read or start
+this (`GET/POST /api/mail/setup`, `GET /api/mail/setup/log`).
+
+### Turning mail off again
+
+While a mail server is connected on a server set up with the recipe, **Mail** shows **Mail on
+this server** with **Turn off mail**. After a confirmation that explains what happens, no SSH is
+needed:
+
+1. artcraftCloud writes a request with `"action": "disable"` to `data/mail/request.json`.
+2. `artcraft-mail.path` starts `mail-enable.sh`, which sets `ARTCRAFT_MAIL=0` in
+   `/opt/artcraft/.env`, disconnects artcraftCloud from the mail server and stores the choice
+   *off* in the database (`artcraft-cloud mail disconnect`), stops and removes the Stalwart
+   container, and removes the ufw rules for ports 25, 465 and 993.
+3. **No mail is deleted:** the container's volumes (`stalwart-data`, `stalwart-config`) stay, so
+   the mailboxes and their mail are kept, and people's email addresses stay in artcraftCloud.
+4. Progress and errors go to `data/mail/status.json`; a failure shows **View details** and
+   **Try again**, as for adding mail.
+
+Afterwards **Mail** offers **Add mail** again, which starts the same mail server with the kept
+mailboxes. If adding mail failed halfway (mail turned on, but not connected), **Turn off mail**
+is offered there too.
+
+**Docker Compose and Kubernetes:** *Disconnect* on the Mail page forgets the connection and
+stores the choice *off*, so the page offers to add mail again; stop the Stalwart container
+yourself if you no longer need it. *Disconnect* on a recipe server only forgets the connection
+too; use **Turn off mail** to also stop the mail server.
 
 **Mail needs your own domain.** If the server has none (it uses the `sslip.io` name the recipe
 picks when `ARTCRAFT_DOMAIN` is empty, or runs on localhost), the page says so and does not start.
@@ -208,7 +235,7 @@ artcraft-cloud mail test
 
 The credential is stored **encrypted** (ChaCha20-Poly1305 with a key derived from the data volume's
 `secret.key`, which is made `0600`); the API never returns it, the page only shows that one is
-stored. *Disconnect* forgets it; nothing is deleted on the mail server.
+stored. *Disconnect* forgets it and stores mail as off; nothing is deleted on the mail server.
 
 ## Passwords: one for artcraftCloud and the mailbox
 
@@ -340,6 +367,8 @@ out of the running container (`docker cp`) into the new volumes.
 | `POST /api/mail/test` | super admin | `{ok, message, edition, can_manage}` |
 | `GET /api/mail/setup` | super admin | whether mail can be added here (`helper`: `host`, `outdated`, `kubernetes`, `manual`), the domain and whether it is an own domain, the stored choice, and the state of the last try (`idle`, `queued`, `running`, `done`, `failed`) with the host's message |
 | `POST /api/mail/setup` | super admin | stores mail as on and asks the host to set it up; `409` without an own domain, without the host helper, while it runs, or when mail is already connected |
+| `DELETE /api/mail/setup` | super admin | turns mail off: with the host helper, asks the host to stop the mail server (`202`); otherwise forgets the connection and stores mail as off (`200`); `409` while a run is going |
+| `GET /api/mail/setup/log` | super admin | `{log}`: the log excerpt of the last failed run, for **View details** |
 | `GET /api/mail/domains` | admins | domains; with DNS records for the super admin |
 | `POST /api/mail/domains` | super admin | `{name}` |
 | `GET /api/users/{id}/mail` | admins | `{email, mailbox, configured, domain_served, password_sync, sync_error}` |

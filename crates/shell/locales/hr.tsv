@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Pošta 
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Poslužitelj pošte pokreće se i postavlja u pozadini, a portovi pošte (25, 465, 993) se otvaraju. Zatim svaka osoba dobiva sandučić.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Skripte domaćina ovog poslužitelja potječu iz starijeg izdanja i još ne mogu postaviti poštu s ove stranice. docs/mail.md objašnjava kako u međuvremenu dodati poštu i kako ažurirati skripte domaćina kako bi se pojavio ovaj gumb.
 Try again	Pokušaj ponovno
+Mail could not be turned off.	Poštu nije bilo moguće isključiti.
+View details	Prikaži pojedinosti
+Mail log	Zapisnik pošte
+The end of the log of the last try, with passwords and keys removed.	Kraj zapisnika posljednjeg pokušaja, bez lozinki i ključeva.
+No details were saved for this error.	Za ovu pogrešku nisu spremljene pojedinosti.
+Turning off mail… This can take a minute. You can leave this page.	Pošta se isključuje… To može potrajati minutu. Možete napustiti ovu stranicu.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Pošta je isključena. Poštanski sandučići ostaju na ovom poslužitelju; „Dodaj poštu“ ponovno je uključuje.
+Turn off mail	Isključi poštu
+Turn off mail?	Isključiti poštu?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Poslužitelj pošte se zaustavlja, artcraftCloud se odspaja od njega, a priključci pošte (25, 465, 993) se zatvaraju. MailCraft i druge aplikacije za poštu ne mogu koristiti sandučiće dok se pošta ponovno ne uključi.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Nijedna pošta se ne briše: sandučići i njihove poruke ostaju na ovom poslužitelju. Poštu kasnije možete ponovno uključiti putem „Dodaj poštu“.
+Mail on this server	Pošta na ovom poslužitelju
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Poslužitelj pošte je povezan. Poštu možete isključiti ovdje; sandučići i njihove poruke ostaju na ovom poslužitelju, a poštu kasnije možete ponovno uključiti.

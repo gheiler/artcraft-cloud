@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Пощ�
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Пощенският сървър се стартира и настройва във фонов режим, а пощенските портове (25, 465, 993) се отварят. След това всеки получава пощенска кутия.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Хост скриптовете на този сървър са от по-стара версия и все още не могат да настроят пощата от тази страница. docs/mail.md обяснява как да добавите поща междувременно и как да обновите хост скриптовете, за да се появи този бутон.
 Try again	Опитайте отново
+Mail could not be turned off.	Пощата не можа да бъде изключена.
+View details	Виж подробности
+Mail log	Дневник на пощата
+The end of the log of the last try, with passwords and keys removed.	Краят на дневника от последния опит, без пароли и ключове.
+No details were saved for this error.	За тази грешка няма запазени подробности.
+Turning off mail… This can take a minute. You can leave this page.	Пощата се изключва… Това може да отнеме минута. Можете да напуснете тази страница.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Пощата е изключена. Пощенските кутии остават на този сървър; „Добавяне на поща“ я включва отново.
+Turn off mail	Изключване на пощата
+Turn off mail?	Изключване на пощата?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Пощенският сървър се спира, artcraftCloud се изключва от него и пощенските портове (25, 465, 993) се затварят. MailCraft и други пощенски приложения не могат да използват кутиите, докато пощата не бъде включена отново.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Нито една поща не се изтрива: кутиите и писмата в тях остават на този сървър. Можете да включите пощата отново по-късно с „Добавяне на поща“.
+Mail on this server	Поща на този сървър
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Свързан е пощенски сървър. Можете да изключите пощата тук; кутиите и писмата в тях остават на този сървър и можете да включите пощата отново по-късно.

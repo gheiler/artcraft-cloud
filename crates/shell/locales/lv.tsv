@@ -729,3 +729,16 @@ Setting up mail… This can take a few minutes. You can leave this page.	Pasts t
 The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Pasta serveris tiek palaists un iestatīts fonā, un tiek atvērti pasta porti (25, 465, 993). Pēc tam katrs saņem pastkasti.
 This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Šī servera resursdatora skripti ir no vecākas versijas un vēl nevar iestatīt pastu no šīs lapas. docs/mail.md paskaidro, kā pa to laiku pievienot pastu un kā atjaunināt resursdatora skriptus, lai parādītos šī poga.
 Try again	Mēģināt vēlreiz
+Mail could not be turned off.	Pastu neizdevās izslēgt.
+View details	Skatīt informāciju
+Mail log	Pasta žurnāls
+The end of the log of the last try, with passwords and keys removed.	Pēdējā mēģinājuma žurnāla beigas, bez parolēm un atslēgām.
+No details were saved for this error.	Par šo kļūdu netika saglabāta informācija.
+Turning off mail… This can take a minute. You can leave this page.	Pasts tiek izslēgts… Tas var aizņemt minūti. Varat pamest šo lapu.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Pasts ir izslēgts. Pastkastes paliek šajā serverī; “Pievienot pastu” to atkal ieslēdz.
+Turn off mail	Izslēgt pastu
+Turn off mail?	Izslēgt pastu?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Pasta serveris tiek apturēts, artcraftCloud tiek atvienots no tā, un pasta porti (25, 465, 993) tiek aizvērti. MailCraft un citas pasta lietotnes nevar izmantot pastkastes, kamēr pasts nav atkal ieslēgts.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Neviena vēstule netiek dzēsta: pastkastes un to vēstules paliek šajā serverī. Pastu vēlāk var atkal ieslēgt ar “Pievienot pastu”.
+Mail on this server	Pasts šajā serverī
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Ir pievienots pasta serveris. Pastu var izslēgt šeit; pastkastes un to vēstules paliek šajā serverī, un pastu vēlāk var atkal ieslēgt.
