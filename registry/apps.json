@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "serial": 43,
-  "issued": 1798096536,
-  "expires": 1808464536,
+  "serial": 44,
+  "issued": 1798184044,
+  "expires": 1808552044,
   "apps": [
     {
       "id": "wordcraft",
@@ -423,7 +423,7 @@
           "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
         ]
       },
-      "recommended": "0.23.0",
+      "recommended": "0.24.0",
       "versions": [
         {
           "version": "0.21.1",
@@ -449,6 +449,15 @@
           "asset": "lightcraft-web-0.23.0.zip",
           "sha256": "faacfa9880e271130ddb2fa7f732a0fa5c9a10ce9cabe1b9aa8b193b4e60ed27",
           "size": 92318476,
+          "signed": "openpgp",
+          "status": "ok"
+        },
+        {
+          "version": "0.24.0",
+          "tag": "v0.24.0",
+          "asset": "lightcraft-web-0.24.0.zip",
+          "sha256": "5aba29711eba34e103ff8d3f86ed3a41538b525bfc135b3bc208e57f0319a57c",
+          "size": 102097820,
           "signed": "openpgp",
           "status": "ok"
         }
@@ -888,7 +897,7 @@
           "PtE/NoJCHCje8yQ9XftBT1GN6aT/5TSu6URW9Vp1aaI="
         ]
       },
-      "recommended": "26.52.0",
+      "recommended": "26.52.1",
       "versions": [
         {
           "version": "26.51.0",
@@ -900,11 +909,11 @@
           "status": "ok"
         },
         {
-          "version": "26.52.0",
-          "tag": "v26.52.0",
-          "asset": "chromaforge-web-26.52.0.zip",
-          "sha256": "177e1917c87e0b1b2a28a16f8221b46614b48507207ddb23d127aa2610b8eb19",
-          "size": 120116738,
+          "version": "26.52.1",
+          "tag": "v26.52.1",
+          "asset": "chromaforge-web-26.52.1.zip",
+          "sha256": "4ef24d217805d5a1a89eda6938cc5a1eb0a491f36016579f6fca1fa1d4675b19",
+          "size": 121038703,
           "signed": "ed25519",
           "status": "ok"
         }
