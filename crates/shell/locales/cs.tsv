@@ -698,6 +698,13 @@ New	Nový
 Open	Otevřít
 No apps are installed yet.	Zatím nejsou nainstalovány žádné aplikace.
 Open an app here. To start a new file, use + New on My files.	Aplikaci otevřete zde. Nový soubor vytvoříte pomocí „+ Nový“ v sekci Moje soubory.
+Add mail to this server	Přidat poštu k tomuto serveru
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Ve složce se souborem compose.yaml spusťte volitelný kontejner Stalwart, poté dokončete vlastní nastavení Stalwartu podle docs/mail.md a připojte jej níže.
+On Kubernetes	V Kubernetes
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Po připojení tato stránka vypíše každou doménu se záznamy DNS, které je třeba zveřejnit u vašeho poskytovatele DNS (MX, SPF, DKIM a DMARC), stejně jako je ukazuje průvodce nasazením.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server nastavený pomocí receptu artcraftCloud nebo průvodce na artcraftcloud.com
+Server started with Docker Compose	Server spuštěný pomocí Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Zapněte Stalwart v chartu (stalwart.enabled=true) nebo nasměrujte mailUrl na vlastní Stalwart a poté jej připojte níže.
 Everyone has one role. The role decides what a person can manage besides their own files.	Každá osoba má jednu roli. Role určuje, co může osoba spravovat kromě vlastních souborů.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Vše, co může uživatel, a navíc Lidé (přidávání osob, reset hesel, deaktivace účtů, skupiny) a Úložiště. Nemůže měnit správce ani supersprávce.
 Roles	Role
@@ -709,3 +716,29 @@ Contact and feedback	Kontakt a zpětná vazba
 Report a bug	Nahlásit chybu
 Request a new app	Požádat o novou aplikaci
 Suggest a change	Navrhnout změnu
+Add mail	Přidat poštu
+Add mail to this server?	Přidat poštu na tento server?
+Mail could not be set up.	Poštu se nepodařilo nastavit.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Pošta vyžaduje vlastní doménu a tento server žádnou nemá (ARTCRAFT_DOMAIN). Nejprve nastavte doménu pro tento server; poté zde můžete poštu přidat.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Pošta vyžaduje vlastní doménu. Tento server používá {domain}, což doména není, takže zde poštu nelze přidat.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Pošta odesílaná z nové nebo dynamické IP často končí ve spamu: použijte pevnou IP s reverzním DNS a ověřte, že váš poskytovatel povoluje port 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Zatím není připojen žádný poštovní server. Můžete jej přidat kdykoli. Než začnete, přečtěte si poznámky o spamu v docs/mail.md: odesílání vyžaduje pevnou IP s reverzním DNS a otevřený port 25.
+Read more in docs/mail.md	Více v docs/mail.md
+Set up mail	Nastavit poštu
+Setting up mail… This can take a few minutes. You can leave this page.	Pošta se nastavuje… Může to trvat několik minut. Tuto stránku můžete opustit.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Poštovní server se spustí a nastaví na pozadí a otevřou se poštovní porty (25, 465, 993). Poté každý získá schránku.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Hostitelské skripty tohoto serveru pocházejí ze starší verze a zatím nedokážou nastavit poštu z této stránky. docs/mail.md vysvětluje, jak mezitím poštu přidat a jak hostitelské skripty aktualizovat, aby se toto tlačítko zobrazilo.
+Try again	Zkusit znovu
+Mail could not be turned off.	Poštu se nepodařilo vypnout.
+View details	Zobrazit podrobnosti
+Mail log	Protokol pošty
+The end of the log of the last try, with passwords and keys removed.	Konec protokolu posledního pokusu, bez hesel a klíčů.
+No details were saved for this error.	K této chybě nebyly uloženy žádné podrobnosti.
+Turning off mail… This can take a minute. You can leave this page.	Pošta se vypíná… Může to trvat minutu. Tuto stránku můžete opustit.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Pošta je vypnutá. Schránky zůstávají na tomto serveru; „Přidat poštu“ ji znovu zapne.
+Turn off mail	Vypnout poštu
+Turn off mail?	Vypnout poštu?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Poštovní server se zastaví, artcraftCloud se od něj odpojí a poštovní porty (25, 465, 993) se zavřou. MailCraft a další poštovní aplikace nemohou schránky používat, dokud nebude pošta znovu zapnutá.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Žádná pošta se nesmaže: schránky a jejich zprávy zůstávají na tomto serveru. Poštu můžete později znovu zapnout pomocí „Přidat poštu“.
+Mail on this server	Pošta na tomto serveru
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Poštovní server je připojen. Poštu zde můžete vypnout; schránky a jejich zprávy zůstávají na tomto serveru a poštu můžete později znovu zapnout.

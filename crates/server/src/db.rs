@@ -488,6 +488,30 @@ impl Db {
         })
     }
 
+    /// A server-wide setting (`server_settings`), if it was ever stored.
+    pub fn server_setting(&self, key: &str) -> Result<Option<String>, Error> {
+        self.with(|c| {
+            c.query_row(
+                "SELECT value FROM server_settings WHERE key = ?1",
+                params![key],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(Error::from)
+        })
+    }
+
+    pub fn set_server_setting(&self, key: &str, value: &str) -> Result<(), Error> {
+        self.with(|c| {
+            c.execute(
+                "INSERT INTO server_settings (key, value, updated_at) VALUES (?1, ?2, ?3)
+                 ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
+                params![key, value, now_secs()],
+            )?;
+            Ok(())
+        })
+    }
+
     pub fn clear_mail_config(&self) -> Result<(), Error> {
         self.with(|c| {
             c.execute("DELETE FROM mail_config", [])?;
@@ -1881,6 +1905,11 @@ CREATE TABLE IF NOT EXISTS mail_config (
     auth TEXT NOT NULL CHECK (auth IN ('basic', 'bearer')),
     username TEXT NOT NULL,
     secret BLOB,
+    updated_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS server_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
     updated_at INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS mailboxes (

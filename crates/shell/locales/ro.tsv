@@ -698,6 +698,13 @@ New	Nou
 Open	Deschide
 No apps are installed yet.	Nu este instalată încă nicio aplicație.
 Open an app here. To start a new file, use + New on My files.	Deschideți o aplicație aici. Pentru a crea un fișier nou, folosiți „+ Nou” în Fișierele mele.
+Add mail to this server	Adaugă email la acest server
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	În folderul cu compose.yaml, pornește containerul opțional Stalwart, apoi finalizează configurarea proprie a Stalwart așa cum descrie docs/mail.md și conectează-l mai jos.
+On Kubernetes	Pe Kubernetes
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	După conectare, această pagină listează fiecare domeniu cu înregistrările DNS de publicat la furnizorul tău DNS (MX, SPF, DKIM și DMARC), așa cum le arată asistentul de instalare.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server configurat cu rețeta artcraftCloud sau cu asistentul de pe artcraftcloud.com
+Server started with Docker Compose	Server pornit cu Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Activează Stalwart din chart (stalwart.enabled=true) sau îndreaptă mailUrl către propriul Stalwart, apoi conectează-l mai jos.
 Everyone has one role. The role decides what a person can manage besides their own files.	Fiecare persoană are un rol. Rolul stabilește ce poate gestiona o persoană pe lângă propriile fișiere.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Tot ce poate face un utilizator, plus Persoane (adăugarea de persoane, resetarea parolelor, dezactivarea conturilor, grupuri) și Spații de stocare. Nu poate modifica administratorii sau super-administratorul.
 Roles	Roluri
@@ -709,3 +716,29 @@ Contact and feedback	Contact și feedback
 Report a bug	Raportează o eroare
 Request a new app	Cere o aplicație nouă
 Suggest a change	Propune o modificare
+Add mail	Adaugă email
+Add mail to this server?	Adăugați email pe acest server?
+Mail could not be set up.	Emailul nu a putut fi configurat.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Emailul necesită propriul domeniu, iar acest server nu are niciunul (ARTCRAFT_DOMAIN). Setați mai întâi un domeniu pentru acest server; apoi puteți adăuga emailul aici.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Emailul necesită propriul domeniu. Acest server folosește {domain}, care nu este unul, deci emailul nu poate fi adăugat aici.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Emailurile trimise de pe un IP nou sau dinamic ajung adesea în spam: folosiți un IP static cu DNS invers și asigurați-vă că furnizorul permite portul 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Niciun server de email nu este conectat încă. Puteți adăuga unul oricând. Înainte de a începe, citiți notele despre spam din docs/mail.md: trimiterea necesită un IP static cu DNS invers și portul 25 deschis.
+Read more in docs/mail.md	Mai multe în docs/mail.md
+Set up mail	Configurează emailul
+Setting up mail… This can take a few minutes. You can leave this page.	Se configurează emailul… Poate dura câteva minute. Puteți părăsi această pagină.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Serverul de email este pornit și configurat în fundal, iar porturile de email (25, 465, 993) sunt deschise. Apoi fiecare persoană primește o căsuță poștală.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Scripturile gazdă ale acestui server sunt dintr-o versiune mai veche și nu pot încă configura emailul din această pagină. docs/mail.md explică cum să adăugați emailul între timp și cum să actualizați scripturile gazdă pentru ca acest buton să apară.
+Try again	Încercați din nou
+Mail could not be turned off.	E-mailul nu a putut fi dezactivat.
+View details	Vezi detaliile
+Mail log	Jurnal de e-mail
+The end of the log of the last try, with passwords and keys removed.	Sfârșitul jurnalului ultimei încercări, fără parole și chei.
+No details were saved for this error.	Nu au fost salvate detalii pentru această eroare.
+Turning off mail… This can take a minute. You can leave this page.	Se dezactivează e-mailul… Poate dura un minut. Puteți părăsi această pagină.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	E-mailul este dezactivat. Căsuțele poștale rămân pe acest server; „Adaugă email” îl activează din nou.
+Turn off mail	Dezactivează e-mailul
+Turn off mail?	Dezactivați e-mailul?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Serverul de e-mail este oprit, artcraftCloud este deconectat de la el, iar porturile de e-mail (25, 465, 993) sunt închise. MailCraft și alte aplicații de e-mail nu pot folosi căsuțele poștale până când e-mailul nu este activat din nou.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Nu se șterge niciun e-mail: căsuțele poștale și mesajele lor rămân pe acest server. Puteți activa din nou e-mailul mai târziu cu „Adaugă email”.
+Mail on this server	E-mail pe acest server
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Un server de e-mail este conectat. Puteți dezactiva e-mailul aici; căsuțele poștale și mesajele lor rămân pe acest server, iar e-mailul poate fi activat din nou mai târziu.

@@ -698,6 +698,13 @@ New	Novo
 Open	Abrir
 No apps are installed yet.	Ainda não há aplicações instaladas.
 Open an app here. To start a new file, use + New on My files.	Abra uma aplicação aqui. Para criar um ficheiro novo, use «+ Novo» em Os meus ficheiros.
+Add mail to this server	Adicionar email a este servidor
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Na pasta com o compose.yaml, inicie o contentor opcional do Stalwart, depois conclua a configuração do próprio Stalwart como descrito em docs/mail.md e ligue-o abaixo.
+On Kubernetes	No Kubernetes
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Depois de ligado, esta página lista cada domínio com os registos DNS a publicar no seu fornecedor de DNS (MX, SPF, DKIM e DMARC), tal como o assistente de deploy os mostra.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Servidor configurado com a receita do artcraftCloud ou com o assistente do artcraftcloud.com
+Server started with Docker Compose	Servidor iniciado com Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Ative o Stalwart do chart (stalwart.enabled=true) ou aponte o mailUrl para o seu próprio Stalwart, depois ligue-o abaixo.
 Everyone has one role. The role decides what a person can manage besides their own files.	Cada pessoa tem um papel. O papel decide o que uma pessoa pode gerir além dos seus próprios ficheiros.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Tudo o que um utilizador pode fazer, mais Pessoas (adicionar pessoas, repor palavras-passe, desativar contas, grupos) e Armazenamentos. Não pode alterar administradores nem o superadministrador.
 Roles	Papéis
@@ -709,3 +716,29 @@ Contact and feedback	Contacto e comentários
 Report a bug	Comunicar um erro
 Request a new app	Pedir uma nova app
 Suggest a change	Sugerir uma alteração
+Add mail	Adicionar email
+Add mail to this server?	Adicionar email a este servidor?
+Mail could not be set up.	Não foi possível configurar o email.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	O email precisa do seu próprio domínio, e este servidor não tem nenhum (ARTCRAFT_DOMAIN). Defina primeiro um domínio para este servidor; depois pode adicionar o email aqui.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	O email precisa do seu próprio domínio. Este servidor usa {domain}, que não é um, por isso o email não pode ser adicionado aqui.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	O email enviado a partir de um IP novo ou dinâmico acaba muitas vezes no spam: use um IP fixo com DNS inverso e confirme que o seu fornecedor permite a porta 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Ainda não há nenhum servidor de email ligado. Pode adicionar um a qualquer momento. Antes de começar, leia as notas sobre spam em docs/mail.md: para enviar é preciso um IP fixo com DNS inverso e a porta 25 aberta.
+Read more in docs/mail.md	Saiba mais em docs/mail.md
+Set up mail	Configurar email
+Setting up mail… This can take a few minutes. You can leave this page.	A configurar o email… Pode demorar alguns minutos. Pode sair desta página.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	O servidor de email é iniciado e configurado em segundo plano, e as portas de email (25, 465, 993) são abertas. Depois, cada pessoa recebe uma caixa de correio.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Os scripts de host deste servidor são de uma versão anterior e ainda não conseguem configurar o email a partir desta página. docs/mail.md explica como adicionar o email entretanto e como atualizar os scripts de host para que este botão apareça.
+Try again	Tentar novamente
+Mail could not be turned off.	Não foi possível desativar o correio.
+View details	Ver detalhes
+Mail log	Registo do correio
+The end of the log of the last try, with passwords and keys removed.	O fim do registo da última tentativa, sem palavras-passe nem chaves.
+No details were saved for this error.	Não foram guardados detalhes para este erro.
+Turning off mail… This can take a minute. You can leave this page.	A desativar o correio… Pode demorar um minuto. Pode sair desta página.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	O correio está desativado. As caixas de correio ficam neste servidor; «Adicionar email» volta a ativá-lo.
+Turn off mail	Desativar correio
+Turn off mail?	Desativar o correio?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	O servidor de correio é parado, o artcraftCloud é desligado dele e as portas de correio (25, 465, 993) são fechadas. O MailCraft e outras aplicações de correio não podem usar as caixas de correio até o correio ser reativado.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Nenhum correio é eliminado: as caixas de correio e as suas mensagens ficam neste servidor. Pode voltar a ativar o correio mais tarde com «Adicionar email».
+Mail on this server	Correio neste servidor
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Está ligado um servidor de correio. Pode desativar o correio aqui; as caixas de correio e as suas mensagens ficam neste servidor, e pode voltar a ativá-lo mais tarde.

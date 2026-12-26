@@ -234,7 +234,152 @@ pub async fn connect(state: &AppState, body: &MailConfigUpdate) -> Result<MailCo
         public_host,
     };
     state.db.set_mail_config(&row).map_err(ApiError::from)?;
+    // A connected mail server means mail is on, also after it was turned off before.
+    state
+        .db
+        .set_server_setting(crate::mail_setup::ENABLED_KEY, "1")
+        .map_err(ApiError::from)?;
     Ok(view(state, Some(&row)))
+}
+
+/// `GET /api/mail/setup`: whether mail can be added from this page, and how the last try went.
+pub async fn get_setup(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+) -> Result<Json<artcraft_cloud_types::MailSetupStatus>, ApiError> {
+    require_super(&user)
+        .map_err(|_| ApiError::new(StatusCode::FORBIDDEN, "only the super admin sets up mail"))?;
+    Ok(Json(crate::mail_setup::view(&state)))
+}
+
+/// `POST /api/mail/setup`: turn mail on (stored in the database) and ask the host helper to set
+/// it up in the background. Safe to repeat: the host's steps are idempotent.
+pub async fn post_setup(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+) -> Result<(StatusCode, Json<artcraft_cloud_types::MailSetupStatus>), ApiError> {
+    use crate::mail_setup;
+    require_super(&user)
+        .map_err(|_| ApiError::new(StatusCode::FORBIDDEN, "only the super admin sets up mail"))?;
+    let data = state.config.data_dir.clone();
+    if state.db.mail_config().map_err(ApiError::from)?.is_some() {
+        return Err(ApiError::new(
+            StatusCode::CONFLICT,
+            "a mail server is already connected",
+        ));
+    }
+    let current = mail_setup::view(&state);
+    if !current.domain_ok {
+        return Err(ApiError::new(
+            StatusCode::CONFLICT,
+            "mail needs your own domain; this server has none",
+        ));
+    }
+    if current.helper != "host" {
+        return Err(ApiError::new(
+            StatusCode::CONFLICT,
+            "this server has no host helper that can set up mail",
+        ));
+    }
+    if mail_setup::busy(&data) {
+        return Err(ApiError::new(
+            StatusCode::CONFLICT,
+            "mail is already being set up",
+        ));
+    }
+    state
+        .db
+        .set_server_setting(mail_setup::ENABLED_KEY, "1")
+        .map_err(ApiError::from)?;
+    let req = mail_setup::MailRequest {
+        id: crate::updates::new_id(),
+        action: "enable".into(),
+        requested_by: user.username.clone(),
+        requested_at: crate::registry::unix_now(),
+    };
+    mail_setup::write_request(&data, &req)
+        .map_err(|err| ApiError::new(StatusCode::INTERNAL_SERVER_ERROR, err))?;
+    super::apps::audit(
+        &state,
+        &user.username,
+        "mail-setup",
+        "mail",
+        None,
+        None,
+        None,
+        Some("requested from the host"),
+    );
+    tracing::info!(by = %user.username, id = %req.id, "mail setup requested from the host");
+    Ok((StatusCode::ACCEPTED, Json(mail_setup::view(&state))))
+}
+
+/// `DELETE /api/mail/setup`: turn mail off. On a server with the host helper, the host stops the
+/// mail server in the background (and disconnects it); elsewhere this only forgets the
+/// connection. Either way the stored choice becomes "off".
+pub async fn delete_setup(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+) -> Result<(StatusCode, Json<artcraft_cloud_types::MailSetupStatus>), ApiError> {
+    use crate::mail_setup;
+    require_super(&user)
+        .map_err(|_| ApiError::new(StatusCode::FORBIDDEN, "only the super admin sets up mail"))?;
+    let data = state.config.data_dir.clone();
+    if mail_setup::busy(&data) {
+        return Err(ApiError::new(
+            StatusCode::CONFLICT,
+            "mail is already being set up or turned off",
+        ));
+    }
+    let connected = state.db.mail_config().map_err(ApiError::from)?.is_some();
+    let host = mail_setup::helper(&data) == "host";
+    if host && (connected || mail_setup::enabled(&state)) {
+        let req = mail_setup::MailRequest {
+            id: crate::updates::new_id(),
+            action: "disable".into(),
+            requested_by: user.username.clone(),
+            requested_at: crate::registry::unix_now(),
+        };
+        mail_setup::write_request(&data, &req)
+            .map_err(|err| ApiError::new(StatusCode::INTERNAL_SERVER_ERROR, err))?;
+        super::apps::audit(
+            &state,
+            &user.username,
+            "mail-off",
+            "mail",
+            None,
+            None,
+            None,
+            Some("requested from the host"),
+        );
+        tracing::info!(by = %user.username, id = %req.id, "turning mail off requested from the host");
+        return Ok((StatusCode::ACCEPTED, Json(mail_setup::view(&state))));
+    }
+    // No host helper (Docker Compose, Kubernetes, an older recipe), or mail is already off:
+    // forget the connection here.
+    mail_setup::turn_off(&state).map_err(ApiError::from)?;
+    super::apps::audit(
+        &state,
+        &user.username,
+        "mail-off",
+        "mail",
+        None,
+        None,
+        None,
+        Some("disconnected"),
+    );
+    Ok((StatusCode::OK, Json(mail_setup::view(&state))))
+}
+
+/// `GET /api/mail/setup/log`: the log excerpt of the last failed run, for "View details".
+pub async fn get_setup_log(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+) -> Result<Json<artcraft_cloud_types::MailSetupLog>, ApiError> {
+    require_super(&user)
+        .map_err(|_| ApiError::new(StatusCode::FORBIDDEN, "only the super admin sets up mail"))?;
+    Ok(Json(artcraft_cloud_types::MailSetupLog {
+        log: crate::mail_setup::log_details(&state.config.data_dir),
+    }))
 }
 
 /// `DELETE /api/mail/config`: forget the connection (mailboxes on the server stay).
@@ -244,7 +389,8 @@ pub async fn delete_config(
 ) -> Result<StatusCode, ApiError> {
     require_super(&user)
         .map_err(|_| ApiError::new(StatusCode::FORBIDDEN, "only the super admin sets up mail"))?;
-    state.db.clear_mail_config().map_err(ApiError::from)?;
+    // Also stores the choice "off", so the Mail page offers to add mail again.
+    crate::mail_setup::turn_off(&state).map_err(ApiError::from)?;
     Ok(StatusCode::NO_CONTENT)
 }
 

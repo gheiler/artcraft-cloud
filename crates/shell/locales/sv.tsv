@@ -698,6 +698,13 @@ New	Ny
 Open	Öppna
 No apps are installed yet.	Inga appar är installerade än.
 Open an app here. To start a new file, use + New on My files.	Öppna en app här. Använd ”+ Ny” under Mina filer för att skapa en ny fil.
+Add mail to this server	Lägg till e-post på den här servern
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Starta den valfria Stalwart-containern i mappen med compose.yaml, slutför sedan Stalwarts egen installation enligt docs/mail.md och anslut den nedan.
+On Kubernetes	På Kubernetes
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	När anslutningen är klar listar den här sidan varje domän med de DNS-poster som ska publiceras hos din DNS-leverantör (MX, SPF, DKIM och DMARC), precis som installationsguiden visar dem.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server installerad med artcraftCloud-receptet eller guiden på artcraftcloud.com
+Server started with Docker Compose	Server startad med Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Slå på chartets Stalwart (stalwart.enabled=true) eller peka mailUrl mot din egen Stalwart, och anslut den sedan nedan.
 Everyone has one role. The role decides what a person can manage besides their own files.	Varje person har en roll. Rollen avgör vad en person kan hantera utöver sina egna filer.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Allt en användare kan, plus Personer (lägga till personer, återställa lösenord, inaktivera konton, grupper) och Lagringar. Kan inte ändra administratörer eller superadministratören.
 Roles	Roller
@@ -709,3 +716,29 @@ Contact and feedback	Kontakt och feedback
 Report a bug	Rapportera ett fel
 Request a new app	Be om en ny app
 Suggest a change	Föreslå en ändring
+Add mail	Lägg till e-post
+Add mail to this server?	Lägga till e-post på den här servern?
+Mail could not be set up.	E-post kunde inte ställas in.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	E-post kräver din egen domän, och den här servern har ingen (ARTCRAFT_DOMAIN). Ange först en domän för servern; sedan kan du lägga till e-post här.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	E-post kräver din egen domän. Den här servern använder {domain}, som inte är en, så e-post kan inte läggas till här.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	E-post som skickas från en ny eller dynamisk IP hamnar ofta i skräpposten: använd en fast IP med omvänd DNS och se till att din leverantör tillåter port 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Ingen e-postserver är ansluten ännu. Du kan lägga till en när som helst. Läs först anteckningarna om skräppost i docs/mail.md: för att skicka krävs en fast IP med omvänd DNS och öppen port 25.
+Read more in docs/mail.md	Läs mer i docs/mail.md
+Set up mail	Ställ in e-post
+Setting up mail… This can take a few minutes. You can leave this page.	E-post ställs in… Det kan ta några minuter. Du kan lämna den här sidan.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	E-postservern startas och ställs in i bakgrunden, och e-postportarna (25, 465, 993) öppnas. Därefter får alla en brevlåda.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Den här serverns värdskript kommer från en äldre version och kan ännu inte ställa in e-post från den här sidan. docs/mail.md förklarar hur du lägger till e-post under tiden och hur du uppdaterar värdskripten så att den här knappen visas.
+Try again	Försök igen
+Mail could not be turned off.	Det gick inte att stänga av e-post.
+View details	Visa detaljer
+Mail log	E-postlogg
+The end of the log of the last try, with passwords and keys removed.	Slutet av loggen från senaste försöket, utan lösenord och nycklar.
+No details were saved for this error.	Inga detaljer sparades för det här felet.
+Turning off mail… This can take a minute. You can leave this page.	Stänger av e-post… Det kan ta en minut. Du kan lämna den här sidan.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	E-post är avstängt. Brevlådorna finns kvar på den här servern; ”Lägg till e-post” slår på det igen.
+Turn off mail	Stäng av e-post
+Turn off mail?	Stänga av e-post?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	E-postservern stoppas, artcraftCloud kopplas bort från den och e-postportarna (25, 465, 993) stängs. MailCraft och andra e-postappar kan inte använda brevlådorna förrän e-post slås på igen.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Ingen e-post raderas: brevlådorna och deras e-post finns kvar på den här servern. Du kan slå på e-post igen senare med ”Lägg till e-post”.
+Mail on this server	E-post på den här servern
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	En e-postserver är ansluten. Du kan stänga av e-post här; brevlådorna och deras e-post finns kvar på den här servern, och du kan slå på e-post igen senare.

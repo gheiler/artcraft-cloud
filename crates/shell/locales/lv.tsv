@@ -698,6 +698,13 @@ New	Jauns
 Open	Atvērt
 No apps are installed yet.	Vēl nav instalēta neviena lietotne.
 Open an app here. To start a new file, use + New on My files.	Atveriet lietotni šeit. Lai izveidotu jaunu failu, izmantojiet “+ Jauns” sadaļā Mani faili.
+Add mail to this server	Pievienot pastu šim serverim
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Mapē ar compose.yaml palaidiet neobligāto Stalwart konteineru, pēc tam pabeidziet Stalwart paša iestatīšanu, kā aprakstīts docs/mail.md, un savienojiet to zemāk.
+On Kubernetes	Kubernetes vidē
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Pēc savienošanas šī lapa uzskaita katru domēnu ar DNS ierakstiem, kas jāpublicē pie jūsu DNS pakalpojumu sniedzēja (MX, SPF, DKIM un DMARC), tāpat kā tos rāda izvietošanas vednis.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Serveris, kas iestatīts ar artcraftCloud recepti vai artcraftcloud.com vedni
+Server started with Docker Compose	Serveris, kas palaists ar Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Ieslēdziet chart Stalwart (stalwart.enabled=true) vai norādiet mailUrl uz savu Stalwart, pēc tam savienojiet to zemāk.
 Everyone has one role. The role decides what a person can manage besides their own files.	Katrai personai ir viena loma. Loma nosaka, ko persona var pārvaldīt papildus saviem failiem.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Viss, ko var lietotājs, kā arī Personas (personu pievienošana, paroļu atiestatīšana, kontu deaktivizēšana, grupas) un Krātuves. Nevar mainīt administratorus vai galveno administratoru.
 Roles	Lomas
@@ -709,3 +716,29 @@ Contact and feedback	Kontakti un atsauksmes
 Report a bug	Ziņot par kļūdu
 Request a new app	Pieprasīt jaunu lietotni
 Suggest a change	Ieteikt izmaiņas
+Add mail	Pievienot pastu
+Add mail to this server?	Pievienot pastu šim serverim?
+Mail could not be set up.	Pastu neizdevās iestatīt.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Pastam ir nepieciešams savs domēns, un šim serverim tāda nav (ARTCRAFT_DOMAIN). Vispirms iestatiet domēnu šim serverim; pēc tam šeit varat pievienot pastu.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Pastam ir nepieciešams savs domēns. Šis serveris izmanto {domain}, kas tāds nav, tāpēc šeit nevar pievienot pastu.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Pasts, kas nosūtīts no jaunas vai dinamiskas IP adreses, bieži nonāk mēstulēs: izmantojiet statisku IP ar reverso DNS un pārliecinieties, ka jūsu pakalpojumu sniedzējs atļauj 25. portu.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Pasta serveris vēl nav pievienots. To var pievienot jebkurā laikā. Pirms sākat, izlasiet piezīmes par mēstulēm failā docs/mail.md: sūtīšanai ir nepieciešama statiska IP ar reverso DNS un atvērts 25. ports.
+Read more in docs/mail.md	Vairāk: docs/mail.md
+Set up mail	Iestatīt pastu
+Setting up mail… This can take a few minutes. You can leave this page.	Pasts tiek iestatīts… Tas var ilgt dažas minūtes. Varat pamest šo lapu.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Pasta serveris tiek palaists un iestatīts fonā, un tiek atvērti pasta porti (25, 465, 993). Pēc tam katrs saņem pastkasti.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Šī servera resursdatora skripti ir no vecākas versijas un vēl nevar iestatīt pastu no šīs lapas. docs/mail.md paskaidro, kā pa to laiku pievienot pastu un kā atjaunināt resursdatora skriptus, lai parādītos šī poga.
+Try again	Mēģināt vēlreiz
+Mail could not be turned off.	Pastu neizdevās izslēgt.
+View details	Skatīt informāciju
+Mail log	Pasta žurnāls
+The end of the log of the last try, with passwords and keys removed.	Pēdējā mēģinājuma žurnāla beigas, bez parolēm un atslēgām.
+No details were saved for this error.	Par šo kļūdu netika saglabāta informācija.
+Turning off mail… This can take a minute. You can leave this page.	Pasts tiek izslēgts… Tas var aizņemt minūti. Varat pamest šo lapu.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Pasts ir izslēgts. Pastkastes paliek šajā serverī; “Pievienot pastu” to atkal ieslēdz.
+Turn off mail	Izslēgt pastu
+Turn off mail?	Izslēgt pastu?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Pasta serveris tiek apturēts, artcraftCloud tiek atvienots no tā, un pasta porti (25, 465, 993) tiek aizvērti. MailCraft un citas pasta lietotnes nevar izmantot pastkastes, kamēr pasts nav atkal ieslēgts.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Neviena vēstule netiek dzēsta: pastkastes un to vēstules paliek šajā serverī. Pastu vēlāk var atkal ieslēgt ar “Pievienot pastu”.
+Mail on this server	Pasts šajā serverī
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Ir pievienots pasta serveris. Pastu var izslēgt šeit; pastkastes un to vēstules paliek šajā serverī, un pastu vēlāk var atkal ieslēgt.

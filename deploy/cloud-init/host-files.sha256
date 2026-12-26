@@ -1,0 +1,9 @@
+0644 /opt/artcraft/compose.yaml
+0700 /opt/artcraft/install.sh
+0700 /opt/artcraft/update.sh
+0644 /etc/systemd/system/artcraft-update.path
+0644 /etc/systemd/system/artcraft-update.service
+0700 /opt/artcraft/mail-setup.sh
+0700 /opt/artcraft/mail-enable.sh
+0644 /etc/systemd/system/artcraft-mail.path
+0644 /etc/systemd/system/artcraft-mail.service

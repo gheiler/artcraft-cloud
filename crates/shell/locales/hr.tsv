@@ -698,6 +698,13 @@ New	Novo
 Open	Otvori
 No apps are installed yet.	Još nema instaliranih aplikacija.
 Open an app here. To start a new file, use + New on My files.	Ovdje otvorite aplikaciju. Za izradu nove datoteke upotrijebite „+ Novo” u Moje datoteke.
+Add mail to this server	Dodaj poštu ovom poslužitelju
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	U mapi s datotekom compose.yaml pokrenite neobavezni spremnik Stalwart, zatim dovršite vlastito postavljanje Stalwarta kako opisuje docs/mail.md i povežite ga ispod.
+On Kubernetes	Na Kubernetesu
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Nakon povezivanja ova stranica navodi svaku domenu s DNS zapisima koje treba objaviti kod vašeg DNS pružatelja (MX, SPF, DKIM i DMARC), kako ih prikazuje čarobnjak za postavljanje.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Poslužitelj postavljen receptom artcraftCloud ili čarobnjakom na artcraftcloud.com
+Server started with Docker Compose	Poslužitelj pokrenut s Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Uključite Stalwart u chartu (stalwart.enabled=true) ili usmjerite mailUrl na vlastiti Stalwart, zatim ga povežite ispod.
 Everyone has one role. The role decides what a person can manage besides their own files.	Svaka osoba ima jednu ulogu. Uloga određuje čime osoba može upravljati osim vlastitih datoteka.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Sve što može korisnik, uz to Osobe (dodavanje osoba, poništavanje lozinki, onemogućivanje računa, grupe) i Pohrane. Ne može mijenjati administratore ni glavnog administratora.
 Roles	Uloge
@@ -709,3 +716,29 @@ Contact and feedback	Kontakt i povratne informacije
 Report a bug	Prijavi grešku
 Request a new app	Zatraži novu aplikaciju
 Suggest a change	Predloži promjenu
+Add mail	Dodaj poštu
+Add mail to this server?	Dodati poštu na ovaj poslužitelj?
+Mail could not be set up.	Poštu nije bilo moguće postaviti.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Pošta zahtijeva vlastitu domenu, a ovaj poslužitelj je nema (ARTCRAFT_DOMAIN). Najprije postavite domenu za ovaj poslužitelj; zatim ovdje možete dodati poštu.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Pošta zahtijeva vlastitu domenu. Ovaj poslužitelj koristi {domain}, što nije domena, pa se pošta ovdje ne može dodati.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Pošta poslana s nove ili dinamičke IP adrese često završi u neželjenoj pošti: koristite statičku IP adresu s obrnutim DNS-om i provjerite dopušta li vaš davatelj port 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Još nije povezan nijedan poslužitelj pošte. Možete ga dodati bilo kada. Prije početka pročitajte napomene o neželjenoj pošti u docs/mail.md: za slanje je potrebna statička IP adresa s obrnutim DNS-om i otvoren port 25.
+Read more in docs/mail.md	Više u docs/mail.md
+Set up mail	Postavi poštu
+Setting up mail… This can take a few minutes. You can leave this page.	Pošta se postavlja… To može potrajati nekoliko minuta. Možete napustiti ovu stranicu.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Poslužitelj pošte pokreće se i postavlja u pozadini, a portovi pošte (25, 465, 993) se otvaraju. Zatim svaka osoba dobiva sandučić.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Skripte domaćina ovog poslužitelja potječu iz starijeg izdanja i još ne mogu postaviti poštu s ove stranice. docs/mail.md objašnjava kako u međuvremenu dodati poštu i kako ažurirati skripte domaćina kako bi se pojavio ovaj gumb.
+Try again	Pokušaj ponovno
+Mail could not be turned off.	Poštu nije bilo moguće isključiti.
+View details	Prikaži pojedinosti
+Mail log	Zapisnik pošte
+The end of the log of the last try, with passwords and keys removed.	Kraj zapisnika posljednjeg pokušaja, bez lozinki i ključeva.
+No details were saved for this error.	Za ovu pogrešku nisu spremljene pojedinosti.
+Turning off mail… This can take a minute. You can leave this page.	Pošta se isključuje… To može potrajati minutu. Možete napustiti ovu stranicu.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Pošta je isključena. Poštanski sandučići ostaju na ovom poslužitelju; „Dodaj poštu“ ponovno je uključuje.
+Turn off mail	Isključi poštu
+Turn off mail?	Isključiti poštu?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Poslužitelj pošte se zaustavlja, artcraftCloud se odspaja od njega, a priključci pošte (25, 465, 993) se zatvaraju. MailCraft i druge aplikacije za poštu ne mogu koristiti sandučiće dok se pošta ponovno ne uključi.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Nijedna pošta se ne briše: sandučići i njihove poruke ostaju na ovom poslužitelju. Poštu kasnije možete ponovno uključiti putem „Dodaj poštu“.
+Mail on this server	Pošta na ovom poslužitelju
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Poslužitelj pošte je povezan. Poštu možete isključiti ovdje; sandučići i njihove poruke ostaju na ovom poslužitelju, a poštu kasnije možete ponovno uključiti.

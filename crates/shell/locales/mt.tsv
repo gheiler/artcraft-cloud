@@ -698,6 +698,13 @@ New	Ġdid
 Open	Iftaħ
 No apps are installed yet.	Għad m’hemm l-ebda app installata.
 Open an app here. To start a new file, use + New on My files.	Iftaħ app hawnhekk. Biex toħloq fajl ġdid, uża “+ Ġdid” fil-Fajls tiegħi.
+Add mail to this server	Żid il-posta ma' dan is-server
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Fil-folder b'compose.yaml, startja l-container fakultattiv ta' Stalwart, imbagħad lesti l-konfigurazzjoni ta' Stalwart innifsu kif jiddeskrivi docs/mail.md u qabbad miegħu hawn taħt.
+On Kubernetes	Fuq Kubernetes
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Ladarba jkun ikkonnettjat, din il-paġna telenka kull dominju bir-rekords DNS li għandek tippubblika għand il-fornitur DNS tiegħek (MX, SPF, DKIM u DMARC), kif jurihom il-wizard tal-iskjerament.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server ikkonfigurat bir-riċetta ta' artcraftCloud jew bil-wizard ta' artcraftcloud.com
+Server started with Docker Compose	Server startjat b'Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Ixgħel l-Stalwart taċ-chart (stalwart.enabled=true) jew ipponta mailUrl lejn l-Stalwart tiegħek, imbagħad qabbad miegħu hawn taħt.
 Everyone has one role. The role decides what a person can manage besides their own files.	Kull persuna għandha rwol wieħed. Ir-rwol jiddeċiedi x'tista' timmaniġġja persuna minbarra l-fajls tagħha.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Dak kollu li jista' jagħmel utent, flimkien ma' Persuni (żieda ta' persuni, reset tal-passwords, diżattivazzjoni ta' kontijiet, gruppi) u Ħażniet. Ma jistax ibiddel lill-amministraturi jew lis-super amministratur.
 Roles	Rwoli
@@ -709,3 +716,29 @@ Contact and feedback	Kuntatt u feedback
 Report a bug	Irrapporta bug
 Request a new app	Itlob app ġdida
 Suggest a change	Issuġġerixxi bidla
+Add mail	Żid il-posta
+Add mail to this server?	Iżżid il-posta ma' dan is-server?
+Mail could not be set up.	Il-posta ma setgħetx tiġi kkonfigurata.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Il-posta teħtieġ id-dominju tiegħek stess, u dan is-server m'għandux (ARTCRAFT_DOMAIN). L-ewwel issettja dominju għal dan is-server; imbagħad tista' żżid il-posta hawn.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Il-posta teħtieġ id-dominju tiegħek stess. Dan is-server juża {domain}, li mhuwiex, għalhekk il-posta ma tistax tiżdied hawn.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Posta mibgħuta minn IP ġdid jew dinamiku ħafna drabi tispiċċa fl-ispam: uża IP statiku b'DNS invers u kun żgur li l-fornitur tiegħek jippermetti l-port 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Għadu m'hemm l-ebda server tal-posta konness. Tista' żżid wieħed fi kwalunkwe ħin. Qabel tibda, aqra n-noti dwar l-ispam f'docs/mail.md: biex tibgħat hemm bżonn IP statiku b'DNS invers u l-port 25 miftuħ.
+Read more in docs/mail.md	Aqra aktar f'docs/mail.md
+Set up mail	Ikkonfigura l-posta
+Setting up mail… This can take a few minutes. You can leave this page.	Il-posta qed tiġi kkonfigurata… Dan jista' jieħu ftit minuti. Tista' titlaq minn din il-paġna.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Is-server tal-posta jinbeda u jiġi kkonfigurat fl-isfond, u l-portijiet tal-posta (25, 465, 993) jinfetħu. Imbagħad kulħadd ikollu kaxxa tal-posta.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	L-iskripts tal-host ta' dan is-server huma minn verżjoni eqdem u għadhom ma jistgħux jikkonfiguraw il-posta minn din il-paġna. docs/mail.md jispjega kif iżżid il-posta sadanittant, u kif taġġorna l-iskripts tal-host biex jidher dan il-buttuna.
+Try again	Erġa' pprova
+Mail could not be turned off.	Il-posta ma setgħetx tintefa.
+View details	Ara d-dettalji
+Mail log	Reġistru tal-posta
+The end of the log of the last try, with passwords and keys removed.	It-tmiem tar-reġistru tal-aħħar tentattiv, mingħajr passwords u ċwievet.
+No details were saved for this error.	Ma ġewx salvati dettalji għal dan l-iżball.
+Turning off mail… This can take a minute. You can leave this page.	Il-posta qed tintefa… Dan jista’ jieħu minuta. Tista’ titlaq minn din il-paġna.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Il-posta hija mitfija. Il-kaxxi tal-posta jibqgħu fuq dan is-server; “Żid il-posta” terġa’ tixgħelha.
+Turn off mail	Itfi l-posta
+Turn off mail?	Titfi l-posta?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Is-server tal-posta jitwaqqaf, artcraftCloud jiġi skonnettjat minnu, u l-portijiet tal-posta (25, 465, 993) jingħalqu. MailCraft u apps oħra tal-posta ma jistgħux jużaw il-kaxxi tal-posta sakemm il-posta terġa’ tinxtegħel.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	L-ebda posta ma titħassar: il-kaxxi tal-posta u l-messaġġi tagħhom jibqgħu fuq dan is-server. Tista’ terġa’ tixgħel il-posta aktar tard b’“Żid il-posta”.
+Mail on this server	Posta fuq dan is-server
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Hemm server tal-posta konness. Tista’ titfi l-posta hawn; il-kaxxi tal-posta u l-messaġġi tagħhom jibqgħu fuq dan is-server, u tista’ terġa’ tixgħel il-posta aktar tard.

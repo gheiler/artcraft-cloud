@@ -698,6 +698,13 @@ New	Nieuw
 Open	Openen
 No apps are installed yet.	Er zijn nog geen apps geïnstalleerd.
 Open an app here. To start a new file, use + New on My files.	Open hier een app. Gebruik ‘+ Nieuw’ in Mijn bestanden om een nieuw bestand te maken.
+Add mail to this server	Mail aan deze server toevoegen
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Start in de map met compose.yaml de optionele Stalwart-container, rond daarna de eigen installatie van Stalwart af zoals beschreven in docs/mail.md en verbind hem hieronder.
+On Kubernetes	Op Kubernetes
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Na het verbinden toont deze pagina elk domein met de DNS-records die je bij je DNS-provider moet publiceren (MX, SPF, DKIM en DMARC), zoals de deploy-wizard ze toont.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server geïnstalleerd met het artcraftCloud-recept of de wizard van artcraftcloud.com
+Server started with Docker Compose	Server gestart met Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Zet de Stalwart van de chart aan (stalwart.enabled=true) of laat mailUrl naar je eigen Stalwart wijzen, en verbind hem daarna hieronder.
 Everyone has one role. The role decides what a person can manage besides their own files.	Iedereen heeft één rol. De rol bepaalt wat iemand naast zijn eigen bestanden kan beheren.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Alles wat een gebruiker kan, plus Personen (personen toevoegen, wachtwoorden resetten, accounts uitschakelen, groepen) en Opslag. Kan admins of de superadmin niet wijzigen.
 Roles	Rollen
@@ -709,3 +716,29 @@ Contact and feedback	Contact en feedback
 Report a bug	Een bug melden
 Request a new app	Een nieuwe app aanvragen
 Suggest a change	Een wijziging voorstellen
+Add mail	Mail toevoegen
+Add mail to this server?	Mail aan deze server toevoegen?
+Mail could not be set up.	Mail kon niet worden ingesteld.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Mail heeft uw eigen domein nodig, en deze server heeft er geen (ARTCRAFT_DOMAIN). Stel eerst een domein voor deze server in; daarna kunt u hier mail toevoegen.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Mail heeft uw eigen domein nodig. Deze server gebruikt {domain}, wat er geen is, dus mail kan hier niet worden toegevoegd.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Mail die vanaf een nieuw of dynamisch IP wordt verzonden, komt vaak in spam terecht: gebruik een vast IP met reverse-DNS en zorg dat uw provider poort 25 toestaat.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Er is nog geen mailserver verbonden. U kunt er op elk moment een toevoegen. Lees eerst de opmerkingen over spam in docs/mail.md: voor verzenden is een vast IP met reverse-DNS en een open poort 25 nodig.
+Read more in docs/mail.md	Meer in docs/mail.md
+Set up mail	Mail instellen
+Setting up mail… This can take a few minutes. You can leave this page.	Mail wordt ingesteld… Dit kan enkele minuten duren. U kunt deze pagina verlaten.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	De mailserver wordt op de achtergrond gestart en ingesteld, en de mailpoorten (25, 465, 993) worden geopend. Daarna krijgt iedereen een postvak.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	De hostscripts van deze server zijn van een oudere versie en kunnen mail nog niet vanaf deze pagina instellen. docs/mail.md legt uit hoe u intussen mail toevoegt en hoe u de hostscripts bijwerkt zodat deze knop verschijnt.
+Try again	Opnieuw proberen
+Mail could not be turned off.	Mail kon niet worden uitgeschakeld.
+View details	Details bekijken
+Mail log	Maillogboek
+The end of the log of the last try, with passwords and keys removed.	Het einde van het logboek van de laatste poging, zonder wachtwoorden en sleutels.
+No details were saved for this error.	Voor deze fout zijn geen details opgeslagen.
+Turning off mail… This can take a minute. You can leave this page.	Mail wordt uitgeschakeld… Dit kan een minuut duren. U kunt deze pagina verlaten.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Mail is uitgeschakeld. De postvakken blijven op deze server; ‘Mail toevoegen’ schakelt het weer in.
+Turn off mail	Mail uitschakelen
+Turn off mail?	Mail uitschakelen?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	De mailserver wordt gestopt, artcraftCloud wordt ervan losgekoppeld en de mailpoorten (25, 465, 993) worden gesloten. MailCraft en andere mailapps kunnen de postvakken pas weer gebruiken als mail weer is ingeschakeld.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Er wordt geen mail verwijderd: de postvakken en hun mail blijven op deze server. U kunt mail later weer inschakelen met ‘Mail toevoegen’.
+Mail on this server	Mail op deze server
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Er is een mailserver verbonden. U kunt mail hier uitschakelen; de postvakken en hun mail blijven op deze server, en u kunt mail later weer inschakelen.

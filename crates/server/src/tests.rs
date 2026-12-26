@@ -5019,3 +5019,482 @@ async fn updates_page_backs_up_updates_everything_and_rolls_back() {
     assert!(v.last.as_ref().unwrap().rolled_back);
     assert_eq!(v.server.pending, None, "no new request for the host");
 }
+
+#[tokio::test]
+async fn add_mail_from_the_mail_page_asks_the_host_and_keeps_the_choice_in_the_database() {
+    use artcraft_cloud_types::MailSetupStatus;
+    let env = Env::boot_with(|config| {
+        config.public_url = Some("https://cloud.example.eu".into());
+    })
+    .await;
+    let data = env.state.config.data_dir.clone();
+    let get = |uri: &str| Request::builder().uri(uri).body(Body::empty()).unwrap();
+    let post = |uri: &str| {
+        Request::builder()
+            .method("POST")
+            .uri(uri)
+            .body(Body::from("{}"))
+            .unwrap()
+    };
+    let as_user = |mut req: Request<Body>, cookie: &str| {
+        req.headers_mut()
+            .insert(header::COOKIE, cookie.parse().unwrap());
+        req
+    };
+    let status = |body: &[u8]| -> MailSetupStatus { json(body) };
+
+    // Only the super admin: an admin and a user are refused, and nothing is written.
+    for (name, role) in [("boss", "admin"), ("jonas", "user")] {
+        let (code, _, _) = env
+            .call(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/users")
+                    .body(Body::from(format!(
+                        r#"{{"username":"{name}","password":"{name}-password-1","role":"{role}"}}"#
+                    )))
+                    .unwrap(),
+            )
+            .await;
+        assert_eq!(code, StatusCode::CREATED, "{name}");
+        let cookie = env.login(name, &format!("{name}-password-1")).await;
+        assert_eq!(
+            env.call(as_user(get("/api/mail/setup"), &cookie)).await.0,
+            StatusCode::FORBIDDEN,
+            "{name} reads"
+        );
+        assert_eq!(
+            env.call(as_user(post("/api/mail/setup"), &cookie)).await.0,
+            StatusCode::FORBIDDEN,
+            "{name} starts"
+        );
+    }
+    assert!(!data.join("mail/request.json").exists());
+
+    // A plain install has no host helper: the page shows the manual steps.
+    let (code, _, body) = env.call(get("/api/mail/setup")).await;
+    assert_eq!(code, StatusCode::OK);
+    let s = status(&body);
+    assert_eq!(
+        (
+            s.helper.as_str(),
+            s.domain.as_str(),
+            s.domain_ok,
+            s.enabled,
+            s.state.as_str()
+        ),
+        ("manual", "cloud.example.eu", true, false, "idle")
+    );
+    // The choice was seeded in the database and stays there.
+    assert_eq!(
+        env.state
+            .db
+            .server_setting(crate::mail_setup::ENABLED_KEY)
+            .unwrap(),
+        Some("0".into())
+    );
+    assert_eq!(
+        env.call(post("/api/mail/setup")).await.0,
+        StatusCode::CONFLICT,
+        "no host helper"
+    );
+
+    // Set up with the recipe, but with host scripts from before the mail helper.
+    std::fs::create_dir_all(data.join("updates")).unwrap();
+    std::fs::write(
+        data.join("updates/updater.json"),
+        r#"{"kind":"compose","version":1}"#,
+    )
+    .unwrap();
+    let (_, _, body) = env.call(get("/api/mail/setup")).await;
+    assert_eq!(status(&body).helper, "outdated");
+    assert_eq!(
+        env.call(post("/api/mail/setup")).await.0,
+        StatusCode::CONFLICT
+    );
+
+    // Once the host helper is announced, the button works.
+    std::fs::create_dir_all(data.join("mail")).unwrap();
+    std::fs::write(
+        data.join("mail/helper.json"),
+        r#"{"kind":"compose","mail":true}"#,
+    )
+    .unwrap();
+    let (_, _, body) = env.call(get("/api/mail/setup")).await;
+    assert_eq!(status(&body).helper, "host");
+    let (code, _, body) = env.call(post("/api/mail/setup")).await;
+    assert_eq!(
+        code,
+        StatusCode::ACCEPTED,
+        "{}",
+        String::from_utf8_lossy(&body)
+    );
+    let s = status(&body);
+    assert!(s.enabled);
+    assert_eq!(s.state, "queued");
+    assert_eq!(
+        env.state
+            .db
+            .server_setting(crate::mail_setup::ENABLED_KEY)
+            .unwrap(),
+        Some("1".into())
+    );
+    let req: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(data.join("mail/request.json")).unwrap()).unwrap();
+    let id = req["id"].as_str().unwrap().to_string();
+    assert_eq!(req["action"], "enable");
+    assert_eq!(req["requested_by"], "admin");
+    // A second press while it waits changes nothing.
+    assert_eq!(
+        env.call(post("/api/mail/setup")).await.0,
+        StatusCode::CONFLICT
+    );
+
+    // The host picks it up and reports progress, then a failure.
+    std::fs::rename(
+        data.join("mail/request.json"),
+        data.join("mail/request.processing.json"),
+    )
+    .unwrap();
+    let now = crate::registry::unix_now();
+    std::fs::write(
+        data.join("mail/status.json"),
+        format!(
+            r#"{{"id":"{id}","state":"running","message":"Starting the mail server","at":{now}}}"#
+        ),
+    )
+    .unwrap();
+    let (_, _, body) = env.call(get("/api/mail/setup")).await;
+    let s = status(&body);
+    assert_eq!(
+        (s.state.as_str(), s.message.as_str()),
+        ("running", "Starting the mail server")
+    );
+    std::fs::write(
+        data.join("mail/status.json"),
+        format!(r#"{{"id":"{id}","state":"failed","message":"Could not start the mail server.","at":{now}}}"#),
+    )
+    .unwrap();
+    std::fs::remove_file(data.join("mail/request.processing.json")).unwrap();
+    let (_, _, body) = env.call(get("/api/mail/setup")).await;
+    let s = status(&body);
+    assert_eq!(
+        (s.state.as_str(), s.message.as_str()),
+        ("failed", "Could not start the mail server.")
+    );
+
+    // Try again writes a new request and clears the old status.
+    let (code, _, body) = env.call(post("/api/mail/setup")).await;
+    assert_eq!(code, StatusCode::ACCEPTED);
+    assert_eq!(status(&body).state, "queued");
+    assert!(!data.join("mail/status.json").exists());
+    let req2: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(data.join("mail/request.json")).unwrap()).unwrap();
+    assert_ne!(req2["id"].as_str().unwrap(), id);
+
+    // Once a mail server is connected there is nothing to add.
+    env.state
+        .db
+        .set_mail_config(&crate::db::MailConfigRow {
+            base_url: "http://stalwart:8080".into(),
+            auth: "bearer".into(),
+            username: String::new(),
+            secret: None,
+            public_host: String::new(),
+        })
+        .unwrap();
+    std::fs::remove_file(data.join("mail/request.json")).unwrap();
+    assert_eq!(
+        env.call(post("/api/mail/setup")).await.0,
+        StatusCode::CONFLICT
+    );
+    let (_, _, body) = env.call(get("/api/mail/setup")).await;
+    assert!(status(&body).connected);
+}
+
+#[tokio::test]
+async fn add_mail_needs_an_own_domain_and_the_environment_seeds_the_choice() {
+    use artcraft_cloud_types::MailSetupStatus;
+    let env = Env::boot_with(|config| {
+        config.public_url = Some("https://203-0-113-10.sslip.io".into());
+        config.mail_enabled_env = true;
+    })
+    .await;
+    let data = env.state.config.data_dir.clone();
+    std::fs::create_dir_all(data.join("mail")).unwrap();
+    std::fs::write(
+        data.join("mail/helper.json"),
+        r#"{"kind":"compose","mail":true}"#,
+    )
+    .unwrap();
+    let (code, _, body) = env
+        .call(
+            Request::builder()
+                .uri("/api/mail/setup")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(code, StatusCode::OK);
+    let s: MailSetupStatus = json(&body);
+    assert_eq!(
+        (s.helper.as_str(), s.domain_ok, s.enabled),
+        ("host", false, true)
+    );
+    let (code, _, body) = env
+        .call(
+            Request::builder()
+                .method("POST")
+                .uri("/api/mail/setup")
+                .body(Body::from("{}"))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(code, StatusCode::CONFLICT);
+    assert!(String::from_utf8_lossy(&body).contains("own domain"));
+    assert!(!data.join("mail/request.json").exists());
+}
+
+#[tokio::test]
+async fn turn_off_mail_asks_the_host_and_disconnecting_stores_the_choice_off() {
+    use artcraft_cloud_types::{MailSetupLog, MailSetupStatus};
+    let env = Env::boot_with(|config| {
+        config.public_url = Some("https://cloud.example.eu".into());
+    })
+    .await;
+    let data = env.state.config.data_dir.clone();
+    let req = |method: &str, uri: &str| {
+        Request::builder()
+            .method(method)
+            .uri(uri)
+            .body(Body::from("{}"))
+            .unwrap()
+    };
+    let as_user = |mut req: Request<Body>, cookie: &str| {
+        req.headers_mut()
+            .insert(header::COOKIE, cookie.parse().unwrap());
+        req
+    };
+    let status = |body: &[u8]| -> MailSetupStatus { json(body) };
+    let stored = || {
+        env.state
+            .db
+            .server_setting(crate::mail_setup::ENABLED_KEY)
+            .unwrap()
+    };
+    let connect = || {
+        env.state
+            .db
+            .set_mail_config(&crate::db::MailConfigRow {
+                base_url: "http://stalwart:8080".into(),
+                auth: "bearer".into(),
+                username: String::new(),
+                secret: None,
+                public_host: String::new(),
+            })
+            .unwrap();
+    };
+    std::fs::create_dir_all(data.join("mail")).unwrap();
+    std::fs::write(
+        data.join("mail/helper.json"),
+        r#"{"kind":"compose","mail":true}"#,
+    )
+    .unwrap();
+
+    // Only the super admin may turn mail off or read the log.
+    std::fs::write(data.join("mail/setup.log"), "== log\n").unwrap();
+    for (name, role) in [("boss", "admin"), ("jonas", "user")] {
+        env.call(
+            Request::builder()
+                .method("POST")
+                .uri("/api/users")
+                .body(Body::from(format!(
+                    r#"{{"username":"{name}","password":"{name}-password-1","role":"{role}"}}"#
+                )))
+                .unwrap(),
+        )
+        .await;
+        let cookie = env.login(name, &format!("{name}-password-1")).await;
+        assert_eq!(
+            env.call(as_user(req("DELETE", "/api/mail/setup"), &cookie))
+                .await
+                .0,
+            StatusCode::FORBIDDEN,
+            "{name} turns off"
+        );
+        assert_eq!(
+            env.call(as_user(req("GET", "/api/mail/setup/log"), &cookie))
+                .await
+                .0,
+            StatusCode::FORBIDDEN,
+            "{name} reads the log"
+        );
+    }
+    assert!(!data.join("mail/request.json").exists());
+    let (code, _, body) = env.call(req("GET", "/api/mail/setup/log")).await;
+    assert_eq!(code, StatusCode::OK);
+    let log: MailSetupLog = json(&body);
+    assert_eq!(log.log, "== log\n");
+
+    // Mail connected on a recipe server: turning it off asks the host and keeps the connection
+    // until the host has stopped the mail server.
+    connect();
+    env.state
+        .db
+        .set_server_setting(crate::mail_setup::ENABLED_KEY, "1")
+        .unwrap();
+    let (_, _, body) = env.call(req("GET", "/api/mail/setup")).await;
+    let s = status(&body);
+    assert!(s.connected && s.enabled && s.details);
+    let (code, _, body) = env.call(req("DELETE", "/api/mail/setup")).await;
+    assert_eq!(
+        code,
+        StatusCode::ACCEPTED,
+        "{}",
+        String::from_utf8_lossy(&body)
+    );
+    let s = status(&body);
+    assert_eq!((s.state.as_str(), s.action.as_str()), ("queued", "disable"));
+    assert!(s.connected, "the host disconnects it");
+    // A new request clears the old log excerpt.
+    assert!(!s.details && !data.join("mail/setup.log").exists());
+    let request: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(data.join("mail/request.json")).unwrap()).unwrap();
+    assert_eq!(request["action"], "disable");
+    let id = request["id"].as_str().unwrap().to_string();
+    // Nothing else starts meanwhile.
+    assert_eq!(
+        env.call(req("DELETE", "/api/mail/setup")).await.0,
+        StatusCode::CONFLICT
+    );
+    assert_eq!(
+        env.call(req("POST", "/api/mail/setup")).await.0,
+        StatusCode::CONFLICT
+    );
+
+    // The host fails: the page shows the failure as a turn-off, with details.
+    std::fs::rename(
+        data.join("mail/request.json"),
+        data.join("mail/request.processing.json"),
+    )
+    .unwrap();
+    let now = crate::registry::unix_now();
+    std::fs::write(
+        data.join("mail/status.json"),
+        format!(r#"{{"id":"{id}","state":"failed","message":"Could not stop the mail server. Try again.","action":"disable","at":{now}}}"#),
+    )
+    .unwrap();
+    std::fs::remove_file(data.join("mail/request.processing.json")).unwrap();
+    std::fs::write(data.join("mail/setup.log"), "docker: cannot stop\n").unwrap();
+    let (_, _, body) = env.call(req("GET", "/api/mail/setup")).await;
+    let s = status(&body);
+    assert_eq!(
+        (s.state.as_str(), s.action.as_str(), s.details),
+        ("failed", "disable", true)
+    );
+
+    // Try again, and the host finishes: disconnected, choice off.
+    assert_eq!(
+        env.call(req("DELETE", "/api/mail/setup")).await.0,
+        StatusCode::ACCEPTED
+    );
+    let request: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(data.join("mail/request.json")).unwrap()).unwrap();
+    let id = request["id"].as_str().unwrap().to_string();
+    std::fs::remove_file(data.join("mail/request.json")).unwrap();
+    std::fs::write(
+        data.join("mail/status.json"),
+        format!(r#"{{"id":"{id}","state":"done","message":"Mail is turned off.","action":"disable","at":{now}}}"#),
+    )
+    .unwrap();
+    // What `artcraft-cloud mail disconnect` does on the host's behalf.
+    crate::mail_disconnect(&env.state).unwrap();
+    let (_, _, body) = env.call(req("GET", "/api/mail/setup")).await;
+    let s = status(&body);
+    assert_eq!(
+        (s.connected, s.enabled, s.state.as_str(), s.action.as_str()),
+        (false, false, "done", "disable")
+    );
+    assert_eq!(stored(), Some("0".into()));
+
+    // Turning it on again works.
+    let (code, _, body) = env.call(req("POST", "/api/mail/setup")).await;
+    assert_eq!(code, StatusCode::ACCEPTED);
+    assert_eq!(status(&body).action, "enable");
+    assert_eq!(stored(), Some("1".into()));
+    std::fs::remove_file(data.join("mail/request.json")).unwrap();
+
+    // Disconnect on the Mail page stores the choice off too, and connecting again stores on.
+    connect();
+    let (code, _, _) = env.call(req("DELETE", "/api/mail/config")).await;
+    assert_eq!(code, StatusCode::NO_CONTENT);
+    assert_eq!(stored(), Some("0".into()));
+    assert!(env.state.db.mail_config().unwrap().is_none());
+    let (code, _, _) = env
+        .call(
+            Request::builder()
+                .method("PUT")
+                .uri("/api/mail/config")
+                .body(Body::from(
+                    r#"{"base_url":"http://stalwart:8080","auth":"bearer","secret":"k"}"#,
+                ))
+                .unwrap(),
+        )
+        .await;
+    assert_eq!(code, StatusCode::OK);
+    assert_eq!(stored(), Some("1".into()));
+}
+
+#[tokio::test]
+async fn turn_off_mail_without_a_host_helper_disconnects_here_and_the_log_is_capped() {
+    use artcraft_cloud_types::MailSetupStatus;
+    let env = Env::boot_with(|config| {
+        config.public_url = Some("https://cloud.example.eu".into());
+        config.mail_enabled_env = true;
+    })
+    .await;
+    let data = env.state.config.data_dir.clone();
+    env.state
+        .db
+        .set_mail_config(&crate::db::MailConfigRow {
+            base_url: "http://stalwart:8080".into(),
+            auth: "bearer".into(),
+            username: String::new(),
+            secret: None,
+            public_host: String::new(),
+        })
+        .unwrap();
+    let del = || {
+        Request::builder()
+            .method("DELETE")
+            .uri("/api/mail/setup")
+            .body(Body::from("{}"))
+            .unwrap()
+    };
+    let (code, _, body) = env.call(del()).await;
+    assert_eq!(code, StatusCode::OK);
+    let s: MailSetupStatus = json(&body);
+    assert_eq!(
+        (s.helper.as_str(), s.connected, s.enabled),
+        ("manual", false, false)
+    );
+    assert!(!data.join("mail/request.json").exists());
+    // The environment still says ARTCRAFT_MAIL=1, but the stored choice stays off.
+    let (_, _, body) = env
+        .call(
+            Request::builder()
+                .uri("/api/mail/setup")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+    assert!(!json::<MailSetupStatus>(&body).enabled);
+
+    // A long log excerpt is cut to its last 64 KiB.
+    std::fs::create_dir_all(data.join("mail")).unwrap();
+    let mut long = "x".repeat(100 * 1024);
+    long.push_str("\nlast line\n");
+    std::fs::write(data.join("mail/setup.log"), &long).unwrap();
+    let log = crate::mail_setup::log_details(&data);
+    assert!(log.len() <= 64 * 1024 && log.ends_with("last line\n"));
+}

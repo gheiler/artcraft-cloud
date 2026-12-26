@@ -698,6 +698,13 @@ New	Új
 Open	Megnyitás
 No apps are installed yet.	Még nincs telepített alkalmazás.
 Open an app here. To start a new file, use + New on My files.	Itt megnyithat egy alkalmazást. Új fájl létrehozásához használja a „+ Új” gombot a Saját fájlok oldalon.
+Add mail to this server	Levél hozzáadása ehhez a kiszolgálóhoz
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	A compose.yaml fájlt tartalmazó mappában indítsa el a választható Stalwart-konténert, majd fejezze be a Stalwart saját beállítását a docs/mail.md leírása szerint, és csatlakoztassa alább.
+On Kubernetes	Kubernetes esetén
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	A csatlakoztatás után ez az oldal felsorolja az egyes domaineket a DNS-szolgáltatójánál közzéteendő DNS-rekordokkal (MX, SPF, DKIM és DMARC), ahogyan a telepítési varázsló mutatja őket.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Az artcraftCloud recepttel vagy az artcraftcloud.com varázslójával beállított kiszolgáló
+Server started with Docker Compose	Docker Compose-zal indított kiszolgáló
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Kapcsolja be a chart Stalwartját (stalwart.enabled=true), vagy irányítsa a mailUrl értékét a saját Stalwartjára, majd csatlakoztassa alább.
 Everyone has one role. The role decides what a person can manage besides their own files.	Minden személynek egy szerepe van. A szerep határozza meg, hogy a személy a saját fájljain kívül mit kezelhet.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Minden, amit egy felhasználó megtehet, továbbá Személyek (személyek hozzáadása, jelszavak visszaállítása, fiókok letiltása, csoportok) és Tárhelyek. Nem módosíthatja az adminisztrátorokat és a főadminisztrátort.
 Roles	Szerepek
@@ -709,3 +716,29 @@ Contact and feedback	Kapcsolat és visszajelzés
 Report a bug	Hiba jelentése
 Request a new app	Új alkalmazás kérése
 Suggest a change	Módosítás javaslása
+Add mail	Levelezés hozzáadása
+Add mail to this server?	Hozzáadja a levelezést ehhez a kiszolgálóhoz?
+Mail could not be set up.	A levelezést nem sikerült beállítani.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	A levelezéshez saját domain szükséges, és ennek a kiszolgálónak nincs ilyen (ARTCRAFT_DOMAIN). Először állítson be domaint a kiszolgálóhoz; utána itt hozzáadhatja a levelezést.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	A levelezéshez saját domain szükséges. Ez a kiszolgáló a(z) {domain} címet használja, ami nem ilyen, ezért itt nem adható hozzá levelezés.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Az új vagy dinamikus IP-címről küldött levelek gyakran a levélszemétbe kerülnek: használjon statikus IP-t fordított DNS-sel, és győződjön meg róla, hogy a szolgáltatója engedélyezi a 25-ös portot.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Még nincs levelezőkiszolgáló csatlakoztatva. Bármikor hozzáadhat egyet. Mielőtt elkezdi, olvassa el a levélszemétről szóló megjegyzéseket a docs/mail.md fájlban: a küldéshez statikus IP fordított DNS-sel és nyitott 25-ös port szükséges.
+Read more in docs/mail.md	További információ: docs/mail.md
+Set up mail	Levelezés beállítása
+Setting up mail… This can take a few minutes. You can leave this page.	A levelezés beállítása folyamatban… Ez eltarthat néhány percig. Elhagyhatja ezt az oldalt.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	A levelezőkiszolgáló a háttérben elindul és beállításra kerül, és megnyílnak a levelezési portok (25, 465, 993). Ezután mindenki kap egy postafiókot.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Ennek a kiszolgálónak a gazdagépszkriptjei régebbi kiadásból származnak, és erről az oldalról még nem tudják beállítani a levelezést. A docs/mail.md elmagyarázza, hogyan adhat hozzá addig levelezést, és hogyan frissítheti a gazdagépszkripteket, hogy ez a gomb megjelenjen.
+Try again	Próbálja újra
+Mail could not be turned off.	A levelezést nem sikerült kikapcsolni.
+View details	Részletek megtekintése
+Mail log	Levelezési napló
+The end of the log of the last try, with passwords and keys removed.	Az utolsó próbálkozás naplójának vége, jelszavak és kulcsok nélkül.
+No details were saved for this error.	Ehhez a hibához nem lettek részletek mentve.
+Turning off mail… This can take a minute. You can leave this page.	Levelezés kikapcsolása… Ez eltarthat egy percig. Elhagyhatja ezt az oldalt.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	A levelezés ki van kapcsolva. A postafiókok a kiszolgálón maradnak; a „Levelezés hozzáadása” újra bekapcsolja.
+Turn off mail	Levelezés kikapcsolása
+Turn off mail?	Kikapcsolja a levelezést?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	A levelezőkiszolgáló leáll, az artcraftCloud leválik róla, és a levelezési portok (25, 465, 993) bezárulnak. A MailCraft és más levelezőprogramok nem használhatják a postafiókokat, amíg a levelezés újra be nincs kapcsolva.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Semmilyen levél nem törlődik: a postafiókok és leveleik a kiszolgálón maradnak. A levelezést később a „Levelezés hozzáadása” gombbal újra bekapcsolhatja.
+Mail on this server	Levelezés ezen a kiszolgálón
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Egy levelezőkiszolgáló csatlakozik. Itt kikapcsolhatja a levelezést; a postafiókok és leveleik a kiszolgálón maradnak, és a levelezést később újra bekapcsolhatja.

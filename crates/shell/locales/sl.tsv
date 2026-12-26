@@ -698,6 +698,13 @@ New	Novo
 Open	Odpri
 No apps are installed yet.	Nobena aplikacija še ni nameščena.
 Open an app here. To start a new file, use + New on My files.	Tukaj odprite aplikacijo. Za ustvarjanje nove datoteke uporabite »+ Novo« v Moje datoteke.
+Add mail to this server	Dodaj pošto temu strežniku
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	V mapi z datoteko compose.yaml zaženite izbirni vsebnik Stalwart, nato dokončajte lastno nastavitev Stalwarta, kot opisuje docs/mail.md, in ga povežite spodaj.
+On Kubernetes	V Kubernetesu
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Ko je povezan, ta stran navede vsako domeno z zapisi DNS, ki jih je treba objaviti pri vašem ponudniku DNS (MX, SPF, DKIM in DMARC), tako kot jih prikaže čarovnik za namestitev.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Strežnik, nastavljen z receptom artcraftCloud ali čarovnikom na artcraftcloud.com
+Server started with Docker Compose	Strežnik, zagnan z Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Vklopite Stalwart v chartu (stalwart.enabled=true) ali usmerite mailUrl na svoj Stalwart, nato ga povežite spodaj.
 Everyone has one role. The role decides what a person can manage besides their own files.	Vsaka oseba ima eno vlogo. Vloga določa, kaj lahko oseba upravlja poleg svojih datotek.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Vse, kar lahko uporabnik, poleg tega Osebe (dodajanje oseb, ponastavitev gesel, onemogočanje računov, skupine) in Shrambe. Ne more spreminjati skrbnikov ali glavnega skrbnika.
 Roles	Vloge
@@ -709,3 +716,29 @@ Contact and feedback	Stik in povratne informacije
 Report a bug	Prijavi napako
 Request a new app	Zaprosi za novo aplikacijo
 Suggest a change	Predlagaj spremembo
+Add mail	Dodaj pošto
+Add mail to this server?	Dodam pošto temu strežniku?
+Mail could not be set up.	Pošte ni bilo mogoče nastaviti.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Pošta potrebuje lastno domeno, ta strežnik pa je nima (ARTCRAFT_DOMAIN). Najprej nastavite domeno za ta strežnik; nato lahko tukaj dodate pošto.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Pošta potrebuje lastno domeno. Ta strežnik uporablja {domain}, kar ni domena, zato pošte tukaj ni mogoče dodati.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Pošta, poslana z novega ali dinamičnega naslova IP, pogosto pristane med vsiljeno pošto: uporabite statični IP z obratnim DNS in preverite, ali vaš ponudnik dovoljuje vrata 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Poštni strežnik še ni povezan. Dodate ga lahko kadar koli. Pred začetkom preberite opombe o vsiljeni pošti v docs/mail.md: za pošiljanje potrebujete statični IP z obratnim DNS in odprta vrata 25.
+Read more in docs/mail.md	Več v docs/mail.md
+Set up mail	Nastavi pošto
+Setting up mail… This can take a few minutes. You can leave this page.	Pošta se nastavlja… To lahko traja nekaj minut. To stran lahko zapustite.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Poštni strežnik se zažene in nastavi v ozadju, poštna vrata (25, 465, 993) pa se odprejo. Nato vsak dobi nabiralnik.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Gostiteljski skripti tega strežnika so iz starejše izdaje in pošte s te strani še ne morejo nastaviti. docs/mail.md pojasnjuje, kako medtem dodate pošto in kako posodobite gostiteljske skripte, da se prikaže ta gumb.
+Try again	Poskusi znova
+Mail could not be turned off.	Pošte ni bilo mogoče izklopiti.
+View details	Prikaži podrobnosti
+Mail log	Dnevnik pošte
+The end of the log of the last try, with passwords and keys removed.	Konec dnevnika zadnjega poskusa, brez gesel in ključev.
+No details were saved for this error.	Za to napako ni shranjenih podrobnosti.
+Turning off mail… This can take a minute. You can leave this page.	Pošta se izklaplja… To lahko traja minuto. To stran lahko zapustite.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Pošta je izklopljena. Nabiralniki ostanejo na tem strežniku; »Dodaj pošto« jo znova vklopi.
+Turn off mail	Izklopi pošto
+Turn off mail?	Izklopim pošto?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Poštni strežnik se ustavi, artcraftCloud se odklopi od njega in poštna vrata (25, 465, 993) se zaprejo. MailCraft in drugi poštni programi nabiralnikov ne morejo uporabljati, dokler pošta ni znova vklopljena.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Nobena pošta se ne izbriše: nabiralniki in njihova sporočila ostanejo na tem strežniku. Pošto lahko pozneje znova vklopite z »Dodaj pošto«.
+Mail on this server	Pošta na tem strežniku
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Poštni strežnik je povezan. Pošto lahko izklopite tukaj; nabiralniki in njihova sporočila ostanejo na tem strežniku, pošto pa lahko pozneje znova vklopite.

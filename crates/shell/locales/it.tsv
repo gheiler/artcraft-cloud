@@ -698,6 +698,13 @@ New	Nuovo
 Open	Apri
 No apps are installed yet.	Non è ancora installata alcuna app.
 Open an app here. To start a new file, use + New on My files.	Apri un’app qui. Per creare un nuovo file, usa “+ Nuovo” in I miei file.
+Add mail to this server	Aggiungi la posta a questo server
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Nella cartella con compose.yaml, avvia il container Stalwart facoltativo, poi completa la configurazione di Stalwart come descritto in docs/mail.md e collegalo qui sotto.
+On Kubernetes	Su Kubernetes
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Una volta collegato, questa pagina elenca ogni dominio con i record DNS da pubblicare presso il tuo provider DNS (MX, SPF, DKIM e DMARC), come li mostra la procedura guidata di deploy.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server configurato con la ricetta artcraftCloud o con la procedura guidata di artcraftcloud.com
+Server started with Docker Compose	Server avviato con Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Attiva lo Stalwart del chart (stalwart.enabled=true) oppure punta mailUrl al tuo Stalwart, poi collegalo qui sotto.
 Everyone has one role. The role decides what a person can manage besides their own files.	Ogni persona ha un ruolo. Il ruolo decide cosa può gestire una persona oltre ai propri file.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Tutto ciò che può fare un utente, più Persone (aggiungere persone, reimpostare password, disattivare account, gruppi) e Archivi. Non può modificare gli admin né il super admin.
 Roles	Ruoli
@@ -709,3 +716,29 @@ Contact and feedback	Contatti e feedback
 Report a bug	Segnala un bug
 Request a new app	Richiedi una nuova app
 Suggest a change	Proponi una modifica
+Add mail	Aggiungi posta
+Add mail to this server?	Aggiungere la posta a questo server?
+Mail could not be set up.	Non è stato possibile configurare la posta.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	La posta richiede un dominio proprio, e questo server non ne ha uno (ARTCRAFT_DOMAIN). Imposta prima un dominio per questo server; poi potrai aggiungere la posta qui.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	La posta richiede un dominio proprio. Questo server usa {domain}, che non lo è, quindi la posta non può essere aggiunta qui.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	La posta inviata da un IP nuovo o dinamico finisce spesso nello spam: usa un IP statico con DNS inverso e verifica che il tuo provider consenta la porta 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Nessun server di posta è ancora collegato. Puoi aggiungerne uno in qualsiasi momento. Prima di iniziare, leggi le note sullo spam in docs/mail.md: per inviare servono un IP statico con DNS inverso e la porta 25 aperta.
+Read more in docs/mail.md	Maggiori informazioni in docs/mail.md
+Set up mail	Configura la posta
+Setting up mail… This can take a few minutes. You can leave this page.	Configurazione della posta… Può richiedere alcuni minuti. Puoi lasciare questa pagina.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Il server di posta viene avviato e configurato in background e le porte della posta (25, 465, 993) vengono aperte. Poi ogni persona riceve una casella.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Gli script host di questo server provengono da una versione precedente e non possono ancora configurare la posta da questa pagina. docs/mail.md spiega come aggiungere la posta nel frattempo e come aggiornare gli script host perché compaia questo pulsante.
+Try again	Riprova
+Mail could not be turned off.	Non è stato possibile disattivare la posta.
+View details	Mostra dettagli
+Mail log	Registro della posta
+The end of the log of the last try, with passwords and keys removed.	La parte finale del registro dell’ultimo tentativo, senza password e chiavi.
+No details were saved for this error.	Per questo errore non sono stati salvati dettagli.
+Turning off mail… This can take a minute. You can leave this page.	Disattivazione della posta… Può richiedere un minuto. Puoi lasciare questa pagina.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	La posta è disattivata. Le caselle restano su questo server; «Aggiungi posta» la riattiva.
+Turn off mail	Disattiva posta
+Turn off mail?	Disattivare la posta?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Il server di posta viene fermato, artcraftCloud viene disconnesso da esso e le porte della posta (25, 465, 993) vengono chiuse. MailCraft e le altre app di posta non possono usare le caselle finché la posta non viene riattivata.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Nessuna mail viene eliminata: le caselle e i loro messaggi restano su questo server. Puoi riattivare la posta più tardi con «Aggiungi posta».
+Mail on this server	Posta su questo server
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Un server di posta è connesso. Puoi disattivare la posta qui; le caselle e i loro messaggi restano su questo server e puoi riattivare la posta più tardi.

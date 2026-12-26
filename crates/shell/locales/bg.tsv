@@ -698,6 +698,13 @@ New	Нов
 Open	Отваряне
 No apps are installed yet.	Все още няма инсталирани приложения.
 Open an app here. To start a new file, use + New on My files.	Отворете приложение тук. За да създадете нов файл, използвайте „+ Нов“ в „Моите файлове“.
+Add mail to this server	Добавяне на поща към този сървър
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	В папката с compose.yaml стартирайте незадължителния контейнер на Stalwart, след това завършете собствената настройка на Stalwart, както е описано в docs/mail.md, и го свържете по-долу.
+On Kubernetes	В Kubernetes
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	След свързването тази страница изброява всеки домейн с DNS записите, които трябва да публикувате при вашия DNS доставчик (MX, SPF, DKIM и DMARC), така както ги показва съветникът за внедряване.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Сървър, настроен с рецептата на artcraftCloud или със съветника на artcraftcloud.com
+Server started with Docker Compose	Сървър, стартиран с Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Включете Stalwart от chart-а (stalwart.enabled=true) или насочете mailUrl към собствен Stalwart, след което го свържете по-долу.
 Everyone has one role. The role decides what a person can manage besides their own files.	Всеки човек има една роля. Ролята определя какво може да управлява човек освен собствените си файлове.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Всичко, което може потребител, плюс Хора (добавяне на хора, нулиране на пароли, деактивиране на акаунти, групи) и Хранилища. Не може да променя администратори или главния администратор.
 Roles	Роли
@@ -709,3 +716,29 @@ Contact and feedback	Контакт и обратна връзка
 Report a bug	Съобщаване за грешка
 Request a new app	Заявка за ново приложение
 Suggest a change	Предложение за промяна
+Add mail	Добавяне на поща
+Add mail to this server?	Да се добави ли поща към този сървър?
+Mail could not be set up.	Пощата не можа да бъде настроена.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Пощата изисква собствен домейн, а този сървър няма такъв (ARTCRAFT_DOMAIN). Първо задайте домейн за този сървър; след това можете да добавите поща тук.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Пощата изисква собствен домейн. Този сървър използва {domain}, който не е такъв, затова тук не може да се добави поща.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Поща, изпратена от нов или динамичен IP адрес, често попада в спама: използвайте статичен IP с обратен DNS и се уверете, че доставчикът ви разрешава порт 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Все още няма свързан пощенски сървър. Можете да добавите такъв по всяко време. Преди да започнете, прочетете бележките за спама в docs/mail.md: за изпращане е нужен статичен IP с обратен DNS и отворен порт 25.
+Read more in docs/mail.md	Повече в docs/mail.md
+Set up mail	Настройване на пощата
+Setting up mail… This can take a few minutes. You can leave this page.	Пощата се настройва… Това може да отнеме няколко минути. Можете да напуснете тази страница.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Пощенският сървър се стартира и настройва във фонов режим, а пощенските портове (25, 465, 993) се отварят. След това всеки получава пощенска кутия.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Хост скриптовете на този сървър са от по-стара версия и все още не могат да настроят пощата от тази страница. docs/mail.md обяснява как да добавите поща междувременно и как да обновите хост скриптовете, за да се появи този бутон.
+Try again	Опитайте отново
+Mail could not be turned off.	Пощата не можа да бъде изключена.
+View details	Виж подробности
+Mail log	Дневник на пощата
+The end of the log of the last try, with passwords and keys removed.	Краят на дневника от последния опит, без пароли и ключове.
+No details were saved for this error.	За тази грешка няма запазени подробности.
+Turning off mail… This can take a minute. You can leave this page.	Пощата се изключва… Това може да отнеме минута. Можете да напуснете тази страница.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Пощата е изключена. Пощенските кутии остават на този сървър; „Добавяне на поща“ я включва отново.
+Turn off mail	Изключване на пощата
+Turn off mail?	Изключване на пощата?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Пощенският сървър се спира, artcraftCloud се изключва от него и пощенските портове (25, 465, 993) се затварят. MailCraft и други пощенски приложения не могат да използват кутиите, докато пощата не бъде включена отново.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Нито една поща не се изтрива: кутиите и писмата в тях остават на този сървър. Можете да включите пощата отново по-късно с „Добавяне на поща“.
+Mail on this server	Поща на този сървър
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	Свързан е пощенски сървър. Можете да изключите пощата тук; кутиите и писмата в тях остават на този сървър и можете да включите пощата отново по-късно.

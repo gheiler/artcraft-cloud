@@ -17,7 +17,7 @@ with open(src) as f:
     assert first.strip() == "#cloud-config", "first line must be #cloud-config"
     doc = yaml.safe_load(first + f.read())
 files = {w["path"]: w["content"] for w in doc["write_files"]}
-for need in ("/opt/artcraft/.env", "/opt/artcraft/compose.yaml", "/opt/artcraft/install.sh", "/opt/artcraft/update.sh", "/etc/systemd/system/artcraft-update.path", "/etc/systemd/system/artcraft-update.service"):
+for need in ("/opt/artcraft/.env", "/opt/artcraft/compose.yaml", "/opt/artcraft/install.sh", "/opt/artcraft/update.sh", "/etc/systemd/system/artcraft-update.path", "/etc/systemd/system/artcraft-update.service", "/opt/artcraft/mail-enable.sh", "/etc/systemd/system/artcraft-mail.path", "/etc/systemd/system/artcraft-mail.service"):
     assert need in files, f"missing {need}"
 compose = yaml.safe_load(files["/opt/artcraft/compose.yaml"])
 assert {"artcraft-cloud", "caddy", "stalwart"} <= set(compose["services"]), "compose services"
@@ -30,6 +30,23 @@ assert "cap_add" not in server and server["cap_drop"] == ["ALL"], server
 for body in files.values():
     assert "ARTCRAFT_S3" not in body and "rclone" not in body, "leftover S3-mount bits"
 os.makedirs(os.path.join(out, "root"))
+# The image carries the recipe's host files, which update.sh copies onto the host after an
+# update; they must be exactly the recipe's.
+host = os.path.join(os.path.dirname(src), "host")
+listed = {}
+for line in open(os.path.join(os.path.dirname(src), "host-files.sha256")):
+    if line.strip():
+        mode, path = line.split()
+        listed[path] = mode
+expected = {w["path"]: str(w.get("permissions", "0644")).strip('"') for w in doc["write_files"] if not w["path"].endswith("/.env")}
+assert listed == expected, f"host-files.sha256 differs from the recipe: {listed} vs {expected}"
+for path in expected:
+    name = os.path.basename(path)
+    with open(os.path.join(host, name)) as f:
+        assert f.read() == files[path], f"host/{name} differs from the recipe"
+assert "PathExists=/opt/artcraft/data/mail/request.json" in files["/etc/systemd/system/artcraft-mail.path"]
+assert "ExecStart=/usr/bin/env bash /opt/artcraft/mail-enable.sh" in files["/etc/systemd/system/artcraft-mail.service"]
+assert "docker.sock" not in files["/opt/artcraft/compose.yaml"], "the app never gets the Docker socket"
 for path, body in files.items():
     with open(os.path.join(out, "root", os.path.basename(path)), "w") as f:
         f.write(body)
@@ -45,7 +62,7 @@ for f in "$here/artcraft-cloud.yaml" "$here/../kubernetes/artcraft-cloud.yaml"; 
 done
 grep -qx "appVersion: \"$version\"" "$here/../helm/artcraft-cloud/Chart.yaml" || { echo "Chart appVersion is not $version"; exit 1; }
 if command -v shellcheck > /dev/null; then
-  shellcheck -s bash "$work/root/install.sh" "$work/root/mail-setup.sh" "$work/root/update.sh"
+  shellcheck -s bash "$work/root/install.sh" "$work/root/mail-setup.sh" "$work/root/mail-enable.sh" "$work/root/update.sh"
 else
   echo "shellcheck not installed, skipped"
 fi
@@ -78,6 +95,8 @@ if grep -q 'ufw allow 25' "$work/calls"; then echo 'unexpected mail port'; exit 
 # The Updates page's host helper is installed and announced to the server.
 grep -q '^systemctl enable --now artcraft-update.path' "$work/calls"
 grep -q '"kind":"compose"' "$work/root/data/updates/updater.json"
+grep -q '^systemctl enable --now artcraft-mail.path' "$work/calls"
+grep -q '"mail":true' "$work/root/data/mail/helper.json"
 
 # 2. Domain, ACME mail, fixed password and mail on.
 sed -i.bak -e 's/^ARTCRAFT_DOMAIN=.*/ARTCRAFT_DOMAIN=cloud.example.eu/' \
@@ -157,7 +176,7 @@ class H(BaseHTTPRequestHandler):
 HTTPServer(("127.0.0.1", port), H).serve_forever()
 PY
 fake=$!
-trap 'kill "$fake" 2> /dev/null; rm -rf "$work"' EXIT
+trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/bin3"
 cat > "$work/bin3/docker" <<SH
 #!/bin/sh
@@ -257,5 +276,141 @@ grep -qx 'ARTCRAFT_STORAGE_DIR=/srv/bigdisk' "$work/root/.env"
 # compose.yaml passes the value through to the container; Docker Compose resolves it from .env.
 grep -qF 'ARTCRAFT_STORAGE_DIR: ${ARTCRAFT_STORAGE_DIR:-}' "$work/root/compose.yaml"
 rm -f "$work/root/.env.orig.bak"
+
+# 6. mail-enable.sh: the Mail page's "Add mail" turns mail on, opens the ports, starts Stalwart and
+#    runs mail-setup.sh; failures are reported to the Mail page, and a retry works.
+m="$work/m"
+mkdir -p "$m/bin" "$m/root/data/mail" "$m/root/data/updates" "$m/systemd"
+for f in mail-enable.sh mail-setup.sh update.sh compose.yaml; do cp "$work/root/$f" "$m/root/$f"; done
+cat > "$m/bin/docker" <<SH
+#!/bin/sh
+echo "docker \$*" >> "$m/calls"
+case "\$*" in
+  *"mail test"*) [ -e "$m/connected" ] ;;
+  *"up -d stalwart"*) [ -e "$m/nostart" ] && exit 1; touch "$m/connected"; exit 0 ;;
+  *"rm -sf stalwart"*) [ -e "$m/nostop" ] && { echo "cannot stop" >&2; exit 1; }; rm -f "$m/connected"; exit 0 ;;
+  *"mail disconnect"*) exit 0 ;;
+  "create "*) echo cid123; exit 0 ;;
+  "cp "*)
+    case "\$2" in
+      *host-files.sha256) tar -cf - -C "$here" host-files.sha256 2>/dev/null || tar -cf - -C "$here" ./host-files.sha256 ;;
+      *host/.) tar -cf - -C "$here/host" . | tar -xf - -C "\${3:-/nonexistent}" ;;
+    esac
+    exit 0 ;;
+  *"updates check-request"*) printf 'id=1700000002-abcdef\naction=update\nversion=0.4.1\nreference=%s\nrestore_backup=\n' "$ref" ;;
+  *) exit 0 ;;
+esac
+SH
+for c in ufw systemctl chown; do printf '#!/bin/sh\necho "%s $*" >> "%s/calls"\n' "$c" "$m" > "$m/bin/$c"; done
+chmod +x "$m/bin/"*
+printf 'ARTCRAFT_DOMAIN=cloud.example.eu\nARTCRAFT_MAIL=0\nARTCRAFT_IMAGE=ghcr.io/gheiler/artcraft-cloud:0.4.0\n' > "$m/root/.env"
+mstate() { python3 -c 'import json, sys; s = json.load(open(sys.argv[1])); print(s["state"], s["id"])' "$m/root/data/mail/status.json"; }
+enable_mail() {
+  printf '{"id":"1700000003-abcdef","action":"enable","requested_by":"admin"}' > "$m/root/data/mail/request.json"
+  : > "$m/calls"
+  env PATH="$m/bin:$PATH" ARTCRAFT_ROOT="$m/root" ARTCRAFT_MAIL_LOG="$m/log" ARTCRAFT_MAIL_SECRET_FILE="$m/mail-admin" \
+    ARTCRAFT_WAIT_SECONDS=0 ARTCRAFT_WAIT_TRIES=2 bash "$m/root/mail-enable.sh" > /dev/null 2>&1 || true
+}
+# Starting Stalwart fails: reported, ARTCRAFT_MAIL already on, nothing left behind.
+touch "$m/nostart"
+enable_mail
+[ "$(mstate)" = "failed 1700000003-abcdef" ]
+grep -qx 'ARTCRAFT_MAIL=1' "$m/root/.env"
+[ ! -e "$m/root/data/mail/request.json" ] && [ ! -e "$m/root/data/mail/request.processing.json" ]
+# Try again: succeeds and connects.
+rm "$m/nostart"; rm -f "$m/connected"
+enable_mail
+[ "$(mstate)" = "done 1700000003-abcdef" ]
+grep -q '^ufw allow 25/tcp' "$m/calls" && grep -q '^ufw allow 465/tcp' "$m/calls" && grep -q '^ufw allow 993/tcp' "$m/calls"
+grep -q 'docker compose --profile mail up -d stalwart' "$m/calls"
+grep -Eq '^STALWART_RECOVERY_ADMIN=admin:[A-Za-z0-9]{32}$' "$m/root/.env" || grep -qx 'STALWART_RECOVERY_ADMIN=' "$m/root/.env"
+[ ! -e "$m/root/data/mail/request.processing.json" ]
+# Again when mail is already connected: still done (idempotent).
+touch "$m/root/.mail-ready"
+enable_mail
+[ "$(mstate)" = "done 1700000003-abcdef" ]
+# Without an own domain nothing is changed.
+sed -i.bak 's/^ARTCRAFT_DOMAIN=.*/ARTCRAFT_DOMAIN=203-0-113-10.sslip.io/; s/^ARTCRAFT_MAIL=.*/ARTCRAFT_MAIL=0/' "$m/root/.env"
+enable_mail
+[ "$(mstate)" = "failed 1700000003-abcdef" ]
+grep -qx 'ARTCRAFT_MAIL=0' "$m/root/.env"
+if grep -q 'up -d stalwart' "$m/calls"; then echo 'started mail without a domain'; exit 1; fi
+# Nothing to do without a request.
+: > "$m/calls"
+env PATH="$m/bin:$PATH" ARTCRAFT_ROOT="$m/root" ARTCRAFT_MAIL_LOG="$m/log" bash "$m/root/mail-enable.sh"
+[ ! -s "$m/calls" ]
+
+# 6b. Turning mail off: action "disable" sets ARTCRAFT_MAIL=0, disconnects artcraftCloud, stops and
+#     removes the Stalwart container (volumes kept) and closes the mail ports; mail can be added
+#     again afterwards. A failure saves the end of the log, without secrets, for "View details".
+sed -i.bak 's/^ARTCRAFT_DOMAIN=.*/ARTCRAFT_DOMAIN=cloud.example.eu/; s/^ARTCRAFT_MAIL=.*/ARTCRAFT_MAIL=1/' "$m/root/.env"
+printf 'ARTCRAFT_ADMIN_PASSWORD=Sup3rSecretPw\n' >> "$m/root/.env"
+disable_mail() {
+  printf '{"id":"%s","action":"disable","requested_by":"admin"}' "${1:-1700000004-abcdef}" > "$m/root/data/mail/request.json"
+  : > "$m/calls"
+  env PATH="$m/bin:$PATH" ARTCRAFT_ROOT="$m/root" ARTCRAFT_MAIL_LOG="$m/log" \
+    bash "$m/root/mail-enable.sh" > /dev/null 2>&1 || true
+}
+# Stopping the mail server fails: reported as a turn-off, with the log excerpt and no secrets.
+touch "$m/nostop"
+echo 'password: Sup3rSecretPw' >> "$m/log"
+echo 'Authorization: Bearer abcdefghijklmnop' >> "$m/log"
+disable_mail
+[ "$(mstate)" = "failed 1700000004-abcdef" ]
+python3 -c 'import json, sys; s = json.load(open(sys.argv[1])); assert s["action"] == "disable", s' "$m/root/data/mail/status.json"
+if grep -q 'details: /var/log' "$m/root/data/mail/status.json"; then echo 'log path shown to the user'; exit 1; fi
+[ -s "$m/root/data/mail/setup.log" ]
+grep -q 'artcraftCloud mail request' "$m/root/data/mail/setup.log"
+if grep -q 'Sup3rSecretPw' "$m/root/data/mail/setup.log"; then echo 'secret in the log excerpt'; exit 1; fi
+if grep -q 'abcdefghijklmnop' "$m/root/data/mail/setup.log"; then echo 'token in the log excerpt'; exit 1; fi
+grep -q 'mail disconnect' "$m/calls"
+[ ! -e "$m/root/data/mail/request.processing.json" ]
+# Try again: succeeds.
+rm "$m/nostop"
+disable_mail 1700000005-abcdef
+[ "$(mstate)" = "done 1700000005-abcdef" ]
+grep -qx 'ARTCRAFT_MAIL=0' "$m/root/.env"
+grep -q 'compose --profile mail exec -T artcraft-cloud artcraft-cloud mail disconnect' "$m/calls"
+grep -q 'compose --profile mail rm -sf stalwart' "$m/calls"
+if grep -q 'rm .* -v\|down -v\|--volumes' "$m/calls"; then echo 'mail volumes removed'; exit 1; fi
+grep -q '^ufw delete allow 25/tcp' "$m/calls" && grep -q '^ufw delete allow 465/tcp' "$m/calls" && grep -q '^ufw delete allow 993/tcp' "$m/calls"
+[ ! -e "$m/root/data/mail/setup.log" ]
+# Again when mail is already off: still done (idempotent).
+disable_mail 1700000006-abcdef
+[ "$(mstate)" = "done 1700000006-abcdef" ]
+# Add mail again after turning it off.
+rm -f "$m/connected"
+enable_mail
+[ "$(mstate)" = "done 1700000003-abcdef" ]
+grep -qx 'ARTCRAFT_MAIL=1' "$m/root/.env"
+grep -q 'docker compose --profile mail up -d stalwart' "$m/calls"
+python3 -c 'import json, sys; s = json.load(open(sys.argv[1])); assert s.get("action") == "enable", s' "$m/root/data/mail/status.json"
+# An enable failure also saves the log excerpt, and names no log path.
+touch "$m/nostart"
+enable_mail
+[ "$(mstate)" = "failed 1700000003-abcdef" ]
+[ -s "$m/root/data/mail/setup.log" ]
+if grep -q 'details: /var/log' "$m/root/data/mail/status.json"; then echo 'log path shown to the user'; exit 1; fi
+rm "$m/nostart"
+
+# 7. After an update, update.sh refreshes the recipe's host files from the new image, so a server
+#    set up with an older recipe gets mail-enable.sh and the artcraft-mail units.
+cp "$work/root/mail-enable.sh" "$m/keep"
+rm -f "$m/root/mail-enable.sh" "$m/root/data/mail/helper.json"
+printf '#!/old/update.sh\n' > "$m/root/update.sh"
+printf 'ARTCRAFT_DOMAIN=cloud.example.eu\nARTCRAFT_IMAGE=ghcr.io/gheiler/artcraft-cloud:0.4.0\n' > "$m/root/.env"
+printf '{"id":"1700000002-abcdef","action":"update"}' > "$m/root/data/updates/request.json"
+: > "$m/calls"
+env PATH="$m/bin:$PATH" ARTCRAFT_ROOT="$m/root" ARTCRAFT_UPDATE_LOG="$m/log" ARTCRAFT_SYSTEMD_DIR="$m/systemd" \
+  ARTCRAFT_WAIT_SECONDS=0 ARTCRAFT_WAIT_TRIES=2 bash "$work/root/update.sh" || true
+python3 -c 'import json, sys; s = json.load(open(sys.argv[1])); assert s["state"] == "done", s' "$m/root/data/updates/status.json"
+cmp "$m/root/mail-enable.sh" "$m/keep"
+cmp "$m/root/update.sh" "$work/root/update.sh"
+cmp "$m/systemd/artcraft-mail.path" "$here/host/artcraft-mail.path"
+cmp "$m/systemd/artcraft-mail.service" "$here/host/artcraft-mail.service"
+grep -q '"mail":true' "$m/root/data/mail/helper.json"
+grep -q '^systemctl enable --now artcraft-mail.path' "$m/calls"
+grep -q "^docker create $ref" "$m/calls"
+[ ! -e "$m/root/.env.new" ]
 
 echo "cloud-init recipe OK"

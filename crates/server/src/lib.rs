@@ -10,6 +10,7 @@ mod db;
 mod error;
 mod http;
 mod library;
+mod mail_setup;
 mod manifest;
 mod oidc;
 mod password;
@@ -98,6 +99,12 @@ pub async fn registry_refresh(state: &AppState) -> Result<(), String> {
 /// The Apps page's view (`artcraft-cloud apps list` / `apps registry show`).
 pub fn apps_view(state: &AppState) -> artcraft_cloud_types::AdminApps {
     http::apps::admin_view(state)
+}
+
+/// Forget the stored mail connection and store the choice "off" (`artcraft-cloud mail
+/// disconnect`, used by the host helper when the super admin turns mail off). Mailboxes stay.
+pub fn mail_disconnect(state: &AppState) -> Result<(), String> {
+    mail_setup::turn_off(state).map_err(|err| err.to_string())
 }
 
 /// Check the stored mail connection (`artcraft-cloud mail test`).

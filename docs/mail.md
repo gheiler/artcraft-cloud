@@ -50,6 +50,80 @@ Then everyone has a mailbox without anyone asking (see *Mailboxes come by themse
 admin's is `admin@<domain>`, and MailCraft opens it straight away. **Mail** lists the DNS records
 to publish so mail from outside arrives.
 
+## Adding mail later, from the Mail page
+
+If mail was left off when the server was created (`ARTCRAFT_MAIL=0`), the super admin opens
+**Mail** and presses **Add mail**. No SSH is needed:
+
+1. The page asks for a short confirmation with the spam notes above.
+2. artcraftCloud stores the choice in its database and writes a request to
+   `data/mail/request.json`. The stored choice is the source of truth; `ARTCRAFT_MAIL=1` in the
+   environment only seeds it on installs that turned mail on when they were deployed (the recipe
+   passes it into the container).
+3. On the host, `artcraft-mail.path` sees the request and starts `artcraft-mail.service`, which runs
+   `/opt/artcraft/mail-enable.sh`. That script sets `ARTCRAFT_MAIL=1` in `/opt/artcraft/.env`, opens
+   ports 25, 465 and 993 in ufw, starts the Stalwart container and runs `mail-setup.sh` (the steps
+   listed above). The app itself never gets the Docker socket.
+4. The script reports progress and errors to `data/mail/status.json`, which the page shows. When
+   it is done, **Mail** lists the domain with the DNS records to publish.
+
+Every step is safe to repeat, so after an error **Try again** runs the same setup again. When a
+run fails, the page shows the error with **View details**: a popup with the end of the log (the
+last 64 KiB of `/var/log/artcraft-mail.log`, with passwords and keys removed), which the script
+copies to `data/mail/setup.log`, and a **Copy** button. Only the super admin can read or start
+this (`GET/POST /api/mail/setup`, `GET /api/mail/setup/log`).
+
+### Turning mail off again
+
+While a mail server is connected on a server set up with the recipe, **Mail** shows **Mail on
+this server** with **Turn off mail**. After a confirmation that explains what happens, no SSH is
+needed:
+
+1. artcraftCloud writes a request with `"action": "disable"` to `data/mail/request.json`.
+2. `artcraft-mail.path` starts `mail-enable.sh`, which sets `ARTCRAFT_MAIL=0` in
+   `/opt/artcraft/.env`, disconnects artcraftCloud from the mail server and stores the choice
+   *off* in the database (`artcraft-cloud mail disconnect`), stops and removes the Stalwart
+   container, and removes the ufw rules for ports 25, 465 and 993.
+3. **No mail is deleted:** the container's volumes (`stalwart-data`, `stalwart-config`) stay, so
+   the mailboxes and their mail are kept, and people's email addresses stay in artcraftCloud.
+4. Progress and errors go to `data/mail/status.json`; a failure shows **View details** and
+   **Try again**, as for adding mail.
+
+Afterwards **Mail** offers **Add mail** again, which starts the same mail server with the kept
+mailboxes. If adding mail failed halfway (mail turned on, but not connected), **Turn off mail**
+is offered there too.
+
+**Docker Compose and Kubernetes:** *Disconnect* on the Mail page forgets the connection and
+stores the choice *off*, so the page offers to add mail again; stop the Stalwart container
+yourself if you no longer need it. *Disconnect* on a recipe server only forgets the connection
+too; use **Turn off mail** to also stop the mail server.
+
+**Mail needs your own domain.** If the server has none (it uses the `sslip.io` name the recipe
+picks when `ARTCRAFT_DOMAIN` is empty, or runs on localhost), the page says so and does not start.
+
+**Docker Compose and Kubernetes** have no host helper: the app cannot start containers there. The
+Mail page then shows the short manual steps (`docker compose --profile mail up -d`, or
+`stalwart.enabled=true` in the chart), and you connect Stalwart on the same page as described in
+*Setting it up by hand* below.
+
+### Servers set up with an older recipe
+
+The Updates page updates artcraftCloud by switching the container image; the host scripts and
+systemd units of the recipe (`update.sh`, `mail-setup.sh`, the units) live on the host, outside the
+container. From 0.4.1 the image carries those host files (`/usr/share/artcraft/host`), and after a
+successful server update `update.sh` copies newer ones onto the host and enables
+`artcraft-mail.path`. But the `update.sh` already on a server from before 0.4.1 does not do this,
+and the update *to* 0.4.1 is run by that old `update.sh`. So an older server gets the **Add mail**
+button after the first server update that happens once 0.4.1 (or later) is running, or right away
+if the recipe's host files are refreshed once by hand, as root, with the steps in
+[updates.md](updates.md#servers-set-up-before-030) using the 0.4.1 recipe. Until then the Mail page
+says the host scripts are from an older release, and mail can be added over SSH:
+
+```sh
+sudo sed -i 's/^ARTCRAFT_MAIL=.*/ARTCRAFT_MAIL=1/' /opt/artcraft/.env
+sudo bash /opt/artcraft/install.sh
+```
+
 ## Mailboxes come by themselves
 
 With a mail server connected, artcraftCloud gives every person a mailbox `<username>@<domain>`,
@@ -161,7 +235,7 @@ artcraft-cloud mail test
 
 The credential is stored **encrypted** (ChaCha20-Poly1305 with a key derived from the data volume's
 `secret.key`, which is made `0600`); the API never returns it, the page only shows that one is
-stored. *Disconnect* forgets it; nothing is deleted on the mail server.
+stored. *Disconnect* forgets it and stores mail as off; nothing is deleted on the mail server.
 
 ## Passwords: one for artcraftCloud and the mailbox
 
@@ -291,6 +365,10 @@ out of the running container (`docker cp`) into the new volumes.
 |---|---|---|
 | `GET/PUT/DELETE /api/mail/config` | super admin | base URL, `auth` (`bearer`/`basic`), user name, `secret` (write only; empty keeps it), `create_api_key`, `public_host` |
 | `POST /api/mail/test` | super admin | `{ok, message, edition, can_manage}` |
+| `GET /api/mail/setup` | super admin | whether mail can be added here (`helper`: `host`, `outdated`, `kubernetes`, `manual`), the domain and whether it is an own domain, the stored choice, and the state of the last try (`idle`, `queued`, `running`, `done`, `failed`) with the host's message |
+| `POST /api/mail/setup` | super admin | stores mail as on and asks the host to set it up; `409` without an own domain, without the host helper, while it runs, or when mail is already connected |
+| `DELETE /api/mail/setup` | super admin | turns mail off: with the host helper, asks the host to stop the mail server (`202`); otherwise forgets the connection and stores mail as off (`200`); `409` while a run is going |
+| `GET /api/mail/setup/log` | super admin | `{log}`: the log excerpt of the last failed run, for **View details** |
 | `GET /api/mail/domains` | admins | domains; with DNS records for the super admin |
 | `POST /api/mail/domains` | super admin | `{name}` |
 | `GET /api/users/{id}/mail` | admins | `{email, mailbox, configured, domain_served, password_sync, sync_error}` |

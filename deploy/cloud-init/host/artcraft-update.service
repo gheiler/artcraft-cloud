@@ -1,0 +1,7 @@
+[Unit]
+Description=artcraftCloud: apply the update asked for on the Updates page
+After=docker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env bash /opt/artcraft/update.sh

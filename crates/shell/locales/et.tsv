@@ -698,6 +698,13 @@ New	Uus
 Open	Ava
 No apps are installed yet.	Ühtegi rakendust pole veel paigaldatud.
 Open an app here. To start a new file, use + New on My files.	Ava rakendus siin. Uue faili loomiseks kasuta jaotises Minu failid nuppu „+ Uus“.
+Add mail to this server	Lisa sellele serverile e-post
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Käivita kaustas, kus on compose.yaml, valikuline Stalwarti konteiner, seejärel lõpeta Stalwarti enda seadistus, nagu kirjeldab docs/mail.md, ja ühenda see allpool.
+On Kubernetes	Kuberneteses
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Pärast ühendamist loetleb see leht iga domeeni koos DNS-kirjetega, mis tuleb avaldada sinu DNS-teenuse pakkuja juures (MX, SPF, DKIM ja DMARC), nii nagu juurutusviisard neid näitab.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server, mis on seadistatud artcraftCloudi retsepti või artcraftcloud.com-i viisardiga
+Server started with Docker Compose	Server, mis on käivitatud Docker Compose'iga
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Lülita charti Stalwart sisse (stalwart.enabled=true) või suuna mailUrl oma Stalwartile ja ühenda see seejärel allpool.
 Everyone has one role. The role decides what a person can manage besides their own files.	Igal inimesel on üks roll. Roll määrab, mida inimene saab peale oma failide hallata.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Kõik, mida saab kasutaja, ning lisaks Inimesed (inimeste lisamine, paroolide lähtestamine, kontode keelamine, rühmad) ja Hoidlad. Ei saa muuta administraatoreid ega superadministraatorit.
 Roles	Rollid
@@ -709,3 +716,29 @@ Contact and feedback	Kontakt ja tagasiside
 Report a bug	Teata veast
 Request a new app	Küsi uut rakendust
 Suggest a change	Paku välja muudatus
+Add mail	Lisa e-post
+Add mail to this server?	Kas lisada sellele serverile e-post?
+Mail could not be set up.	E-posti ei õnnestunud seadistada.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	E-post vajab teie oma domeeni ja sellel serveril seda pole (ARTCRAFT_DOMAIN). Määrake kõigepealt sellele serverile domeen; seejärel saate siin e-posti lisada.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	E-post vajab teie oma domeeni. See server kasutab aadressi {domain}, mis seda pole, seega ei saa siin e-posti lisada.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Uue või dünaamilise IP-aadressiga saadetud kirjad satuvad sageli rämpsposti: kasutage staatilist IP-d koos pöörd-DNS-iga ja veenduge, et teie teenusepakkuja lubab porti 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	E-postiserver pole veel ühendatud. Saate selle lisada igal ajal. Enne alustamist lugege rämpsposti märkusi failis docs/mail.md: saatmiseks on vaja staatilist IP-d koos pöörd-DNS-iga ja avatud porti 25.
+Read more in docs/mail.md	Loe lähemalt: docs/mail.md
+Set up mail	Seadista e-post
+Setting up mail… This can take a few minutes. You can leave this page.	E-posti seadistatakse… See võib võtta paar minutit. Võite sellelt lehelt lahkuda.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	E-postiserver käivitatakse ja seadistatakse taustal ning e-posti pordid (25, 465, 993) avatakse. Seejärel saab igaüks postkasti.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Selle serveri hostiskriptid pärinevad vanemast väljalaskest ega saa veel e-posti sellelt lehelt seadistada. docs/mail.md selgitab, kuidas vahepeal e-posti lisada ja kuidas hostiskripte uuendada, et see nupp ilmuks.
+Try again	Proovi uuesti
+Mail could not be turned off.	E-posti ei õnnestunud välja lülitada.
+View details	Vaata üksikasju
+Mail log	E-posti logi
+The end of the log of the last try, with passwords and keys removed.	Viimase katse logi lõpp, ilma paroolide ja võtmeteta.
+No details were saved for this error.	Selle vea kohta ei salvestatud üksikasju.
+Turning off mail… This can take a minute. You can leave this page.	E-posti lülitatakse välja… See võib võtta minuti. Võite sellelt lehelt lahkuda.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	E-post on välja lülitatud. Postkastid jäävad sellesse serverisse; „Lisa e-post“ lülitab selle uuesti sisse.
+Turn off mail	Lülita e-post välja
+Turn off mail?	Kas lülitada e-post välja?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	E-postiserver peatatakse, artcraftCloud ühendatakse sellest lahti ja e-posti pordid (25, 465, 993) suletakse. MailCraft ja teised e-postirakendused ei saa postkaste kasutada, kuni e-post on uuesti sisse lülitatud.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Ühtegi kirja ei kustutata: postkastid ja nende kirjad jäävad sellesse serverisse. E-posti saab hiljem uuesti sisse lülitada nupuga „Lisa e-post“.
+Mail on this server	E-post selles serveris
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	E-postiserver on ühendatud. E-posti saab siin välja lülitada; postkastid ja nende kirjad jäävad sellesse serverisse ning e-posti saab hiljem uuesti sisse lülitada.

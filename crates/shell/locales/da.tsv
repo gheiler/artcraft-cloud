@@ -698,6 +698,13 @@ New	Ny
 Open	Åbn
 No apps are installed yet.	Ingen apps er installeret endnu.
 Open an app here. To start a new file, use + New on My files.	Åbn en app her. Brug „+ Ny“ under Mine filer for at oprette en ny fil.
+Add mail to this server	Tilføj mail til denne server
+In the folder with compose.yaml, start the optional Stalwart container, then finish Stalwart's own setup as docs/mail.md describes and connect it below.	Start den valgfri Stalwart-container i mappen med compose.yaml, fuldfør derefter Stalwarts egen opsætning som beskrevet i docs/mail.md, og forbind den nedenfor.
+On Kubernetes	På Kubernetes
+Once connected, this page lists each domain with the DNS records to publish at your DNS provider (MX, SPF, DKIM and DMARC), as the deploy wizard shows them.	Når forbindelsen er oprettet, viser denne side hvert domæne med de DNS-poster, der skal offentliggøres hos din DNS-udbyder (MX, SPF, DKIM og DMARC), ligesom installationsguiden viser dem.
+Server set up with the artcraftCloud recipe or the artcraftcloud.com wizard	Server sat op med artcraftCloud-opskriften eller guiden på artcraftcloud.com
+Server started with Docker Compose	Server startet med Docker Compose
+Turn on the chart's Stalwart (stalwart.enabled=true) or point mailUrl at your own Stalwart, then connect it below.	Slå chartets Stalwart til (stalwart.enabled=true), eller lad mailUrl pege på din egen Stalwart, og forbind den derefter nedenfor.
 Everyone has one role. The role decides what a person can manage besides their own files.	Hver person har én rolle. Rollen afgør, hvad en person kan administrere ud over sine egne filer.
 Everything a user can do, plus People (add people, reset passwords, disable accounts, groups) and Storages. Cannot change admins or the super admin.	Alt det, en bruger kan, plus Personer (tilføje personer, nulstille adgangskoder, deaktivere konti, grupper) og Lagre. Kan ikke ændre administratorer eller superadministratoren.
 Roles	Roller
@@ -709,3 +716,29 @@ Contact and feedback	Kontakt og feedback
 Report a bug	Rapportér en fejl
 Request a new app	Bed om en ny app
 Suggest a change	Foreslå en ændring
+Add mail	Tilføj mail
+Add mail to this server?	Tilføj mail til denne server?
+Mail could not be set up.	Mail kunne ikke sættes op.
+Mail needs your own domain, and this server has none (ARTCRAFT_DOMAIN). Set a domain for this server first; then you can add mail here.	Mail kræver dit eget domæne, og denne server har ikke noget (ARTCRAFT_DOMAIN). Angiv først et domæne for denne server; derefter kan du tilføje mail her.
+Mail needs your own domain. This server uses {domain}, which is not one, so mail cannot be added here.	Mail kræver dit eget domæne. Denne server bruger {domain}, som ikke er et, så mail kan ikke tilføjes her.
+Mail sent from a new or dynamic IP often lands in spam: use a static IP with reverse DNS, and make sure your provider allows port 25.	Mail sendt fra en ny eller dynamisk IP ender ofte i spam: brug en fast IP med reverse DNS, og sørg for, at din udbyder tillader port 25.
+No mail server is connected yet. You can add one at any time. Before you start, read the notes on spam in docs/mail.md: sending needs a static IP with reverse DNS and port 25 open.	Ingen mailserver er forbundet endnu. Du kan tilføje en når som helst. Læs først bemærkningerne om spam i docs/mail.md: afsendelse kræver en fast IP med reverse DNS og åben port 25.
+Read more in docs/mail.md	Læs mere i docs/mail.md
+Set up mail	Sæt mail op
+Setting up mail… This can take a few minutes. You can leave this page.	Mail sættes op… Det kan tage et par minutter. Du kan forlade denne side.
+The mail server is started and set up in the background, and the mail ports (25, 465, 993) are opened. Everyone then gets a mailbox.	Mailserveren startes og sættes op i baggrunden, og mailportene (25, 465, 993) åbnes. Derefter får alle en postkasse.
+This server's host scripts are from an older release and cannot set up mail from this page yet. docs/mail.md explains how to add mail meanwhile, and how to bring the host scripts up to date so this button appears.	Denne servers værtsscripts er fra en ældre udgave og kan endnu ikke sætte mail op fra denne side. docs/mail.md forklarer, hvordan du tilføjer mail i mellemtiden, og hvordan du opdaterer værtsscripts, så denne knap vises.
+Try again	Prøv igen
+Mail could not be turned off.	Mail kunne ikke slås fra.
+View details	Vis detaljer
+Mail log	Maillog
+The end of the log of the last try, with passwords and keys removed.	Slutningen af loggen fra sidste forsøg, uden adgangskoder og nøgler.
+No details were saved for this error.	Der blev ikke gemt detaljer for denne fejl.
+Turning off mail… This can take a minute. You can leave this page.	Slår mail fra… Det kan tage et minut. Du kan forlade denne side.
+Mail is turned off. The mailboxes stay on this server; Add mail turns it on again.	Mail er slået fra. Postkasserne bliver på denne server; ”Tilføj mail” slår det til igen.
+Turn off mail	Slå mail fra
+Turn off mail?	Slå mail fra?
+The mail server is stopped, artcraftCloud is disconnected from it, and the mail ports (25, 465, 993) are closed. MailCraft and other mail apps cannot use the mailboxes until mail is on again.	Mailserveren stoppes, artcraftCloud afbrydes fra den, og mailportene (25, 465, 993) lukkes. MailCraft og andre mailapps kan ikke bruge postkasserne, før mail slås til igen.
+No mail is deleted: the mailboxes and their mail stay on this server. You can turn mail on again later with Add mail.	Ingen mail slettes: postkasserne og deres mails bliver på denne server. Du kan slå mail til igen senere med ”Tilføj mail”.
+Mail on this server	Mail på denne server
+A mail server is connected. You can turn mail off here; the mailboxes and their mail stay on this server, and you can turn mail on again later.	En mailserver er forbundet. Du kan slå mail fra her; postkasserne og deres mails bliver på denne server, og du kan slå mail til igen senere.

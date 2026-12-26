@@ -91,6 +91,9 @@ enum MailCmd {
     },
     /// Check that the stored credential can manage mailboxes.
     Test,
+    /// Forget the stored mail server and store the choice "off" (the host helper does this when
+    /// the super admin turns mail off). Mailboxes on the mail server stay.
+    Disconnect,
 }
 
 #[derive(Subcommand)]
@@ -827,6 +830,11 @@ async fn mail_cmd(config: &Config, cmd: MailCmd) -> Result<(), String> {
             } else {
                 Err("the credential cannot manage mailboxes yet".into())
             }
+        }
+        MailCmd::Disconnect => {
+            artcraft_cloud_server::mail_disconnect(&boot.state)?;
+            println!("mail server disconnected; mail is off (mailboxes on the mail server stay)");
+            Ok(())
         }
         MailCmd::Test => {
             let test = artcraft_cloud_server::mail_test(&boot.state).await?;
