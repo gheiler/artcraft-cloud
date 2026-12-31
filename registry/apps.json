@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "serial": 45,
-  "issued": 1798616878,
-  "expires": 1808984878,
+  "issued": 1798703396,
+  "expires": 1809071396,
   "apps": [
     {
       "id": "wordcraft",
@@ -906,7 +906,7 @@
           "PtE/NoJCHCje8yQ9XftBT1GN6aT/5TSu6URW9Vp1aaI="
         ]
       },
-      "recommended": "26.52.1",
+      "recommended": "26.53.0",
       "versions": [
         {
           "version": "26.51.0",
@@ -918,11 +918,11 @@
           "status": "ok"
         },
         {
-          "version": "26.52.1",
-          "tag": "v26.52.1",
-          "asset": "chromaforge-web-26.52.1.zip",
-          "sha256": "4ef24d217805d5a1a89eda6938cc5a1eb0a491f36016579f6fca1fa1d4675b19",
-          "size": 121038703,
+          "version": "26.53.0",
+          "tag": "v26.53.0",
+          "asset": "chromaforge-web-26.53.0.zip",
+          "sha256": "2b4c7ee38fa944c9fee85e3870112d4384eda3627fd18b126add7bee2387b392",
+          "size": 121351535,
           "signed": "ed25519",
           "status": "ok"
         }
